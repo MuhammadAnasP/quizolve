@@ -1,0 +1,48 @@
+<script setup>
+import Input from '../components/form/Input.vue'
+import Button from '../components/Button.vue'
+
+const doRegister = () => {
+    console.log('Yes');
+}
+</script>
+<template>
+    <section class="-m-5 md:-m-6">
+        <div class="relative flex overflow-hidden">
+            <div class="container">
+                <div class="flex flex-wrap">
+                    <div
+                        class="flex flex-col w-full max-w-full px-3 mx-auto md:flex-0 shrink-0 md:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
+                        <div class="relative min-w-0 mt-10">
+                            <div class="p-1 pb-0">
+                                <h1 class="text-xl font-bold">Register</h1>
+                                <p>Enter your basic details to signup</p>
+                            </div>
+                            <div class="flex-auto p-1">
+                                <form @submit.prevent="doRegister">
+                                    <Input label="Username" name="username" />
+                                    <Input label="Email" type="email" name="email" />
+                                    <Input label="Password" type="password" name="password" />
+                                    <Input label="Confirm password" type="password" name="password_confirmation" />
+                                    <Button name="submit" custom_class="mt-3">SIGN UP</Button>
+                                </form>
+                            </div>
+                            <div class="p-1 px-1 pt-0 text-center">
+                                <p class="mx-auto mb-6 text-sm">
+                                    Already have an account?
+                                    <router-link to="/login" class="font-semibold text-blue-700">Login</router-link>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 md:w-6/12 bg-blue-950">
+                        <!-- <div class="absolute w-3/5 h-full -mr-32 md:block">
+                            <div class="absolute inset-x-0 h-full"
+                                style="background-image: url({{ asset('/images/admin/curved14.jpg') }})"></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

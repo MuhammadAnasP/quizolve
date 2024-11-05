@@ -1,0 +1,47 @@
+import { createRouter, createWebHistory } from 'vue-router'
+
+import Home from '../views/Home.vue'
+import Featured from '../views/Featured.vue'
+import Blog from '../views/Blog.vue'
+import Login from '../views/Login.vue'
+import Register from '../views/Register.vue'
+
+const routes = [
+    {
+        path: '/',
+        name: 'home',
+        component: Home,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/featured',
+        name: 'featured',
+        component: Featured,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/blog',
+        name: 'blog',
+        component: Blog,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/login',
+        name: 'login',
+        component: Login,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/register',
+        name: 'register',
+        component: Register,
+        meta: { requiresAuth: false }
+    }
+]
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes
+})
+
+export default router

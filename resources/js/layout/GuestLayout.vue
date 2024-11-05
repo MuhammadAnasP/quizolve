@@ -1,4 +1,15 @@
 <script setup>
+import { ref, watch } from 'vue';
+import { useRoute } from 'vue-router'
+const route = useRoute()
+const isHomePage = ref(route.path === '/');
+
+watch(
+    () => route.path,
+    (newPath) => {
+        isHomePage.value = newPath === '/';
+    }
+);
 </script>
 <template>
     <nav class="bg-gradient-to-b from-blue-900 to-black p-5 md:p-6">
@@ -22,10 +33,11 @@
                 </form>
             </div>
             <div class="hidden md:flex space-x-6 items-center">
-                <a href="/featured" class="font-semibold text-white hover:text-blue-300">Featured quizzes</a>
-                <a href="/blog" class="font-semibold text-white hover:text-blue-300">Blog</a>
-                <a href="/register" class="font-semibold text-white hover:text-blue-300">Register</a>
-                <a href="/login" class="font-semibold text-white hover:text-blue-300">Login</a>
+                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300">Featured
+                    quizzes</router-link>
+                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300">Blog</router-link>
+                <router-link to="/register" class="font-semibold text-white hover:text-blue-300">Register</router-link>
+                <router-link to="/login" class="font-semibold text-white hover:text-blue-300">Login</router-link>
             </div>
             <div class="md:hidden">
                 <button id="menu-btn" class="text-white focus:outline-none">
@@ -37,13 +49,13 @@
             </div>
         </div>
         <div id="mobile-menu" class="hidden-menu md:hidden">
-            <a href="/featured" class="block px-4 py-2 text-white">Featured quizzes</a>
-            <a href="/blog" class="block px-4 py-2 text-white">Blog</a>
-            <a href="/register" class="block px-4 py-2 text-white">Register</a>
-            <a href="/login" class="block px-4 py-2 text-white">Login</a>
+            <router-link to="/featured" class="block px-4 py-2 text-white">Featured quizzes</router-link>
+            <router-link to="/blog" class="block px-4 py-2 text-white">Blog</router-link>
+            <router-link to="/register" class="block px-4 py-2 text-white">Register</router-link>
+            <router-link to="/login" class="block px-4 py-2 text-white">Login</router-link>
         </div>
     </nav>
-    <div class="w-full p-5 md:p-6 bg-black font-mono">
+    <div v-if="isHomePage" class="w-full p-5 md:p-6 bg-black font-mono">
         <h1 class="md:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
         <h1 class="md:text-xl text-white">Your brain's best workout!</h1>
         <hr class="border-t-2 border-dashed border-gray-500 my-4" />
@@ -52,7 +64,7 @@
         </h1>
     </div>
     <section class="p-5 md:p-6">
-        <!-- main content with flash messages here -->
+        <router-view />
     </section>
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 md:p-6">
         <div class="flex flex-row justify-between items-start">
