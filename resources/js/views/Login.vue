@@ -1,6 +1,6 @@
 <script setup>
-import Input from '../components/form/Input.vue'
-import Button from '../components/Button.vue'
+import InputField from '../components/InputField.vue'
+import ButtonPrimary from '../components/ButtonPrimary.vue'
 
 const doLogin = () => {
     console.log('Yes');
@@ -20,13 +20,13 @@ const doLogin = () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <Input label="Email or username" name="id" />
-                                    <Input label="Password" type="password" name="password" />
+                                    <InputField label="Email or username" name="id" />
+                                    <InputField label="Password" type="password" name="password" />
                                     <div class="-mt-3">
                                         <a href="/forgot-password" class="font-semibold text-blue-700 text-sm">Forgot
                                             password?</a>
                                     </div>
-                                    <Button name="submit" custom_class="mt-3">LOGIN</Button>
+                                    <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
                                 </form>
                             </div>
                             <div class="p-1 px-1 pt-0 text-center">

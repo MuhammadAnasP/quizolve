@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -9,5 +10,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/quizzes/latest', [QuizController::class, 'latest'])->name('latest');
-Route::get('/quizzes/featured', [UserController::class, 'featured'])->name('featured');
+Route::get('/quizzes/latest', [QuizController::class, 'latest']);
+Route::get('/quizzes/featured', [UserController::class, 'featured']);
+
+Route::post('/contact', [GeneralController::class, 'do_submit_contact_form']);

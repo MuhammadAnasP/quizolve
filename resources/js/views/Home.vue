@@ -3,15 +3,17 @@ import { ref, onMounted } from 'vue';
 import QuizCard from '../components/QuizCard.vue'
 import Legend from '../components/Legend.vue'
 
-const featured_quizzes = ref({});
-const latest_quizzes = ref({});
+const featuredQuizzes = ref([]);
+const latestQuizzes = ref([]);
 
 onMounted(async () => {
     try {
-        const featured_res = await axios.get('/quizzes/featured');
-        featured_quizzes.value = featured_res.data;
-        const latest_res = await axios.get('/quizzes/latest');
-        latest_quizzes.value = latest_res.data;
+        const [featuredResponse, latestResponse] = await Promise.all([
+            axios.get('/quizzes/featured'),
+            axios.get('/quizzes/latest')
+        ]);
+        featuredQuizzes.value = featuredResponse.data;
+        latestQuizzes.value = latestResponse.data;
     } catch (error) {
         console.error('Error fetching quizzes: ', error);
     }
@@ -19,20 +21,20 @@ onMounted(async () => {
 </script>
 <template>
     <div class="mx-auto">
-        <div v-if="featured_quizzes" class="mb-5">
+        <div v-if="featuredQuizzes" class="mb-5">
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
             <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <div v-for="(featured_quiz, f_quiz_id) in featured_quizzes">
-                    <QuizCard :details="featured_quiz" />
+                <div v-for="(featuredQuiz, quizId) in featuredQuizzes" :key="quizId">
+                    <QuizCard :details="featuredQuiz" />
                 </div>
             </div>
         </div>
         <hr class="my-6 border-t-4 border-blue-800">
-        <div v-if="latest_quizzes" class="mb-5">
+        <div v-if="latestQuizzes" class="mb-5">
             <h1 class="text-3xl mb-5">Latest quizzes</h1>
             <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <div v-for="(latest_quiz, l_quiz_id) in latest_quizzes">
-                    <QuizCard :details="latest_quiz" />
+                <div v-for="(latestQuiz, quizId) in latestQuizzes" :key="quizId">
+                    <QuizCard :details="latestQuiz" />
                 </div>
             </div>
         </div>

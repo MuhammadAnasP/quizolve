@@ -9,10 +9,11 @@ class UserController extends Controller
 {
     public function featured()
     {
-        return Quiz::with(['category'])
+        $featured_quizzes = Quiz::with(['category'])
             ->where('featured', 1)
             ->where('private', 0)
             ->where('status', 'published')
             ->latest()->take(30)->get();
+        return response()->json($featured_quizzes);
     }
 }

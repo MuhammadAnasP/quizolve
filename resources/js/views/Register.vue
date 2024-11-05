@@ -1,6 +1,6 @@
 <script setup>
-import Input from '../components/form/Input.vue'
-import Button from '../components/Button.vue'
+import InputField from '../components/InputField.vue'
+import ButtonPrimary from '../components/ButtonPrimary.vue'
 
 const doRegister = () => {
     console.log('Yes');
@@ -20,11 +20,11 @@ const doRegister = () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doRegister">
-                                    <Input label="Username" name="username" />
-                                    <Input label="Email" type="email" name="email" />
-                                    <Input label="Password" type="password" name="password" />
-                                    <Input label="Confirm password" type="password" name="password_confirmation" />
-                                    <Button name="submit" custom_class="mt-3">SIGN UP</Button>
+                                    <InputField label="Username" name="username" />
+                                    <InputField label="Email" type="email" name="email" />
+                                    <InputField label="Password" type="password" name="password" />
+                                    <InputField label="Confirm password" type="password" name="password_confirmation" />
+                                    <ButtonPrimary name="submit" custom_class="mt-3">SIGN UP</ButtonPrimary>
                                 </form>
                             </div>
                             <div class="p-1 px-1 pt-0 text-center">

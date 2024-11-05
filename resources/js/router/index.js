@@ -5,6 +5,9 @@ import Featured from '../views/Featured.vue'
 import Blog from '../views/Blog.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
+import PrivacyPolicy from '../views/PrivacyPolicy.vue'
+import About from '../views/About.vue'
+import Contact from '../views/Contact.vue'
 
 const routes = [
     {
@@ -35,6 +38,24 @@ const routes = [
         path: '/register',
         name: 'register',
         component: Register,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/privacy-policy',
+        name: 'privacy-policy',
+        component: PrivacyPolicy,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/about',
+        name: 'about',
+        component: About,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/contact',
+        name: 'contact',
+        component: Contact,
         meta: { requiresAuth: false }
     }
 ]
