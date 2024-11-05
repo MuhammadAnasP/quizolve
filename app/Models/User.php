@@ -6,11 +6,41 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\CanResetPassword;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
+    public function user_detail()
+    {
+        return $this->hasOne(UserDetail::class);
+    }
+
+    public function quiz()
+    {
+        return $this->hasMany(Quiz::class);
+    }
+
+    public function blog()
+    {
+        return $this->hasMany(Blog::class);
+    }
+
+    public function blog_comment()
+    {
+        return $this->hasMany(BlogComment::class);
+    }
+
+    public function comment()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function contact()
+    {
+        return $this->hasMany(Contact::class);
+    }
 
     /**
      * The attributes that are mass assignable.
@@ -18,9 +48,10 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'username',
         'email',
         'password',
+        'admin'
     ];
 
     /**
