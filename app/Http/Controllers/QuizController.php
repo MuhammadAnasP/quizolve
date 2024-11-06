@@ -6,16 +6,25 @@ use App\Models\Answer;
 use App\Models\Comment;
 use App\Models\Quiz;
 use App\Models\Rating;
+use App\Models\UserDetail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuizController extends Controller
 {
     public function latest()
     {
-        $latest_quizzes = Quiz::with(['category'])
-            ->where('private', 0)
-            ->where('status', 'published')
-            ->latest()->take(30)->get();
+        if (Auth::user()) {
+            $query = Quiz::with(['category', 'answer'])->where('private', 0)
+                ->where('status', 'published')
+                ->withCount(['answer as answer_count' => function ($query) {
+                    $query->where('answers.user_id', Auth::user()->id);
+                }]);
+        } else {
+            $query = Quiz::with(['category'])->where('private', 0)->where('status', 'published');
+        }
+
+        $latest_quizzes = $query->latest()->take(30)->get();
 
         return response()->json($latest_quizzes);
     }
@@ -27,22 +36,22 @@ class QuizController extends Controller
         $self_rating = $attempts_count = 0;
         $user_preference = '';
         $max_attempted = false;
-        // if (Auth::user()) {
-        //     $user_id = Auth::user()->id;
-        //     $self_rating = Rating::where('quiz_id', $quiz_id)->where('user_id', $user_id)->value('rating');
-        //     $user_preference = UserDetail::where('user_id', $user_id)->value('preference');
+        if (Auth::user()) {
+            $user_id = Auth::user()->id;
+            $self_rating = Rating::where('quiz_id', $quiz_id)->where('user_id', $user_id)->value('rating');
+            $user_preference = UserDetail::where('user_id', $user_id)->value('preference');
 
-        //     $attempts_count = Answer::where('user_id', $user_id)->where('quiz_id', $quiz_id)->count();
-        //     if (-1 !== $quiz_details['max_attempts']) {
-        //         if ($attempts_count >= $quiz_details['max_attempts']) {
-        //             $max_attempted = true;
-        //         }
-        //     }
-        // } else {
-        //     if ($quiz_details['private']) {
-        //         abort(404);
-        //     }
-        // }
+            $attempts_count = Answer::where('user_id', $user_id)->where('quiz_id', $quiz_id)->count();
+            if (-1 !== $quiz_details['max_attempts']) {
+                if ($attempts_count >= $quiz_details['max_attempts']) {
+                    $max_attempted = true;
+                }
+            }
+        } else {
+            if ($quiz_details['private']) {
+                abort(404);
+            }
+        }
 
         $rating_data = Rating::where('quiz_id', $quiz_id)
             ->selectRaw('avg(rating) as average_rating, count(*) as rating_count')

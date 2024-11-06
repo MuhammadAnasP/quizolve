@@ -1,6 +1,6 @@
 <script setup>
-import GuestLayout from './layout/GuestLayout.vue'
+import Layout from './layout/Layout.vue'
 </script>
 <template>
-    <GuestLayout />
+    <Layout />
 </template>

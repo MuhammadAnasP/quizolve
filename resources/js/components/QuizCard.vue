@@ -1,6 +1,6 @@
 <script setup>
 const props = defineProps({
-    details: Object,
+    details: Object
 });
 
 const getFormattedTime = (seconds) => {

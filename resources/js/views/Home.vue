@@ -1,10 +1,10 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue'
 import QuizCard from '../components/QuizCard.vue'
 import Legend from '../components/Legend.vue'
 
-const featuredQuizzes = ref([]);
-const latestQuizzes = ref([]);
+const featuredQuizzes = ref([])
+const latestQuizzes = ref([])
 
 onMounted(async () => {
     try {
