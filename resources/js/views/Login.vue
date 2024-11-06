@@ -1,26 +1,23 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../store/authStore'
 
 import InputField from '../components/InputField.vue'
 import ButtonPrimary from '../components/ButtonPrimary.vue'
 
+const router = useRouter()
 const authStore = useAuthStore()
-const router = useRouter();
 
-const email = ref('')
-const password = ref('')
+const loginData = reactive({
+    email: '',
+    password: ''
+})
 const errors = ref({})
 
 const doLogin = async () => {
-    const login_data = {
-        email: email.value,
-        password: password.value
-    }
-
     try {
-        const response = await axios.post('/login', login_data)
+        const response = await axios.post('/login', loginData)
         if (response.status === 200 && response.data?.user_id) {
             authStore.setUserData(response.data)
             router.push('/')
@@ -32,11 +29,6 @@ const doLogin = async () => {
             console.error('Login failed: ', error)
         }
     }
-};
-
-const doLogout = () => {
-    axios.post('/logout')
-    authStore.clearUserData()
 }
 </script>
 <template>
@@ -53,10 +45,10 @@ const doLogout = () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email or username" name="id" v-model="email"
+                                    <InputField label="Email or username" name="id" v-model="loginData.email"
                                         :errors="errors.email" />
-                                    <InputField label="Password" type="password" name="password" v-model="password"
-                                        :errors="errors.password" />
+                                    <InputField label="Password" type="password" name="password"
+                                        v-model="loginData.password" :errors="errors.password" />
                                     <div class="-mt-3">
                                         <a href="/forgot-password" class="font-semibold text-blue-700 text-sm">Forgot
                                             password?</a>
@@ -67,7 +59,6 @@ const doLogout = () => {
                             <div class="p-1 px-1 pt-0 text-center">
                                 <p class="mx-auto mb-6 text-sm">
                                     Don't have an account?
-                                <p class="text-red-500 font-bold cursor-pointer" @click="doLogout">Logout</p>
                                 <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
                                 </p>
                             </div>

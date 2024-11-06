@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 export const useAuthStore = defineStore('auth', () => {
     const userData = ref(JSON.parse(localStorage.getItem('userData')) || null)
@@ -14,9 +14,12 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.removeItem('userData')
     }
 
+    const isLoggedIn = computed(() => !!userData.value);
+
     return {
         userData,
         setUserData,
-        clearUserData
+        clearUserData,
+        isLoggedIn
     }
 })

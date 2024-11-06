@@ -5,8 +5,7 @@ const props = defineProps({
         default: 'submit',
     },
     name: String,
-    custom_class: String,
-    content: String
+    custom_class: String
 });
 </script>
 <template>

@@ -2,15 +2,23 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from '../views/Home.vue'
 import Featured from '../views/Featured.vue'
+import Search from '../views/Search.vue'
 import Blog from '../views/Blog.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
+
+import Handpicked from '../views/Handpicked.vue'
+import Contributions from '../views/Contributions.vue'
+import Participations from '../views/Participations.vue'
+import CreateQuiz from '../views/CreateQuiz.vue'
+
 import PrivacyPolicy from '../views/PrivacyPolicy.vue'
 import About from '../views/About.vue'
 import Contact from '../views/Contact.vue'
 import PlayQuiz from '../views/PlayQuiz.vue'
 import Profile from '../views/Profile.vue'
-import Search from '../views/Search.vue'
+import MyProfile from '../views/MyProfile.vue'
+import EditProfile from '../views/EditProfile.vue'
 
 const routes = [
     {
@@ -23,6 +31,12 @@ const routes = [
         path: '/featured',
         name: 'featured',
         component: Featured,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/search',
+        name: 'search',
+        component: Search,
         meta: { requiresAuth: false }
     },
     {
@@ -42,6 +56,30 @@ const routes = [
         name: 'register',
         component: Register,
         meta: { requiresAuth: false }
+    },
+    {
+        path: '/handpicked',
+        name: 'handpicked',
+        component: Handpicked,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/contributions',
+        name: 'contributions',
+        component: Contributions,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/participations',
+        name: 'participations',
+        component: Participations,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/quiz/create',
+        name: 'create-quiz',
+        component: CreateQuiz,
+        meta: { requiresAuth: true }
     },
     {
         path: '/privacy-policy',
@@ -71,13 +109,19 @@ const routes = [
         path: '/profile/:id/:slug',
         name: 'profile',
         component: Profile,
-        meta: { requiresAuth: false }
+        meta: { requiresAuth: true }
     },
     {
-        path: '/search',
-        name: 'search',
-        component: Search,
-        meta: { requiresAuth: false }
+        path: '/my-profile',
+        name: 'my-profile',
+        component: MyProfile,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/my-profile/edit/:block',
+        name: 'edit-profile',
+        component: EditProfile,
+        meta: { requiresAuth: true }
     },
 ]
 

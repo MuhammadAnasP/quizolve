@@ -1,10 +1,37 @@
 <script setup>
+import { ref, reactive } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../store/authStore'
+
 import InputField from '../components/InputField.vue'
 import ButtonPrimary from '../components/ButtonPrimary.vue'
 
-const doRegister = () => {
-    console.log('Yes');
-}
+const router = useRouter()
+const authStore = useAuthStore()
+
+const userData = reactive({
+    username: '',
+    email: '',
+    password: '',
+    password_confirmation: ''
+})
+const errors = ref({})
+
+const doRegister = async () => {
+    try {
+        const response = await axios.post('/register', userData)
+        if (response.status === 200 && response.data?.user_id) {
+            authStore.setUserData(response.data)
+            router.push('/')
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Registration failed: ', error)
+        }
+    }
+};
 </script>
 <template>
     <section class="-m-5 md:-m-6">
@@ -20,10 +47,14 @@ const doRegister = () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doRegister">
-                                    <InputField label="Username" name="username" />
-                                    <InputField label="Email" type="email" name="email" />
-                                    <InputField label="Password" type="password" name="password" />
-                                    <InputField label="Confirm password" type="password" name="password_confirmation" />
+                                    <InputField label="Username" name="username" v-model="userData.username"
+                                        :errors="errors.username" />
+                                    <InputField label="Email" type="email" name="email" v-model="userData.email"
+                                        :errors="errors.email" />
+                                    <InputField label="Password" type="password" name="password" v-model="userData.password"
+                                        :errors="errors.password" />
+                                    <InputField label="Confirm password" type="password" name="password_confirmation"
+                                        v-model="userData.password_confirmation" />
                                     <ButtonPrimary name="submit" custom_class="mt-3">SIGN UP</ButtonPrimary>
                                 </form>
                             </div>

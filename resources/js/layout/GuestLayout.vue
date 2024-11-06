@@ -1,8 +1,24 @@
 <script setup>
 import { ref, watch } from 'vue';
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from '../store/authStore'
+
+import ButtonSecondary from '../components/ButtonSecondary.vue';
+
 const route = useRoute()
+const router = useRouter()
+const authStore = useAuthStore()
 const isHomePage = ref(route.path === '/');
+
+const playRandom = () => {
+    console.log('random');
+}
+
+const doLogout = () => {
+    axios.post('/logout')
+    authStore.clearUserData()
+    router.push('/')
+}
 
 watch(
     () => route.path,
@@ -19,6 +35,14 @@ watch(
                     <img width="150" src="../assets/images/logo/logo.png" />
                 </router-link>
             </div>
+            <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
+                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300">
+                    Featured quizzes
+                </router-link>
+                <router-link to="/handpicked?filter=subcategory" class="font-semibold text-white hover:text-blue-300">
+                    Handpicked quizzes
+                </router-link>
+            </div>
             <div class="relative w-full md:w-1/3">
                 <form action="/search" method="GET">
                     <input type="text" name="q" value=""
@@ -32,7 +56,35 @@ watch(
                     </button>
                 </form>
             </div>
-            <div class="hidden md:flex space-x-6 items-center">
+            <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
+                <router-link to="/contributions" class="font-semibold text-white hover:text-blue-300">
+                    Contributions
+                </router-link>
+                <router-link to="/participations" class="font-semibold text-white hover:text-blue-300">
+                    Participations
+                </router-link>
+                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300">Blog</router-link>
+                <router-link to="/quiz/create" class="font-semibold text-white hover:text-blue-300">
+                    Create quiz
+                </router-link>
+                <div class="relative inline-block text-left">
+                    <img width="40" class="cursor-pointer rounded-full" id="dropdownButton"
+                        src="../assets/images/avatars/thumbnails/user.png" alt="">
+                    <div id="dropdownMenu"
+                        class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
+                        <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                            My profile
+                        </router-link>
+                        <router-link to="/my-profile/edit/basic" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                            Settings
+                        </router-link>
+                        <button @click="doLogout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div v-else class="hidden md:flex space-x-6 items-center">
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300">Featured
                     quizzes</router-link>
                 <router-link to="/blog" class="font-semibold text-white hover:text-blue-300">Blog</router-link>
@@ -41,7 +93,9 @@ watch(
             </div>
             <div class="md:hidden">
                 <button id="menu-btn" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <img v-if="authStore.isLoggedIn" width="60" class="rounded-full" id="mobileDropdownButton"
+                        src="../assets/images/avatars/thumbnails/user.png" alt="">
+                    <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
                         </path>
                     </svg>
@@ -50,11 +104,33 @@ watch(
         </div>
         <div id="mobile-menu" class="hidden-menu md:hidden">
             <router-link to="/featured" class="block px-4 py-2 text-white">Featured quizzes</router-link>
+            <div v-if="authStore.isLoggedIn">
+                <router-link to="/handpicked?filter=subcategory" class="block px-4 py-2 text-white">
+                    Handpicked quizzes
+                </router-link>
+                <router-link to="/contributions" class="block px-4 py-2 text-white">Contributions</router-link>
+                <router-link to="/participations" class="block px-4 py-2 text-white">Participations</router-link>
+            </div>
             <router-link to="/blog" class="block px-4 py-2 text-white">Blog</router-link>
-            <router-link to="/register" class="block px-4 py-2 text-white">Register</router-link>
-            <router-link to="/login" class="block px-4 py-2 text-white">Login</router-link>
+            <div v-if="authStore.isLoggedIn">
+                <router-link to="/quiz/create" class="block px-4 py-2 text-white">Create quiz</router-link>
+                <router-link to="/my-profile" class="block px-4 py-2 text-white">My profile</router-link>
+                <router-link to="/my-profile/edit/basic" class="block px-4 py-2 text-white">Settings</router-link>
+                <button @click="doLogout" class="block px-4 py-2 text-white">
+                    Logout
+                </button>
+            </div>
+            <div v-else>
+                <router-link to="/register" class="block px-4 py-2 text-white">Register</router-link>
+                <router-link to="/login" class="block px-4 py-2 text-white">Login</router-link>
+            </div>
         </div>
     </nav>
+    <div v-if="authStore.isLoggedIn"
+        class="flex justify-between items-center w-full p-5 md:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
+        <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
+        <ButtonSecondary @click="playRandom" name="submit" custom_class="bg-blue-200">Play random quiz</ButtonSecondary>
+    </div>
     <div v-if="isHomePage" class="w-full p-5 md:p-6 bg-black font-mono">
         <h1 class="md:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
         <h1 class="md:text-xl text-white">Your brain's best workout!</h1>
