@@ -8,6 +8,9 @@ import Register from '../views/Register.vue'
 import PrivacyPolicy from '../views/PrivacyPolicy.vue'
 import About from '../views/About.vue'
 import Contact from '../views/Contact.vue'
+import PlayQuiz from '../views/PlayQuiz.vue'
+import Profile from '../views/Profile.vue'
+import Search from '../views/Search.vue'
 
 const routes = [
     {
@@ -57,7 +60,25 @@ const routes = [
         name: 'contact',
         component: Contact,
         meta: { requiresAuth: false }
-    }
+    },
+    {
+        path: '/quiz/play/:id/:slug',
+        name: 'play-quiz',
+        component: PlayQuiz,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/profile/:id/:slug',
+        name: 'profile',
+        component: Profile,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/search',
+        name: 'search',
+        component: Search,
+        meta: { requiresAuth: false }
+    },
 ]
 
 const router = createRouter({

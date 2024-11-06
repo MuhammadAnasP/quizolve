@@ -13,4 +13,6 @@ Route::get('/user', function (Request $request) {
 Route::get('/quizzes/latest', [QuizController::class, 'latest']);
 Route::get('/quizzes/featured', [UserController::class, 'featured']);
 
+Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
+
 Route::post('/contact', [GeneralController::class, 'do_submit_contact_form']);

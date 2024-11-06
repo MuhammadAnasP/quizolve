@@ -1,9 +1,42 @@
 <script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../store/authStore';
+
 import InputField from '../components/InputField.vue'
 import ButtonPrimary from '../components/ButtonPrimary.vue'
 
-const doLogin = () => {
-    console.log('Yes');
+const authStore = useAuthStore()
+const router = useRouter();
+
+const email = ref('')
+const password = ref('')
+const errors = ref({})
+
+const doLogin = async () => {
+    const login_data = {
+        email: email.value,
+        password: password.value
+    }
+
+    try {
+        const response = await axios.post('/login', login_data)
+        if (response.status === 200 && response.data?.user_id) {
+            authStore.setUserData(response.data)
+            router.push('/')
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Login failed: ', error)
+        }
+    }
+};
+
+const doLogout = () => {
+    axios.post('/logout')
+    authStore.clearUserData()
 }
 </script>
 <template>
@@ -20,8 +53,10 @@ const doLogin = () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email or username" name="id" />
-                                    <InputField label="Password" type="password" name="password" />
+                                    <InputField label="Email or username" name="id" v-model="email"
+                                        :errors="errors.email" />
+                                    <InputField label="Password" type="password" name="password" v-model="password"
+                                        :errors="errors.password" />
                                     <div class="-mt-3">
                                         <a href="/forgot-password" class="font-semibold text-blue-700 text-sm">Forgot
                                             password?</a>
@@ -32,7 +67,8 @@ const doLogin = () => {
                             <div class="p-1 px-1 pt-0 text-center">
                                 <p class="mx-auto mb-6 text-sm">
                                     Don't have an account?
-                                    <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
+                                <p class="text-red-500 font-bold cursor-pointer" @click="doLogout">Logout</p>
+                                <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
                                 </p>
                             </div>
                         </div>

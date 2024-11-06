@@ -15,10 +15,13 @@ const truncateDescription = (description) => {
         : description;
 }
 
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+}
 </script>
 <template>
     <div class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
-        <router-link to="/">
+        <router-link :to="'/quiz/play/' + details.id + '/' + createSlug(details.title)">
             <div class="p-4">
                 <h2 :class="['text-xl font-bold', details.answer_count ? 'text-blue-700' : '']">{{ details.title }}</h2>
                 <div class="flex gap-3 mt-2">
@@ -66,7 +69,8 @@ const truncateDescription = (description) => {
                         </div>
                     </div>
                 </div>
-                <p :class="['mt-2', details.answer_count ? 'text-blue-700' : '']">{{ truncateDescription(details.description) }}</p>
+                <p :class="['mt-2', details.answer_count ? 'text-blue-700' : '']">{{
+                    truncateDescription(details.description) }}</p>
             </div>
         </router-link>
     </div>
