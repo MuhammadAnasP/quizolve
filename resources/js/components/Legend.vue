@@ -1,4 +1,7 @@
 <script setup>
+import { useAuthStore } from '../store/authStore'
+
+const authStore = useAuthStore()
 </script>
 <template>
     <hr class="my-5 border-t-4 border-blue-800">
@@ -33,13 +36,11 @@
             </svg>
             <p>Points available</p>
         </div>
-        <!-- @auth -->
-        <div class="flex items-center">
+        <div v-if="authStore.isLoggedIn" class="flex items-center">
             <svg class="w-5 cursor-pointer text-gray-300" fill="currentColor" viewBox="0 0 25 25" stroke="none">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
             <p>Points already earned/lost</p>
         </div>
-        <!-- @endauth -->
     </div>
 </template>

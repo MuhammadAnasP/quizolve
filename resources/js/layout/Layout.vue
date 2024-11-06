@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../store/authStore'
 
 import ButtonSecondary from '../components/ButtonSecondary.vue'
+import Typewriter from '../components/TypeWriter.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -146,7 +147,7 @@ watch(
         <h1 class="md:text-xl text-white">Your brain's best workout!</h1>
         <hr class="border-t-2 border-dashed border-gray-500 my-4" />
         <h1 class="md:text-3xl text-xl text-white my-5">Dive in and test yourself, or craft your own quizzes focused on
-            <span class="text-blue-500 font-semibold" id="typewriter"></span>
+            <Typewriter />
         </h1>
     </div>
     <section class="p-5 md:p-6">
