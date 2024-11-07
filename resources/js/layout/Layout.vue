@@ -78,8 +78,8 @@ watch(
                 <router-link to="/quiz/create" class="font-semibold text-white hover:text-blue-300">
                     Create quiz
                 </router-link>
-                <div class="relative inline-block text-left">
-                    <img @click="toggleProfileMenu" width="40" class="cursor-pointer rounded-full"
+                <div @click="toggleProfileMenu" class="relative inline-block text-left">
+                    <img width="40" class="cursor-pointer rounded-full"
                         src="../assets/images/avatars/thumbnails/user.png" alt="">
                     <div v-if="showProfileMenu"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
@@ -113,7 +113,7 @@ watch(
                 </button>
             </div>
         </div>
-        <div v-if="showMobileMenu" class="hidden-menu md:hidden">
+        <div @click="toggleMobileMenu" v-if="showMobileMenu" class="hidden-menu md:hidden">
             <router-link to="/featured" class="block px-4 py-2 text-white">Featured quizzes</router-link>
             <div v-if="authStore.isLoggedIn">
                 <router-link to="/handpicked?filter=subcategory" class="block px-4 py-2 text-white">
