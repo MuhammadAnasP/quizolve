@@ -12,7 +12,7 @@ onMounted(async () => {
             axios.get('/quizzes/featured'),
             axios.get('/quizzes/latest')
         ]);
-        featuredQuizzes.value = featuredResponse.data;
+        featuredQuizzes.value = featuredResponse.data.data;
         latestQuizzes.value = latestResponse.data;
     } catch (error) {
         console.error('Error fetching quizzes: ', error);

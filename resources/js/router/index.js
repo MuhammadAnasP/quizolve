@@ -4,8 +4,8 @@ import Home from '../views/Home.vue'
 import Featured from '../views/Featured.vue'
 import Search from '../views/Search.vue'
 import Blog from '../views/Blog.vue'
-import Login from '../views/Login.vue'
-import Register from '../views/Register.vue'
+import Login from '../views/Auth/Login.vue'
+import Register from '../views/Auth/Register.vue'
 
 import Handpicked from '../views/Handpicked.vue'
 import Contributions from '../views/Contributions.vue'
@@ -31,6 +31,7 @@ const routes = [
         path: '/featured',
         name: 'featured',
         component: Featured,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
         meta: { requiresAuth: false }
     },
     {

@@ -1,23 +1,25 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../store/authStore'
+import { useAuthStore } from '../../store/authStore'
 
-import InputField from '../components/InputField.vue'
-import ButtonPrimary from '../components/ButtonPrimary.vue'
+import InputField from '../../components/InputField.vue'
+import ButtonPrimary from '../../components/ButtonPrimary.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-const loginData = reactive({
+const userData = reactive({
+    username: '',
     email: '',
-    password: ''
+    password: '',
+    password_confirmation: ''
 })
 const errors = ref({})
 
-const doLogin = async () => {
+const doRegister = async () => {
     try {
-        const response = await axios.post('/login', loginData)
+        const response = await axios.post('/register', userData)
         if (response.status === 200 && response.data?.user_id) {
             authStore.setUserData(response.data)
             router.push('/')
@@ -26,40 +28,40 @@ const doLogin = async () => {
         if (error.response && error.response.status === 422) {
             errors.value = error.response.data.errors
         } else {
-            console.error('Login failed: ', error)
+            console.error('Registration failed: ', error)
         }
     }
-}
+};
 </script>
 <template>
     <section class="-m-5 md:-m-6">
         <div class="relative flex overflow-hidden">
             <div class="container">
-                <div class="flex flex-wrap h-auto md:h-[70vh]">
+                <div class="flex flex-wrap">
                     <div
                         class="flex flex-col w-full max-w-full px-3 mx-auto md:flex-0 shrink-0 md:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
-                        <div class="relative min-w-0 mt-10 md:mt-24">
+                        <div class="relative min-w-0 mt-10">
                             <div class="p-1 pb-0">
-                                <h1 class="font-bold text-xl">Welcome back</h1>
-                                <p>Enter your credentials to login</p>
+                                <h1 class="text-xl font-bold">Register</h1>
+                                <p>Enter your basic details to signup</p>
                             </div>
                             <div class="flex-auto p-1">
-                                <form @submit.prevent="doLogin">
-                                    <InputField label="Email or username" name="id" v-model="loginData.email"
+                                <form @submit.prevent="doRegister">
+                                    <InputField label="Username" name="username" v-model="userData.username"
+                                        :errors="errors.username" />
+                                    <InputField label="Email" type="email" name="email" v-model="userData.email"
                                         :errors="errors.email" />
-                                    <InputField label="Password" type="password" name="password"
-                                        v-model="loginData.password" :errors="errors.password" />
-                                    <div class="-mt-3">
-                                        <a href="/forgot-password" class="font-semibold text-blue-700 text-sm">Forgot
-                                            password?</a>
-                                    </div>
-                                    <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
+                                    <InputField label="Password" type="password" name="password" v-model="userData.password"
+                                        :errors="errors.password" />
+                                    <InputField label="Confirm password" type="password" name="password_confirmation"
+                                        v-model="userData.password_confirmation" />
+                                    <ButtonPrimary name="submit" custom_class="mt-3">SIGN UP</ButtonPrimary>
                                 </form>
                             </div>
                             <div class="p-1 px-1 pt-0 text-center">
                                 <p class="mx-auto mb-6 text-sm">
-                                    Don't have an account?
-                                <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
+                                    Already have an account?
+                                    <router-link to="/login" class="font-semibold text-blue-700">Login</router-link>
                                 </p>
                             </div>
                         </div>

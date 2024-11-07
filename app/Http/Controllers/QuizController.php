@@ -29,6 +29,22 @@ class QuizController extends Controller
         return response()->json($latest_quizzes);
     }
 
+    public function featured()
+    {
+        if (Auth::user()) {
+            $query = Quiz::with(['category', 'answer'])->where('private', 0)
+                ->where('status', 'published')
+                ->where('featured', 1)
+                ->withCount(['answer as answer_count' => function ($query) {
+                    $query->where('answers.user_id', Auth::user()->id);
+                }]);
+        } else {
+            $query = Quiz::with(['category'])->where('private', 0)->where('status', 'published')->where('featured', 1);
+        }
+        $featured_quizzes = $query->latest()->paginate(30);
+        return response()->json($featured_quizzes);
+    }
+
     public function play_quiz($quiz_id)
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])->where('status', 'published')->findOrFail($quiz_id);

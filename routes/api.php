@@ -11,7 +11,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/quizzes/latest', [QuizController::class, 'latest']);
-Route::get('/quizzes/featured', [UserController::class, 'featured']);
+Route::get('/quizzes/featured', [QuizController::class, 'featured']);
 
 Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
 
