@@ -2,10 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Answer;
+use App\Models\Blog;
+use App\Models\Comment;
+use App\Models\Quiz;
+use App\Models\Rating;
+use App\Models\Reaction;
 use App\Models\User;
 use App\Models\UserDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -20,14 +27,54 @@ class UserController extends Controller
         return response()->json($user_details);
     }
 
-    public function profile($id)
+    public function profile($user_id)
     {
-        $user_details = User::with(['user_detail' => function ($query) {
-            $query->select('user_id', 'description', 'preference', 'level', 'grade', 'image');
-        }])
-            ->select('id', 'username', 'email')
-            ->where('id', $id)
+        $user_details = User::select('id', 'username')
+            ->with(['user_detail' => function ($query) {
+                $query->select('user_id', 'preference', 'level', 'grade', 'image', 'description');
+            }])
+            ->where('id', $user_id)
             ->firstOrFail();
-        return response()->json($user_details);
+
+        $show_stats = false;
+        if (! empty($user_details->user_detail->preference)) {
+            $user_preference = $user_details->user_detail->preference;
+            $user_preference = html_entity_decode($user_preference);
+            $user_preference = json_decode($user_preference);
+            $show_stats      = isset($user_preference->contribution_stats) ? $user_preference->contribution_stats : false;
+        }
+
+        $quiz_ids = Quiz::where('user_id', $user_id)->where('status', 'published')->pluck('id');
+
+        $plays = Answer::whereIn('quiz_id', $quiz_ids)->count();
+        $comments = Comment::whereIn('quiz_id', $quiz_ids)->count();
+
+        $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
+            ->whereIn('quiz_id', $quiz_ids)
+            ->groupBy('reaction')
+            ->pluck('count', 'reaction');
+        $likes = $reaction_counts->get('like', 0);
+        $dislikes = $reaction_counts->get('dislike', 0);
+
+        $ratings = Rating::whereIn('quiz_id', $quiz_ids)
+            ->selectRaw('avg(rating) as rating, count(*) as rating_count')
+            ->first();
+
+        $data = [
+            'user_details'   => $user_details,
+            'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
+            'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('id', 'title', 'created_at')->latest()->take(10)->get(),
+            'show_stats'     => $show_stats,
+            'quiz_stats'     => [
+                'quizzes'    => count($quiz_ids),
+                'plays'      => $plays,
+                'likes'      => $likes,
+                'dislikes'   => $dislikes,
+                'comments'   => $comments,
+                'avg_rating' => round($ratings->rating, 2),
+                'ratings'    => $ratings->rating_count
+            ]
+        ];
+        return response()->json($data);
     }
 }

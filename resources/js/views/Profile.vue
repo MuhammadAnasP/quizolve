@@ -3,15 +3,37 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { getGrade } from '../utils/utils'
 
+import StatCard from '../components/StatCard.vue';
+import ButtonPrimaryVue from '../components/ButtonPrimary.vue';
+
 const route = useRoute()
 
 const profile_id = Number(route.params.id)
 const userDetails = ref([])
+const showStats = ref(false)
+const quizStats = ref([])
+const userQuizzes = ref([])
+const userBlogs = ref([])
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+}
+
+const formatDate = (date_val) => {
+    const date = new Date(date_val)
+    return date.toLocaleString()
+};
 
 onMounted(async () => {
     try {
-        const userResponse = await axios.get('/profile/' + profile_id);
-        userDetails.value = userResponse.data;
+        const { data } = await axios.get(`/profile/${profile_id}`);
+        const { user_details, show_stats, quiz_stats, user_quizzes, user_blogs } = data;
+
+        userDetails.value = user_details;
+        showStats.value = show_stats;
+        quizStats.value = quiz_stats;
+        userQuizzes.value = user_quizzes;
+        userBlogs.value = user_blogs;
     } catch (error) {
         console.error('Error fetching user details: ', error);
     }
@@ -35,106 +57,81 @@ onMounted(async () => {
             </p>
         </div>
     </div>
-    <!-- <div class="mt-5">
-            <div class="flex gap-2 items-center my-5">
-                <h1 class="text-3xl flex-1">Contributions</h1>
+    <div class="mt-5">
+        <div class="flex gap-2 items-center my-5">
+            <h1 class="text-3xl flex-1">Contributions</h1>
+        </div>
+        <div v-if="showStats" class="mb-5">
+            <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+                <StatCard label="quizzes" :value="quizStats.quizzes" />
+                <StatCard label="plays" :value="quizStats.plays" />
+                <StatCard label="likes" :value="quizStats.likes" />
+                <StatCard label="dislikes" :value="quizStats.dislikes" />
+                <StatCard label="comments" :value="quizStats.comments" />
+                <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    :value="quizStats.avg_rating" />
             </div>
-            @php
-            $show_contribution_stats = false;
-            if (! empty($user_details->user_detail->preference)) {
-            $user_preference = $user_details->user_detail->preference;
-            $user_preference = html_entity_decode($user_preference);
-            $user_preference = json_decode($user_preference);
-            $show_contribution_stats = isset($user_preference->contribution_stats) ? $user_preference->contribution_stats :
-            false;
-            }
-            @endphp
-            @if ($show_contribution_stats)
-            <div class="mb-5">
-                <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-                    <x-stats-card label="Quizzes" value="{{ $quiz_stats['quizzes'] }}" />
-                    <x-stats-card label="Plays" value="{{ $quiz_stats['plays'] }}" />
-                    <x-stats-card label="Likes" value="{{ $quiz_stats['likes'] }}" />
-                    <x-stats-card label="Dislikes" value="{{ $quiz_stats['dislikes'] }}" />
-                    <x-stats-card label="Comments" value="{{ $quiz_stats['comments'] }}" />
-                    <x-stats-card
-                        label="Out of {{ 1 === $quiz_stats['ratings'] ? '1 rating' : $quiz_stats['ratings'] . ' ratings' }}"
-                        value="{{ $quiz_stats['avg_rating'] }}" />
-                </div>
-            </div>
-            @endif
-            <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
-                <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
-                @if ($user_quizzes->isNotEmpty())
-                <a href="/search?user={{ $user_details->id }}">
-                    <x-button>View all</x-button>
-                </a>
-                @endif
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-md border border-black my-5">
-                    <thead class="text-gray-700 bg-gray-200">
-                        <tr>
-                            <th class="p-3">Title</th>
-                            <th class="p-3">Type</th>
-                            <th class="p-3">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody class="p-3">
-                        @if ($user_quizzes->isNotEmpty())
-                        @foreach ($user_quizzes as $user_quiz)
-                        <tr class="odd:bg-white even:bg-gray-100">
-                            <td class="p-3">
-                                <a href="/quiz/play/{{ $user_quiz->id }}/{{ Str::slug($user_quiz->title) }}">{{
-                                    $user_quiz -> title }}</a>
-                            </td>
-                            <td class="p-3">{{ str_replace('_', ' ', strtoupper($user_quiz -> type)) }}</td>
-                            <td class="p-3">{{ date_format($user_quiz -> created_at, 'M d, Y') }}</td>
-                        </tr>
-                        @endforeach
-                        @else
-                        <tr>
-                            <td class="p-3 text-center" colspan="3">This user didn't created any quizzes yet</td>
-                        </tr>
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-            <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
-                <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
-                @if ($user_blogs->isNotEmpty())
-                <a href="/blog?user={{ $user_details->id }}">
-                    <x-button>View all</x-button>
-                </a>
-                @endif
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-md border border-black my-5">
-                    <thead class="text-gray-700 bg-gray-200">
-                        <tr>
-                            <th class="p-3">Title</th>
-                            <th class="p-3">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody class="p-3">
-                        @if ($user_blogs->isNotEmpty())
-                        @foreach ($user_blogs as $user_blog)
-                        <tr class="odd:bg-white even:bg-gray-100">
-                            <td class="p-3">
-                                <a href="/blog/{{ $user_blog->id }}/{{ Str::slug($user_blog->title) }}">{{ $user_blog ->
-                                    title
-                                }}</a>
-                            </td>
-                            <td class="p-3">{{ date_format($user_blog -> created_at, 'M d, Y') }}</td>
-                        </tr>
-                        @endforeach
-                        @else
-                        <tr>
-                            <td class="p-3 text-center" colspan="3">This user didn't created any blogs yet</td>
-                        </tr>
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-        </div> -->
+        </div>
+
+        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+            <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
+            <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.id">
+                <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+            </router-link>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-md border border-black my-5">
+                <thead class="text-gray-700 bg-gray-200">
+                    <tr>
+                        <th class="p-3">Title</th>
+                        <th class="p-3">Type</th>
+                        <th class="p-3">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="p-3">
+                    <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">
+                            <router-link :to="'/quiz/play/' + userQuiz.id + '/' + createSlug(userQuiz.title)">
+                                {{ userQuiz.title }}
+                            </router-link>
+                        </td>
+                        <td class="p-3">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</td>
+                        <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
+                    </tr>
+                    <tr v-if="!userQuizzes.length">
+                        <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any quizzes yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+            <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
+            <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.id">
+                <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+            </router-link>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-md border border-black my-5">
+                <thead class="text-gray-700 bg-gray-200">
+                    <tr>
+                        <th class="p-3">Title</th>
+                        <th class="p-3">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="p-3">
+                    <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">
+                            <router-link :to="'/blog/' + userBlog.id + '/' + createSlug(userBlog.title)">
+                                {{ userBlog.title }}
+                            </router-link>
+                        </td>
+                        <td class="p-3">{{ formatDate(userBlog.date_created) }}</td>
+                    </tr>
+                    <tr v-if="!userBlogs.length">
+                        <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any blogs yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </template>
