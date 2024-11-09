@@ -6,6 +6,7 @@ import Search from '../views/Search.vue'
 import Blog from '../views/Blog.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
+import ForgotPassword from '../views/Auth/ForgotPassword.vue'
 
 import Handpicked from '../views/Handpicked.vue'
 import Contributions from '../views/Contributions.vue'
@@ -56,6 +57,12 @@ const routes = [
         path: '/register',
         name: 'register',
         component: Register,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/forgot-password',
+        name: 'forgot-password',
+        component: ForgotPassword,
         meta: { requiresAuth: false }
     },
     {
