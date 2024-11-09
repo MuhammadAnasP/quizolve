@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\UserController;
@@ -13,7 +14,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::get('/quizzes/latest', [QuizController::class, 'latest']);
 Route::get('/quizzes/featured', [QuizController::class, 'featured']);
+Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 
 Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
+
+Route::get('/blogs', [BlogController::class, 'get_blogs']);
 
 Route::post('/contact', [GeneralController::class, 'do_submit_contact_form']);

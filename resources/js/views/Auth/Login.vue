@@ -45,10 +45,10 @@ const doLogin = async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email or username" name="id" v-model="loginData.email"
+                                    <InputField label="Email or username" v-model="loginData.email"
                                         :errors="errors.email" />
-                                    <InputField label="Password" type="password" name="password"
-                                        v-model="loginData.password" :errors="errors.password" />
+                                    <InputField label="Password" type="password" v-model="loginData.password"
+                                        :errors="errors.password" />
                                     <div class="-mt-3">
                                         <router-link to="/forgot-password"
                                             class="font-semibold text-blue-700 text-sm">Forgot

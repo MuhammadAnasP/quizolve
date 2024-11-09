@@ -12,6 +12,7 @@ const authStore = useAuthStore()
 const isHomePage = ref(route.path === '/')
 const showProfileMenu = ref(false)
 const showMobileMenu = ref(false)
+const searchKeyword = ref('')
 
 const toggleProfileMenu = () => {
     showProfileMenu.value = !showProfileMenu.value
@@ -19,6 +20,10 @@ const toggleProfileMenu = () => {
 
 const toggleMobileMenu = () => {
     showMobileMenu.value = !showMobileMenu.value
+}
+
+const doSearch = () => {
+    router.push('/search?q=' + searchKeyword.value)
 }
 
 const playRandom = () => {
@@ -55,8 +60,8 @@ watch(
                 </router-link>
             </div>
             <div class="relative w-full md:w-1/3">
-                <form action="/search" method="GET">
-                    <input type="text" name="q" value=""
+                <form @submit.prevent="doSearch">
+                    <input type="text" value="" v-model="searchKeyword"
                         class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Search quizzes...">
                     <button type="submit" class="absolute right-0 top-0 mt-2 mr-4">
@@ -79,8 +84,8 @@ watch(
                     Create quiz
                 </router-link>
                 <div @click="toggleProfileMenu" class="relative inline-block text-left">
-                    <img width="40" class="cursor-pointer rounded-full"
-                        src="../assets/images/avatars/thumbnails/user.png" alt="">
+                    <img width="40" class="cursor-pointer rounded-full" src="../assets/images/avatars/thumbnails/user.png"
+                        alt="">
                     <div v-if="showProfileMenu"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">

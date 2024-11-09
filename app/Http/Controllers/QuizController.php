@@ -45,6 +45,12 @@ class QuizController extends Controller
         return response()->json($featured_quizzes);
     }
 
+    public function get_quick_list()
+    {
+        $quick_list = Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get();
+        return response()->json($quick_list);
+    }
+
     public function play_quiz($quiz_id)
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])->where('status', 'published')->findOrFail($quiz_id);

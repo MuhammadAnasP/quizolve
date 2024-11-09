@@ -47,13 +47,12 @@ const doRegister = async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doRegister">
-                                    <InputField label="Username" name="username" v-model="userData.username"
-                                        :errors="errors.username" />
-                                    <InputField label="Email" type="email" name="email" v-model="userData.email"
+                                    <InputField label="Username" v-model="userData.username" :errors="errors.username" />
+                                    <InputField label="Email" type="email" v-model="userData.email"
                                         :errors="errors.email" />
-                                    <InputField label="Password" type="password" name="password" v-model="userData.password"
+                                    <InputField label="Password" type="password" v-model="userData.password"
                                         :errors="errors.password" />
-                                    <InputField label="Confirm password" type="password" name="password_confirmation"
+                                    <InputField label="Confirm password" type="password"
                                         v-model="userData.password_confirmation" />
                                     <ButtonPrimary name="submit" custom_class="mt-3">SIGN UP</ButtonPrimary>
                                 </form>

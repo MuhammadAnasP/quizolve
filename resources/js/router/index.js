@@ -3,7 +3,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import Featured from '../views/Featured.vue'
 import Search from '../views/Search.vue'
-import Blog from '../views/Blog.vue'
+import Blog from '../views/Blog/Main.vue'
+import BlogDetail from '../views/Blog/Detail.vue'
+import ManageBlog from '../views/Blog/Manage.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
 import ForgotPassword from '../views/Auth/ForgotPassword.vue'
@@ -46,6 +48,24 @@ const routes = [
         name: 'blog',
         component: Blog,
         meta: { requiresAuth: false }
+    },
+    {
+        path: '/blog/:id/:slug',
+        name: 'blog-detail',
+        component: BlogDetail,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/blog/create',
+        name: 'create-blog',
+        component: ManageBlog,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/blog/edit/:id',
+        name: 'edit-blog',
+        component: ManageBlog,
+        meta: { requiresAuth: true }
     },
     {
         path: '/login',
