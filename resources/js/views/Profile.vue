@@ -8,7 +8,7 @@ import ButtonPrimaryVue from '../components/ButtonPrimary.vue';
 
 const route = useRoute()
 
-const profile_id = Number(route.params.id)
+const profileId = Number(route.params.id)
 const userDetails = ref([])
 const showStats = ref(false)
 const quizStats = ref([])
@@ -26,7 +26,7 @@ const formatDate = (date_val) => {
 
 onMounted(async () => {
     try {
-        const { data } = await axios.get(`/profile/${profile_id}`);
+        const { data } = await axios.get(`/profile/${profileId}`);
         const { user_details, show_stats, quiz_stats, user_quizzes, user_blogs } = data;
 
         userDetails.value = user_details;
