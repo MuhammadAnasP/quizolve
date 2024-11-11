@@ -3,10 +3,13 @@ import { ref } from 'vue'
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
+import Loader from '../components/Loader.vue';
+
 const route = useRoute()
 const quizId = Number(route.params.id)
 const data = ref({})
 const quizDetails = ref({})
+const isLoading = ref(true)
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
@@ -17,14 +20,15 @@ onMounted(async () => {
         const response = await axios.get('/quizzes/play/' + quizId)
         data.value = response.data
         quizDetails.value = response.data.quiz_details
+        isLoading.value = false
     } catch (error) {
         console.error('Error fetching data: ', error)
     }
 });
 </script>
 <template>
-    <section class="md:flex">
-        <!-- <pre>{{ quizDetails.category.title }}</pre> -->
+    <Loader v-if="isLoading" />
+    <section v-else class="md:flex">
         <div class="md:w-3/4 border-black mb-5 sm:pr-5">
             <h2 class="text-4xl font-semibold">{{ quizDetails.title }}</h2>
             <div class="mt-2 mb-5">

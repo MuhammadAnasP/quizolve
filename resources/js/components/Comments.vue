@@ -1,6 +1,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { useAuthStore } from '../store/authStore';
+import { getTimeElapsedString } from '../utils/utils'
 
 import TextareaField from './TextareaField.vue';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
@@ -124,7 +125,7 @@ onMounted(async () => {
                             <router-link :to="`/profile/${comment.user_id}/${comment.user.username}`">{{
                                 comment.user.username }}</router-link>
                         </h1>
-                        <p class="text-xs text-gray-400">{{ comment.created_at }}</p>
+                        <p class="text-xs text-gray-400">{{ getTimeElapsedString(comment.created_at) }}</p>
                         <p class="mt-2">{{ comment.content }}</p>
                     </div>
                     <div>

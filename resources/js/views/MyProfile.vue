@@ -2,12 +2,16 @@
 import { ref, onMounted } from 'vue'
 import { getGrade } from '../utils/utils'
 
+import Loader from '../components/Loader.vue';
+
 const userDetails = ref([])
+const isLoading = ref(true)
 
 onMounted(async () => {
     try {
         const userResponse = await axios.get('/my_profile');
         userDetails.value = userResponse.data;
+        isLoading.value = false
     } catch (error) {
         console.error('Error fetching user details: ', error);
     }
@@ -15,7 +19,8 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
+    <Loader v-if="isLoading" />
+    <div v-else class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
         <div class="w-full md:w-1/3 mb-6 md:mb-0">
             <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
             <input type="hidden" name="image" id="blog-image-path">

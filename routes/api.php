@@ -4,6 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\UserController;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,4 +27,8 @@ Route::get('/blog/comments/{id}', [BlogController::class, 'get_comments']);
 Route::post('/blog/comment', [BlogController::class, 'add_comment']);
 Route::delete('/blog/comment', [BlogController::class, 'delete_comment']);
 
+Route::get('/categories', function () {
+    $categories = Category::all();
+    return response()->json($categories);
+});
 Route::post('/contact', [GeneralController::class, 'do_submit_contact_form']);

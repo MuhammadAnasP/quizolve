@@ -44,26 +44,24 @@ onMounted(async () => {
             <ButtonPrimaryVue>Create</ButtonPrimaryVue>
         </router-link>
     </div>
-    <section class="md:flex">
+    <Loader v-if="isLoading" />
+    <section v-else class="md:flex">
         <div class="md:w-3/4 border-black mt-2 sm:pr-5">
-            <Loader v-if="isLoading" />
-            <div v-else>
-                <FlashMessage v-if="!blogs.length" type="error" content="No blogs found" />
-                <div v-else v-for="(blog, key) in blogs" :key="key">
-                    <router-link :to="'/blog/' + blog.id + '/' + createSlug(blog.title)">
-                        <div class="md:flex gap-5 mb-5 shadow-lg">
-                            <div class="md:w-1/2">
-                                <img class="w-full" src="" alt="Blog image">
-                            </div>
-                            <div class="md:w-1/2 p-3">
-                                <h1 class="text-3xl">{{ blog.title }}</h1>
-                                <p class="mt-1 text-gray-500 text-xs">By {{ blog.user.username + ' | ' +
-                                    formatDate(blog.created_at) }}</p>
-                                <p class="mt-3">{{ blog.highlighted_content }}</p>
-                            </div>
+            <FlashMessage v-if="!blogs.length" type="error" content="No blogs found" />
+            <div v-else v-for="(blog, key) in blogs" :key="key">
+                <router-link :to="'/blog/' + blog.id + '/' + createSlug(blog.title)">
+                    <div class="md:flex gap-5 mb-5 shadow-lg">
+                        <div class="md:w-1/2">
+                            <img class="w-full" src="" alt="Blog image">
                         </div>
-                    </router-link>
-                </div>
+                        <div class="md:w-1/2 p-3">
+                            <h1 class="text-3xl">{{ blog.title }}</h1>
+                            <p class="mt-1 text-gray-500 text-xs">By {{ blog.user.username + ' | ' +
+                                formatDate(blog.created_at) }}</p>
+                            <p class="mt-3">{{ blog.highlighted_content }}</p>
+                        </div>
+                    </div>
+                </router-link>
             </div>
         </div>
         <div class="md:w-1/4">
