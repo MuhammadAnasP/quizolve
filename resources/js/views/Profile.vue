@@ -5,6 +5,7 @@ import { getGrade } from '../utils/utils'
 
 import StatCard from '../components/StatCard.vue';
 import ButtonPrimaryVue from '../components/ButtonPrimary.vue';
+import Loader from '../components/Loader.vue';
 
 const route = useRoute()
 
@@ -14,6 +15,7 @@ const showStats = ref(false)
 const quizStats = ref([])
 const userQuizzes = ref([])
 const userBlogs = ref([])
+const isLoading = ref(true)
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
@@ -34,6 +36,7 @@ onMounted(async () => {
         quizStats.value = quiz_stats;
         userQuizzes.value = user_quizzes;
         userBlogs.value = user_blogs;
+        isLoading.value = false
     } catch (error) {
         console.error('Error fetching user details: ', error);
     }
@@ -41,97 +44,101 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
-        <div class="w-full md:w-1/3 mb-6 md:mb-0">
-            <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
-        </div>
-        <div class="w-full md:w-2/3 md:pl-6">
-            <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
-            <div v-if="userDetails.user_detail"
-                class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
-                <h1 class="text-lg font-bold">LEVEL {{ userDetails.user_detail.level }}</h1>
-                <h1 class="text-lg font-semibold">{{ getGrade(userDetails.user_detail.grade) }}</h1>
+    <Loader v-if="isLoading" />
+    <div v-else>
+        <div class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
+            <div class="w-full md:w-1/3 mb-6 md:mb-0">
+                <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
             </div>
-            <p v-if="userDetails.user_detail" class="text-gray-600">
-                {{ userDetails.user_detail.description ? userDetails.user_detail.description : '---' }}
-            </p>
-        </div>
-    </div>
-    <div class="mt-5">
-        <div class="flex gap-2 items-center my-5">
-            <h1 class="text-3xl flex-1">Contributions</h1>
-        </div>
-        <div v-if="showStats" class="mb-5">
-            <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-                <StatCard label="quizzes" :value="quizStats.quizzes" />
-                <StatCard label="plays" :value="quizStats.plays" />
-                <StatCard label="likes" :value="quizStats.likes" />
-                <StatCard label="dislikes" :value="quizStats.dislikes" />
-                <StatCard label="comments" :value="quizStats.comments" />
-                <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
-                    :value="quizStats.avg_rating" />
+            <div class="w-full md:w-2/3 md:pl-6">
+                <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
+                <div v-if="userDetails.user_detail"
+                    class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
+                    <h1 class="text-lg font-bold">LEVEL {{ userDetails.user_detail.level }}</h1>
+                    <h1 class="text-lg font-semibold">{{ getGrade(userDetails.user_detail.grade) }}</h1>
+                </div>
+                <p v-if="userDetails.user_detail" class="text-gray-600">
+                    {{ userDetails.user_detail.description ? userDetails.user_detail.description : '---' }}
+                </p>
             </div>
         </div>
+        <div class="mt-5">
+            <div class="flex gap-2 items-center my-5">
+                <h1 class="text-3xl flex-1">Contributions</h1>
+            </div>
+            <div v-if="showStats" class="mb-5">
+                <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+                    <StatCard label="quizzes" :value="quizStats.quizzes" />
+                    <StatCard label="plays" :value="quizStats.plays" />
+                    <StatCard label="likes" :value="quizStats.likes" />
+                    <StatCard label="dislikes" :value="quizStats.dislikes" />
+                    <StatCard label="comments" :value="quizStats.comments" />
+                    <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                        :value="quizStats.avg_rating" />
+                </div>
+            </div>
 
-        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
-            <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
-            <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.id">
-                <ButtonPrimaryVue>View all</ButtonPrimaryVue>
-            </router-link>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">Title</th>
-                        <th class="p-3">Type</th>
-                        <th class="p-3">Date</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">
-                            <router-link :to="'/quiz/play/' + userQuiz.id + '/' + createSlug(userQuiz.title)">
-                                {{ userQuiz.title }}
-                            </router-link>
-                        </td>
-                        <td class="p-3">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</td>
-                        <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
-                    </tr>
-                    <tr v-if="!userQuizzes.length">
-                        <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any quizzes yet</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
-            <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
-            <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.id">
-                <ButtonPrimaryVue>View all</ButtonPrimaryVue>
-            </router-link>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">Title</th>
-                        <th class="p-3">Date</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">
-                            <router-link :to="'/blog/' + userBlog.id + '/' + createSlug(userBlog.title)">
-                                {{ userBlog.title }}
-                            </router-link>
-                        </td>
-                        <td class="p-3">{{ formatDate(userBlog.date_created) }}</td>
-                    </tr>
-                    <tr v-if="!userBlogs.length">
-                        <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any blogs yet</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+                <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
+                <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.id">
+                    <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+                </router-link>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Type</th>
+                            <th class="p-3">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">
+                                <router-link :to="'/quiz/play/' + userQuiz.id + '/' + createSlug(userQuiz.title)">
+                                    {{ userQuiz.title }}
+                                </router-link>
+                            </td>
+                            <td class="p-3">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</td>
+                            <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
+                        </tr>
+                        <tr v-if="!userQuizzes.length">
+                            <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any quizzes yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+                <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
+                <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.id">
+                    <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+                </router-link>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">
+                                <router-link :to="'/blog/' + userBlog.id + '/' + createSlug(userBlog.title)">
+                                    {{ userBlog.title }}
+                                </router-link>
+                            </td>
+                            <td class="p-3">{{ formatDate(userBlog.date_created) }}</td>
+                        </tr>
+                        <tr v-if="!userBlogs.length">
+                            <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any blogs yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </template>
