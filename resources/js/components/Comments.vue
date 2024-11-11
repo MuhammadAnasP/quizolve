@@ -1,78 +1,144 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useAuthStore } from '../store/authStore';
 
+import TextareaField from './TextareaField.vue';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
+import FlashMessage from '../components/FlashMessage.vue'
+import Loader from './Loader.vue';
 
 const props = defineProps({
     module: String,
-    id: Number,
-    count: Number
+    id: Number
 });
 
 const authStore = useAuthStore()
 
+const commentsCount = ref(0)
 const comments = ref([])
+const showAddCommentBlock = ref(false)
+const isLoading = ref(false)
+const commentsLoaded = ref(false)
+const commentSuccess = ref('')
+const errors = ref({})
+
+const commentData = reactive({
+    blog_id: props.id,
+    comment: ''
+})
 
 const showComments = async () => {
+    isLoading.value = true
     const commentsResponse = await axios.get(`/${props.module}/comments/${props.id}`)
     comments.value = commentsResponse.data;
+    isLoading.value = false
+    commentsLoaded.value = true
 }
 
 const addComment = () => {
     if (authStore.isLoggedIn) {
-        console.log('add comment');
+        showAddCommentBlock.value = true
     } else {
         openLoginModal()
+    }
+}
+
+const saveComment = async () => {
+    try {
+        const response = await axios.post('/blog/comment', commentData)
+        if (response.status === 201 && response.data.comment.id) {
+            commentsCount.value++;
+            commentSuccess.value = response.data.message
+            commentData.comment = ''
+            showAddCommentBlock.value = false
+            showComments()
+            setTimeout(() => {
+                commentSuccess.value = null;
+            }, 2000);
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Commenting failed: ', error)
+        }
+    }
+}
+
+const deleteComment = async (commentId) => {
+    try {
+        const response = await axios.delete('/blog/comment', { commentId: commentId })
+        console.log(response);
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Comment deletion failed: ', error)
+        }
     }
 }
 
 const openLoginModal = () => {
     console.log('login modal');
 }
+
+onMounted(async () => {
+    try {
+        const commentsCountResponse = await axios.get(`/blog/comments/count/${props.id}`)
+        commentsCount.value = commentsCountResponse.data
+    } catch (error) {
+        console.error('Error fetching comments count: ', error);
+    }
+});
 </script>
 
 <template>
     <div class="flex gap-3 justify-content mt-5">
-        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ count }}</span> {{ 1 === count ? 'Comment' :
+        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ commentsCount }}</span> {{ 1 === commentsCount
+            ? 'Comment' :
             'Comments' }}
         </h1>
         <ButtonSecondary @click="showComments">SHOW</ButtonSecondary>
         <ButtonSecondary @click="addComment">ADD</ButtonSecondary>
     </div>
-    <div class="mt-5 blog-add-comment-block hidden">
-        <!-- <x-form-field type="textarea" input_id="blog-comment-content" />
-        <x-button button_type="custom" custom_class="add-comment"
-            custom_attrs="blog-id={{ $blog->id }} module=blog">SAVE</x-button>
-        <x-button button_type="custom" custom_class="cancel-comment" custom_attrs="module=blog">CANCEL</x-button> -->
+    <FlashMessage v-if="commentSuccess" class="mt-5" type="success" :content="commentSuccess" />
+    <div v-if="showAddCommentBlock" class="mt-5 blog-add-comment-block">
+        <TextareaField v-model="commentData.comment" :errors="errors.comment" />
+        <div class="flex gap-3">
+            <ButtonSecondary @click="saveComment">SAVE</ButtonSecondary>
+            <ButtonSecondary @click="showAddCommentBlock = false">CANCEL</ButtonSecondary>
+        </div>
     </div>
     <div class="blog-comments mt-5">
-        <div v-for="(comment, key) in comments" :key="key" class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
-            <div class="flex gap-5 items-start">
-                <img width="40" :src="comment.user.user_detail.image" alt="comment_user_image" class="rounded-full">
-                <div class="flex-1">
-                    <h1 class="text-md font-semibold mb-1">
-                        <router-link :to="`/profile/${comment.user_id}/${comment.user.username}`">{{
-                            comment.user.username }}</router-link>
-                    </h1>
-                    <p class="text-xs text-gray-400">{{ comment.created_at }}</p>
-                    <p class="mt-2">{{ comment.content }}</p>
-                </div>
-                <div>
-                    <span v-if="authStore.isLoggedIn && authStore.userData.user_id === comment.user_id"
-                        class="delete-icon cursor-pointer" title="Delete">
-                        <svg class="w-5 fill-red-600 delete-comment" viewBox="0 0 20 20"
-                            comment-id="{{ $comment_item->id }}" module="blog">
-                            <path fill-rule="evenodd"
-                                d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                    </span>
+        <Loader v-if="isLoading" :size="8" />
+        <div v-else>
+            <div v-if="!comments.length && commentsLoaded" class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
+                <p class="mt-2">No comments found</p>
+            </div>
+            <div v-else v-for="(comment, key) in comments" :key="key"
+                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
+                <div class="flex gap-5 items-start">
+                    <img width="40" :src="comment.user.user_detail.image" alt="comment_user_image" class="rounded-full">
+                    <div class="flex-1">
+                        <h1 class="text-md font-semibold mb-1">
+                            <router-link :to="`/profile/${comment.user_id}/${comment.user.username}`">{{
+                                comment.user.username }}</router-link>
+                        </h1>
+                        <p class="text-xs text-gray-400">{{ comment.created_at }}</p>
+                        <p class="mt-2">{{ comment.content }}</p>
+                    </div>
+                    <div>
+                        <span v-if="authStore.isLoggedIn && authStore.userData.user_id === comment.user_id"
+                            class="delete-icon cursor-pointer" title="Delete" @click="deleteComment(comment.id)">
+                            <svg class="w-5 fill-red-600 delete-comment" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div v-if="!comments.length" class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
-            <p class="mt-2">No comments found</p>
         </div>
     </div>
     <div class="text-center blog-comments-loader p-5 hidden">

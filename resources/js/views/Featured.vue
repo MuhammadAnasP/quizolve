@@ -3,8 +3,10 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import QuizCard from '../components/QuizCard.vue';
+import FlashMessage from '../components/FlashMessage.vue'
 import Pagination from '../components/Pagination.vue';
 import Legend from '../components/Legend.vue';
+import Loader from '../components/Loader.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -14,6 +16,7 @@ const featuredQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
+const isLoading = ref(true)
 
 const fetchQuizzes = async (page = 1) => {
     try {
@@ -22,6 +25,7 @@ const fetchQuizzes = async (page = 1) => {
         });
         featuredQuizzes.value = response.data;
         router.push({ path: '/featured', query: { page } });
+        isLoading.value = false
     } catch (error) {
         console.error('Error fetching featured quizzes: ', error);
     }
@@ -39,11 +43,17 @@ watch(() => route.query.page, (newPage) => {
 
 <template>
     <div class="mx-auto">
-        <div v-if="featuredQuizzes" class="mb-5">
+        <div class="mb-5">
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
-            <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <div v-for="(featuredQuiz, quizId) in featuredQuizzes.data" :key="quizId">
-                    <QuizCard :details="featuredQuiz" />
+            <Loader v-if="isLoading" />
+            <div v-else>
+                <div v-if="featuredQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    <div v-for="(featuredQuiz, quizId) in featuredQuizzes.data" :key="quizId">
+                        <QuizCard :details="featuredQuiz" />
+                    </div>
+                </div>
+                <div v-else>
+                    <FlashMessage type="error" content="No quizzes found" />
                 </div>
             </div>
         </div>

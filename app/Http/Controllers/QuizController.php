@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class QuizController extends Controller
 {
-    public function latest()
+    public function get_latest()
     {
         if (Auth::user()) {
             $query = Quiz::with(['category', 'answer'])->where('private', 0)
@@ -29,7 +29,7 @@ class QuizController extends Controller
         return response()->json($latest_quizzes);
     }
 
-    public function featured()
+    public function get_featured()
     {
         if (Auth::user()) {
             $query = Quiz::with(['category', 'answer'])->where('private', 0)

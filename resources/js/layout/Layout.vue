@@ -43,6 +43,7 @@ watch(
     }
 );
 </script>
+
 <template>
     <nav class="bg-gradient-to-b from-blue-900 to-black p-5 md:p-6">
         <div class="flex justify-between items-center gap-3">
