@@ -73,6 +73,19 @@ class BlogController extends Controller
 
     public function delete_comment($comment_id)
     {
+        if (! Auth::user()) {
+            return response()->json(['error' => 'Delete comment option is only available for logged in users']);
+        }
 
+        $comment = BlogComment::find($comment_id);
+
+        if ($comment && $comment->user_id === Auth::id()) {
+            $comment->delete();
+            return response()->json([
+                'message' => 'Comment deleted successfully',
+            ]);
+        }
+
+        return response()->json(['error' => 'You do not have permission to delete this comment.']);
     }
 }

@@ -63,7 +63,7 @@ onMounted(async () => {
             </div>
             <p class="py-3 border-t-4 border-blue-800" v-html="blog.content"></p>
             <div class="border-t-4 border-blue-800 mt-5">
-                <Comments v-if="blog.id" module="blog" :id="blog.id" />
+                <Comments module="blog" :id="blog.id" />
             </div>
         </div>
         <div class="md:w-1/4">

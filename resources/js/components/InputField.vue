@@ -9,6 +9,10 @@ const props = defineProps({
     id: String,
     placeholder: String,
     inputClass: String,
+    divClass: {
+        type: String,
+        default:'mb-3'
+    },
     errors: {
         type: Array,
         default: []
@@ -19,7 +23,7 @@ const model = defineModel()
 <template>
     <div>
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
-        <div class="mb-3">
+        <div :class="divClass">
             <input :type="type" :name="name" v-model="model"
                 :class="['text-sm w-full rounded-md border border-solid border-gray-500 bg-white px-3 py-2.5 font-semibold text-gray-700 focus:border-blue-600 focus:outline-none', inputClass]"
                 :placeholder="placeholder" />

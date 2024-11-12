@@ -5,6 +5,7 @@ use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\UserController;
 use App\Models\Category;
+use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,13 @@ Route::get('/quizzes/featured', [QuizController::class, 'get_featured']);
 Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 
 Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
+Route::post('/quizzes/react', [QuizController::class, 'do_react_quiz']);
+Route::post('/quizzes/rate', [QuizController::class, 'do_rate_quiz']);
+
+Route::get('/quiz/comments/count/{id}', [QuizController::class, 'get_comments_count']);
+Route::get('/quiz/comments/{id}', [QuizController::class, 'get_comments']);
+Route::post('/quiz/comment', [QuizController::class, 'add_comment']);
+Route::delete('/quiz/comment/{id}', [QuizController::class, 'delete_comment']);
 
 Route::get('/blogs', [BlogController::class, 'get_blogs']);
 Route::get('/blog/{id}', [BlogController::class, 'get_blog_details']);
@@ -25,10 +33,19 @@ Route::get('/blog/{id}', [BlogController::class, 'get_blog_details']);
 Route::get('/blog/comments/count/{id}', [BlogController::class, 'get_comments_count']);
 Route::get('/blog/comments/{id}', [BlogController::class, 'get_comments']);
 Route::post('/blog/comment', [BlogController::class, 'add_comment']);
-Route::delete('/blog/comment', [BlogController::class, 'delete_comment']);
+Route::delete('/blog/comment/{id}', [BlogController::class, 'delete_comment']);
 
 Route::get('/categories', function () {
     $categories = Category::all();
     return response()->json($categories);
 });
+Route::get('/subcategories', function (Request $request) {
+    $category_id = $request['category_id'] ? $request['category_id'] : '';
+    $keyword = $request['keyword'];
+    $subcategories = SubCategory::when($category_id, function ($query) use ($category_id) {
+        $query->where('category_id', $category_id);
+    })->where('title', 'LIKE', "%{$keyword}%")->get();
+    return response()->json($subcategories);
+});
+
 Route::post('/contact', [GeneralController::class, 'do_submit_contact_form']);

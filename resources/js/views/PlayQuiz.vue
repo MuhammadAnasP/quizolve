@@ -2,17 +2,52 @@
 import { ref } from 'vue'
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAuthStore } from '../store/authStore';
 
 import Loader from '../components/Loader.vue';
+import Comments from '../components/Comments.vue';
+
+const authStore = useAuthStore()
 
 const route = useRoute()
 const quizId = Number(route.params.id)
 const data = ref({})
 const quizDetails = ref({})
+const reaction = ref([])
+const ratingDetails = ref([])
+const remainingStars = ref(1)
 const isLoading = ref(true)
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+}
+
+const doReact = async (reactionType) => {
+    const reactionData = {
+        quiz_id: quizDetails.value.id,
+        reaction_type: reactionType
+    }
+    const response = await axios.post('/quizzes/react', reactionData)
+    reaction.value = response.data
+}
+
+const doRate = async (rating) => {
+    const ratingData = {
+        quiz_id: quizDetails.value.id,
+        rating: rating
+    }
+    const response = await axios.post('/quizzes/rate', ratingData)
+    ratingDetails.value = response.data
+    remainingStars.value = Math.floor(ratingDetails.value.average_rating)
+    if (remainingStars.value === ratingDetails.value.average_rating) {
+        remainingStars.value -= 1;
+    }
+}
+
+const averageRatingPercentage = (averageRating) => {
+    const decimalPart = averageRating - Math.floor(averageRating);
+    const roundedDecimal = Math.round(decimalPart * 100) / 100;
+    return roundedDecimal * 100
 }
 
 onMounted(async () => {
@@ -20,7 +55,13 @@ onMounted(async () => {
         const response = await axios.get('/quizzes/play/' + quizId)
         data.value = response.data
         quizDetails.value = response.data.quiz_details
+        reaction.value = response.data.reaction
+        ratingDetails.value = response.data.rating
         isLoading.value = false
+        remainingStars.value = Math.floor(ratingDetails.value.average_rating)
+        if (remainingStars.value === ratingDetails.value.average_rating) {
+            remainingStars.value -= 1;
+        }
     } catch (error) {
         console.error('Error fetching data: ', error)
     }
@@ -36,34 +77,42 @@ onMounted(async () => {
                 <p><a href="#quiz-mobile-details" class="md:hidden text-blue-800">View details</a></p>
             </div>
             <div class="flex flex-wrap justify-between items-center py-5 border-t-4 border-blue-800">
-                <!-- <div class="flex flex-wrap gap-5 items-center">
+                <div class="flex flex-wrap gap-5 items-center">
                     <p class="flex">
-                        <svg class="w-6 cursor-pointer {{ Auth::user() ? 'quiz-reaction-btn' : 'open-login-modal' }} {{ 'like' === $my_reaction ? 'fill-green-500' : '' }}" reaction-type="like" quiz-id="{{ $quiz_details->id }}" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"></path>
+                        <svg :class="['w-6', 'cursor-pointer', 'like' === reaction.self_reaction ? 'fill-green-500' : '']"
+                            @click="doReact('like')" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z">
+                            </path>
                         </svg>
-                        &nbsp;<span class="quiz-like-count">{{ $like_cnt }}</span>
+                        &nbsp;<span class="quiz-like-count">{{ reaction.like_count }}</span>
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="flex">
-                        <svg class="w-6 cursor-pointer {{ Auth::user() ? 'quiz-reaction-btn' : 'open-login-modal' }} {{ 'dislike' === $my_reaction ? 'fill-red-500' : '' }}" reaction-type="dislike" quiz-id="{{ $quiz_details->id }}" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z"></path>
+                        <svg :class="['w-6', 'cursor-pointer', 'dislike' === reaction.self_reaction ? 'fill-red-500' : '']"
+                            @click="doReact('dislike')" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z">
+                            </path>
                         </svg>
-                        &nbsp;<span class="quiz-dislike-count">{{ $dislike_cnt }}</span>
+                        &nbsp;<span class="quiz-dislike-count">{{ reaction.dislike_count }}</span>
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <div class="quiz-rating-block">
-                        <div class="flex space-x-1" quiz-id={{ $quiz_details->id }}>
-                            @for ($i = 1; $i <= 5; $i++)
-                                <svg data-value="{{ $i }}" class="w-6 cursor-pointer {{ $i <= $self_rating ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400' }} {{ Auth::user() ? 'rating-star' : 'open-login-modal' }}" fill="currentColor" viewBox="0 0 25 25" stroke="none">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                                </svg>
-                            @endfor
+                        <div class="flex space-x-1">
+                            <svg v-for="key in 5" @click="doRate(key)"
+                                :class="['w-6', 'cursor-pointer', key <= ratingDetails.self_rating ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400']"
+                                fill="currentColor" viewBox="0 0 25 25" stroke="none">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
                         </div>
                         <input type="hidden" id="quiz-user-rating" value="0">
                     </div>
                     <p class="text-lg text-gray-500 hidden md:block">|</p>
-                    <p class="text-sm font-semibold hidden md:block"><span class="quiz-plays-count">{{ $plays_count }}</span> {{ 1 === $plays_count ? 'PLAY' : 'PLAYS' }}</p>
-                </div> -->
+                    <p class="text-sm font-semibold hidden md:block"><span class="quiz-plays-count">{{ data.plays_count
+                    }}</span> {{ 1 === data.plays_count ? 'PLAY' : 'PLAYS' }}</p>
+                </div>
                 <div v-if="quizDetails && quizDetails.category"
                     class="md:flex flex-wrap gap-5 items-center hidden md:block">
                     <p class="text-sm font-semibold">
@@ -126,54 +175,60 @@ onMounted(async () => {
                     </div>
                 </div>
             </div>
-            <!-- <div class="border-t-4 border-blue-800 mt-5">
-                <div class="flex gap-3 justify-between md:justify-start mt-5">
-                    <h1 class="text-2xl font-semibold"><span class=quiz-comments-count>{{ $comments_count }}</span> Comments</h1>
-                    <div class="flex gap-3">
-                        <x-button button_type="custom" custom_class="show-comments" custom_attrs="quiz-id={{ $quiz_details->id }} module=quiz">SHOW</x-button>
-                        <x-button button_type="custom" custom_class="{{ Auth::user() ? 'add-comments' : 'open-login-modal' }}" custom_attrs="module=quiz">ADD</x-button>
-                    </div>
-                </div>
-                <div class="mt-5 quiz-add-comment-block hidden">
-                    <x-form-field type="textarea" input_id="quiz-comment-content" />
-                    <x-button button_type="custom" custom_class="add-comment" custom_attrs="quiz-id={{ $quiz_details->id }} module=quiz">SAVE</x-button>
-                    <x-button button_type="custom" custom_class="cancel-comment" custom_attrs="module=quiz">CANCEL</x-button>
-                </div>
-                <div class="quiz-comments mt-5"></div>
-                <div class="text-center quiz-comments-loader p-5 hidden">
-                    <div role="status">
-                        <svg aria-hidden="true" class="inline w-10 h-10 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none">
-                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
-                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
-                        </svg>
-                        <span class="sr-only">Loading...</span>
-                    </div>
-                </div>
-            </div> -->
+            <div class="border-t-4 border-blue-800 mt-5">
+                <Comments module="quiz" :id="quizDetails.id" />
+            </div>
             <div class="border-t-4 border-blue-800 mt-5 hidden md:block">
                 <div class="flex justify-between gap-5">
-                    <!-- <x-quiz-quick-list heading="Subcategory quizzes" :quizzes="$subcategory_quizzes" custom_class="flex-1" />
-                    <x-quiz-quick-list heading="Category quizzes" :quizzes="$category_quizzes" custom_class="flex-1" />
-                    <x-quiz-quick-list heading="Featured quizzes" :quizzes="$featured_quizzes" custom_class="flex-1" /> -->
+
                 </div>
             </div>
         </div>
         <div class="md:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex justify-between quiz-overall-rating-block">
-                <!-- <x-rating average_rating="{{ $average_rating }}" rating_count="{{ $rating_count }}" /> -->
+                <div class="flex space-x-1 items-center">
+                    <svg v-for="key in Math.floor(ratingDetails.average_rating)" :key="key" class="w-6 text-yellow-400"
+                        fill="currentColor" viewBox="0 0 25 25" stroke="none">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <svg v-if="averageRatingPercentage(ratingDetails.average_rating)" class="w-6" fill="none"
+                        viewBox="0 0 25 25" stroke="none">
+                        <defs>
+                            <linearGradient id="half-color" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop :offset="`${averageRatingPercentage(ratingDetails.average_rating)}%`"
+                                    style="stop-color: rgb(250 204 21); stop-opacity: 1" />
+                                <stop :offset="`${100 - averageRatingPercentage(ratingDetails.average_rating)}%`"
+                                    style="stop-color: rgb(209 213 219); stop-opacity: 1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"
+                            fill="url(#half-color)" />
+                    </svg>
+                    <svg v-for="key in (4 - remainingStars)" class="w-6 text-gray-300" fill="currentColor"
+                        viewBox="0 0 25 25" stroke="none">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </div>
+                <p>{{ ratingDetails.average_rating }} out of {{ 1 === ratingDetails.rating_count ? '1 rating' :
+                    ratingDetails.rating_count + ' ratings' }}</p>
             </div>
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 md:hidden" id="quiz-mobile-details">
                 <h1 class="text-xl font-semibold">Quiz details</h1>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Creator</p>
                     <dl class="font-normal">
-                        <!-- <dd>- <a href="/profile/{{ $quiz_details->user->id }}/{{ Str::slug($quiz_details->user->username) }}">{{ $quiz_details->user->username }}</a></dd> -->
+                        <dd>- <router-link
+                                :to="'/profile/' + quizDetails.user.id + '/' + createSlug(quizDetails.user.username)">
+                                {{ quizDetails.user.username }}
+                            </router-link></dd>
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Category</p>
                     <dl class="font-normal">
-                        <!-- <dd>- {{ quizDetails.category.title }}</dd> -->
+                        <dd>- {{ quizDetails.category.title }}</dd>
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
@@ -183,17 +238,15 @@ onMounted(async () => {
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
-                    <!-- <p class="font-semibold"><span class="quiz-plays-count">{{ $plays_count }}</span> {{ 1 === $plays_count ? 'Play' : 'Plays' }}</p> -->
+                    <p class="font-semibold"><span class="quiz-plays-count">{{ data.plays_count }}</span> {{ 1 ===
+                        data.plays_count ? 'Play' : 'Plays' }}</p>
                 </div>
             </div>
-            <!-- @if ($quiz_details->subcategory->isNotEmpty())
-                <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
-                    @foreach ($quiz_details->subcategory as $id => $quiz_subcategory)
-                        {{ (0 !== $id ? '| ' : '') }}
-                        <a href="/search?subcategories[]={{ $quiz_subcategory->id }}" class="hover:underline">{{ $quiz_subcategory->title }}</a>
-                    @endforeach
-                </div>
-            @endif -->
+            <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
+                <router-link v-for="(quizSubcategory, key) in quizDetails.subcategory"
+                    :to="'/search?subcategories[]=' + quizSubcategory.id" class="hover:underline">{{ quizSubcategory.title
+                    }}</router-link>
+            </div>
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
                 <h1 class="text-xl font-semibold">Difficulty levels</h1>
                 <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">

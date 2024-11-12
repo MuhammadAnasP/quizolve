@@ -24,9 +24,9 @@ const commentSuccess = ref('')
 const errors = ref({})
 
 const commentData = reactive({
-    blog_id: props.id,
+    [`${props.module}_id`]: props.id,
     comment: ''
-})
+});
 
 const showComments = async () => {
     isLoading.value = true
@@ -46,7 +46,7 @@ const addComment = () => {
 
 const saveComment = async () => {
     try {
-        const response = await axios.post('/blog/comment', commentData)
+        const response = await axios.post(`/${props.module}/comment`, commentData)
         if (response.status === 201 && response.data.comment.id) {
             commentsCount.value++;
             commentSuccess.value = response.data.message
@@ -68,8 +68,16 @@ const saveComment = async () => {
 
 const deleteComment = async (commentId) => {
     try {
-        const response = await axios.delete('/blog/comment', { commentId: commentId })
-        console.log(response);
+        const response = await axios.delete(`${props.module}/comment/${commentId}`)
+        if (response.status === 200 && response.data.message) {
+            commentsCount.value--;
+            commentSuccess.value = response.data.message
+            showAddCommentBlock.value = false
+            showComments()
+            setTimeout(() => {
+                commentSuccess.value = null;
+            }, 2000);
+        }
     } catch (error) {
         if (error.response && error.response.status === 422) {
             errors.value = error.response.data.errors
@@ -85,7 +93,7 @@ const openLoginModal = () => {
 
 onMounted(async () => {
     try {
-        const commentsCountResponse = await axios.get(`/blog/comments/count/${props.id}`)
+        const commentsCountResponse = await axios.get(`/${props.module}/comments/count/${props.id}`)
         commentsCount.value = commentsCountResponse.data
     } catch (error) {
         console.error('Error fetching comments count: ', error);
@@ -111,7 +119,7 @@ onMounted(async () => {
         </div>
     </div>
     <div class="blog-comments mt-5">
-        <Loader v-if="isLoading" :size="8" />
+        <Loader v-if="isLoading" :size="10" />
         <div v-else>
             <div v-if="!comments.length && commentsLoaded" class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
                 <p class="mt-2">No comments found</p>

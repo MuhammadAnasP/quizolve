@@ -12,15 +12,47 @@ const categories = ref([])
 const isLoading = ref(true)
 const quizTypes = getQuizTypes();
 const quizDurations = getTimes();
+const subCategoryKeyword = ref('')
+const subCategoryList = ref([])
+const subCategoryAddedList = ref([])
 const searchData = reactive({
     keyword: '',
-    subCategory: [],
+    subCategories: [],
     category: '',
     type: '',
     duration: '',
     time: '',
     variant: ''
 })
+
+const searchSubCategory = async () => {
+    try {
+        if (subCategoryKeyword.value.length >= 3) {
+            const subCategoryResponse = await axios.get('/subcategories', {
+                params: { keyword: subCategoryKeyword.value }
+            })
+            subCategoryList.value = subCategoryResponse.data
+        } else {
+            subCategoryList.value = []
+        }
+    } catch (error) {
+        console.error('Error fetching data: ', error);
+    }
+}
+
+const manageSubCategory = (title, id) => {
+    const existingIndex = subCategoryAddedList.value.findIndex(item => item.id === id);
+    if (existingIndex !== -1) {
+        subCategoryAddedList.value.splice(existingIndex, 1);
+    } else {
+        subCategoryAddedList.value.push({ id, title });
+    }
+}
+
+const doSearch = () => {
+    searchData.subCategories.value = subCategoryAddedList.value;
+    console.log(searchData);
+}
 
 onMounted(async () => {
     try {
@@ -40,8 +72,9 @@ onMounted(async () => {
         <Loader v-if="isLoading" />
         <div v-else>
             <div class="flex flex-col md:flex-row gap-3 py-5 justify-end">
-                <InputField v-model="searchData.keyword" class="flex-1" placeholder="Search by keyword" />
-                <InputField v-model="searchData.subCategory" placeholder="Search by subcategory" />
+                <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" placeholder="Search by keyword" />
+                <InputField @input="searchSubCategory" v-model="subCategoryKeyword" class="flex-1" divClass="mb-0"
+                    placeholder="Search by subcategory" />
                 <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                     v-model="searchData.category">
                     <option value="">All categories</option>
@@ -70,8 +103,25 @@ onMounted(async () => {
                     <option value="yes">With points</option>
                     <option value="no">Without points</option>
                 </select>
-                <ButtonSecondary>FILTER</ButtonSecondary>
+                <ButtonSecondary @click="doSearch">FILTER</ButtonSecondary>
             </div>
+            <div v-if="subCategoryList.length"
+                class="bg-white border border-gray-300 rounded-sm w-full max-h-60 overflow-y-auto mb-5">
+                <div v-for="(subCategory, key) in subCategoryList"
+                    @click="manageSubCategory(subCategory.title, subCategory.id)" :key="key"
+                    class="p-2 hover:bg-gray-100 cursor-pointer w-full flex items-center">
+                    {{ subCategory.title }}
+                </div>
+            </div>
+
+            <div v-if="subCategoryAddedList.length" class="flex flex-wrap gap-4 mb-5">
+                <div v-for="(subCategoryAdded, key) in subCategoryAddedList" :key="key"
+                    @click="manageSubCategory(subCategoryAdded.title, subCategoryAdded.id)"
+                    class="p-2 border-2 border-blue-800 rounded-sm bg-blue-100 cursor-pointer">
+                    {{ subCategoryAdded.title }}
+                </div>
+            </div>
+
             <hr class="mb-5 border-t-4 border-blue-800">
             <FlashMessage type="error" content="No quizzes found"></FlashMessage>
         </div>
