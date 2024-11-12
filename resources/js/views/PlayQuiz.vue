@@ -6,6 +6,7 @@ import { useAuthStore } from '../store/authStore';
 
 import Loader from '../components/Loader.vue';
 import Comments from '../components/Comments.vue';
+import LoginModal from '../components/LoginModal.vue';
 
 const authStore = useAuthStore()
 
@@ -17,30 +18,39 @@ const reaction = ref([])
 const ratingDetails = ref([])
 const remainingStars = ref(1)
 const isLoading = ref(true)
+const showLoginModal = ref(false)
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
 }
 
 const doReact = async (reactionType) => {
-    const reactionData = {
-        quiz_id: quizDetails.value.id,
-        reaction_type: reactionType
+    if (authStore.isLoggedIn) {
+        const reactionData = {
+            quiz_id: quizDetails.value.id,
+            reaction_type: reactionType
+        }
+        const response = await axios.post('/quizzes/react', reactionData)
+        reaction.value = response.data
+    } else {
+        showLoginModal.value = true
     }
-    const response = await axios.post('/quizzes/react', reactionData)
-    reaction.value = response.data
 }
 
 const doRate = async (rating) => {
-    const ratingData = {
-        quiz_id: quizDetails.value.id,
-        rating: rating
-    }
-    const response = await axios.post('/quizzes/rate', ratingData)
-    ratingDetails.value = response.data
-    remainingStars.value = Math.floor(ratingDetails.value.average_rating)
-    if (remainingStars.value === ratingDetails.value.average_rating) {
-        remainingStars.value -= 1;
+    if (authStore.isLoggedIn) {
+        const ratingData = {
+            quiz_id: quizDetails.value.id,
+            rating: rating
+        }
+        const response = await axios.post('/quizzes/rate', ratingData)
+        ratingDetails.value = response.data
+        remainingStars.value = Math.floor(ratingDetails.value.average_rating)
+        if (remainingStars.value === ratingDetails.value.average_rating) {
+            remainingStars.value -= 1;
+        }
+    } else {
+        showLoginModal.value = true
     }
 }
 
@@ -68,6 +78,7 @@ onMounted(async () => {
 });
 </script>
 <template>
+    <LoginModal v-model:display="showLoginModal" />
     <Loader v-if="isLoading" />
     <section v-else class="md:flex">
         <div class="md:w-3/4 border-black mb-5 sm:pr-5">

@@ -7,6 +7,7 @@ import TextareaField from './TextareaField.vue';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import FlashMessage from '../components/FlashMessage.vue'
 import Loader from './Loader.vue';
+import LoginModal from './LoginModal.vue';
 
 const props = defineProps({
     module: String,
@@ -21,6 +22,7 @@ const showAddCommentBlock = ref(false)
 const isLoading = ref(false)
 const commentsLoaded = ref(false)
 const commentSuccess = ref('')
+const showLoginModal = ref(false)
 const errors = ref({})
 
 const commentData = reactive({
@@ -40,7 +42,7 @@ const addComment = () => {
     if (authStore.isLoggedIn) {
         showAddCommentBlock.value = true
     } else {
-        openLoginModal()
+        showLoginModal.value = true
     }
 }
 
@@ -87,10 +89,6 @@ const deleteComment = async (commentId) => {
     }
 }
 
-const openLoginModal = () => {
-    console.log('login modal');
-}
-
 onMounted(async () => {
     try {
         const commentsCountResponse = await axios.get(`/${props.module}/comments/count/${props.id}`)
@@ -102,6 +100,7 @@ onMounted(async () => {
 </script>
 
 <template>
+    <LoginModal v-model:display="showLoginModal" />
     <div class="flex gap-3 justify-content mt-5">
         <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ commentsCount }}</span> {{ 1 === commentsCount
             ? 'Comment' :

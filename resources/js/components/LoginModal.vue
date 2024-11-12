@@ -1,0 +1,83 @@
+<script setup>
+import { ref, reactive, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../store/authStore'
+
+import InputField from './InputField.vue';
+import ButtonPrimary from '../components/ButtonPrimary.vue'
+
+const router = useRouter()
+const authStore = useAuthStore()
+const emit = defineEmits();
+
+const props = defineProps({
+    display: {
+        type: Boolean,
+        default: false
+    }
+})
+
+const displayModal = ref(props.display)
+const loginData = reactive({
+    email: '',
+    password: ''
+})
+const errors = ref({})
+
+const doLogin = async () => {
+    try {
+        const response = await axios.post('/login', loginData)
+        if (response.status === 200 && response.data?.user_id) {
+            authStore.setUserData(response.data)
+            router.push('/')
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Login failed: ', error)
+        }
+    }
+}
+
+const closeModal = () => {
+    displayModal.value = false;
+    emit('update:display', false);
+};
+
+watch(() => props.display, (newVal) => {
+    displayModal.value = newVal;
+});
+</script>
+
+<template>
+    <div v-if="displayModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center w-full">
+        <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0">
+            <div class="py-2">
+                <h1 class="font-bold text-xl">Welcome back</h1>
+                <p>Enter your credentials to login</p>
+            </div>
+            <form @submit.prevent="doLogin">
+                <InputField label="Email or username" v-model="loginData.email" :errors="errors.email" />
+                <InputField label="Password" type="password" v-model="loginData.password" :errors="errors.password" />
+                <div class="-mt-3">
+                    <router-link to="/forgot-password" class="font-semibold text-blue-700 text-sm">
+                        Forgot password?
+                    </router-link>
+                </div>
+                <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
+            </form>
+            <div class="p-1 text-center">
+                <p class="mx-auto text-sm">
+                    Don't have an account?
+                    <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
+                </p>
+            </div>
+            <button @click="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</template>

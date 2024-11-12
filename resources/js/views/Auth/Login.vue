@@ -50,9 +50,9 @@ const doLogin = async () => {
                                     <InputField label="Password" type="password" v-model="loginData.password"
                                         :errors="errors.password" />
                                     <div class="-mt-3">
-                                        <router-link to="/forgot-password"
-                                            class="font-semibold text-blue-700 text-sm">Forgot
-                                            password?</router-link>
+                                        <router-link to="/forgot-password" class="font-semibold text-blue-700 text-sm">
+                                            Forgot password?
+                                        </router-link>
                                     </div>
                                     <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
                                 </form>
