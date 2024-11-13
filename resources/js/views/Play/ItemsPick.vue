@@ -1,5 +1,6 @@
 <script setup>
 </script>
+
 <template>
-    Create quiz
+    Items pick
 </template>

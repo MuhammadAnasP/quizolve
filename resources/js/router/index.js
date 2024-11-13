@@ -11,9 +11,12 @@ import Register from '../views/Auth/Register.vue'
 import ForgotPassword from '../views/Auth/ForgotPassword.vue'
 
 import Handpicked from '../views/Handpicked.vue'
-import Contributions from '../views/Contributions.vue'
 import Participations from '../views/Participations.vue'
-import CreateQuiz from '../views/CreateQuiz.vue'
+import CreateQuiz from '../views/Quiz/Create.vue'
+import EditQuiz from '../views/Quiz/Edit.vue'
+
+import Contributions from '../views/Contributions/Main.vue'
+import ContributionsQuizDetails from '../views/Contributions/Detail.vue'
 
 import PrivacyPolicy from '../views/PrivacyPolicy.vue'
 import About from '../views/About.vue'
@@ -98,6 +101,12 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
+        path: '/contributions/quiz/details/:id',
+        name: 'contributions-quiz-details',
+        component: ContributionsQuizDetails,
+        meta: { requiresAuth: true }
+    },
+    {
         path: '/participations',
         name: 'participations',
         component: Participations,
@@ -107,6 +116,12 @@ const routes = [
         path: '/quiz/create',
         name: 'create-quiz',
         component: CreateQuiz,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/quiz/edit/:id',
+        name: 'edit-quiz',
+        component: EditQuiz,
         meta: { requiresAuth: true }
     },
     {

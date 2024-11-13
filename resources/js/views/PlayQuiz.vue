@@ -1,9 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, markRaw } from 'vue'
 import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '../store/authStore';
 
+import GuessAndType from './Play/GuessAndType.vue'
+import ItemsPick from './Play/ItemsPick.vue'
+import MultipleOptions from './Play/MultipleOptions.vue'
 import Loader from '../components/Loader.vue';
 import Comments from '../components/Comments.vue';
 import LoginModal from '../components/LoginModal.vue';
@@ -12,11 +15,20 @@ const authStore = useAuthStore()
 
 const route = useRoute()
 const quizId = Number(route.params.id)
+
+let currentComponent = markRaw('');
+
 const data = ref({})
 const quizDetails = ref({})
 const reaction = ref([])
 const ratingDetails = ref([])
 const remainingStars = ref(1)
+
+const pointsEasy = ref(0)
+const pointsMedium = ref(0)
+const pointsHard = ref(0)
+const pointsExpert = ref(0)
+
 const isLoading = ref(true)
 const showLoginModal = ref(false)
 
@@ -63,14 +75,57 @@ const averageRatingPercentage = (averageRating) => {
 onMounted(async () => {
     try {
         const response = await axios.get('/quizzes/play/' + quizId)
+
         data.value = response.data
         quizDetails.value = response.data.quiz_details
         reaction.value = response.data.reaction
         ratingDetails.value = response.data.rating
+
         isLoading.value = false
+
         remainingStars.value = Math.floor(ratingDetails.value.average_rating)
         if (remainingStars.value === ratingDetails.value.average_rating) {
             remainingStars.value -= 1;
+        }
+
+        switch (quizDetails.value.type) {
+            case 'guess_and_type':
+                currentComponent = GuessAndType;
+                break;
+            case 'items_pick':
+                currentComponent = ItemsPick;
+                break;
+            case 'multiple_options':
+                currentComponent = MultipleOptions;
+                break;
+        }
+
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_easy) {
+            pointsEasy.value = quizDetails.value.points_easy;
+            if (data.value.attempts_count) {
+                pointsEasy.value = pointsEasy.value - (pointsEasy.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            }
+        }
+
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_medium) {
+            pointsMedium.value = quizDetails.value.points_medium;
+            if (data.value.attempts_count) {
+                pointsMedium.value = pointsMedium.value - (pointsMedium.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            }
+        }
+
+        if (quizDetails.value.points_hard && quizDetails.value.points_hard) {
+            pointsHard.value = quizDetails.value.points_hard;
+            if (data.value.attempts_count) {
+                pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            }
+        }
+
+        if (quizDetails.value.points_expert && quizDetails.value.points_expert) {
+            pointsExpert.value = quizDetails.value.points_expert;
+            if (data.value.attempts_count) {
+                pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            }
         }
     } catch (error) {
         console.error('Error fetching data: ', error)
@@ -145,9 +200,8 @@ onMounted(async () => {
                     </p>
                 </div>
             </div>
-            <!-- @if ($component_name)
-                <x-dynamic-component :component="$component_name" :quiz_details="$quiz_details" :quiz_data="$quiz_data" :question_count="$question_count" :user_preference="$user_preference" :max_attempted="$max_attempted" />
-            @endif -->
+            <component :is="currentComponent" :quizDetails="quizDetails" :userPreferences="data.user_preference"
+                :maxAttempted="data.max_attempted"></component>
             <div
                 class="w-full w-full flex items-center justify-center bg-gray-200 shadow-lg border border-gray-300 h-200 p-8 quiz-play-placeholder">
                 <svg width="120" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
@@ -249,14 +303,18 @@ onMounted(async () => {
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
-                    <p class="font-semibold"><span class="quiz-plays-count">{{ data.plays_count }}</span> {{ 1 ===
-                        data.plays_count ? 'Play' : 'Plays' }}</p>
+                    <p class="font-semibold"><span class="quiz-plays-count">{{ data.plays_count }}</span>
+                        {{ 1 === data.plays_count ? 'Play' : 'Plays' }}
+                    </p>
                 </div>
             </div>
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
-                <router-link v-for="(quizSubcategory, key) in quizDetails.subcategory"
-                    :to="'/search?subcategories[]=' + quizSubcategory.id" class="hover:underline">{{ quizSubcategory.title
-                    }}</router-link>
+            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex flex-wrap gap-3">
+                <div v-for="(quizSubcategory, key) in quizDetails.subcategory">
+                    {{ (0 !== key ? '|' : '') }}
+                    <router-link :to="'/search?subcategories[]=' + quizSubcategory.id" class="hover:underline">
+                        {{ quizSubcategory.title }}
+                    </router-link>
+                </div>
             </div>
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
                 <h1 class="text-xl font-semibold">Difficulty levels</h1>
@@ -266,19 +324,10 @@ onMounted(async () => {
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_easy) {
-                                    $points_easy = $quiz_details->points_easy;
-                                    if ($attempts_count) {
-                                        $points_easy = $points_easy - ($points_easy * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_easy) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_easy }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsEasy">- Maximum of
+                                <span class="font-bold">{{ pointsEasy }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                     <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
@@ -286,19 +335,10 @@ onMounted(async () => {
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_medium) {
-                                    $points_medium = $quiz_details->points_medium;
-                                    if ($attempts_count) {
-                                        $points_medium = $points_medium - ($points_medium * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_medium) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_medium }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsMedium">- Maximum of
+                                <span class="font-bold">{{ pointsMedium }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                     <div v-if="quizDetails.hard" class="mt-3 border-t-2 border-blue-300 py-2">
@@ -306,19 +346,10 @@ onMounted(async () => {
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_hard) {
-                                    $points_hard = $quiz_details->points_hard;
-                                    if ($attempts_count) {
-                                        $points_hard = $points_hard - ($points_hard * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_hard) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_hard }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsHard">- Maximum of
+                                <span class="font-bold">{{ pointsHard }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                     <div v-if="quizDetails.expert" class="mt-3 border-t-2 border-blue-300 py-2">
@@ -326,19 +357,10 @@ onMounted(async () => {
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_expert) {
-                                    $points_expert = $quiz_details->points_expert;
-                                    if ($attempts_count) {
-                                        $points_expert = $points_expert - ($points_expert * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_expert) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_expert }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsExpert">- Maximum of
+                                <span class="font-bold">{{ pointsExpert }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                 </div>
@@ -347,38 +369,20 @@ onMounted(async () => {
                         <p class="font-bold">Easy</p>
                         <dl class="font-normal">
                             <dd>- Wild guess option</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_easy) {
-                                    $points_easy = $quiz_details->points_easy;
-                                    if ($attempts_count) {
-                                        $points_easy = $points_easy - ($points_easy * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_easy) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_easy }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsEasy">- Maximum of
+                                <span class="font-bold">{{ pointsEasy }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                     <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
                         <p class="font-bold">Medium</p>
                         <dl class="font-normal">
                             <dd>- Hint skip option available</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_medium) {
-                                    $points_medium = $quiz_details->points_medium;
-                                    if ($attempts_count) {
-                                        $points_medium = $points_medium - ($points_medium * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_medium) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_medium }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsMedium">- Maximum of
+                                <span class="font-bold">{{ pointsMedium }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
 
@@ -386,19 +390,10 @@ onMounted(async () => {
                         <p class="font-bold">Hard</p>
                         <dl class="font-normal">
                             <dd>- Need to follow the order strictly</dd>
-                            <!-- @php
-                                if ($quiz_details->points_eligibility && $quiz_details->points_hard) {
-                                    $points_hard = $quiz_details->points_hard;
-                                    if ($attempts_count) {
-                                        $points_hard = $points_hard - ($points_hard * $quiz_details->points_drop_percentage * $attempts_count / 100);
-                                    }
-                                    if (0 < $points_hard) {
-                                        @endphp
-                                        <dd>- Maximum of <span class="font-bold">{{ $points_hard }}</span> points available</dd>
-                                        @php
-                                    }
-                                }
-                                @endphp -->
+                            <dd v-if="pointsHard">- Maximum of
+                                <span class="font-bold">{{ pointsHard }}</span>
+                                points available
+                            </dd>
                         </dl>
                     </div>
                 </div>

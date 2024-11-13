@@ -123,11 +123,10 @@ class QuizController extends Controller
             'reaction'            => $reaction,
             'rating'              => $rating,
             'plays_count'         => Answer::where('quiz_id', $quiz_id)->count(),
-            'comments_count'      => Comment::where('quiz_id', $quiz_id)->count(),
-            'latest_quizzes'      => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->latest()->take(10)->get(),
-            'featured_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('featured', 1)->inRandomOrder()->take(10)->get(),
-            'category_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('category_id', $quiz_details['category_id'])->inRandomOrder()->take(10)->get(),
-            'subcategory_quizzes' => $subcategory_quizzes
+            // 'latest_quizzes'      => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->latest()->take(10)->get(),
+            // 'featured_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('featured', 1)->inRandomOrder()->take(10)->get(),
+            // 'category_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('category_id', $quiz_details['category_id'])->inRandomOrder()->take(10)->get(),
+            // 'subcategory_quizzes' => $subcategory_quizzes
         ];
         return response()->json($data);
     }
