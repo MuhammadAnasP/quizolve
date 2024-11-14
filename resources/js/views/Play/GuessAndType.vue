@@ -84,7 +84,7 @@ const timerStyle = computed(() => {
 onMounted(async () => {
     quizData.value = JSON.parse(props.quizDetails.question[0].content)
 
-    difficultyLevel.value = JSON.parse(props.userPreferences).default_difficulty_level
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy'
 
     if (!props.quizDetails[difficultyLevel.value]) {
         const levelList = ['easy', 'medium', 'hard'];
@@ -95,8 +95,8 @@ onMounted(async () => {
 
 <template>
     <div class="border-t-2 border-blue-100">
-        <div v-if="authStore.userData.user_id === quizDetails.user.id || !maxAttempted" id="sticky-header"
-            class="md:flex items-center justify-between my-3">
+        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
+            id="sticky-header" class="md:flex items-center justify-between my-3">
             <div v-if="quizStatus.notStarted" class="flex items-center md:w-2/3 gap-3">
                 <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
@@ -135,7 +135,8 @@ onMounted(async () => {
                 <h1 v-if="quizData.answers" class="text-3xl font-bold">0/{{ quizData.answers.length }}</h1>
             </div>
         </div>
-        <p v-if="authStore.userData.user_id === quizDetails.user.id" class="text-green-600 font-semibold mb-2">
+        <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
+            class="text-green-600 font-semibold mb-2">
             <span class="font-bold">NOTE:</span>
             As this quiz was created by you, please be advised that the results will not be recorded.
             <router-link :to="`/contributions/quiz/details/${quizDetails.id}`" class="hover:underline text-blue-700"

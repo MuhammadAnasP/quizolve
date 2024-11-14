@@ -5,6 +5,7 @@ import { useAuthStore } from '../../store/authStore'
 
 import InputField from '../../components/InputField.vue'
 import ButtonPrimary from '../../components/ButtonPrimary.vue'
+import ButtonLoader from '../../components/ButtonLoader.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -13,9 +14,11 @@ const loginData = reactive({
     email: '',
     password: ''
 })
+const isLoading = ref(false)
 const errors = ref({})
 
 const doLogin = async () => {
+    isLoading.value = true;
     try {
         const response = await axios.post('/login', loginData)
         if (response.status === 200 && response.data?.user_id) {
@@ -29,6 +32,7 @@ const doLogin = async () => {
             console.error('Login failed: ', error)
         }
     }
+    isLoading.value = false
 }
 </script>
 <template>
@@ -54,7 +58,10 @@ const doLogin = async () => {
                                             Forgot password?
                                         </router-link>
                                     </div>
-                                    <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
+                                    <ButtonPrimary name="submit" custom_class="mt-3">
+                                        <span v-if="!isLoading">Log In</span>
+                                        <ButtonLoader v-if="isLoading">Loging in</ButtonLoader>
+                                    </ButtonPrimary>
                                 </form>
                             </div>
                             <div class="p-1 px-1 pt-0 text-center">
