@@ -16,11 +16,69 @@ const props = defineProps({
 const quizData = ref({})
 const difficultyLevel = ref('')
 
+const userInput = ref('')
+const selectedRows = ref([])
+const remainingRows = ref([])
+const currentRowIndex = ref(0)
+const userScore = ref(0)
+
 const quizStatus = reactive({
     notStarted: true,
     onGoing: false,
     concluded: false
 })
+
+const handleInputChange = () => {
+    if (difficultyLevel.value === 'easy') {
+        checkMatchesForAllRows()
+    } else {
+        checkMatchForSpecificRow()
+    }
+}
+
+const checkMatchForSpecificRow = () => {
+    if (selectedRows.value.includes(currentRowIndex.value)) return;
+
+    const answer = quizData.value.answers[currentRowIndex.value];
+    if (isMatching(answer, currentRowIndex.value)) {
+        selectedRows.value.push(currentRowIndex.value);
+        userScore.value++;
+        userInput.value = ''
+        nextRow()
+    }
+}
+
+const checkMatchesForAllRows = () => {
+    quizData.value.answers.forEach((answer, index) => {
+        if (selectedRows.value.includes(index)) return;
+
+        if (isMatching(answer, index)) {
+            selectedRows.value.push(index);
+            userScore.value++;
+            userInput.value = ''
+        }
+    });
+}
+
+const isMatching = (answer, key) => {
+    const normalizedInput = userInput.value.toLowerCase().trim();
+    return (normalizedInput && (normalizedInput === answer.answer.toLowerCase().trim() ||
+        normalizedInput === answer.extra_match.toLowerCase().trim()));
+}
+
+const nextRow = () => {
+    do {
+        currentRowIndex.value = (currentRowIndex.value + 1) % quizData.value.answers.length;
+    } while (selectedRows.value.includes(currentRowIndex.value));
+    checkMatchForSpecificRow();
+}
+
+const previousRow = () => {
+    do {
+        currentRowIndex.value = (currentRowIndex.value - 1 + quizData.value.answers.length) % quizData.value.answers.length;
+    } while (selectedRows.value.includes(currentRowIndex.value));
+    checkMatchForSpecificRow();
+}
 
 const quizTime = props.quizDetails.time * 1000;
 let timer = null;
@@ -57,14 +115,44 @@ const startQuiz = () => {
     startCountDown()
 }
 
-const endQuiz = () => {
-    quizStatus.onGoing = false
-    quizStatus.concluded = true
+const selectRow = (index) => {
+    if (!selectedRows.value.includes(index)) {
+        currentRowIndex.value = index;
+    }
 }
 
-const submitQuizResults = () => {
+const submitQuizResults = async () => {
     quizStatus.onGoing = false
     quizStatus.concluded = true
+
+    const result = {}
+    quizData.value.answers.forEach((item, index) => {
+        if (selectedRows.value.includes(index)) {
+            result[item.answer] = true;
+        } else {
+            result[item.answer] = false;
+            remainingRows.value.push(index)
+        }
+    });
+
+    const quizResults = {
+        quiz_id: props.quizDetails.id,
+        difficulty_level: difficultyLevel.value,
+        user_score: userScore.value,
+        total_score: quizData.value.answers.length,
+        user_time: Math.floor(timeRemaining.value / 1000),
+        total_time: props.quizDetails.time,
+        result: result
+    }
+
+    try {
+        const response = await axios.post('/quizzes/submit', quizResults)
+        if (response.status === 200) {
+            console.log('success');
+        }
+    } catch (error) {
+        console.error('quiz submission failed: ', error)
+    }
 };
 
 const formattedTime = computed(() => {
@@ -81,6 +169,13 @@ const timerStyle = computed(() => {
     };
 });
 
+const shuffleArray = (array) => {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
 onMounted(async () => {
     quizData.value = JSON.parse(props.quizDetails.question[0].content)
 
@@ -89,6 +184,9 @@ onMounted(async () => {
     if (!props.quizDetails[difficultyLevel.value]) {
         const levelList = ['easy', 'medium', 'hard'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
+    }
+    if (props.quizDetails.shuffle_question) {
+        shuffleArray(quizData.value.answers)
     }
 })
 </script>
@@ -109,13 +207,13 @@ onMounted(async () => {
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                <ButtonSecondary>PREV</ButtonSecondary>
-                <InputField divClass="mb-0" input_class="border-2" />
-                <ButtonSecondary>NEXT</ButtonSecondary>
+                <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
+                <InputField @input="handleInputChange" v-model="userInput" divClass="mb-0" input_class="border-2" />
+                <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex gap-4">
-                <ButtonSecondary @click="endQuiz" custom_class="mt-5 md:mt-0">GIVE UP</ButtonSecondary>
+                <ButtonSecondary @click="submitQuizResults" custom_class="mt-5 md:mt-0">GIVE UP</ButtonSecondary>
             </div>
 
             <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
@@ -132,7 +230,7 @@ onMounted(async () => {
                 </svg>
                 <h1 v-if="quizStatus.notStarted" class="font-semibold text-red-700 text-sm cursor-pointer">CHANGE</h1>
                 <h1 :style="timerStyle" class="text-3xl font-bold">{{ formattedTime }}</h1>
-                <h1 v-if="quizData.answers" class="text-3xl font-bold">0/{{ quizData.answers.length }}</h1>
+                <h1 v-if="quizData.answers" class="text-3xl font-bold">{{ userScore + '/' + quizData.answers.length }}</h1>
             </div>
         </div>
         <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
@@ -148,5 +246,26 @@ onMounted(async () => {
             <span class="font-bold">NOTE:</span>
             You have reached the maximum number of attempts allowed for this quiz.
         </p>
+        <table v-if="!quizStatus.notStarted" class="w-full text-left text-md border border-black">
+            <thead class="text-gray-700 bg-gray-200">
+                <tr class="border border-2">
+                    <th v-if="quizData.is_answer_hint_visible" class="p-3">{{ quizData.answer_hint_title }}</th>
+                    <th class="p-3">{{ quizData.answer_title }}</th>
+                    <th v-if="quizData.is_answer_extra_hint_visible" class="p-3">{{ quizData.answer_extra_hint_title }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(answer, key) in quizData.answers" :key="key" class="border border-2">
+                    <td v-if="quizData.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
+                    <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'easy' ? 'bg-green-200' : '',
+                        difficultyLevel === 'medium' ? 'cursor-pointer' : '']">
+                        <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">{{ answer.answer }}</span>
+                        <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">{{ answer.answer
+                        }}</span>
+                    </td>
+                    <td v-if="quizData.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint }}</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </template>

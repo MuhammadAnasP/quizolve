@@ -308,7 +308,7 @@ onMounted(async () => {
                     </p>
                 </div>
             </div>
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex flex-wrap gap-3">
+            <div v-if="quizDetails.subcategory.length" class="bg-blue-50 border border-blue-300 p-3 mt-5 flex flex-wrap gap-3">
                 <div v-for="(quizSubcategory, key) in quizDetails.subcategory">
                     {{ (0 !== key ? '|' : '') }}
                     <router-link :to="'/search?subcategories[]=' + quizSubcategory.id" class="hover:underline">

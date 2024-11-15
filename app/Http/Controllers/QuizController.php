@@ -131,6 +131,98 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
+    public function do_submit_quiz_results(Request $request)
+    {
+        $answer_content = $request->validate([
+            'quiz_id'          => 'required',
+            'user_score'       => 'required',
+            'total_score'      => 'required',
+            'user_time'        => 'required',
+            'total_time'       => 'required',
+            'result'           => 'required',
+            'difficulty_level' => 'required'
+        ]);
+
+        $quiz_id = $answer_content['quiz_id'];
+        $quiz = Quiz::findOrFail($quiz_id);
+
+        $level_points_key = 'points_' . $answer_content['difficulty_level'];
+        $level_points = $quiz->$level_points_key;
+        $user_score = $answer_content['user_score'];
+        $total_score = $answer_content['total_score'];
+
+        unset($answer_content['difficulty_level']);
+        unset($answer_content['quiz_id']);
+
+        $answer_data = [
+            'user_id'         => Auth::user() ? Auth::user()->id : 0,
+            'quiz_id'         => $quiz_id,
+            'level'           => $request['difficulty_level'],
+            'points_credited' => $quiz->points_eligibility,
+            'content'         => json_encode($answer_content)
+        ];
+        try {
+            Answer::create($answer_data);
+
+            $user_points = $user_level = 0;
+            $level_up = false;
+
+            if (Auth::user()) {
+                if ($quiz->points_eligibility && $answer_content['total_time'] <= $quiz->time) {
+                    $user_id = Auth::user()->id;
+
+                    $attempts_count = Answer::where('user_id', $user_id)
+                        ->where('quiz_id', $quiz_id)
+                        ->where('points_credited', 1)
+                        ->count();
+
+                    $attempts_count--;
+                    $level_points = $level_points - ($level_points * $quiz->points_drop_percentage * $attempts_count / 100);
+
+                    if (0 < $level_points) {
+                        $user_points = round($level_points * $user_score / $total_score, 2);
+
+                        $user_data = UserDetail::select('points', 'level')
+                            ->where('user_id', $user_id)
+                            ->first();
+                        $current_points = $user_data->points;
+                        $user_level = $user_data->level;
+
+                        $user_points += $current_points;
+
+                        if ($this->get_points_by_level($user_level + 1) <= $user_points) {
+                            $user_level++;
+                            $level_up = true;
+                        }
+
+                        UserDetail::where('user_id', $user_id)
+                            ->update([
+                                'points'   => $user_points,
+                                'level'    => $user_level
+                            ]);
+                    }
+                }
+                $this->do_update_user_grade('quiz_play');
+            }
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Quiz results submitted successfully.',
+                'data'    => [
+                    'points'   => $user_points,
+                    'level'    => $user_level,
+                    'level_up' => $level_up
+                ]
+            ], 201);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'An error occurred while submitting quiz results.',
+                'error'   => $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function do_react_quiz(Request $request)
     {
         if (! Auth::user()) {
@@ -320,5 +412,42 @@ class QuizController extends Controller
                 'activity_points' => $activity_points,
                 'grade'           => $user_grade
             ]);
+    }
+
+    public function get_points_by_level($level)
+    {
+        $level_points = [
+            1  => 0,
+            2  => 5,
+            3  => 15,
+            4  => 25,
+            5  => 35,
+            6  => 45,
+            7  => 55,
+            8  => 70,
+            9  => 85,
+            10 => 100,
+            11 => 115,
+            12 => 130,
+            13 => 145,
+            14 => 160,
+            15 => 180,
+            16 => 200,
+            17 => 225,
+            18 => 250,
+            19 => 275,
+            20 => 300,
+            21 => 350,
+            22 => 400,
+            23 => 450,
+            24 => 500,
+            25 => 550,
+            26 => 600,
+            27 => 700,
+            28 => 800,
+            29 => 900,
+            30 => 1000
+        ];
+        return $level_points[$level];
     }
 }
