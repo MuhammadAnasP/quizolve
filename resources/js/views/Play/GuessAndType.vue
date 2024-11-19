@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue';
+import { ref, reactive, computed, onBeforeUnmount, onMounted } from 'vue';
 import { useAuthStore } from '../../store/authStore';
 
 import InputField from '../../components/InputField.vue';
@@ -15,6 +15,10 @@ const props = defineProps({
 
 const quizData = ref({})
 const difficultyLevel = ref('')
+
+const stickyHeader = ref(null);
+const isSticky = ref(false);
+const stickyTop = ref(0);
 
 const userInput = ref('')
 const selectedRows = ref([])
@@ -176,6 +180,18 @@ const shuffleArray = (array) => {
     }
 }
 
+const onScroll = () => {
+    if (window.scrollY > stickyTop.value) {
+        isSticky.value = true;
+    } else {
+        isSticky.value = false;
+    }
+};
+
+onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll);
+});
+
 onMounted(async () => {
     quizData.value = JSON.parse(props.quizDetails.question[0].content)
 
@@ -188,13 +204,18 @@ onMounted(async () => {
     if (props.quizDetails.shuffle_question) {
         shuffleArray(quizData.value.answers)
     }
+    if (stickyHeader.value) {
+        stickyTop.value = stickyHeader.value.offsetTop;
+        window.addEventListener('scroll', onScroll);
+    }
 })
 </script>
 
 <template>
     <div class="border-t-2 border-blue-100">
         <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
-            id="sticky-header" class="md:flex items-center justify-between my-3">
+            id="sticky-header" ref="stickyHeader"
+            :class="['md:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
             <div v-if="quizStatus.notStarted" class="flex items-center md:w-2/3 gap-3">
                 <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
@@ -269,3 +290,23 @@ onMounted(async () => {
         </table>
     </div>
 </template>
+
+<style setup>
+.sticky-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    width: 73%;
+    background-color: white;
+    z-index: 50;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .sticky-top {
+        width: 100%;
+    }
+}
+</style>
