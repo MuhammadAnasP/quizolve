@@ -10,6 +10,10 @@ const userQuizzes = ref([])
 const userBlogs = ref([])
 const isLoading = ref(true)
 
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+}
+
 onMounted(async () => {
     try {
         const { data } = await axios.get('/contributions');
@@ -58,7 +62,7 @@ onMounted(async () => {
                     <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userQuiz.status"
-                                :to="`/contributions/quiz/details/${userQuiz.id}`">{{ userQuiz.title }}</router-link>
+                                :to="`/contributions/quiz/${userQuiz.id}`">{{ userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
                         </td>
@@ -68,8 +72,7 @@ onMounted(async () => {
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userQuiz.status"
-                                :to="`/contributions/quiz/details/${userQuiz.id}`">
+                            <router-link v-if="'published' === userQuiz.status" :to="`/contributions/quiz/${userQuiz.id}`">
                                 <svg class="w-6" viewBox="0 0 20 20">
                                     <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
                                     <path fill-rule="evenodd"
@@ -111,8 +114,9 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'published' === userBlog.status" :to="`/blog/${userBlog.id}`">{{
-                                userBlog.title }}</router-link>
+                            <router-link v-if="'published' === userBlog.status"
+                                :to="`/blog/${userBlog.id}/${createSlug(userBlog.title)}`">{{
+                                    userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>
                         <td class="p-3">
@@ -121,7 +125,8 @@ onMounted(async () => {
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userBlog.status" :to="`/blog/${userBlog.id}`">
+                            <router-link v-if="'published' === userBlog.status"
+                                :to="`/blog/${userBlog.id}/${createSlug(userBlog.title)}`">
                                 <svg class="w-6" viewBox="0 0 20 20">
                                     <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
                                     <path fill-rule="evenodd"

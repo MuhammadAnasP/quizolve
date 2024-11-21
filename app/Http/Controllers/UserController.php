@@ -111,4 +111,10 @@ class UserController extends Controller
         ];
         return response()->json($data);
     }
+
+    public function get_contributed_quiz_list()
+    {
+        $data = Auth::user()->quiz()->select('id', 'title', 'type', 'status')->latest()->paginate(20);
+        return response()->json($data);
+    }
 }

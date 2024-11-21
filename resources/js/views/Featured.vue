@@ -19,6 +19,7 @@ const featuredQuizzes = ref({
 const isLoading = ref(true)
 
 const fetchQuizzes = async (page = 1) => {
+    isLoading.value = true
     try {
         const response = await axios.get('/quizzes/featured', {
             params: { page }

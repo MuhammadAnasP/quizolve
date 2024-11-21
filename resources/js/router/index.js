@@ -16,7 +16,9 @@ import CreateQuiz from '../views/Quiz/Create.vue'
 import EditQuiz from '../views/Quiz/Edit.vue'
 
 import Contributions from '../views/Contributions/Main.vue'
-import ContributionsQuizDetails from '../views/Contributions/Detail.vue'
+import ContributionsQuizList from '../views/Contributions/QuizList.vue'
+import ContributionsQuizDetails from '../views/Contributions/QuizDetail.vue'
+import ContributionsBlogList from '../views/Contributions/BlogList.vue'
 
 import PrivacyPolicy from '../views/PrivacyPolicy.vue'
 import About from '../views/About.vue'
@@ -101,7 +103,21 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
-        path: '/contributions/quiz/details/:id',
+        path: '/contributions/quiz',
+        name: 'contributions-quiz-list',
+        component: ContributionsQuizList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/contributions/blog',
+        name: 'contributions-blog-list',
+        component: ContributionsBlogList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/contributions/quiz/:id',
         name: 'contributions-quiz-details',
         component: ContributionsQuizDetails,
         meta: { requiresAuth: true }

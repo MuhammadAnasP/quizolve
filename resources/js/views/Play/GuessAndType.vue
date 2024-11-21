@@ -258,7 +258,7 @@ onMounted(async () => {
             class="text-green-600 font-semibold mb-2">
             <span class="font-bold">NOTE:</span>
             As this quiz was created by you, please be advised that the results will not be recorded.
-            <router-link :to="`/contributions/quiz/details/${quizDetails.id}`" class="hover:underline text-blue-700"
+            <router-link :to="`/contributions/quiz/${quizDetails.id}`" class="hover:underline text-blue-700"
                 target="_blank">VIEW</router-link> or
             <router-link :to="`/quiz/edit/${quizDetails.id}`" class="hover:underline text-blue-700"
                 target="_blank">EDIT</router-link>

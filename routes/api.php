@@ -13,6 +13,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my_profile', [UserController::class, 'my_profile']);
     Route::get('/profile/{id}', [UserController::class, 'profile']);
     Route::get('/contributions', [UserController::class, 'contributions']);
+    Route::get('/contributions/quiz/list', [UserController::class, 'get_contributed_quiz_list']);
 });
 
 Route::get('/quizzes/latest', [QuizController::class, 'get_latest']);
