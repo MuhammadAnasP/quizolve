@@ -120,8 +120,10 @@ const startQuiz = () => {
 }
 
 const selectRow = (index) => {
-    if (!selectedRows.value.includes(index)) {
-        currentRowIndex.value = index;
+    if (difficultyLevel.value === 'medium') {
+        if (!selectedRows.value.includes(index)) {
+            currentRowIndex.value = index;
+        }
     }
 }
 
