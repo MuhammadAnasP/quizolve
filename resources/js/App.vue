@@ -1,7 +1,8 @@
 <script setup>
-import Layout from './layout/Layout.vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from './store/authStore'
+
+import Layout from './layout/Layout.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -27,6 +28,7 @@ router.beforeEach((to, from, next) => {
     }
 });
 </script>
+
 <template>
     <Layout />
 </template>

@@ -1,0 +1,89 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+
+import StatCard from '../../components/StatCard.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import Loader from '../../components/Loader.vue';
+
+const quizStats = ref([])
+const userPlays = ref([])
+const isLoading = ref(true)
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+}
+
+const formatDate = (date_val) => {
+    const date = new Date(date_val)
+    return date.toLocaleString()
+}
+
+onMounted(async () => {
+    try {
+        const { data } = await axios.get('/participations');
+        const { quiz_stats, user_plays } = data;
+
+        quizStats.value = quiz_stats;
+        userPlays.value = user_plays;
+        isLoading.value = false
+    } catch (error) {
+        console.error('Error fetching participations data: ', error);
+    }
+});
+</script>
+
+<template>
+    <h1 class="text-3xl">Participations</h1>
+    <Loader v-if="isLoading" />
+    <div v-else>
+        <div class="my-5">
+            <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+                <StatCard label="quizzes" :value="quizStats.quizzes" />
+                <StatCard label="plays" :value="quizStats.plays" />
+                <StatCard label="likes" :value="quizStats.likes" />
+                <StatCard label="dislikes" :value="quizStats.dislikes" />
+                <StatCard label="comments" :value="quizStats.comments" />
+                <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    :value="quizStats.avg_rating" />
+            </div>
+        </div>
+        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+            <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
+            <router-link v-if="userPlays.length" to="/participations/quiz">
+                <ButtonPrimary>View all</ButtonPrimary>
+            </router-link>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-md border border-black my-5">
+                <thead class="text-gray-700 bg-gray-200">
+                    <tr>
+                        <th class="p-3">Title</th>
+                        <th class="p-3">Level</th>
+                        <th class="p-3">Time</th>
+                        <th class="p-3">Score</th>
+                        <th class="p-3">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="p-3">
+                    <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">
+                            <router-link :to="`/quiz/play/${userPlay.quiz_id}/${createSlug(userPlay.quiz.title)}`">{{
+                                userPlay.quiz.title }}</router-link>
+                        </td>
+                        <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
+                        <td class="p-3">
+                            Time
+                        </td>
+                        <td class="p-3">
+                            Score
+                        </td>
+                        <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
+                    </tr>
+                    <tr v-if="!userPlays.length">
+                        <td class="p-3 text-center" colspan="5">You haven't played any quizzes yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

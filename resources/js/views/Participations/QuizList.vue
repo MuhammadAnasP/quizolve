@@ -1,5 +1,6 @@
 <script setup>
 </script>
+
 <template>
-    Participations
+    List
 </template>

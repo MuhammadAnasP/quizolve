@@ -53,10 +53,12 @@ watch(
                 </router-link>
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
-                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300">
+                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">
                     Featured quizzes
                 </router-link>
-                <router-link to="/handpicked?filter=subcategory" class="font-semibold text-white hover:text-blue-300">
+                <router-link to="/handpicked?filter=subcategory" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">
                     Handpicked quizzes
                 </router-link>
             </div>
@@ -74,14 +76,18 @@ watch(
                 </form>
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
-                <router-link to="/contributions" class="font-semibold text-white hover:text-blue-300">
+                <router-link to="/contributions" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">
                     Contributions
                 </router-link>
-                <router-link to="/participations" class="font-semibold text-white hover:text-blue-300">
+                <router-link to="/participations" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">
                     Participations
                 </router-link>
-                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300">Blog</router-link>
-                <router-link to="/quiz/create" class="font-semibold text-white hover:text-blue-300">
+                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">Blog</router-link>
+                <router-link to="/quiz/create" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">
                     Create quiz
                 </router-link>
                 <div @click="toggleProfileMenu" class="relative inline-block text-left">
@@ -102,11 +108,15 @@ watch(
                 </div>
             </div>
             <div v-else class="hidden md:flex space-x-6 items-center">
-                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300">Featured
+                <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">Featured
                     quizzes</router-link>
-                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300">Blog</router-link>
-                <router-link to="/register" class="font-semibold text-white hover:text-blue-300">Register</router-link>
-                <router-link to="/login" class="font-semibold text-white hover:text-blue-300">Login</router-link>
+                <router-link to="/blog" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">Blog</router-link>
+                <router-link to="/register" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">Register</router-link>
+                <router-link to="/login" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-blue-300 font-semibold">Login</router-link>
             </div>
             <div class="md:hidden">
                 <button @click="toggleMobileMenu" class="text-white focus:outline-none">
@@ -178,12 +188,16 @@ watch(
             </div>
             <div>
                 <div class="flex flex-col md:flex-row md:gap-5">
-                    <router-link to="/" class="font-semibold text-white hover:text-blue-300}">Home</router-link>
-                    <router-link to="/privacy-policy" class="font-semibold text-white hover:text-blue-300">
+                    <router-link to="/" class="font-semibold text-white hover:text-blue-300"
+                        active-class="text-blue-300 font-semibold">Home</router-link>
+                    <router-link to="/privacy-policy" class="font-semibold text-white hover:text-blue-300"
+                        active-class="text-blue-300 font-semibold">
                         Privacy policy
                     </router-link>
-                    <router-link to="/about" class="font-semibold text-white hover:text-blue-300">About</router-link>
-                    <router-link to="/contact" class="font-semibold text-white hover:text-blue-300">Contact</router-link>
+                    <router-link to="/about" class="font-semibold text-white hover:text-blue-300"
+                        active-class="text-blue-300 font-semibold">About</router-link>
+                    <router-link to="/contact" class="font-semibold text-white hover:text-blue-300"
+                        active-class="text-blue-300 font-semibold">Contact</router-link>
                 </div>
                 <div class="flex flex-col items-center space-y-4 hidden md:block mt-5">
                     <div class="flex items-center gap-5">

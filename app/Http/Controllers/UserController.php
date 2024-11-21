@@ -117,4 +117,41 @@ class UserController extends Controller
         $data = Auth::user()->quiz()->select('id', 'title', 'type', 'status')->latest()->paginate(20);
         return response()->json($data);
     }
+
+    public function participations()
+    {
+        $user_id = Auth::id();
+        $quizzes = Answer::where('user_id', $user_id)
+            ->distinct('quiz_id')
+            ->count();
+
+        $plays = Answer::where('user_id', $user_id)->count();
+
+        $comments = Comment::where('user_id', $user_id)->count();
+
+        $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
+            ->where('user_id', $user_id)
+            ->groupBy('reaction')
+            ->pluck('count', 'reaction');
+        $likes = $reaction_counts->get('like', 0);
+        $dislikes = $reaction_counts->get('dislike', 0);
+
+        $ratings = Rating::where('user_id', $user_id)
+            ->selectRaw('avg(rating) as rating, count(*) as rating_count')
+            ->first();
+
+        $data = [
+            'user_plays' => Answer::where('user_id', $user_id)->with(['quiz'])->select('level', 'content', 'created_at', 'quiz_id')->latest()->take(10)->get(),
+            'quiz_stats' => [
+                'quizzes'    => $quizzes,
+                'plays'      => $plays,
+                'likes'      => $likes,
+                'dislikes'   => $dislikes,
+                'comments'   => $comments,
+                'avg_rating' => round($ratings->rating, 2),
+                'ratings'    => $ratings->rating_count
+            ]
+        ];
+        return response()->json($data);
+    }
 }
