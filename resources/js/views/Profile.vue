@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { getGrade } from '../utils/utils'
 
 import StatCard from '../components/StatCard.vue';
-import ButtonPrimaryVue from '../components/ButtonPrimary.vue';
+import ButtonPrimary from '../components/ButtonPrimary.vue';
 import Loader from '../components/Loader.vue';
 
 const route = useRoute()
@@ -81,7 +81,7 @@ onMounted(async () => {
             <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
                 <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
                 <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.id">
-                    <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+                    <ButtonPrimary>View all</ButtonPrimary>
                 </router-link>
             </div>
             <div class="overflow-x-auto">
@@ -113,7 +113,7 @@ onMounted(async () => {
             <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
                 <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
                 <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.id">
-                    <ButtonPrimaryVue>View all</ButtonPrimaryVue>
+                    <ButtonPrimary>View all</ButtonPrimary>
                 </router-link>
             </div>
             <div class="overflow-x-auto">

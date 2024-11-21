@@ -9,7 +9,7 @@ const props = defineProps({
 
 <template>
     <div class="flex flex-col justify-center items-center h-[25vh] bg-white">
-        <div :class="`rounded-md h-${props.size} w-${props.size} border-4 border-t-4 border-blue-700 animate-spin mb-2`">
+        <div :class="`rounded-md h-12 w-12 border-4 border-t-4 border-blue-700 animate-spin mb-2`">
         </div>
         <!-- <span class="text-lg font-semibold">Loading...</span> -->
     </div>
