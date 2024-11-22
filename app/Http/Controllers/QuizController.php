@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Answer;
 use App\Models\Comment;
+use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
@@ -268,6 +269,193 @@ class QuizController extends Controller
                 'error'   => $e->getMessage()
             ], 500);
         }
+    }
+
+    public function get_percentage_report(Request $request)
+    {
+        if (empty($request['quiz_id'])) {
+            return;
+        }
+
+        $data = [];
+        $quiz_id = $request['quiz_id'];
+        $difficulty_level = $request['difficulty_level'];
+        $user_type = $request['user_type'];
+
+        $quiz_details = Quiz::select('user_id', 'type')->where('status', 'published')->find($quiz_id);
+
+        if (empty($quiz_details)) {
+            return;
+        }
+
+        $quiz_type = '';
+        if ($quiz_details) {
+            $quiz_type = $quiz_details->type;
+        }
+
+        if ('multiple_options' === $quiz_type) {
+            $questions = Question::where('quiz_id', $quiz_id)->pluck('title', 'id');
+
+            $query = Answer::where('quiz_id', $quiz_id);
+
+            if (! empty($difficulty_level)) {
+                $query->where('level', $difficulty_level);
+            }
+
+            if (! empty($user_type)) {
+                if ('guests' === $user_type) {
+                    $query->where('user_id', 0);
+                } else {
+                    $query->whereNot('user_id', 0);
+                }
+            }
+
+            $answer = $query->get();
+
+            if ($answer) {
+                foreach ($answer as $answer_item) {
+                    $answer_data = $answer_item->content;
+                    $answer_data = html_entity_decode($answer_data);
+                    $answer_data = json_decode($answer_data);
+                    $result[]    = $answer_data->result;
+                }
+            }
+
+            foreach ($questions as $question_id => $question) {
+                $count = 0;
+                $score = 0;
+                if (! empty($result)) {
+                    foreach ($result as $res_val) {
+                        if ($res_val && isset($res_val->{$question_id})) {
+                            if ($res_val->{$question_id}) {
+                                $count += 1;
+                                if ('true' === $res_val->{$question_id}) {
+                                    $score += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                $data[$question_id] = [
+                    'title' => $question,
+                    'percentage' => ! empty($count) ? round($score * 100 / $count, 2) : 0
+                ];
+            }
+        } else if ('items_pick' === $quiz_type) {
+            $questions = Question::where('quiz_id', $quiz_id)->pluck('content');
+
+            $items = $questions->flatMap(function ($content) {
+                return array_filter(array_map('trim', explode('|', $content)));
+            });
+
+            $items = $items->toArray();
+
+            $query = Answer::where('quiz_id', $quiz_id);
+
+            if (! empty($difficulty_level)) {
+                $query->where('level', $difficulty_level);
+            }
+
+            if (! empty($user_type)) {
+                if ('guests' === $user_type) {
+                    $query->where('user_id', 0);
+                } else {
+                    $query->whereNot('user_id', 0);
+                }
+            }
+
+            $answer = $query->get();
+
+            if ($answer) {
+                foreach ($answer as $answer_item) {
+                    $answer_data = $answer_item->content;
+                    $answer_data = html_entity_decode($answer_data);
+                    $answer_data = json_decode($answer_data);
+                    $result[]    = $answer_data->result;
+                }
+            }
+
+            foreach ($items as $item) {
+                $count = 0;
+                $score = 0;
+                if (! empty($result)) {
+                    foreach ($result as $res_val) {
+                        if ($res_val && isset($res_val->{$item})) {
+                            if ($res_val->{$item}) {
+                                $count += 1;
+                                if ('true' === $res_val->{$item}) {
+                                    $score += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                $data[$item] = [
+                    'title'      => $item,
+                    'percentage' => ! empty($count) ? round($score * 100 / $count, 2) : 0
+                ];
+            }
+        } else if ('guess_and_type' === $quiz_type) {
+            $question_data = Question::where('quiz_id', $quiz_id)->get();
+            $question_data = $question_data[0]->content;
+            $question_data = json_decode($question_data);
+            $answer_keys   = array_column($question_data->answers, 'answer');
+
+            if (! empty($answer_keys)) {
+
+                $query = Answer::where('quiz_id', $quiz_id);
+
+                if (! empty($difficulty_level)) {
+                    $query->where('level', $difficulty_level);
+                }
+
+                if (! empty($user_type)) {
+                    if ('guests' === $user_type) {
+                        $query->where('user_id', 0);
+                    } else {
+                        $query->whereNot('user_id', 0);
+                    }
+                }
+
+                $answer = $query->get();
+
+                if ($answer) {
+                    foreach ($answer as $answer_item) {
+                        $answer_data = $answer_item->content;
+                        $answer_data = html_entity_decode($answer_data);
+                        $answer_data = json_decode($answer_data);
+                        $result[]    = $answer_data->result;
+                    }
+                }
+
+                foreach ($answer_keys as $answer_key) {
+                    $count = 0;
+                    $score = 0;
+                    if (! empty($result)) {
+                        foreach ($result as $res_val) {
+                            if ($res_val && isset($res_val->{$answer_key})) {
+                                if ($res_val->{$answer_key}) {
+                                    $count += 1;
+                                    if ('true' === $res_val->{$answer_key}) {
+                                        $score += 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    $data[$answer_key] = [
+                        'title'      => $answer_key,
+                        'percentage' => ! empty($count) ? round($score * 100 / $count, 2) : 0
+                    ];
+                }
+            }
+        }
+        if ($data) {
+            $collection = collect($data);
+            $sorted_collection = $collection->sortByDesc('percentage');
+            $data = $sorted_collection->all();
+        }
+        return response()->json($data);
     }
 
     public function do_react_quiz(Request $request)

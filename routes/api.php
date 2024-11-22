@@ -27,6 +27,8 @@ Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 
 Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
 Route::post('/quizzes/submit', [QuizController::class, 'do_submit_quiz_results']);
+Route::get('/quiz/report/percentage', [QuizController::class, 'get_percentage_report']);
+
 Route::post('/quizzes/react', [QuizController::class, 'do_react_quiz']);
 Route::post('/quizzes/rate', [QuizController::class, 'do_rate_quiz']);
 

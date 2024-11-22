@@ -5,6 +5,7 @@ import { useAuthStore } from '../../store/authStore';
 import InputField from '../../components/InputField.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 
+const emits = defineEmits()
 const authStore = useAuthStore();
 
 const props = defineProps({
@@ -116,6 +117,7 @@ const updateCountdown = () => {
 const startQuiz = () => {
     quizStatus.notStarted = false
     quizStatus.onGoing = true
+    emits('quiz-started')
     startCountDown()
 }
 
@@ -134,9 +136,9 @@ const submitQuizResults = async () => {
     const result = {}
     quizData.value.answers.forEach((item, index) => {
         if (selectedRows.value.includes(index)) {
-            result[item.answer] = true;
+            result[item.answer] = 'true';
         } else {
-            result[item.answer] = false;
+            result[item.answer] = 'false';
             remainingRows.value.push(index)
         }
     });
@@ -153,8 +155,9 @@ const submitQuizResults = async () => {
 
     try {
         const response = await axios.post('/quizzes/submit', quizResults)
-        if (response.status === 200) {
-            console.log('success');
+        if (response.status === 201) {
+            emits('quiz-submitted')
+            // User levelup modal and other updates here.
         }
     } catch (error) {
         console.error('quiz submission failed: ', error)
@@ -241,7 +244,7 @@ onMounted(async () => {
 
             <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
                 <h1 class="text-2xl font-bold text-blue-800">Quiz completed</h1>
-                <ButtonSecondary>VIEW STATS</ButtonSecondary>
+                <ButtonSecondary @click="emits('view-stats', difficultyLevel)">VIEW STATS</ButtonSecondary>
             </div>
 
             <div class="flex gap-4 mt-5 md:mt-0 items-center">
