@@ -96,6 +96,6 @@ watch(() => route.query.page, (newPage) => {
             </tbody>
         </table>
     </div>
-    <Pagination :currentPage="contributedQuizzes.current_page" :lastPage="contributedQuizzes.last_page"
+    <Pagination v-if="!isLoading" :currentPage="contributedQuizzes.current_page" :lastPage="contributedQuizzes.last_page"
         @page-change="fetchQuizzes" />
 </template>

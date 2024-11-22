@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my_profile', [UserController::class, 'my_profile']);
     Route::get('/profile/{id}', [UserController::class, 'profile']);
+
+    Route::post('/quiz/create', [QuizController::class, 'create']);
+
     Route::get('/contributions', [UserController::class, 'contributions']);
     Route::get('/contributions/quiz/list', [UserController::class, 'get_contributed_quiz_list']);
 
@@ -44,6 +47,7 @@ Route::get('/categories', function () {
     $categories = Category::all();
     return response()->json($categories);
 });
+
 Route::get('/subcategories', function (Request $request) {
     $category_id = $request['category_id'] ? $request['category_id'] : '';
     $keyword = $request['keyword'];

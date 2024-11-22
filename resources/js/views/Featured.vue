@@ -58,7 +58,7 @@ watch(() => route.query.page, (newPage) => {
                 </div>
             </div>
         </div>
-        <Pagination :currentPage="featuredQuizzes.current_page" :lastPage="featuredQuizzes.last_page"
+        <Pagination v-if="!isLoading" :currentPage="featuredQuizzes.current_page" :lastPage="featuredQuizzes.last_page"
             @page-change="fetchQuizzes" />
         <Legend />
     </div>

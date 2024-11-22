@@ -53,6 +53,53 @@ class QuizController extends Controller
         return response()->json($quick_list);
     }
 
+    public function create(Request $request)
+    {
+        $quiz_basic_data = $request->validate([
+            'title'         => 'required|string|max:255',
+            'category_id'   => 'required',
+            'type'          => 'required|string',
+            'options_count' => 'required_if:type,multiple_options'
+        ], [
+            'category_id.required'      => 'The category field is required',
+            'options_count.required_if' => 'The options count field is required when type is Multiple options.'
+        ]);
+
+        $quiz_type = $quiz_basic_data['type'];
+        $quiz_other_details = [
+            'user_id'                => Auth::user()->id,
+            'description'            => '',
+            'max_attempts'           => -1,
+            'time'                   => '',
+            'mc_rich_question'       => $request['mc_rich_question'] ? true : false,
+            'shuffle_question'       => false,
+            'easy'                   => false,
+            'medium'                 => false,
+            'hard'                   => false,
+            'expert'                 => false,
+            'points_eligibility'     => false,
+            'points_easy'            => $this->get_quiz_points($quiz_type, 'easy'),
+            'points_medium'          => $this->get_quiz_points($quiz_type, 'medium'),
+            'points_hard'            => $this->get_quiz_points($quiz_type, 'hard'),
+            'points_expert'          => $this->get_quiz_points($quiz_type, 'expert'),
+            'points_drop_percentage' => 100,
+            'featured'               => false,
+            'private'                => false,
+            'status'                 => 'draft',
+            'tags'                   => ''
+        ];
+
+        $quiz_data = array_merge($quiz_basic_data, $quiz_other_details);
+        $quiz_id = Quiz::create($quiz_data)->id;
+        $this->do_update_user_grade('quiz_creation');
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Quiz created successfully.',
+            'quiz_id' => $quiz_id
+        ], 201);
+    }
+
     public function play_quiz($quiz_id)
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])->where('status', 'published')->findOrFail($quiz_id);
@@ -366,6 +413,33 @@ class QuizController extends Controller
         }
 
         return response()->json(['error' => 'You do not have permission to delete this comment.']);
+    }
+
+    function get_quiz_points($type, $level)
+    {
+        $guess_and_type = [
+            'easy'   => '6',
+            'medium' => '8',
+            'hard'   => '10'
+        ];
+        $multiple_options_or_items_pick = [
+            'easy'   => '6',
+            'medium' => '7',
+            'hard'   => '9',
+            'expert' => '10'
+        ];
+
+        $points = [];
+        if ('guess_and_type' === $type) {
+            $points = $guess_and_type;
+        } elseif ('multiple_options' === $type || 'items_pick' === $type) {
+            $points = $multiple_options_or_items_pick;
+        }
+
+        if (array_key_exists($level, $points)) {
+            return $points[$level];
+        }
+        return 0;
     }
 
     public function do_update_user_grade($action)

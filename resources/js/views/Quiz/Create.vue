@@ -1,9 +1,13 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { getQuizTypes } from '../../utils/utils'
 
 import InputField from '../../components/InputField.vue'
+import SelectField from '../../components/SelectField.vue'
+import SingleCheckboxField from '../../components/SingleCheckboxField.vue'
 import ButtonPrimary from '../../components/ButtonPrimary.vue'
+import Loader from '../../components/Loader.vue'
 import ButtonLoader from '../../components/ButtonLoader.vue'
 
 const router = useRouter()
@@ -15,36 +19,68 @@ const quizData = reactive({
     options_count: '',
     mc_rich_question: ''
 })
-const isLoading = ref(false)
+const categories = ref({})
+const quizTypes = getQuizTypes();
+const optionsCount = ref({})
+const isLoading = ref(true)
+const isButtonLoading = ref(false)
 const errors = ref({})
 
 const doCreateQuiz = async () => {
-    isLoading.value = true
+    isButtonLoading.value = true
     try {
-        const response = await axios.post('/register', userData)
-        if (response.status === 200 && response.data?.user_id) {
-            authStore.setUserData(response.data)
-            router.push('/')
+        const response = await axios.post('/quiz/create', quizData)
+        if (response.status === 201 && response.data?.quiz_id) {
+            const quizId = response.data.quiz_id
+            router.push(`/quiz/edit/${quizId}`)
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
             errors.value = error.response.data.errors
         } else {
-            console.error('Registration failed: ', error)
+            console.error('Quiz creation failed: ', error)
         }
     }
-    isLoading.value = false
+    isButtonLoading.value = false
 };
+
+onMounted(async () => {
+    try {
+        const response = await axios.get('/categories');
+        categories.value = response.data.reduce((acc, item) => {
+            acc[item.id] = item.title;
+            return acc;
+        }, {});
+        for (let i = 1; i <= 10; i++) {
+            optionsCount.value[i] = i;
+        }
+        isLoading.value = false
+    } catch (error) {
+        console.error('Error fetching categories: ', error);
+    }
+});
 </script>
 
 <template>
-    <section class="md:flex">
+    <Loader v-if="isLoading" />
+    <section v-else class="md:flex">
         <div class="md:w-3/4 border-black mb-5 sm:pr-5">
             <h1 class="text-3xl">Create a new quiz</h1>
             <div class="mt-5">
                 <form @submit.prevent="doCreateQuiz">
                     <InputField label="Title" v-model="quizData.title" :errors="errors.title" />
-                    <ButtonPrimary>SAVE</ButtonPrimary>
+                    <SelectField label="Category" v-model="quizData.category_id" :options="categories"
+                        :errors="errors.category_id" />
+                    <SelectField label="Type" v-model="quizData.type" :options="quizTypes" :errors="errors.type" />
+                    <SelectField label="Options count" v-model="quizData.options_count" :options="optionsCount"
+                        :errors="errors.options_count" />
+                    <SingleCheckboxField
+                        label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
+                        v-model="quizData.mc_rich_question" />
+                    <ButtonPrimary>
+                        <span v-if="!isButtonLoading">Save</span>
+                        <ButtonLoader v-else>Saving</ButtonLoader>
+                    </ButtonPrimary>
                 </form>
             </div>
         </div>
