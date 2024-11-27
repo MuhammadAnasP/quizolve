@@ -29,7 +29,7 @@ onMounted(async () => {
         <div class="w-full md:w-2/3">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl md:text-3xl font-semibold mb-2">{{ userDetails.username }}</h2>
-                <router-link to="/profile/edit/basic">
+                <router-link to="/my-profile/edit/basic">
                     <svg class="w-6" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path>
                         <path fill-rule="evenodd"

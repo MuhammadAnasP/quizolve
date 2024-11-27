@@ -1,0 +1,49 @@
+<script setup>
+</script>
+
+<template>
+    <h1 class="text-3xl">Settings</h1>
+    <section class="md:flex hidden md-block">
+        <div class="md:w-3/4 border-black mb-5 sm:pr-5 mt-5">
+            <div class="flex shadow-lg">
+                <div class="flex flex-col border-l-2 border-t-2 border-b-2 w-1/3 bg-gray-100">
+                    <router-link to="/my-profile/edit/basic" active-class="bg-white">
+                        <h1 class="p-3 text-lg font-semibold">Basic details</h1>
+                    </router-link>
+                    <router-link to="/my-profile/edit/preferences" active-class="bg-white">
+                        <h1 class="p-3 text-lg font-semibold border-t-2">Preferences</h1>
+                    </router-link>
+                    <router-link to="/my-profile/edit/password" active-class="bg-white">
+                        <h1 class="p-3 text-lg font-semibold border-t-2">Password</h1>
+                    </router-link>
+                </div>
+                <div class="w-2/3 py-2 px-5 border-r-2 border-t-2 border-b-2 ">
+                    <router-view />
+                </div>
+            </div>
+        </div>
+        <div class="md:w-1/4">
+            <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
+        </div>
+    </section>
+
+    <section class="md:hidden mt-5">
+        <div class="flex shadow-lg">
+            <div class="flex flex-row w-full bg-gray-100">
+                <router-link to="/my-profile/edit/basic" active-class="bg-white">
+                    <h1 class="p-3 text-lg font-semibold">Basic details</h1>
+                </router-link>
+                <router-link to="/my-profile/edit/preferences" active-class="bg-white">
+                    <h1 class="p-3 text-lg font-semibold">Preferences</h1>
+                </router-link>
+                <router-link to="/my-profile/edit/password" active-class="bg-white">
+                    <h1 class="p-3 text-lg font-semibold">Password</h1>
+                </router-link>
+            </div>
+        </div>
+        <div class="my-6">
+            <router-view />
+        </div>
+        <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
+    </section>
+</template>

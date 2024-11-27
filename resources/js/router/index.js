@@ -28,7 +28,10 @@ import Contact from '../views/Contact.vue'
 import PlayQuiz from '../views/PlayQuiz.vue'
 import Profile from '../views/Profile.vue'
 import MyProfile from '../views/MyProfile.vue'
-import EditProfile from '../views/EditProfile.vue'
+import Settings from '../views/Settings/Main.vue'
+import BasicTab from '../views/Settings/BasicTab.vue'
+import PreferencesTab from '../views/Settings/PreferencesTab.vue'
+import PasswordTab from '../views/Settings/PasswordTab.vue'
 
 const routes = [
     {
@@ -186,10 +189,27 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
-        path: '/my-profile/edit/:block',
+        path: '/my-profile/edit',
         name: 'edit-profile',
-        component: EditProfile,
-        meta: { requiresAuth: true }
+        component: Settings,
+        meta: { requiresAuth: true },
+        children: [
+            {
+                path: 'basic',
+                name: 'basic',
+                component: BasicTab
+            },
+            {
+                path: 'preferences',
+                name: 'preferences',
+                component: PreferencesTab
+            },
+            {
+                path: 'password',
+                name: 'password',
+                component: PasswordTab
+            }
+        ]
     },
 ]
 
