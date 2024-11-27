@@ -54,15 +54,19 @@ const checkMatchForSpecificRow = () => {
 }
 
 const checkMatchesForAllRows = () => {
+    let matchFound = false;
     quizData.value.answers.forEach((answer, index) => {
         if (selectedRows.value.includes(index)) return;
 
         if (isMatching(answer, index)) {
             selectedRows.value.push(index);
             userScore.value++;
-            userInput.value = ''
+            matchFound = true;
         }
     });
+    if (matchFound) {
+        userInput.value = ''
+    }
 }
 
 const isMatching = (answer, key) => {
