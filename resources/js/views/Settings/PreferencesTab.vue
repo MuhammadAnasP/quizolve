@@ -1,6 +1,13 @@
 <script setup>
+const props = defineProps({
+    userDetails: Object,
+    preferences: Object,
+    categories: Object
+});
 </script>
 
 <template>
-    Preferences
+    <pre>
+        {{ props.preferences }}
+    </pre>
 </template>

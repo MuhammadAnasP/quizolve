@@ -72,9 +72,9 @@ onMounted(async () => {
                     <SelectField label="Category" v-model="quizData.category_id" :options="categories"
                         :errors="errors.category_id" />
                     <SelectField label="Type" v-model="quizData.type" :options="quizTypes" :errors="errors.type" />
-                    <SelectField label="Options count" v-model="quizData.options_count" :options="optionsCount"
-                        :errors="errors.options_count" />
-                    <SingleCheckboxField
+                    <SelectField v-if="'multiple_options' === quizData.type" label="Options count"
+                        v-model="quizData.options_count" :options="optionsCount" :errors="errors.options_count" />
+                    <SingleCheckboxField v-if="'multiple_options' === quizData.type || 'items_pick' === quizData.type"
                         label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
                         v-model="quizData.mc_rich_question" />
                     <ButtonPrimary>

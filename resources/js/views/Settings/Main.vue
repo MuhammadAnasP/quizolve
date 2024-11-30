@@ -1,4 +1,25 @@
 <script setup>
+import { ref, onMounted } from 'vue'
+
+import Loader from '../../components/Loader.vue';
+
+const userDetails = ref([])
+const preferences = ref([])
+const categories = ref([])
+const isLoading = ref(true)
+
+onMounted(async () => {
+    try {
+        const response = await axios.get('/settings');
+
+        userDetails.value = response.data.user_details;
+        preferences.value = response.data.preferences;
+        categories.value = response.data.categories;
+        isLoading.value = false
+    } catch (error) {
+        console.error('Error fetching user details: ', error);
+    }
+});
 </script>
 
 <template>
@@ -18,7 +39,7 @@
                     </router-link>
                 </div>
                 <div class="w-2/3 py-2 px-5 border-r-2 border-t-2 border-b-2 ">
-                    <router-view />
+                    <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" />
                 </div>
             </div>
         </div>
@@ -42,7 +63,7 @@
             </div>
         </div>
         <div class="my-6">
-            <router-view />
+            <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" />
         </div>
         <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
     </section>

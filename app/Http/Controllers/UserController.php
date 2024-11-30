@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Answer;
 use App\Models\Blog;
+use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
+use App\Models\SubCategory;
 use App\Models\User;
 use App\Models\UserDetail;
 use Illuminate\Http\Request;
@@ -25,6 +27,36 @@ class UserController extends Controller
             ->where('id', Auth::user()->id)
             ->firstOrFail();
         return response()->json($user_details);
+    }
+
+    public function settings()
+    {
+        $user_details = UserDetail::where('user_id', Auth::user()->id)->firstOrFail();
+
+        $preference = html_entity_decode($user_details->preference);
+        $preference = json_decode($preference);
+
+        $default_difficulty_level = isset($preference->default_difficulty_level) ? $preference->default_difficulty_level : '';
+        $contribution_stats = isset($preference->contribution_stats) ? $preference->contribution_stats : '';
+        $user_categories = isset($preference->categories) ? $preference->categories : [];
+        $subcategory_ids = isset($preference->subcategories) ? $preference->subcategories : [];
+
+        $user_subcategories = [];
+        if (! empty($subcategory_ids)) {
+            $user_subcategories = SubCategory::whereIn('id', $subcategory_ids)->get();
+        }
+        $data = [
+            'user_details'   => UserDetail::where('user_id', Auth::user()->id)->firstOrFail(),
+            'preferences'    => [
+                'default_difficulty_level' => $default_difficulty_level,
+                'contribution_stats'       => $contribution_stats,
+                'user_categories'          => $user_categories,
+                'user_subcategories'       => $user_subcategories
+            ],
+            'categories'     => Category::all(),
+            'latest_quizzes' => Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get()
+        ];
+        return response()->json($data);
     }
 
     public function profile($user_id)

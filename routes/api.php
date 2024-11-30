@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my_profile', [UserController::class, 'my_profile']);
+    Route::get('/settings', [UserController::class, 'settings']);
+
     Route::get('/profile/{id}', [UserController::class, 'profile']);
 
     Route::post('/quiz/create', [QuizController::class, 'create']);
