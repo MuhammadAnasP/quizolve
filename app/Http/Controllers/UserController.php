@@ -150,6 +150,40 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    public function get_contributed_quiz_details($quiz_id)
+    {
+        $quiz_details = Quiz::where('status', 'published')->findOrFail($quiz_id);
+        if ($quiz_details->user_id !== Auth::id()) {
+            abort(404);
+        }
+
+        $plays = Answer::where('quiz_id', $quiz_id)->count();
+        $comments = Comment::where('quiz_id', $quiz_id)->count();
+        $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
+            ->where('quiz_id', $quiz_id)
+            ->groupBy('reaction')
+            ->pluck('count', 'reaction');
+        $likes = $reaction_counts->get('like', 0);
+        $dislikes = $reaction_counts->get('dislike', 0);
+
+        $ratings = Rating::where('quiz_id', $quiz_id)
+            ->selectRaw('avg(rating) as rating, count(*) as rating_count')
+            ->first();
+
+        $data = [
+            'quiz_details' => $quiz_details,
+            'quiz_stats' => [
+                'plays'      => $plays,
+                'likes'      => $likes,
+                'dislikes'   => $dislikes,
+                'comments'   => $comments,
+                'avg_rating' => round($ratings->rating, 2),
+                'ratings'    => $ratings->rating_count
+            ]
+        ];
+        return response()->json($data);
+    }
+
     public function participations()
     {
         $user_id = Auth::id();
