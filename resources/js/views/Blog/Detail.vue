@@ -28,7 +28,7 @@ const formatDate = (date_val) => {
 onMounted(async () => {
     try {
         const [blogResponse, sideListResponse] = await Promise.all([
-            axios.get(`/blog/${blogId}`),
+            axios.get(`/blogs/${blogId}`),
             axios.get('/quizzes/quick')
         ]);
         blog.value = blogResponse.data
@@ -63,7 +63,7 @@ onMounted(async () => {
             </div>
             <p class="py-3 border-t-4 border-blue-800" v-html="blog.content"></p>
             <div class="border-t-4 border-blue-800 mt-5">
-                <Comments module="blog" :id="blog.id" />
+                <Comments module="blogs" :id="blog.id" />
             </div>
         </div>
         <div class="md:w-1/4">

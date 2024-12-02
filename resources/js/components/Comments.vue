@@ -26,7 +26,7 @@ const showLoginModal = ref(false)
 const errors = ref({})
 
 const commentData = reactive({
-    [`${props.module}_id`]: props.id,
+    id: props.id,
     comment: ''
 });
 

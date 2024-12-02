@@ -263,7 +263,7 @@ onMounted(async () => {
                 <PercentageReport v-else :data="statsData" />
             </div>
             <div class="border-t-4 border-blue-800 mt-5">
-                <Comments module="quiz" :id="quizDetails.id" />
+                <Comments module="quizzes" :id="quizDetails.id" />
             </div>
             <div class="border-t-4 border-blue-800 mt-5 hidden md:block">
                 <div class="flex justify-between gap-5">

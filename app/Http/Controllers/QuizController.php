@@ -564,6 +564,7 @@ class QuizController extends Controller
 
     public function add_comment(Request $request)
     {
+        $request['quiz_id'] = $request['id'];
         $request->validate([
             'quiz_id' => 'required|integer',
             'comment' => 'required|string|max:300'

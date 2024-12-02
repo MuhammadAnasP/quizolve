@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
+    /**
+     * Retrieves the list of blog posts to be displayed on the main blogs page.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the paginated list of blogs.
+     */
     public function get_blogs(Request $request)
     {
         $query = Blog::with(['user' => function ($query) {
@@ -22,6 +29,13 @@ class BlogController extends Controller
         return response()->json($blogs);
     }
 
+    /**
+     * Retrieves the details of a specific blog post to be displayed on the blog details page.
+     *
+     * @since    1.0.0
+     * @param    int    $blog_id                  The ID of the blog to retrieve.
+     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog details.
+     */
     public function get_blog_details($blog_id)
     {
         $blog = Blog::with(['user' => function ($query) {
@@ -31,12 +45,26 @@ class BlogController extends Controller
         return response()->json($blog);
     }
 
+    /**
+     * Retrieves the total number of comments associated with a specific blog post.
+     *
+     * @since    1.0.0
+     * @param    int    $blog_id                  The ID of the blog for which the comment count needs to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog comments count.
+     */
     public function get_comments_count($blog_id)
     {
         $comments_count = BlogComment::where('blog_id', $blog_id)->count();
         return response()->json($comments_count);
     }
 
+    /**
+     * Retrieves all comments associated with a specific blog post.
+     *
+     * @since    1.0.0
+     * @param    int    $blog_id                  The ID of the blog for which comments are to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog comments.
+     */
     public function get_comments($blog_id)
     {
         $comments = BlogComment::with(['user.user_detail' => function ($query) {
@@ -48,33 +76,49 @@ class BlogController extends Controller
         return response()->json($comments);
     }
 
+    /**
+     * Adds a new comment to a specific blog post.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response indicating success or failure.
+     */
     public function add_comment(Request $request)
     {
+        $request['blog_id'] = $request['id'];
+
         $request->validate([
             'blog_id' => 'required|integer',
             'comment' => 'required|string|max:300'
         ]);
 
-        if (! Auth::user()) {
-            return response()->json(['error' => 'Comment option is only available for logged in users'], 400);
+        if (! Auth::check()) {
+            return response()->json(['error' => 'You must be logged in to add a comment.'], 400);
         }
 
-        $user_id = Auth::user()->id;
         $comment = BlogComment::create([
             'blog_id' => $request['blog_id'],
-            'user_id' => $user_id,
+            'user_id' => Auth::id(),
             'content' => $request['comment']
         ]);
+
         return response()->json([
             'message' => 'Comment added successfully',
             'comment' => $comment
         ], 201);
     }
 
+    /**
+     * Deletes a specific comment from a blog post.
+     *
+     * @since    1.0.0
+     * @param    int    $comment_id               The ID of the comment to be deleted.
+     * @return   \Illuminate\Http\JsonResponse    JSON response indicating the success or failure.
+     */
     public function delete_comment($comment_id)
     {
-        if (! Auth::user()) {
-            return response()->json(['error' => 'Delete comment option is only available for logged in users']);
+        if (! Auth::check()) {
+            return response()->json(['error' => 'You must be logged in to delete a comment.'], 400);
         }
 
         $comment = BlogComment::find($comment_id);
@@ -83,9 +127,9 @@ class BlogController extends Controller
             $comment->delete();
             return response()->json([
                 'message' => 'Comment deleted successfully',
-            ]);
+            ], 200);
         }
 
-        return response()->json(['error' => 'You do not have permission to delete this comment.']);
+        return response()->json(['error' => 'You do not have permission to delete this comment.'], 403);
     }
 }
