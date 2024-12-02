@@ -3,6 +3,7 @@
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
 use App\Models\Category;
 use App\Models\SubCategory;
@@ -24,6 +25,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/participations', [UserController::class, 'participations']);
 });
+
+Route::get('/quiz/search', [SearchController::class, 'get_result']);
 
 Route::get('/quizzes/latest', [QuizController::class, 'get_latest']);
 Route::get('/quizzes/featured', [QuizController::class, 'get_featured']);

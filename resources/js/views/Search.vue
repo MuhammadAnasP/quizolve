@@ -1,15 +1,22 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router';
 import { getQuizTypes, getTimes } from '../utils/utils'
 
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import InputField from '../components/InputField.vue';
 import Legend from '../components/Legend.vue';
 import Loader from '../components/Loader.vue';
+import QuizCard from '../components/QuizCard.vue';
 import FlashMessage from '../components/FlashMessage.vue';
+import Pagination from '../components/Pagination.vue';
+
+const route = useRoute();
+const router = useRouter();
 
 const categories = ref([])
 const isLoading = ref(true)
+const isResultLoading = ref(true)
 const quizTypes = getQuizTypes();
 const quizDurations = getTimes();
 const subCategoryKeyword = ref('')
@@ -24,6 +31,10 @@ const searchData = reactive({
     time: '',
     variant: ''
 })
+
+const searchResults = ref({})
+const totalCount = ref(0)
+const subcategoryData = ref('')
 
 const searchSubCategory = async () => {
     try {
@@ -49,9 +60,16 @@ const manageSubCategory = (title, id) => {
     }
 }
 
-const doSearch = () => {
-    searchData.subCategories.value = subCategoryAddedList.value;
-    console.log(searchData);
+const doSearch = async (page = 1) => {
+    const { data } = await axios.get('/quiz/search', {
+        params: { page, request: searchData }
+    });
+    const { search_results, subcategory_data, total_count } = data;
+    searchResults.value = search_results
+    subcategoryData.value = subcategory_data
+    totalCount.value = total_count
+    router.push({ path: '/search', query: { page } });
+    isResultLoading.value = false
 }
 
 onMounted(async () => {
@@ -61,9 +79,15 @@ onMounted(async () => {
         ]);
         categories.value = categoryResponse.data;
         isLoading.value = false
+        const page = parseInt(route.query.page) || 1;
+        doSearch(page)
     } catch (error) {
         console.error('Error fetching data: ', error);
     }
+});
+
+watch(() => route.query.page, (newPage) => {
+    doSearch(parseInt(newPage) || 1);
 });
 </script>
 
@@ -123,8 +147,19 @@ onMounted(async () => {
             </div>
 
             <hr class="mb-5 border-t-4 border-blue-800">
-            <FlashMessage type="error" content="No quizzes found"></FlashMessage>
+            <Loader v-if="isResultLoading" />
+            <div v-else>
+                <div v-if="totalCount">
+                    <h1 class="text-lg text-green-600 font-semibold mb-4">{{ 1 === totalCount ? totalCount + ' quiz' :
+                        totalCount + ' quizzes' }} found</h1>
+                    <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-4">
+                        <QuizCard v-for="(searchResult, key) in searchResults.data" :key="key" :details="searchResult" />
+                    </div>
+                </div>
+                <FlashMessage v-else type="error" content="No quizzes found"></FlashMessage>
+            </div>
         </div>
     </div>
+    <Pagination :currentPage="searchResults.current_page" :lastPage="searchResults.last_page" @page-change="doSearch" />
     <Legend />
 </template>

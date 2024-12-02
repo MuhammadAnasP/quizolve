@@ -51,6 +51,7 @@ const routes = [
         path: '/search',
         name: 'search',
         component: Search,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
         meta: { requiresAuth: false }
     },
     {
