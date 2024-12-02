@@ -2,8 +2,6 @@
 const props = defineProps({
     label: String,
     name: String,
-    id: String,
-    inputClass: String,
     divClass: {
         type: String,
         default: 'mb-3'
@@ -20,10 +18,15 @@ const model = defineModel()
 <template>
     <div :class="divClass">
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
-            <!-- <label v-for="(option, key) in options" :key="key" class="cursor-pointer">
-                <input type="radio" name="{{ $name }}" value="{{ $option_value }}" {{ isset($value) &&
-                    $option_value===$value ? 'checked' : '' }}>
-                {{ $option_label }}
-            </label>&nbsp; -->
+        <div>
+            <label v-for="(option, key) in options" :key="key" class="cursor-pointer">
+                <input type="radio" v-model="model" :name="name" :value="key">
+                {{ option }}
+                &nbsp;
+            </label>
+        </div>
+        <p v-for="(error, errorId) in errors" :key="errorId" class="text-red-500 font-bold text-sm">
+            {{ error }}
+        </p>
     </div>
 </template>

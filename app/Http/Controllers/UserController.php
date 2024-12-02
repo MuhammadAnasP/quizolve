@@ -15,6 +15,7 @@ use App\Models\UserDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -57,6 +58,73 @@ class UserController extends Controller
             'latest_quizzes' => Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get()
         ];
         return response()->json($data);
+    }
+
+    public function save_settings(Request $request)
+    {
+        $user_details = UserDetail::where('user_id', Auth::user()->id)->first();
+        $is_updated = false;
+        $message = '';
+
+        $settings_type = $request['settings_type'];
+        if ('basic_details' === $settings_type) {
+
+            $basic_data = $request->validate([
+                'description' => 'max:400',
+                'gender'      => 'required|string',
+                'dob_year'    => 'required|string',
+                'city'        => 'required|string|max:50',
+                'country'     => 'required|string'
+            ], [
+                'description.max'   => 'The about me details should not exceed 400 characters.',
+                'dob_year.required' => 'The year of birth field is required.'
+            ]);
+
+            if ($user_details->update($basic_data)) {
+                $is_updated = true;
+                $message = 'Basic details updated succcessfully';
+            }
+        } else if ('preferences' === $settings_type) {
+
+            $preference_data['preference'] = json_encode([
+                'default_difficulty_level' => isset($request['default_difficulty_level']) ? $request['default_difficulty_level'] : [],
+                'contribution_stats'       => isset($request['contribution_stats']) ? $request['contribution_stats'] : '',
+                'categories'               => isset($request['categories']) ? $request['categories'] : [],
+                'subcategories'            => isset($request['subcategories']) ? $request['subcategories'] : []
+            ]);
+            if ($user_details->update($preference_data)) {
+                $is_updated = true;
+                $message = 'User preferences updated succcessfully';
+            }
+        } else if ('password_reset' === $settings_type) {
+
+            $password_data = $request->validate([
+                'current_password' => 'required|string',
+                'new_password'     => 'required|string|confirmed|min:6',
+            ]);
+
+            if (! Hash::check($password_data['current_password'], Auth::user()->password)) {
+                return redirect()->back()->withErrors([
+                    'current_password' => 'The current password is not correct.'
+                ]);
+            }
+
+            if (Auth::user()->update(['password' => Hash::make($password_data['new_password'])])) {
+                $is_updated = true;
+                $message = 'Password updated succcessfully';
+            }
+        }
+        if ($is_updated) {
+            return response()->json([
+                'status'  => 'success',
+                'message' => $message
+            ], 201);
+        } else {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'An error occurred while updating details.'
+            ], 500);
+        }
     }
 
     public function profile($user_id)
