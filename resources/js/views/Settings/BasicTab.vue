@@ -15,9 +15,6 @@ const props = defineProps({
     categories: Object
 })
 
-const years = getYears()
-const countries = getCountries()
-
 const basicData = reactive({
     description: '',
     gender: '',
@@ -64,9 +61,9 @@ watch(() => props.userDetails, (newUserDetails) => {
         <TextareaField label="About" v-model="basicData.description" :errors="errors.description" />
         <RadioField label="Gender" name="gender" :options="{ 'male': 'Male', 'female': 'Female' }"
             v-model="basicData.gender" :errors="errors.gender" />
-        <SelectField label="Year of birth" :options="years" v-model="basicData.dob_year" :errors="errors.dob_year" />
+        <SelectField label="Year of birth" :options="getYears()" v-model="basicData.dob_year" :errors="errors.dob_year" />
         <InputField label="City" v-model="basicData.city" :errors="errors.city" />
-        <SelectField label="Country" :options="countries" v-model="basicData.country" :errors="errors.country" />
+        <SelectField label="Country" :options="getCountries()" v-model="basicData.country" :errors="errors.country" />
         <ButtonPrimary name="submit" custom_class="mt-3">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else>Saving</ButtonLoader>

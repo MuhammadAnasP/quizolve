@@ -12,6 +12,15 @@ export function getQuizTypes(type = '') {
     return quizTypes;
 }
 
+export function getDifficultyLevels() {
+    return {
+        'easy': 'Easy',
+        'medium': 'Medium',
+        'hard': 'Hard',
+        'expert': 'Expert'
+    };
+}
+
 export function getYears(from = '', to = '') {
     const currentYear = new Date().getFullYear();
 
