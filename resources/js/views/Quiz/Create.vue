@@ -91,11 +91,9 @@ onMounted(async () => {
                     <div class="flex justify-between">
                         <p class="font-bold">Guess and type</p>
                         <a href="" class="text-blue-700 hover:underline" target="_blank">
-                            <a href="" class="text-blue-700 hover:underline" target="_blank">
-                                <svg viewBox="0 0 24 24" width="24" height="24">
-                                    <polygon points="8,5 8,19 19,12" fill="black" />
-                                </svg>
-                            </a>
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <polygon points="8,5 8,19 19,12" fill="black" />
+                            </svg>
                         </a>
                     </div>
                     <dl class="font-normal">
@@ -119,11 +117,9 @@ onMounted(async () => {
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>
                         <a href="" class="text-blue-700 hover:underline" target="_blank">
-                            <a href="" class="text-blue-700 hover:underline" target="_blank">
-                                <svg viewBox="0 0 24 24" width="24" height="24">
-                                    <polygon points="8,5 8,19 19,12" fill="black" />
-                                </svg>
-                            </a>
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <polygon points="8,5 8,19 19,12" fill="black" />
+                            </svg>
                         </a>
                     </div>
                     <dl class="font-normal">
