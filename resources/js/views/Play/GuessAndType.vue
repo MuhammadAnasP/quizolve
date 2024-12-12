@@ -158,7 +158,7 @@ const submitQuizResults = async () => {
     }
 
     try {
-        const response = await axios.post('/quizzes/submit', quizResults)
+        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults)
         if (response.status === 201) {
             emits('quiz-submitted')
             // User levelup modal and other updates here.

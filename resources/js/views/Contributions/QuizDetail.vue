@@ -23,9 +23,8 @@ const filterData = reactive({
 const viewStats = async () => {
     statsLoading.value = true
     try {
-        const statsResponse = await axios.get('/quiz/report/percentage', {
+        const statsResponse = await axios.get(`/quizzes/${quizId}/stats`, {
             params: {
-                quiz_id: quizId,
                 difficulty_level: filterData.difficultyLevel,
                 user_type: filterData.userType
             }

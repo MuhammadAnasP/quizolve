@@ -179,10 +179,13 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
-    public function do_submit_quiz_results(Request $request)
+    public function do_submit_quiz_results($quiz_id, Request $request)
     {
+        if (empty($quiz_id)) {
+            return response()->json(['error' => 'Quiz Id should not be empty.'], 400);
+        }
+
         $answer_content = $request->validate([
-            'quiz_id'          => 'required',
             'user_score'       => 'required',
             'total_score'      => 'required',
             'user_time'        => 'required',
@@ -191,7 +194,6 @@ class QuizController extends Controller
             'difficulty_level' => 'required'
         ]);
 
-        $quiz_id = $answer_content['quiz_id'];
         $quiz = Quiz::findOrFail($quiz_id);
 
         $level_points_key = 'points_' . $answer_content['difficulty_level'];
@@ -200,7 +202,6 @@ class QuizController extends Controller
         $total_score = $answer_content['total_score'];
 
         unset($answer_content['difficulty_level']);
-        unset($answer_content['quiz_id']);
 
         $answer_data = [
             'user_id'         => Auth::user() ? Auth::user()->id : 0,
@@ -271,14 +272,13 @@ class QuizController extends Controller
         }
     }
 
-    public function get_percentage_report(Request $request)
+    public function get_quiz_stats($quiz_id, Request $request)
     {
-        if (empty($request['quiz_id'])) {
+        if (empty($quiz_id)) {
             return;
         }
 
         $data = [];
-        $quiz_id = $request['quiz_id'];
         $difficulty_level = $request['difficulty_level'];
         $user_type = $request['user_type'];
 
@@ -458,14 +458,13 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
-    public function do_react_quiz(Request $request)
+    public function do_react_quiz($quiz_id, Request $request)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'React option is only available for logged in users'], 400);
         }
 
         $user_id = Auth::user()->id;
-        $quiz_id = $request['quiz_id'];
         $reaction_type = $request['reaction_type'];
 
         if (empty($quiz_id) || empty($reaction_type)) {
@@ -507,13 +506,12 @@ class QuizController extends Controller
         ], 200);
     }
 
-    public function do_rate_quiz(Request $request)
+    public function do_rate_quiz($quiz_id, Request $request)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'Rating option is only available for logged in users'], 400);
         }
 
-        $quiz_id = $request['quiz_id'];
         $rating = $request['rating'];
         if (empty($quiz_id) || empty($rating)) {
             return response()->json(['error' => 'Quiz id and rating should not be empty'], 400);

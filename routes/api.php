@@ -32,12 +32,12 @@ Route::get('/quizzes/latest', [QuizController::class, 'get_latest']);
 Route::get('/quizzes/featured', [QuizController::class, 'get_featured']);
 Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 
-Route::get('/quizzes/play/{id}', [QuizController::class, 'play_quiz']);
-Route::post('/quizzes/submit', [QuizController::class, 'do_submit_quiz_results']);
-Route::get('/quiz/report/percentage', [QuizController::class, 'get_percentage_report']);
+Route::get('/quizzes/{id}/play', [QuizController::class, 'play_quiz']);
+Route::post('/quizzes/{id}/submit', [QuizController::class, 'do_submit_quiz_results']);
+Route::get('/quizzes/{id}/stats', [QuizController::class, 'get_quiz_stats']);
 
-Route::post('/quizzes/react', [QuizController::class, 'do_react_quiz']);
-Route::post('/quizzes/rate', [QuizController::class, 'do_rate_quiz']);
+Route::post('/quizzes/{id}/react', [QuizController::class, 'do_react_quiz']);
+Route::post('/quizzes/{id}/rate', [QuizController::class, 'do_rate_quiz']);
 
 Route::get('/quizzes/{id}/comments/count', [QuizController::class, 'get_comments_count']);
 Route::get('/quizzes/{id}/comments', [QuizController::class, 'get_comments']);

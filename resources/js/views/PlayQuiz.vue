@@ -49,10 +49,9 @@ const createSlug = (text) => {
 const doReact = async (reactionType) => {
     if (authStore.isLoggedIn) {
         const reactionData = {
-            quiz_id: quizDetails.value.id,
             reaction_type: reactionType
         }
-        const response = await axios.post('/quizzes/react', reactionData)
+        const response = await axios.post(`/quizzes/${quizId}/react`, reactionData)
         reaction.value = response.data
     } else {
         showLoginModal.value = true
@@ -62,10 +61,9 @@ const doReact = async (reactionType) => {
 const doRate = async (rating) => {
     if (authStore.isLoggedIn) {
         const ratingData = {
-            quiz_id: quizDetails.value.id,
             rating: rating
         }
-        const response = await axios.post('/quizzes/rate', ratingData)
+        const response = await axios.post(`/quizzes/${quizId}/rate`, ratingData)
         ratingDetails.value = response.data
         remainingStars.value = Math.floor(ratingDetails.value.average_rating)
         if (remainingStars.value === ratingDetails.value.average_rating) {
@@ -88,9 +86,8 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
     }
     statsLoading.value = true
     try {
-        const quiz_id = quizDetails.value.id
-        const statsResponse = await axios.get('/quiz/report/percentage', {
-            params: { quiz_id, difficulty_level: difficultyLevel }
+        const statsResponse = await axios.get(`/quizzes/${quizDetails.value.id}/stats`, {
+            params: { difficulty_level: difficultyLevel }
         })
         statsData.value = statsResponse.data
         showStats.value = true
@@ -107,7 +104,7 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
 
 onMounted(async () => {
     try {
-        const response = await axios.get('/quizzes/play/' + quizId)
+        const response = await axios.get(`/quizzes/${quizId}/play/`)
 
         data.value = response.data
         quizDetails.value = response.data.quiz_details
