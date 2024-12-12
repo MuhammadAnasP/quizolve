@@ -26,13 +26,12 @@ const showLoginModal = ref(false)
 const errors = ref({})
 
 const commentData = reactive({
-    id: props.id,
     comment: ''
 });
 
 const showComments = async () => {
     isLoading.value = true
-    const commentsResponse = await axios.get(`/${props.module}/comments/${props.id}`)
+    const commentsResponse = await axios.get(`/${props.module}/${props.id}/comments`)
     comments.value = commentsResponse.data;
     isLoading.value = false
     commentsLoaded.value = true
@@ -48,7 +47,7 @@ const addComment = () => {
 
 const saveComment = async () => {
     try {
-        const response = await axios.post(`/${props.module}/comment`, commentData)
+        const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData)
         if (response.status === 201 && response.data.comment.id) {
             commentsCount.value++;
             commentSuccess.value = response.data.message
@@ -70,7 +69,7 @@ const saveComment = async () => {
 
 const deleteComment = async (commentId) => {
     try {
-        const response = await axios.delete(`${props.module}/comment/${commentId}`)
+        const response = await axios.delete(`${props.module}/${props.id}/comments/${commentId}`)
         if (response.status === 200 && response.data.message) {
             commentsCount.value--;
             commentSuccess.value = response.data.message
@@ -91,7 +90,7 @@ const deleteComment = async (commentId) => {
 
 onMounted(async () => {
     try {
-        const commentsCountResponse = await axios.get(`/${props.module}/comments/count/${props.id}`)
+        const commentsCountResponse = await axios.get(`/${props.module}/${props.id}/comments/count`)
         commentsCount.value = commentsCountResponse.data
     } catch (error) {
         console.error('Error fetching comments count: ', error);

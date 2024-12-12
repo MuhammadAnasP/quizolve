@@ -39,18 +39,18 @@ Route::get('/quiz/report/percentage', [QuizController::class, 'get_percentage_re
 Route::post('/quizzes/react', [QuizController::class, 'do_react_quiz']);
 Route::post('/quizzes/rate', [QuizController::class, 'do_rate_quiz']);
 
-Route::get('/quizzes/comments/count/{id}', [QuizController::class, 'get_comments_count']);
-Route::get('/quizzes/comments/{id}', [QuizController::class, 'get_comments']);
-Route::post('/quizzes/comment', [QuizController::class, 'add_comment']);
-Route::delete('/quizzes/comment/{id}', [QuizController::class, 'delete_comment']);
+Route::get('/quizzes/{id}/comments/count', [QuizController::class, 'get_comments_count']);
+Route::get('/quizzes/{id}/comments', [QuizController::class, 'get_comments']);
+Route::post('/quizzes/{id}/comments', [QuizController::class, 'add_comment']);
+Route::delete('/quizzes/{id}/comments/{comment_id}', [QuizController::class, 'delete_comment']);
 
 Route::get('/blogs', [BlogController::class, 'get_blogs']);
 Route::get('/blogs/{id}', [BlogController::class, 'get_blog_details']);
 
-Route::get('/blogs/comments/count/{id}', [BlogController::class, 'get_comments_count']);
-Route::get('/blogs/comments/{id}', [BlogController::class, 'get_comments']);
-Route::post('/blogs/comment', [BlogController::class, 'add_comment']);
-Route::delete('/blogs/comment/{id}', [BlogController::class, 'delete_comment']);
+Route::get('/blogs/{id}/comments', [BlogController::class, 'get_comments']);
+Route::get('/blogs/{id}/comments/count', [BlogController::class, 'get_comments_count']);
+Route::post('/blogs/{id}/comments', [BlogController::class, 'add_comment']);
+Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
 
 Route::get('/categories', function () {
     $categories = Category::all();

@@ -562,11 +562,9 @@ class QuizController extends Controller
         return response()->json($comments);
     }
 
-    public function add_comment(Request $request)
+    public function add_comment($quiz_id, Request $request)
     {
-        $request['quiz_id'] = $request['id'];
         $request->validate([
-            'quiz_id' => 'required|integer',
             'comment' => 'required|string|max:300'
         ]);
 
@@ -576,7 +574,7 @@ class QuizController extends Controller
 
         $user_id = Auth::user()->id;
         $comment = Comment::create([
-            'quiz_id' => $request['quiz_id'],
+            'quiz_id' => $quiz_id,
             'user_id' => $user_id,
             'content' => $request['comment']
         ]);
@@ -586,7 +584,7 @@ class QuizController extends Controller
         ], 201);
     }
 
-    public function delete_comment($comment_id)
+    public function delete_comment($quiz_id, $comment_id)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'Delete comment option is only available for logged in users']);

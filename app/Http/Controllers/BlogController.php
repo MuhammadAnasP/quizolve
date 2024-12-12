@@ -80,15 +80,13 @@ class BlogController extends Controller
      * Adds a new comment to a specific blog post.
      *
      * @since    1.0.0
+     * @param    int                         $blog_id    The ID of the blog for which comments are to be added.
      * @param    \Illuminate\Http\Request    $request    The request object containing user input.
      * @return   \Illuminate\Http\JsonResponse           JSON response indicating success or failure.
      */
-    public function add_comment(Request $request)
+    public function add_comment($blog_id, Request $request)
     {
-        $request['blog_id'] = $request['id'];
-
         $request->validate([
-            'blog_id' => 'required|integer',
             'comment' => 'required|string|max:300'
         ]);
 
@@ -97,7 +95,7 @@ class BlogController extends Controller
         }
 
         $comment = BlogComment::create([
-            'blog_id' => $request['blog_id'],
+            'blog_id' => $blog_id,
             'user_id' => Auth::id(),
             'content' => $request['comment']
         ]);
@@ -112,10 +110,11 @@ class BlogController extends Controller
      * Deletes a specific comment from a blog post.
      *
      * @since    1.0.0
+     * @param    int    $blog_id                  The ID of the blog for which comments are to be deleted.
      * @param    int    $comment_id               The ID of the comment to be deleted.
      * @return   \Illuminate\Http\JsonResponse    JSON response indicating the success or failure.
      */
-    public function delete_comment($comment_id)
+    public function delete_comment($blog_id, $comment_id)
     {
         if (! Auth::check()) {
             return response()->json(['error' => 'You must be logged in to delete a comment.'], 400);
