@@ -18,7 +18,7 @@ const isLoading = ref(true)
 const fetchQuizzes = async (page = 1) => {
     isLoading.value = true
     try {
-        const response = await axios.get('contributions/quiz/list', {
+        const response = await axios.get('contributions/quizzes', {
             params: { page }
         });
         contributedQuizzes.value = response.data;

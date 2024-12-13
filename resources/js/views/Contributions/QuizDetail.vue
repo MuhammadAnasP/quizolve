@@ -38,7 +38,7 @@ const viewStats = async () => {
 
 onMounted(async () => {
     try {
-        const { data } = await axios.get('/contributions/quiz/details/' + quizId);
+        const { data } = await axios.get(`/contributions/quizzes/${quizId}`);
         const { quiz_stats, quiz_details } = data;
 
         quizStats.value = quiz_stats;

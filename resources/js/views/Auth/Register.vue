@@ -24,6 +24,7 @@ const doRegister = async () => {
     try {
         const response = await axios.post('/register', userData)
         if (response.status === 200 && response.data?.user_id) {
+            response.data.registration_completed = false
             authStore.setUserData(response.data)
             router.push('/')
         }

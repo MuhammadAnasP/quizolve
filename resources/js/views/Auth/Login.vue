@@ -22,6 +22,8 @@ const doLogin = async () => {
     try {
         const response = await axios.post('/login', loginData)
         if (response.status === 200 && response.data?.user_id) {
+            const statusResponse = await axios.get('/registration-status');
+            response.data.registration_completed = statusResponse.data
             authStore.setUserData(response.data)
             router.push('/')
         }

@@ -19,6 +19,12 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    public function get_registration_status()
+    {
+        $user_details_exists = UserDetail::where('user_id', Auth::user()->id)->exists();
+        return response()->json($user_details_exists);
+    }
+
     public function my_profile()
     {
         $user_details = User::with(['user_detail' => function ($query) {

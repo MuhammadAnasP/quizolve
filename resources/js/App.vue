@@ -18,10 +18,15 @@ axios.interceptors.response.use(
 )
 
 router.beforeEach((to, from, next) => {
-    const isAuthenticated = authStore.isLoggedIn
-    if (to.meta.requiresAuth && !isAuthenticated) {
+    if (to.meta.requiresAuth && !authStore.isLoggedIn) {
         next('/login')
-    } else if (isAuthenticated && (to.name === 'login' || to.name === 'register' || to.name === 'forgot-password')) {
+    } else if (authStore.isLoggedIn && !authStore.userData.registration_completed) {
+        if (to.name !== 'user-setup') {
+            next('/user-setup');
+        } else {
+            next();
+        }
+    } else if (authStore.isLoggedIn && (to.name === 'login' || to.name === 'register' || to.name === 'forgot-password')) {
         next('/');
     } else {
         next();

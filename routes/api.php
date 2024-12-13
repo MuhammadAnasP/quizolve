@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/registration-status', [UserController::class, 'get_registration_status']);
+
     Route::get('/my_profile', [UserController::class, 'my_profile']);
     Route::get('/settings', [UserController::class, 'settings']);
     Route::post('/settings', [UserController::class, 'save_settings']);
@@ -20,8 +22,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/quiz/create', [QuizController::class, 'create']);
 
     Route::get('/contributions', [UserController::class, 'contributions']);
-    Route::get('/contributions/quiz/list', [UserController::class, 'get_contributed_quiz_list']);
-    Route::get('/contributions/quiz/details/{id}', [UserController::class, 'get_contributed_quiz_details']);
+    Route::get('/contributions/quizzes', [UserController::class, 'get_contributed_quiz_list']);
+    Route::get('/contributions/quizzes/{id}', [UserController::class, 'get_contributed_quiz_details']);
 
     Route::get('/participations', [UserController::class, 'participations']);
 });

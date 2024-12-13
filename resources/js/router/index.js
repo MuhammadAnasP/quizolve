@@ -8,6 +8,7 @@ import BlogDetail from '../views/Blog/Detail.vue'
 import ManageBlog from '../views/Blog/Manage.vue'
 import Login from '../views/Auth/Login.vue'
 import Register from '../views/Auth/Register.vue'
+import UserSetup from '../views/UserSetup.vue'
 import ForgotPassword from '../views/Auth/ForgotPassword.vue'
 
 import Handpicked from '../views/Handpicked.vue'
@@ -89,6 +90,12 @@ const routes = [
         name: 'register',
         component: Register,
         meta: { requiresAuth: false }
+    },
+    {
+        path: '/user-setup',
+        name: 'user-setup',
+        component: UserSetup,
+        meta: { requiresAuth: true }
     },
     {
         path: '/forgot-password',
