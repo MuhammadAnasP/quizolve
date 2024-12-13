@@ -184,6 +184,53 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    public function get_handpicked(Request $request)
+    {
+        $categories = $subcategories = [];
+        $user_preference = UserDetail::where('user_id', Auth::user()->id)->value('preference');
+        if (! empty($user_preference)) {
+            $user_preference = html_entity_decode($user_preference);
+            $user_preference = json_decode($user_preference);
+            $categories = isset($user_preference->categories) ? $user_preference->categories : [];
+            $subcategories = isset($user_preference->subcategories) ? $user_preference->subcategories : [];
+        }
+
+        $no_subcategory_matches = false;
+        if ('subcategory' === $request['filter']) {
+            $quizzes = Quiz::with(['category', 'answer'])->whereHas('subcategory', function ($query) use ($subcategories) {
+                $query->whereIn('subcategories.id', $subcategories);
+            })->where('status', 'published')->where('private', 0)->withCount(['answer as answer_count' => function ($query) {
+                $query->where('answers.user_id', Auth::user()->id);
+            }])->paginate(30);
+
+            if ($quizzes->isEmpty()) {
+                $no_subcategory_matches = true;
+                $quizzes = Quiz::with(['category', 'answer'])
+                    ->whereIn('category_id', $categories)
+                    ->where('private', 0)
+                    ->where('status', 'published')
+                    ->withCount(['answer as answer_count' => function ($query) {
+                        $query->where('answers.user_id', Auth::user()->id);
+                    }])->paginate(30);
+            }
+        } else {
+            $quizzes = Quiz::with(['category', 'answer'])
+                ->whereIn('category_id', $categories)
+                ->where('private', 0)
+                ->where('status', 'published')
+                ->withCount(['answer as answer_count' => function ($query) {
+                    $query->where('answers.user_id', Auth::user()->id);
+                }])->paginate(30);
+        }
+
+        $data = [
+            'handpicked_quizzes'     => $quizzes,
+            'no_subcategory_matches' => $no_subcategory_matches
+        ];
+
+        return response()->json($data);
+    }
+
     public function contributions()
     {
         $quiz_ids = Quiz::where('user_id', Auth::user()->id)->where('status', 'published')->pluck('id');
