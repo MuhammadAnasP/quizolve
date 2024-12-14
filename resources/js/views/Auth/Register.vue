@@ -59,7 +59,7 @@ const doRegister = async () => {
                                         :errors="errors.password" />
                                     <InputField label="Confirm password" type="password"
                                         v-model="userData.password_confirmation" />
-                                    <ButtonPrimary name="submit" custom_class="mt-3">
+                                    <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Sign up</span>
                                         <ButtonLoader v-else>Signing up</ButtonLoader>
                                     </ButtonPrimary>

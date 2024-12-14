@@ -45,7 +45,7 @@ const doContact = async () => {
                     <InputField label="Name" v-model="formData.name" :errors="errors.name" />
                     <InputField type="email" label="Email" v-model="formData.email" :errors="errors.email" />
                     <TextareaField label="Message" v-model="formData.message" :errors="errors.message" />
-                    <ButtonPrimary name="submit" custom_class="mt-2">SUBMIT</ButtonPrimary>
+                    <ButtonPrimary>SUBMIT</ButtonPrimary>
                 </form>
             </div>
         </div>

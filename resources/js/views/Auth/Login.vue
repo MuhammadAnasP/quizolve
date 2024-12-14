@@ -60,7 +60,7 @@ const doLogin = async () => {
                                             Forgot password?
                                         </router-link>
                                     </div>
-                                    <ButtonPrimary name="submit" custom_class="mt-3">
+                                    <ButtonPrimary customClass="mt-3">
                                         <span v-if="!isLoading">Log In</span>
                                         <ButtonLoader v-else>Loging in</ButtonLoader>
                                     </ButtonPrimary>

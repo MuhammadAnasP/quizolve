@@ -59,12 +59,12 @@ watch(() => props.userDetails, (newUserDetails) => {
     <h1 class="text-2xl font-semibold mb-5">Basic details</h1>
     <form @submit.prevent="doSaveBasicDetails">
         <TextareaField label="About" v-model="basicData.description" :errors="errors.description" />
-        <RadioField label="Gender" name="gender" :options="{ 'male': 'Male', 'female': 'Female' }"
-            v-model="basicData.gender" :errors="errors.gender" />
+        <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }" v-model="basicData.gender"
+            :errors="errors.gender" />
         <SelectField label="Year of birth" :options="getYears()" v-model="basicData.dob_year" :errors="errors.dob_year" />
         <InputField label="City" v-model="basicData.city" :errors="errors.city" />
         <SelectField label="Country" :options="getCountries()" v-model="basicData.country" :errors="errors.country" />
-        <ButtonPrimary name="submit" custom_class="mt-3">
+        <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else>Saving</ButtonLoader>
         </ButtonPrimary>

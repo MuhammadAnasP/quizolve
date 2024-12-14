@@ -31,9 +31,8 @@ const errors = ref({})
                             </div>
                             <div class="flex-auto p-1">
                                 <form method="POST">
-                                    <RadioField label="Gender" name="gender"
-                                        :options="{ 'male': 'Male', 'female': 'Female' }" v-model="userDetails.gender"
-                                        :errors="errors.gender" />
+                                    <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }"
+                                        v-model="userDetails.gender" :errors="errors.gender" />
                                     <SelectField label="Year of birth" :options="getYears()" v-model="userDetails.dob_year"
                                         :errors="errors.dob_year" />
                                     <InputField label="City" v-model="userDetails.city" :errors="errors.city" />
@@ -54,7 +53,7 @@ const errors = ref({})
                                     </div>
                                     <p class="mt-5 -mb-3">NOTE: You can always change these settings from my profile page
                                     </p>
-                                    <ButtonPrimary name="submit" custom_class="mt-3">
+                                    <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Save</span>
                                         <ButtonLoader v-else>Saving</ButtonLoader>
                                     </ButtonPrimary>

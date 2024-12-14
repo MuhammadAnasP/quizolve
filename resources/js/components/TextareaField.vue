@@ -13,7 +13,7 @@ const model = defineModel()
 <template>
     <div>
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
-        <div class="mb-3">
+        <div class="mb-2">
             <textarea
                 :class="['text-sm font-semibold w-full px-3 py-2 rounded-md border border-solid border-gray-500 focus:border-blue-600 focus:outline-none', inputClass]"
                 v-model="model" rows="3">

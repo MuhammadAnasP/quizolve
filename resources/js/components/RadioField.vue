@@ -1,11 +1,6 @@
 <script setup>
 const props = defineProps({
     label: String,
-    name: String,
-    divClass: {
-        type: String,
-        default: 'mb-3'
-    },
     options: Object,
     errors: {
         type: Array,
@@ -16,11 +11,11 @@ const model = defineModel()
 </script>
 
 <template>
-    <div :class="divClass">
+    <div class="mb-3">
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
         <div>
             <label v-for="(option, key) in options" :key="key" class="cursor-pointer">
-                <input type="radio" v-model="model" :name="name" :value="key">
+                <input type="radio" v-model="model" :value="key">
                 {{ option }}
                 &nbsp;
             </label>

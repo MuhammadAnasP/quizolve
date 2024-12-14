@@ -77,7 +77,7 @@ onMounted(async () => {
                     <SingleCheckboxField v-if="'multiple_options' === quizData.type || 'items_pick' === quizData.type"
                         label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
                         v-model="quizData.mc_rich_question" />
-                    <ButtonPrimary>
+                    <ButtonPrimary customClass="mt-2">
                         <span v-if="!isButtonLoading">Save</span>
                         <ButtonLoader v-else>Saving</ButtonLoader>
                     </ButtonPrimary>

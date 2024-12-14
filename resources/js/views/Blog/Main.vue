@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '../../store/authStore';
 
-import ButtonPrimaryVue from '../../components/ButtonPrimary.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import QuizSideList from '../../components/QuizSideList.vue';
 import Loader from '../../components/Loader.vue'
 import FlashMessage from '../../components/FlashMessage.vue';
@@ -41,7 +41,7 @@ onMounted(async () => {
     <div class="flex gap-2 items-center mb-3">
         <h1 class="text-3xl flex-1">Blog</h1>
         <router-link v-if="authStore.isLoggedIn" to="/blog/create">
-            <ButtonPrimaryVue>Create</ButtonPrimaryVue>
+            <ButtonPrimary>Create</ButtonPrimary>
         </router-link>
     </div>
     <Loader v-if="isLoading" />

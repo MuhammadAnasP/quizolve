@@ -65,7 +65,7 @@ watch(() => props.display, (newVal) => {
                         Forgot password?
                     </router-link>
                 </div>
-                <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
+                <ButtonPrimary customClass="mt-3">LOGIN</ButtonPrimary>
             </form>
             <div class="p-1 text-center">
                 <p class="mx-auto text-sm">

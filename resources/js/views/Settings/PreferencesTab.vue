@@ -68,7 +68,7 @@ watch(() => props.preferences, (newPreferences) => {
                 </label>
             </span>
         </div>
-        <ButtonPrimary name="submit" custom_class="mt-3">
+        <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else>Saving</ButtonLoader>
         </ButtonPrimary>

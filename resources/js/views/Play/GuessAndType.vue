@@ -231,7 +231,7 @@ onMounted(async () => {
                     <option v-if="quizDetails.medium" value="medium">Medium</option>
                     <option v-if="quizDetails.hard" value="hard">Hard</option>
                 </select>
-                <ButtonSecondary @click="startQuiz" custom_class="bg-blue-100 text-2xl w-full md:w-1/2">
+                <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full md:w-1/2">
                     PLAY QUIZ
                 </ButtonSecondary>
             </div>
@@ -243,7 +243,7 @@ onMounted(async () => {
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex gap-4">
-                <ButtonSecondary @click="submitQuizResults" custom_class="mt-5 md:mt-0">GIVE UP</ButtonSecondary>
+                <ButtonSecondary @click="submitQuizResults" customClass="mt-5 md:mt-0">GIVE UP</ButtonSecondary>
             </div>
 
             <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">

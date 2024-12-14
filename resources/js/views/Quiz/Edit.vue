@@ -24,7 +24,8 @@ const quizData = reactive({
     shuffle_question: false,
     points_eligibility: false,
     max_attempts: '',
-    points_drop_percentage: ''
+    points_drop_percentage: '',
+    tags: ''
 })
 
 const quizDetails = ref({})
@@ -49,6 +50,8 @@ onMounted(async () => {
         quizData.max_attempts = quizDetails.value.max_attempts
         quizData.points_drop_percentage = quizDetails.value.points_drop_percentage
 
+        quizData.tags = quizDetails.value.tags
+
         categories.value = response.data.categories.reduce((acc, item) => {
             acc[item.id] = item.title;
             return acc;
@@ -62,7 +65,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <pre>{{ quizData }}</pre>
+    <!-- <pre>{{ quizData }}</pre> -->
     <Loader v-if="isLoading" />
     <div v-else>
         <h1 class="text-3xl mb-5">
@@ -134,15 +137,14 @@ onMounted(async () => {
                 <p class="font-semibold text-sm text-slate-700">Use "|" to separate items (maximum 400 characters).</p>
             </div>
             <div class="md:p-2">
-                <TextareaField label="Tags. Label for reference only {tags}" />
+                <TextareaField v-model="quizData.tags" />
             </div>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 md:pl-2">
                 <h1 class="text-xl font-bold">Difficulty levels</h1>
-                <p class="font-semibold text-sm text-slate-700">Click to select or unselect. Atleast one difficulty
-                    level
-                    required.</p>
+                <p class="font-semibold text-sm text-slate-700">
+                    Click to select or unselect. Atleast one difficulty level required.</p>
                 <p class="font-semibold text-sm text-slate-700">We recommend to select them all.</p>
             </div>
             <!-- @if ('multiple_options' === $quiz_details->type || 'items_pick' === $quiz_details->type)
@@ -318,11 +320,9 @@ onMounted(async () => {
             @endif -->
         </div>
         <div class="flex justify-end gap-4 mt-5">
-            <ButtonSecondary>DRAFT</ButtonSecondary>
-            <!-- <x-button type="submit" name="draft_quiz" button_type="custom" custom_class="md:w-auto w-1/3">DRAFT</x-button> -->
+            <ButtonSecondary customClass="md:w-auto w-1/3">DRAFT</ButtonSecondary>
             <div class="md:w-1/4 w-2/3">
-                <ButtonPrimary>SAVE CHANGES</ButtonPrimary>
-                <!-- <x-button type="submit" name="save_quiz" class="w-full">SAVE CHANGES</x-button> -->
+                <ButtonPrimary customClass="w-full">SAVE CHANGES</ButtonPrimary>
             </div>
         </div>
 

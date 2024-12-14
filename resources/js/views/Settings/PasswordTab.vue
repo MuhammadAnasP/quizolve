@@ -40,7 +40,7 @@ const doUpdatePassword = () => {
             :errors="errors.new_password" />
         <InputField label="Confirm Password" type="password" v-model="passwordData.new_password_confirmation"
             :errors="errors.new_password_confirmation" />
-        <ButtonPrimary name="submit" custom_class="mt-3">
+        <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else>Saving</ButtonLoader>
         </ButtonPrimary>

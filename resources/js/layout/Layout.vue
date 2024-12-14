@@ -156,7 +156,7 @@ watch(
     <div v-if="authStore.isLoggedIn"
         class="flex justify-between items-center w-full p-5 md:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
         <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
-        <ButtonSecondary @click="playRandom" name="submit" custom_class="bg-blue-200">Play random quiz</ButtonSecondary>
+        <ButtonSecondary @click="playRandom" customClass="bg-blue-200">Play random quiz</ButtonSecondary>
     </div>
     <div v-if="isHomePage" class="w-full p-5 md:p-6 bg-black font-mono">
         <h1 class="md:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>

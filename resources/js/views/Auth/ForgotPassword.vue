@@ -22,7 +22,7 @@ const errors = ref({})
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doSubmit">
                                     <InputField label="Email" v-model="email" :errors="errors.email" />
-                                    <ButtonPrimary name="submit" custom_class="mt-3">LOGIN</ButtonPrimary>
+                                    <ButtonPrimary customClass="mt-2">LOGIN</ButtonPrimary>
                                 </form>
                             </div>
                             <div class="p-1 px-1 pt-0 text-center">

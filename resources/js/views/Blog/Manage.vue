@@ -34,7 +34,7 @@ const doSaveBlog = () => {
                     <TextareaField label="Highlight content" v-model="blogData.highlighted_content" />
                     <TextareaField label="Content" v-model="blogData.content" />
                     <div class="w-full">
-                        <ButtonPrimary name="submit" custom_class="mt-3">
+                        <ButtonPrimary customClass="mt-2">
                             <span v-if="!isLoading">Save</span>
                             <ButtonLoader v-else>Saving</ButtonLoader>
                         </ButtonPrimary>
