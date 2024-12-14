@@ -42,9 +42,9 @@ const doContact = async () => {
             <div class="mt-5">
                 <form @submit.prevent="doContact">
                     <input type="hidden" name="user_id" value="0" v-model="formData.userId" />
-                    <InputField name="name" label="Name" v-model="formData.name" :errors="errors.name" />
-                    <InputField type="email" name="email" label="Email" v-model="formData.email" :errors="errors.email" />
-                    <TextareaField name="message" label="Message" v-model="formData.message" :errors="errors.message" />
+                    <InputField label="Name" v-model="formData.name" :errors="errors.name" />
+                    <InputField type="email" label="Email" v-model="formData.email" :errors="errors.email" />
+                    <TextareaField label="Message" v-model="formData.message" :errors="errors.message" />
                     <ButtonPrimary name="submit" custom_class="mt-2">SUBMIT</ButtonPrimary>
                 </form>
             </div>

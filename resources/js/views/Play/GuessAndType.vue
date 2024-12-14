@@ -238,7 +238,7 @@ onMounted(async () => {
 
             <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
-                <InputField @input="handleInputChange" v-model="userInput" divClass="mb-0" input_class="border-2" />
+                <InputField @input="handleInputChange" v-model="userInput" divClass="mb-0" inputClass="border-2" />
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
             </div>
 

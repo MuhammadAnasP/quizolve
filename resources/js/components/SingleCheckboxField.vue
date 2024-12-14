@@ -1,25 +1,15 @@
 <script setup>
 const props = defineProps({
     label: String,
-    extraLabel: String,
-    name: String,
-    id: String,
-    divClass: {
-        type: String,
-        default: 'mb-3'
-    },
-    errors: {
-        type: Array,
-        default: []
-    }
+    extraLabel: String
 });
 const model = defineModel()
 </script>
 
 <template>
-    <div :class="divClass">
+    <div class="mb-3">
         <label class="cursor-pointer">
-            <input type="checkbox" :name="name" v-model="model">
+            <input type="checkbox" v-model="model">
             {{ label }}
         </label>&nbsp;
         <p v-if="extraLabel" class="pl-5 font-semibold text-sm text-slate-700">{{ extraLabel }}</p>

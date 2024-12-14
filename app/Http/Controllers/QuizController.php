@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Answer;
+use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Question;
 use App\Models\Quiz;
@@ -99,6 +100,21 @@ class QuizController extends Controller
             'message' => 'Quiz created successfully.',
             'quiz_id' => $quiz_id
         ], 201);
+    }
+
+    public function edit($quiz_id)
+    {
+        $quiz_details = Quiz::with(['question', 'subcategory'])->find($quiz_id);
+        // if (! $quiz_details) {
+        //     abort(404, 'Quiz not found');
+        // }
+
+        $data = [
+            'categories'   => Category::all(),
+            'quiz_details' => $quiz_details
+        ];
+
+        return response()->json($data);
     }
 
     public function play_quiz($quiz_id)

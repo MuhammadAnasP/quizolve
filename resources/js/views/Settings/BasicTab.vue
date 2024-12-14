@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, watch, onMounted } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import { getYears, getCountries } from '../../utils/utils'
 
 import InputField from '../../components/InputField.vue'

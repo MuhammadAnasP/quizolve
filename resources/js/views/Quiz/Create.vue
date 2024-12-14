@@ -16,7 +16,7 @@ const quizData = reactive({
     title: '',
     category_id: '',
     type: '',
-    options_count: '',
+    options_count: '4',
     mc_rich_question: ''
 })
 const categories = ref({})
