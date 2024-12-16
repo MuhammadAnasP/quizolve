@@ -37,9 +37,11 @@ const isResultLoading = ref(false)
 const fetchQuizzes = async (page = 1) => {
     isResultLoading.value = true
     try {
-        const response = await axios.get('/quizzes/search', {
-            params: { page }
+        const params = new URLSearchParams({
+            page,
+            ...searchData
         });
+        const response = await axios.get(`/quizzes/search?${params.toString()}`);
         filteredQuizzes.value = response.data.search_results;
         router.push({ path: '/search', query: { page } });
         isResultLoading.value = false
@@ -67,6 +69,7 @@ watch(() => route.query.page, (newPage) => {
             <Loader v-if="isLoading" />
             <div v-else>
                 <h1 class="text-3xl mb-5">Quizzes</h1>
+                {{ searchData }}
                 <div class="flex flex-col md:flex-row gap-3 py-5 justify-end">
                     <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0"
                         placeholder="Search by keyword" />
