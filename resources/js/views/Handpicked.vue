@@ -3,11 +3,11 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import QuizCard from '../components/QuizCard.vue';
+import ButtonSecondary from '../components/ButtonSecondary.vue'
 import FlashMessage from '../components/FlashMessage.vue'
 import Pagination from '../components/Pagination.vue';
 import Legend from '../components/Legend.vue';
 import Loader from '../components/Loader.vue';
-import ButtonSecondary from '../components/ButtonSecondary.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -17,6 +17,8 @@ const handpickedQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
+const noSubCategotyMatch = ref(false)
+
 const filter = ref('subcategory')
 const isLoading = ref(true)
 
@@ -26,7 +28,8 @@ const fetchQuizzes = async (page = 1) => {
         const response = await axios.get('/quizzes/handpicked', {
             params: { page, filter: filter.value }
         });
-        handpickedQuizzes.value = response.data;
+        handpickedQuizzes.value = response.data.handpicked_quizzes;
+        noSubCategotyMatch.value = response.data.no_subcategory_matches;
         router.push({ path: '/handpicked', query: { page } });
         isLoading.value = false
     } catch (error) {
@@ -45,7 +48,6 @@ watch(() => route.query.page, (newPage) => {
 </script>
 
 <template>
-    {{ filter }}
     <div class="md:flex items-center justify-between">
         <h1 class="text-3xl mb-5 hidden md:block">Quizzes for you</h1>
         <div class="flex gap-3 py-5 justify-end">
@@ -60,15 +62,14 @@ watch(() => route.query.page, (newPage) => {
         <div class="mb-5">
             <Loader v-if="isLoading" />
             <div v-else>
-                <p v-if="handpickedQuizzes.no_subcategory_matches" class="mb-2 text-orange-600 font-semibold">
+                <p v-if="noSubCategotyMatch" class="mb-2 text-orange-600 font-semibold">
                     <span class="font-bold">NOTE:</span>
                     We could not find quizzes matching your subcategory preferences. You can set it from
                     <a href="/profile/edit/preferences" class="text-blue-700 hover:underline">here</a>.
                 </p>
-                <div v-if="handpickedQuizzes.handpicked_quizzes.data.length"
-                    class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                    <div v-for="(featuredQuiz, quizId) in handpickedQuizzes.handpicked_quizzes.data" :key="quizId">
-                        <QuizCard :details="featuredQuiz" />
+                <div v-if="handpickedQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    <div v-for="(handpickedQuiz, quizId) in handpickedQuizzes.data" :key="quizId">
+                        <QuizCard :details="handpickedQuiz" />
                     </div>
                 </div>
                 <div v-else>

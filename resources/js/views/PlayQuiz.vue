@@ -98,7 +98,7 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
             }
         });
     } catch (error) {
-        console.error('Error fetching report: ', error)
+        console.error('Error fetching stats: ', error)
     }
 }
 
