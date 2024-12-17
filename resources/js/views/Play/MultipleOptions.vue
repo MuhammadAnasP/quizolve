@@ -17,10 +17,11 @@ const difficultyLevel = ref('')
 const questionCount = ref(0)
 
 const attended = ref([])
-const remaining = ref([])
+const userResult = ref({})
 const currentIndex = ref(0)
 const currentItem = ref({})
 const currentItemOptions = ref({})
+const currentSelectedValue = ref('')
 const userScore = ref(0)
 
 const quizStatus = reactive({
@@ -80,6 +81,27 @@ const timerStyle = computed(() => {
     };
 });
 
+const selectOption = (option) => {
+    currentSelectedValue.value = option.value;
+    if (option.is_correct) {
+        userScore.value++;
+        userResult.value[currentItem.value.id] = 'true';
+    } else {
+        userResult.value[currentItem.value.id] = 'false';
+    }
+    attended.value.push(currentIndex.value)
+    if (attended.value.length === questionCount.value) {
+        submitQuizResults()
+    }
+    setTimeout(() => {
+        nextQuestion();
+    }, 500);
+}
+
+const isSelected = (option) => {
+    return currentSelectedValue.value === option.value;
+}
+
 const previousQuestion = () => {
     do {
         currentIndex.value = (currentIndex.value - 1 + questionCount.value) % questionCount.value;
@@ -108,7 +130,29 @@ const setupQuestion = (type = 'question') => {
 }
 
 const submitQuizResults = async () => {
-    console.log('a');
+    quizStatus.onGoing = false
+    quizStatus.concluded = true
+
+    const quizResults = {
+        quiz_id: props.quizDetails.id,
+        difficulty_level: difficultyLevel.value,
+        user_score: userScore.value,
+        total_score: questionCount.value,
+        user_time: Math.floor(timeRemaining.value / 1000),
+        total_time: props.quizDetails.time,
+        result: userResult.value
+    }
+
+    try {
+        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults)
+        if (response.status === 201) {
+            emits('quiz-submitted')
+            // User levelup modal and other updates here.
+        }
+    } catch (error) {
+        console.error('quiz submission failed: ', error)
+    }
+    clearInterval(timer);
 }
 
 onMounted(async () => {
@@ -184,12 +228,20 @@ onMounted(async () => {
             <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this quiz.
         </p>
         <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
-            <div class="p-5 bg-blue-100 border border-blue-300">
-                <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
+            <div class="py-3">
+                <div v-if="quizDetails.mc_rich_question">
+                    <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
+                    <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
+                </div>
+                <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
             </div>
             <div>
                 <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
-                    class="bg-gray-300 my-3 p-5 cursor-pointer mto-option-item">
+                    @click="selectOption(currentItemOption)" :class="{
+                        'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
+                        'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
+                        'bg-gray-300': !isSelected(currentItemOption)
+                    }" class="my-3 p-5 cursor-pointer mto-option-item">
                     {{ currentItemOption.label }}
                 </div>
             </div>
