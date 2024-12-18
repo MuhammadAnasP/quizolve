@@ -340,7 +340,10 @@ onMounted(async () => {
                 <h1 class="text-xl font-semibold">Difficulty levels</h1>
                 <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
                     <div v-if="quizDetails.easy" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Easy</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Easy</p>
+                            <div class="bg-blue-300 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
@@ -351,7 +354,10 @@ onMounted(async () => {
                         </dl>
                     </div>
                     <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Medium</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Medium</p>
+                            <div class="bg-blue-500 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
@@ -362,7 +368,10 @@ onMounted(async () => {
                         </dl>
                     </div>
                     <div v-if="quizDetails.hard" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Hard</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Hard</p>
+                            <div class="bg-blue-700 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
@@ -373,7 +382,10 @@ onMounted(async () => {
                         </dl>
                     </div>
                     <div v-if="quizDetails.expert" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Expert</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Expert</p>
+                            <div class="bg-blue-900 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
@@ -386,7 +398,10 @@ onMounted(async () => {
                 </div>
                 <div v-if="'guess_and_type' === quizDetails.type">
                     <div v-if="quizDetails.easy" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Easy</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Easy</p>
+                            <div class="bg-blue-300 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Wild guess option</dd>
                             <dd v-if="pointsEasy">- Maximum of
@@ -396,7 +411,10 @@ onMounted(async () => {
                         </dl>
                     </div>
                     <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Medium</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Medium</p>
+                            <div class="bg-blue-500 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Hint skip option available</dd>
                             <dd v-if="pointsMedium">- Maximum of
@@ -407,7 +425,10 @@ onMounted(async () => {
                     </div>
 
                     <div v-if="quizDetails.hard" class="mt-3 border-t-2 border-blue-300 py-2">
-                        <p class="font-bold">Hard</p>
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Hard</p>
+                            <div class="bg-blue-700 p-3"></div>
+                        </div>
                         <dl class="font-normal">
                             <dd>- Need to follow the order strictly</dd>
                             <dd v-if="pointsHard">- Maximum of
