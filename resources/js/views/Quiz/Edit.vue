@@ -7,9 +7,11 @@ import InputField from '../../components/InputField.vue'
 import SelectField from '../../components/SelectField.vue'
 import TextareaField from '../../components/TextareaField.vue'
 import SingleCheckboxField from '../../components/SingleCheckboxField.vue'
+import SingleRadioField from '../../components/SingleRadioField.vue'
 import RichCheckbox from '../../components/RichCheckbox.vue'
 import ButtonPrimary from '../../components/ButtonPrimary.vue'
 import ButtonSecondary from '../../components/ButtonSecondary.vue'
+import Accordion from '../../components/Accordion.vue'
 import Loader from '../../components/Loader.vue'
 import ButtonLoader from '../../components/ButtonLoader.vue'
 
@@ -21,6 +23,7 @@ const quizData = reactive({
     category_id: '',
     type: '',
     description: '',
+    options_count: 4,
     private: false,
     shuffle_question: false,
     points_eligibility: false,
@@ -35,19 +38,52 @@ const quizData = reactive({
     points_medium: '',
     points_hard: '',
     points_expert: '',
-    is_answer_hint_visible: '',
-    answer_hint_title: '',
-    answer_title: '',
-    is_answer_extra_hint_visible: '',
-    answer_extra_hint_title: ''
+    gat_data: {
+        is_answer_hint_visible: '',
+        answer_hint_title: '',
+        answer_title: '',
+        is_answer_extra_hint_visible: '',
+        answer_extra_hint_title: '',
+        answers: []
+    },
+    mto_data: {
+        questions: []
+    }
 })
 
 const quizDetails = ref({})
 const gatAnswers = ref({})
+const mtoAnswers = ref({})
 const categories = ref({})
 const isLoading = ref(true)
 
 const errors = ref({})
+
+const addGatItem = () => {
+    quizData.gat_data.answers.push({
+        hint: '',
+        answer: '',
+        extra_match: '',
+        extra_hint: ''
+    });
+};
+
+const addMtoItem = () => {
+    quizData.mto_data.questions.push({
+        title: '',
+        content: Array.from({ length: quizData.options_count }, () => ({
+            label: '',
+            value: '',
+            is_correct: false
+        }))
+    });
+};
+
+const updateMtoCorrectAnswer = (mtoQuestion, selectedIndex) => {
+    mtoQuestion.content.forEach((option, index) => {
+        option.is_correct = index === selectedIndex;
+    });
+}
 
 onMounted(async () => {
     try {
@@ -57,17 +93,29 @@ onMounted(async () => {
         if ('guess_and_type' === quizDetails.value.type) {
             gatAnswers.value = JSON.parse(quizDetails.value.question[0].content)
 
-            quizData.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false
-            quizData.answer_hint_title = gatAnswers.value.answer_hint_title
-            quizData.answer_title = gatAnswers.value.answer_title
-            quizData.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false
-            quizData.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title
+            quizData.gat_data.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false
+            quizData.gat_data.answer_hint_title = gatAnswers.value.answer_hint_title
+            quizData.gat_data.answer_title = gatAnswers.value.answer_title
+            quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false
+            quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title
+
+            quizData.gat_data.answers = gatAnswers.value.answers;
+        } else if ('multiple_options' === quizDetails.value.type) {
+            quizData.mto_data.questions = quizDetails.value.question.map((question) => {
+                return {
+                    id: question.id,
+                    title: question.title,
+                    content: JSON.parse(question.content)
+                };
+            });
         }
 
         quizData.title = quizDetails.value.title
         quizData.category_id = quizDetails.value.category_id
         quizData.type = quizDetails.value.type
         quizData.description = quizDetails.value.description
+
+        quizData.options_count = quizDetails.value.options_count
 
         quizData.private = quizDetails.value.private ? true : false
         quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false
@@ -105,7 +153,6 @@ onMounted(async () => {
         <h1 class="text-3xl mb-5">
             {{ 'draft' === quizDetails.status ? 'Setup' : 'Edit' }} quiz
         </h1>
-
         <div class="quiz-creation-section bg-gray-50 border border-gray-300 px-2 py-5">
             <div class="md:flex justify-between">
                 <h2 class="text-xl font-bold md:mb-4 md:pl-2">General information</h2>
@@ -232,25 +279,22 @@ onMounted(async () => {
 
                 <hr class="mb-6 mx-2 border-t-4 border-blue-800">
                 <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
-
-                <!-- <div v-if="'multiple_options' === quizData.type">
-                    <div class="quiz-qa-block accordion-block">
-                        @php $counter = 1; @endphp
-                        @if ($quiz_details->question->isNotEmpty())
-                        @foreach ($quiz_details->question as $key => $question)
-                        @php $counter = $key + 1; @endphp
-                        <input type="hidden" name="question_id[{{ $counter }}]" value="{{ $question->id }}">
-                        <x-quiz-qa-block :counter="$counter" :value="$question -> title" :answer_keys="$question -> content"
-                            :options_count="$quiz_details -> options_count" />
-                        @endforeach
-                        @else
-                        <x-quiz-qa-block :options_count="$quiz_details -> options_count" />
-                        @endif
+                <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
+                    :title="'Question #' + (key + 1)" :isOpen="'' === mtoQuestion.title">
+                    <div>
+                        <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
+                        <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex" :key="optionKey">
+                            <InputField class="flex-1" :placeholder="'Answer ' + (optionKey + 1)"
+                                v-model="mtoQuestionOption.label" />
+                            <SingleRadioField class="w-1/6 p-2" v-model="mtoQuestionOption.is_correct"
+                                :name="'is_correct' + key" :value="true" label="Mark as correct option"
+                                @update:is_correct="updateMtoCorrectAnswer(mtoQuestion, optionKey)" />
+                        </div>
                     </div>
-                    <x-button button_type="custom" id="load-qa-block" :current_cnt="$counter"
-                        custom_class="mt-5">+ADD</x-button>
-                </div>
-                <div v-else>
+                </Accordion>
+                <ButtonSecondary @click="addMtoItem" class="mt-3">+ADD</ButtonSecondary>
+
+                <!-- <div v-if="'items_pick' === quizData.type">
                     <div class="quiz-ip-block accordion-block">
                         @php $counter = 1; @endphp
                         @if ($quiz_details->question->isNotEmpty())
@@ -269,23 +313,6 @@ onMounted(async () => {
             </div>
 
             <div v-else-if="'guess_and_type' === quizData.type">
-                <!-- @php
-                $answer_keys = [];
-                $answer_hint_title = $answer_title = $answer_extra_hint_title = '';
-                $is_answer_hint_visible = $is_answer_extra_hint_visible = false;
-                @endphp
-                @if (isset($quiz_details->question[0]))
-                @php
-                $answer_keys = html_entity_decode($quiz_details->question[0]->content);
-                $answer_keys = json_decode($answer_keys);
-
-                $answer_hint_title = $answer_keys->answer_hint_title;
-                $is_answer_hint_visible = $answer_keys->is_answer_hint_visible;
-                $answer_title = $answer_keys->answer_title;
-                $answer_extra_hint_title = $answer_keys->answer_extra_hint_title;
-                $is_answer_extra_hint_visible = $answer_keys->is_answer_extra_hint_visible;
-                @endphp
-                @endif -->
                 <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
@@ -321,17 +348,17 @@ onMounted(async () => {
 
                 <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
-                        <InputField label="Hint" v-model="quizData.answer_hint_title" />
+                        <InputField label="Hint" v-model="quizData.gat_data.answer_hint_title" />
                         <SingleCheckboxField label="Make the hints column visible"
-                            v-model="quizData.is_answer_hint_visible" />
+                            v-model="quizData.gat_data.is_answer_hint_visible" />
                     </div>
                     <div class="flex-col">
-                        <InputField label="Answer" v-model="quizData.answer_title" />
+                        <InputField label="Answer" v-model="quizData.gat_data.answer_title" />
                     </div>
                     <div class="flex-col">
-                        <InputField label="Extra hint" v-model="quizData.answer_extra_hint_title" />
+                        <InputField label="Extra hint" v-model="quizData.gat_data.answer_extra_hint_title" />
                         <SingleCheckboxField label="Make the extra hint column visible"
-                            v-model="quizData.is_answer_extra_hint_visible" />
+                            v-model="quizData.gat_data.is_answer_extra_hint_visible" />
                     </div>
                 </div>
 
@@ -341,21 +368,20 @@ onMounted(async () => {
                         <h1 class="text-xl font-bold">Answer details</h1>
                     </div>
 
-                    <!-- @php $counter = 1; @endphp
-                    @if ($answer_keys)
-                    <input type="hidden" name="question_id" value="{{ $quiz_details->question[0]->id }}">
-                    @if ($answer_keys->answers)
-                    @foreach ($answer_keys->answers as $key => $answer)
-                    @php $counter = $key + 1; @endphp
-                    <x-quiz-gat-block :counter="$counter" :answer_keys="$answer" />
-                    @endforeach
-                    @endif
-                    @else
-                    <x-quiz-gat-block counter="1" />
-                    @endif -->
+                    <Accordion v-for="(gatAnswer, key) in quizData.gat_data.answers" :key="key"
+                        :title="'Answer #' + (key + 1)" :isOpen="'' === gatAnswer.answer">
+                        <div class="md:flex">
+                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Hint" v-model="gatAnswer.hint" />
+                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Answer"
+                                v-model="gatAnswer.answer" />
+                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Extra match"
+                                v-model="gatAnswer.extra_match" />
+                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Extra hint"
+                                v-model="gatAnswer.extra_hint" />
+                        </div>
+                    </Accordion>
+                    <ButtonSecondary @click="addGatItem" class="mt-3">+ADD</ButtonSecondary>
                 </div>
-                <!-- <x-button button_type="custom" id="load-gat-block" :current_cnt="$counter"
-                    custom_class="mt-3">+ADD</x-button> -->
             </div>
 
             <div class="flex justify-end gap-4 mt-5">
@@ -364,18 +390,6 @@ onMounted(async () => {
                     <ButtonPrimary customClass="w-full">SAVE CHANGES</ButtonPrimary>
                 </div>
             </div>
-            <!-- <div id="hidden-qa-block" class="hidden">
-            <x-quiz-qa-block :options_count=" $quiz_details -> options_count " />
-        </div>
-        <div id="hidden-ip-block" class="hidden">
-            <x-quiz-ip-block />
-        </div> -->
-            <!-- <div id="hidden-gat-block" class="hidden">
-            <x-quiz-gat-block />
-        </div> -->
-            <!-- @if ($quiz_details->mc_rich_question)
-    <x-ck-editor edit_module="quiz" />
-    @endif -->
         </div>
     </div>
 </template>
