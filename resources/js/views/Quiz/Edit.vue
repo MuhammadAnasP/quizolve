@@ -48,6 +48,9 @@ const quizData = reactive({
     },
     mto_data: {
         questions: []
+    },
+    ip_data: {
+        questions: []
     }
 })
 
@@ -79,6 +82,13 @@ const addMtoItem = () => {
     });
 };
 
+const addIpItem = () => {
+    quizData.ip_data.questions.push({
+        title: '',
+        content: ''
+    });
+};
+
 const updateMtoCorrectAnswer = (mtoQuestion, selectedIndex) => {
     mtoQuestion.content.forEach((option, index) => {
         option.is_correct = index === selectedIndex;
@@ -106,6 +116,14 @@ onMounted(async () => {
                     id: question.id,
                     title: question.title,
                     content: JSON.parse(question.content)
+                };
+            });
+        } else if ('items_pick' === quizDetails.value.type) {
+            quizData.ip_data.questions = quizDetails.value.question.map((question) => {
+                return {
+                    id: question.id,
+                    title: question.title,
+                    content: question.content
                 };
             });
         }
@@ -278,38 +296,38 @@ onMounted(async () => {
                 </div>
 
                 <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-                <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
-                <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
-                    :title="'Question #' + (key + 1)" :isOpen="'' === mtoQuestion.title">
-                    <div>
-                        <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
-                        <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex" :key="optionKey">
-                            <InputField class="flex-1" :placeholder="'Answer ' + (optionKey + 1)"
-                                v-model="mtoQuestionOption.label" />
-                            <SingleRadioField class="w-1/6 p-2" v-model="mtoQuestionOption.is_correct"
-                                :name="'is_correct' + key" :value="true" label="Mark as correct option"
-                                @update:is_correct="updateMtoCorrectAnswer(mtoQuestion, optionKey)" />
-                        </div>
-                    </div>
-                </Accordion>
-                <ButtonSecondary @click="addMtoItem" class="mt-3">+ADD</ButtonSecondary>
 
-                <!-- <div v-if="'items_pick' === quizData.type">
+                <div v-if="'multiple_options' === quizDetails.type">
+                    <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
+                    <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
+                        :title="'Question #' + (key + 1)" :isOpen="'' === mtoQuestion.title">
+                        <div>
+                            <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
+                            <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex"
+                                :key="optionKey">
+                                <InputField class="flex-1" :placeholder="'Answer ' + (optionKey + 1)"
+                                    v-model="mtoQuestionOption.label" />
+                                <SingleRadioField class="w-1/6 p-2" v-model="mtoQuestionOption.is_correct"
+                                    :name="'is_correct' + key" :value="true" label="Mark as correct option"
+                                    @update:is_correct="updateMtoCorrectAnswer(mtoQuestion, optionKey)" />
+                            </div>
+                        </div>
+                    </Accordion>
+                    <ButtonSecondary @click="addMtoItem" class="mt-3">+ADD</ButtonSecondary>
+                </div>
+
+                <div v-else>
                     <div class="quiz-ip-block accordion-block">
-                        @php $counter = 1; @endphp
-                        @if ($quiz_details->question->isNotEmpty())
-                        @foreach ($quiz_details->question as $key => $question)
-                        @php $counter = $key + 1; @endphp
-                        <input type="hidden" name="question_id[{{ $counter }}]" value="{{ $question->id }}">
-                        <x-quiz-ip-block :counter="$counter" :value="$question -> title" :answer="$question -> content" />
-                        @endforeach
-                        @else
-                        <x-quiz-ip-block />
-                        @endif
+                        <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
+                        <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
+                            :title="'Question #' + (key + 1)" :isOpen="'' === ipQuestion.title">
+                            <TextareaField class="w-full" label="Question" v-model="ipQuestion.title" />
+                            <TextareaField class="w-full" label="Answers (Use '|' to separate items)"
+                                v-model="ipQuestion.content" />
+                        </Accordion>
                     </div>
-                    <x-button button_type="custom" id="load-ip-block" :current_cnt="$counter"
-                        custom_class="mt-5">+ADD</x-button>
-                </div> -->
+                    <ButtonSecondary @click="addIpItem" class="mt-3">+ADD</ButtonSecondary>
+                </div>
             </div>
 
             <div v-else-if="'guess_and_type' === quizData.type">
