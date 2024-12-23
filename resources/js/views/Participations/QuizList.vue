@@ -69,7 +69,7 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
                     </tr>
                     <tr v-if="!isLoading && !participatedQuizzes.data.length">
-                        <td class="p-3 text-center" colspan="4">You haven't created any quizzes yet</td>
+                        <td class="p-3 text-center" colspan="4">You haven't played any quizzes yet</td>
                     </tr>
                 </tbody>
             </table>
