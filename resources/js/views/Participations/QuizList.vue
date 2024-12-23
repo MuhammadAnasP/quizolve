@@ -1,6 +1,80 @@
 <script setup>
+import { ref, onMounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+
+import Pagination from '../../components/Pagination.vue';
+import Loader from '../../components/Loader.vue';
+
+const route = useRoute();
+const router = useRouter();
+
+const participatedQuizzes = ref({
+    data: [],
+    current_page: 1,
+    last_page: 1
+});
+const isLoading = ref(true)
+
+const fetchQuizzes = async (page = 1) => {
+    isLoading.value = true
+    try {
+        const response = await axios.get('/participations/quizzes', {
+            params: { page }
+        });
+        participatedQuizzes.value = response.data;
+        router.push({ path: '/participations/quiz', query: { page } });
+        isLoading.value = false
+    } catch (error) {
+        console.error('Error fetching participated quizzes: ', error);
+    }
+};
+
+const formatDate = (date_val) => {
+    const date = new Date(date_val)
+    return date.toLocaleString()
+}
+
+onMounted(() => {
+    const page = parseInt(route.query.page) || 1;
+    fetchQuizzes(page);
+});
+
+watch(() => route.query.page, (newPage) => {
+    fetchQuizzes(parseInt(newPage) || 1);
+});
 </script>
 
 <template>
-    List
+    <div class="mx-auto">
+        <div class="mb-5">
+            <h1 class="text-3xl mb-5">Participated quizzes</h1>
+            <Loader v-if="isLoading" />
+            <table v-else class="w-full text-left text-md border border-black my-5">
+                <thead class="text-gray-700 bg-gray-200">
+                    <tr>
+                        <th class="p-3">Title</th>
+                        <th class="p-3">Level</th>
+                        <th class="p-3">Time</th>
+                        <th class="p-3">Score</th>
+                        <th class="p-3">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="p-3">
+                    <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
+                        class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">{{ userQuiz.quiz.title }}</td>
+                        <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
+                        <td class="p-3">Time</td>
+                        <td class="p-3">Score</td>
+                        <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
+                    </tr>
+                    <tr v-if="!isLoading && !participatedQuizzes.data.length">
+                        <td class="p-3 text-center" colspan="4">You haven't created any quizzes yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <Pagination v-if="!isLoading" :currentPage="participatedQuizzes.current_page"
+            :lastPage="participatedQuizzes.last_page" @page-change="fetchQuizzes" />
+    </div>
 </template>

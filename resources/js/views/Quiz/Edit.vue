@@ -203,8 +203,7 @@ onMounted(async () => {
                 <SingleCheckboxField label="Make this quiz eligble for points" v-model="quizData.points_eligibility" />
             </div>
 
-            <InputField
-                label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts) {max_attempts}"
+            <InputField label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts)"
                 class="flex-1 md:flex-none md:w-1/4 md:p-2" v-model="quizData.max_attempts" />
 
             <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2 mb-3" label="Points drop percentage per attempts"
@@ -322,7 +321,7 @@ onMounted(async () => {
                         <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
                             :title="'Question #' + (key + 1)" :isOpen="'' === ipQuestion.title">
                             <TextareaField class="w-full" label="Question" v-model="ipQuestion.title" />
-                            <TextareaField class="w-full" label="Answers (Use '|' to separate items)"
+                            <TextareaField class="w-full" label='Answers (Use "|" to separate items)'
                                 v-model="ipQuestion.content" />
                         </Accordion>
                     </div>

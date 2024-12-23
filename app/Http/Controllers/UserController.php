@@ -341,4 +341,10 @@ class UserController extends Controller
         ];
         return response()->json($data);
     }
+
+    public function get_participated_quiz_list()
+    {
+        $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);
+        return response()->json($data);
+    }
 }
