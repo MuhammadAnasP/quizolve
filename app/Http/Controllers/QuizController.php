@@ -117,6 +117,151 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
+    public function do_edit($quiz_id, Request $request)
+    {
+        if (empty($quiz_id)) {
+            return;
+        }
+
+        $is_draft = isset($request['draft_quiz']);
+
+        $quiz = Quiz::findOrFail($quiz_id);
+
+        if ($quiz->user_id !== Auth::user()->id) {
+            return;
+        }
+
+        $quiz_details = [
+            'category_id'            => $request['category_id'],
+            'title'                  => $request['title'],
+            'description'            => ! empty($request['description']) ? $request['description'] : '',
+            'max_attempts'           => ! empty($request['max_attempts']) ? $request['max_attempts'] : -1,
+            'time'                   => ! empty($request['time']) ? $request['time'] : '',
+            'shuffle_question'       => $request['shuffle_question'] ? true : false,
+            'easy'                   => $request['easy'] ? true : false,
+            'medium'                 => $request['medium'] ? true : false,
+            'hard'                   => $request['hard'] ? true : false,
+            'expert'                 => $request['expert'] ? true : false,
+            'points_eligibility'     => $request['points_eligibility'] ? true : false,
+            'points_easy'            => ! empty($request['points_easy']) ? $request['points_easy'] : 0,
+            'points_medium'          => ! empty($request['points_medium']) ? $request['points_medium'] : 0,
+            'points_hard'            => ! empty($request['points_hard']) ? $request['points_hard'] : 0,
+            'points_expert'          => ! empty($request['points_expert']) ? $request['points_expert'] : 0,
+            'points_drop_percentage' => ! empty($request['points_drop_percentage']) ? $request['points_drop_percentage'] : 0,
+            'private'                => $request['private'] ? true : false,
+            'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),
+            'tags'                   => ! empty($request['tags']) ? $request['tags'] : '',
+        ];
+
+        $quiz->update($quiz_details);
+
+        if (! empty($request['subcategories'])) {
+            $quiz->subcategory()->sync($request['subcategories']);
+        }
+
+        $question_data = [];
+        if ($quiz->type) {
+            $quiz_type = $quiz->type;
+            if ('multiple_options' === $quiz_type) {
+                if ($request['question']) {
+                    foreach ($request['question'] as $key => $question) {
+                        $content = [];
+                        $answer_list = $request['answer'][$key];
+                        foreach ($answer_list as $i => $answer) {
+                            if (! empty($answer)) {
+                                $content[] = [
+                                    'label'      => $answer,
+                                    'value'      => uniqid(),
+                                    'is_correct' => $i === (int) $request['correct_answer'][$key]
+                                ];
+                            }
+                        }
+                        if (! empty($request['question_id'][$key])) {
+                            $question_obj = Question::find($request['question_id'][$key]);
+                            if ($question_obj) {
+                                $question_data = [
+                                    'title'   => $question,
+                                    'content' => json_encode($content)
+                                ];
+                                $question_obj->update($question_data);
+                            }
+                        } else {
+                            $question_data = [
+                                'quiz_id' => $quiz_id,
+                                'title'   => $question,
+                                'content' => json_encode($content)
+                            ];
+                            Question::create($question_data);
+                        }
+                    }
+                }
+            } else if ('items_pick' === $quiz_type) {
+                if ($request['question']) {
+                    foreach ($request['question'] as $key => $question) {
+                        if (! empty($request['question_id'][$key])) {
+                            $question_obj = Question::find($request['question_id'][$key]);
+                            if ($question_obj) {
+                                $question_data = [
+                                    'title'   => $question,
+                                    'content' => $request['answer'][$key]
+                                ];
+                                $question_obj->update($question_data);
+                            }
+                        } else {
+                            $question_data = [
+                                'quiz_id' => $quiz_id,
+                                'title'   => $question,
+                                'content' => $request['answer'][$key]
+                            ];
+                            Question::create($question_data);
+                        }
+                    }
+                }
+            } else if ('guess_and_type' === $quiz_type) {
+                $gat_request = $request['gat_data'];
+                $answer_data = [
+                    'answer_hint_title'            => isset($gat_request['answer_hint_title']) ? $gat_request['answer_hint_title'] : '',
+                    'is_answer_hint_visible'       => 1 === (int) $gat_request['is_answer_hint_visible'],
+                    'answer_title'                 => isset($gat_request['answer_title']) ? $gat_request['answer_title'] : '',
+                    'answer_extra_hint_title'      => isset($gat_request['answer_extra_hint_title']) ? $gat_request['answer_extra_hint_title'] : '',
+                    'is_answer_extra_hint_visible' => 1 === (int) $gat_request['is_answer_extra_hint_visible']
+                ];
+                if (! empty($gat_request['answers'])) {
+                    foreach ($gat_request['answers'] as $gat_answer) {
+                        $answer_data['answers'][] = [
+                            'hint'        => isset($gat_answer['hint']) ? $gat_answer['hint'] : '',
+                            'answer'      => $gat_answer['answer'],
+                            'extra_match' => isset($gat_answer['extra_match']) ? $gat_answer['extra_match'] : '',
+                            'extra_hint'  => isset($gat_answer['extra_hint']) ? $gat_answer['extra_hint'] : '',
+                        ];
+                    }
+                }
+                if (! empty($request['question_id'])) {
+                    $question_obj = Question::find($request['question_id']);
+                    if ($question_obj) {
+                        $question_data = [
+                            'title'   => null,
+                            'content' => json_encode($answer_data)
+                        ];
+                        $question_obj->update($question_data);
+                    }
+                } else {
+                    $question_data = [
+                        'quiz_id' => $quiz_id,
+                        'title'   => null,
+                        'content' => json_encode($answer_data)
+                    ];
+                    Question::create($question_data);
+                }
+            }
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Quiz updated successfully.'
+        ], 201);
+    }
+
     public function play_quiz($quiz_id)
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])->where('status', 'published')->findOrFail($quiz_id);

@@ -21,6 +21,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/quiz/create', [QuizController::class, 'create']);
     Route::get('/quizzes/{id}/edit', [QuizController::class, 'edit']);
+    Route::post('/quizzes/{id}/edit', [QuizController::class, 'do_edit']);
 
     Route::get('/contributions', [UserController::class, 'contributions']);
     Route::get('/contributions/quizzes', [UserController::class, 'get_contributed_quiz_list']);

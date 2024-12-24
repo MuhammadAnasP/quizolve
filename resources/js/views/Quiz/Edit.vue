@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { getQuizTypes } from '../../utils/utils'
+import { useRoute, useRouter } from 'vue-router'
+import { getTimes } from '../../utils/utils'
 
 import InputField from '../../components/InputField.vue'
 import SelectField from '../../components/SelectField.vue'
@@ -15,6 +15,7 @@ import Accordion from '../../components/Accordion.vue'
 import Loader from '../../components/Loader.vue'
 import ButtonLoader from '../../components/ButtonLoader.vue'
 
+const router = useRouter()
 const route = useRoute()
 const quizId = Number(route.params.id)
 
@@ -24,6 +25,7 @@ const quizData = reactive({
     type: '',
     description: '',
     options_count: 4,
+    time: '',
     private: false,
     shuffle_question: false,
     points_eligibility: false,
@@ -59,6 +61,8 @@ const gatAnswers = ref({})
 const mtoAnswers = ref({})
 const categories = ref({})
 const isLoading = ref(true)
+const isSaveButtonLoading = ref(false)
+const isDraftButtonLoading = ref(false)
 
 const errors = ref({})
 
@@ -95,13 +99,38 @@ const updateMtoCorrectAnswer = (mtoQuestion, selectedIndex) => {
     });
 }
 
+const doUpdateQuiz = async (type = 'save') => {
+    let button = isSaveButtonLoading;
+    if ('draft' === type) {
+        button = isDraftButtonLoading;
+        quizData.draft_quiz = true;
+    }
+    button.value = true
+    try {
+        const response = await axios.post(`/quizzes/${quizId}/edit`, quizData)
+        if (response.status === 201 && response.data?.quiz_id) {
+            console.log('success 1');
+            // const quizId = response.data.quiz_id
+            // router.push(`/quiz/edit/${quizId}`)
+        }
+        console.log('success 2');
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors
+        } else {
+            console.error('Quiz updation failed: ', error)
+        }
+    }
+    button.value = false
+}
+
 onMounted(async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
         quizDetails.value = response.data.quiz_details;
 
         if ('guess_and_type' === quizDetails.value.type) {
-            gatAnswers.value = JSON.parse(quizDetails.value.question[0].content)
+            gatAnswers.value = quizDetails.value.question.length ? JSON.parse(quizDetails.value.question[0].content) : {}
 
             quizData.gat_data.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false
             quizData.gat_data.answer_hint_title = gatAnswers.value.answer_hint_title
@@ -109,7 +138,7 @@ onMounted(async () => {
             quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false
             quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title
 
-            quizData.gat_data.answers = gatAnswers.value.answers;
+            quizData.gat_data.answers = undefined !== gatAnswers.value.answers ? gatAnswers.value.answers : [];
         } else if ('multiple_options' === quizDetails.value.type) {
             quizData.mto_data.questions = quizDetails.value.question.map((question) => {
                 return {
@@ -132,6 +161,7 @@ onMounted(async () => {
         quizData.category_id = quizDetails.value.category_id
         quizData.type = quizDetails.value.type
         quizData.description = quizDetails.value.description
+        quizData.time = quizDetails.value.time
 
         quizData.options_count = quizDetails.value.options_count
 
@@ -183,8 +213,8 @@ onMounted(async () => {
                 <InputField class="flex-1 md:flex-none md:w-1/2 md:p-2" label="Quiz title" v-model="quizData.title" />
                 <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Category" v-model="quizData.category_id"
                     :options="categories" :errors="errors.category_id" />
-                <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Quiz type" v-model="quizData.type"
-                    :options="getQuizTypes()" :errors="errors.type" />
+                <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Quiz time" v-model="quizData.time"
+                    :options="getTimes()" :errors="errors.time" />
             </div>
 
             <TextareaField class="flex-1 md:flex-none md:w-full md:p-2" label="Quiz description (maximum 1000 characters)"
@@ -402,9 +432,15 @@ onMounted(async () => {
             </div>
 
             <div class="flex justify-end gap-4 mt-5">
-                <ButtonSecondary customClass="md:w-auto w-1/3">DRAFT</ButtonSecondary>
+                <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="md:w-auto w-1/3">
+                    <span v-if="!isDraftButtonLoading">Draft</span>
+                    <ButtonLoader v-else>Updating</ButtonLoader>
+                </ButtonSecondary>
                 <div class="md:w-1/4 w-2/3">
-                    <ButtonPrimary customClass="w-full">SAVE CHANGES</ButtonPrimary>
+                    <ButtonPrimary @click="doUpdateQuiz()" customClass="w-full">
+                        <span v-if="!isSaveButtonLoading">Save changes</span>
+                        <ButtonLoader v-else>Saving</ButtonLoader>
+                    </ButtonPrimary>
                 </div>
             </div>
         </div>
