@@ -93,6 +93,12 @@ const addIpItem = () => {
     });
 };
 
+const generateAccordionTitle = (answer, key) => {
+    const beforeColon = ('guess_and_type' === quizData.type ? 'Answer' : 'Question') + ' #' + (key + 1);
+    const afterColon = ' : ' + answer;
+    return `${beforeColon}<span class="text-green-600 ml-2 text-sm">${afterColon}</span>`;
+}
+
 const updateMtoCorrectAnswer = (mtoQuestion, selectedIndex) => {
     mtoQuestion.content.forEach((option, index) => {
         option.is_correct = index === selectedIndex;
@@ -329,7 +335,7 @@ onMounted(async () => {
                 <div v-if="'multiple_options' === quizDetails.type">
                     <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
                     <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
-                        :title="'Question #' + (key + 1)" :isOpen="'' === mtoQuestion.title">
+                        :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title">
                         <div>
                             <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
                             <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex"
@@ -349,7 +355,7 @@ onMounted(async () => {
                     <div class="quiz-ip-block accordion-block">
                         <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
                         <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
-                            :title="'Question #' + (key + 1)" :isOpen="'' === ipQuestion.title">
+                            :title="generateAccordionTitle(ipQuestion.title, key)" :isOpen="'' === ipQuestion.title">
                             <TextareaField class="w-full" label="Question" v-model="ipQuestion.title" />
                             <TextareaField class="w-full" label='Answers (Use "|" to separate items)'
                                 v-model="ipQuestion.content" />
@@ -416,7 +422,7 @@ onMounted(async () => {
                     </div>
 
                     <Accordion v-for="(gatAnswer, key) in quizData.gat_data.answers" :key="key"
-                        :title="'Answer #' + (key + 1)" :isOpen="'' === gatAnswer.answer">
+                        :title="generateAccordionTitle(gatAnswer.answer, key)" :isOpen="'' === gatAnswer.answer">
                         <div class="md:flex">
                             <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Hint" v-model="gatAnswer.hint" />
                             <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Answer"
