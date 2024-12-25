@@ -163,24 +163,24 @@ class QuizController extends Controller
         if ($quiz->type) {
             $quiz_type = $quiz->type;
             if ('multiple_options' === $quiz_type) {
-                if ($request['question']) {
-                    foreach ($request['question'] as $key => $question) {
+                $mto_request = $request['mto_data'];
+                if ($mto_request['questions']) {
+                    foreach ($mto_request['questions'] as $mto_question) {
                         $content = [];
-                        $answer_list = $request['answer'][$key];
-                        foreach ($answer_list as $i => $answer) {
-                            if (! empty($answer)) {
+                        foreach ($mto_question['content'] as $mto_answer) {
+                            if (! empty($mto_answer)) {
                                 $content[] = [
-                                    'label'      => $answer,
+                                    'label'      => $mto_answer['label'],
                                     'value'      => uniqid(),
-                                    'is_correct' => $i === (int) $request['correct_answer'][$key]
+                                    'is_correct' => $mto_answer['is_correct']
                                 ];
                             }
                         }
-                        if (! empty($request['question_id'][$key])) {
-                            $question_obj = Question::find($request['question_id'][$key]);
+                        if (! empty($mto_question['id'])) {
+                            $question_obj = Question::find($mto_question['id']);
                             if ($question_obj) {
                                 $question_data = [
-                                    'title'   => $question,
+                                    'title'   => $mto_question['title'],
                                     'content' => json_encode($content)
                                 ];
                                 $question_obj->update($question_data);
@@ -188,7 +188,7 @@ class QuizController extends Controller
                         } else {
                             $question_data = [
                                 'quiz_id' => $quiz_id,
-                                'title'   => $question,
+                                'title'   => $mto_question['title'],
                                 'content' => json_encode($content)
                             ];
                             Question::create($question_data);
@@ -196,22 +196,23 @@ class QuizController extends Controller
                     }
                 }
             } else if ('items_pick' === $quiz_type) {
-                if ($request['question']) {
-                    foreach ($request['question'] as $key => $question) {
-                        if (! empty($request['question_id'][$key])) {
-                            $question_obj = Question::find($request['question_id'][$key]);
+                $ip_request = $request['ip_data'];
+                if ($ip_request['questions']) {
+                    foreach ($ip_request['questions'] as $ip_question) {
+                        if (! empty($ip_question['id'])) {
+                            $question_obj = Question::find($ip_question['id']);
                             if ($question_obj) {
                                 $question_data = [
-                                    'title'   => $question,
-                                    'content' => $request['answer'][$key]
+                                    'title'   => $ip_question['title'],
+                                    'content' => $ip_question['content']
                                 ];
                                 $question_obj->update($question_data);
                             }
                         } else {
                             $question_data = [
                                 'quiz_id' => $quiz_id,
-                                'title'   => $question,
-                                'content' => $request['answer'][$key]
+                                'title'   => $ip_question['title'],
+                                'content' => $ip_question['content']
                             ];
                             Question::create($question_data);
                         }
@@ -236,8 +237,8 @@ class QuizController extends Controller
                         ];
                     }
                 }
-                if (! empty($request['question_id'])) {
-                    $question_obj = Question::find($request['question_id']);
+                if (! empty($gat_request['question_id'])) {
+                    $question_obj = Question::find($gat_request['question_id']);
                     if ($question_obj) {
                         $question_data = [
                             'title'   => null,
