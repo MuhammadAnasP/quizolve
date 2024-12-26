@@ -4,6 +4,7 @@ import { useAuthStore } from '../../store/authStore';
 
 import InputField from '../../components/InputField.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
+import LoginModal from '../../components/LoginModal.vue';
 
 const emits = defineEmits()
 const authStore = useAuthStore();
@@ -27,11 +28,21 @@ const remainingRows = ref([])
 const currentRowIndex = ref(0)
 const userScore = ref(0)
 
+const showLoginModal = ref(false)
+
 const quizStatus = reactive({
     notStarted: true,
     onGoing: false,
     concluded: false
 })
+
+const changeSettings = () => {
+    if (authStore.isLoggedIn) {
+        // Change settings
+    } else {
+        showLoginModal.value = true
+    }
+}
 
 const handleInputChange = () => {
     if (difficultyLevel.value === 'easy') {
@@ -222,6 +233,7 @@ onMounted(async () => {
 
 <template>
     <div class="border-t-2 border-blue-100">
+        <LoginModal v-model:display="showLoginModal" />
         <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
             id="sticky-header" ref="stickyHeader"
             :class="['md:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
@@ -252,7 +264,8 @@ onMounted(async () => {
             </div>
 
             <div class="flex gap-4 mt-5 md:mt-0 items-center">
-                <h1 v-if="quizStatus.notStarted" class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
+                <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                    class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
                 &nbsp;
                 <svg v-if="quizDetails.shuffle_question" width="18" height="18" class="text-blue-900 mt-1"
                     viewBox="0 0 25 25" fill="white">
