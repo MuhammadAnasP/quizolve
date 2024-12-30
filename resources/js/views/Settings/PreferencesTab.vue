@@ -70,7 +70,7 @@ watch(() => props.preferences, (newPreferences) => {
         </div>
         <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
-            <ButtonLoader v-else>Saving</ButtonLoader>
+            <ButtonLoader v-else />
         </ButtonPrimary>
     </form>
 </template>

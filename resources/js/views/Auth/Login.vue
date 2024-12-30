@@ -62,7 +62,7 @@ const doLogin = async () => {
                                     </div>
                                     <ButtonPrimary customClass="mt-3">
                                         <span v-if="!isLoading">Log In</span>
-                                        <ButtonLoader v-else>Loging in</ButtonLoader>
+                                        <ButtonLoader v-else />
                                     </ButtonPrimary>
                                 </form>
                             </div>

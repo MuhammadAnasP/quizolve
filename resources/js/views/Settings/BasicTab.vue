@@ -66,7 +66,7 @@ watch(() => props.userDetails, (newUserDetails) => {
         <SelectField label="Country" :options="getCountries()" v-model="basicData.country" :errors="errors.country" />
         <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
-            <ButtonLoader v-else>Saving</ButtonLoader>
+            <ButtonLoader v-else />
         </ButtonPrimary>
     </form>
 </template>

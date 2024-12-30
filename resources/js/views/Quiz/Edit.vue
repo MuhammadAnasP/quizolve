@@ -442,12 +442,12 @@ onMounted(async () => {
             <div class="flex justify-end gap-4 mt-5">
                 <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="md:w-auto w-1/3">
                     <span v-if="!isDraftButtonLoading">Draft</span>
-                    <ButtonLoader v-else>Updating</ButtonLoader>
+                    <ButtonLoader v-else />
                 </ButtonSecondary>
                 <div class="md:w-1/4 w-2/3">
                     <ButtonPrimary @click="doUpdateQuiz()" customClass="w-full">
                         <span v-if="!isSaveButtonLoading">Save changes</span>
-                        <ButtonLoader v-else>Saving</ButtonLoader>
+                        <ButtonLoader v-else />
                     </ButtonPrimary>
                 </div>
             </div>

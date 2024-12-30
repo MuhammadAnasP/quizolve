@@ -61,7 +61,7 @@ const doRegister = async () => {
                                         v-model="userData.password_confirmation" />
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Sign up</span>
-                                        <ButtonLoader v-else>Signing up</ButtonLoader>
+                                        <ButtonLoader v-else />
                                     </ButtonPrimary>
                                 </form>
                             </div>

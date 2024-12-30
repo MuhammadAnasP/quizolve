@@ -42,7 +42,7 @@ const doUpdatePassword = () => {
             :errors="errors.new_password_confirmation" />
         <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
-            <ButtonLoader v-else>Saving</ButtonLoader>
+            <ButtonLoader v-else />
         </ButtonPrimary>
     </form>
 </template>

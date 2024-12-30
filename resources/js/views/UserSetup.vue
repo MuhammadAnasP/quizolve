@@ -55,7 +55,7 @@ const errors = ref({})
                                     </p>
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Save</span>
-                                        <ButtonLoader v-else>Saving</ButtonLoader>
+                                        <ButtonLoader v-else />
                                     </ButtonPrimary>
                                 </form>
                             </div>

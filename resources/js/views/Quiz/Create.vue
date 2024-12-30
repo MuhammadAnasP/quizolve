@@ -79,7 +79,7 @@ onMounted(async () => {
                         v-model="quizData.mc_rich_question" />
                     <ButtonPrimary customClass="mt-2">
                         <span v-if="!isButtonLoading">Save</span>
-                        <ButtonLoader v-else>Saving</ButtonLoader>
+                        <ButtonLoader v-else />
                     </ButtonPrimary>
                 </form>
             </div>
