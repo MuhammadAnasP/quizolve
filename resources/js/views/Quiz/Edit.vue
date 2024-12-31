@@ -296,37 +296,53 @@ onMounted(async () => {
                 <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
-                            <dl class="font-normal">
-                                <dd>- Question skip option available</dd>
-                                <dd>- Wrong answers will not end the quiz</dd>
-                            </dl>
+                            <div class="flex justify-between items-center">
+                                <dl class="font-normal">
+                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span></dd>
+                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the quiz
+                                    </dd>
+                                </dl>
+                                <p class="p-3 bg-blue-300"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for easy level" v-model="quizData.points_easy" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Medium" id="medium" v-model="quizData.medium">
-                            <dl class="font-normal">
-                                <dd>- Question skip option not available</dd>
-                                <dd>- Wrong answers will not end the quiz</dd>
-                            </dl>
+                            <div class="flex justify-between items-center">
+                                <dl class="font-normal">
+                                    <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
+                                    </dd>
+                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the quiz
+                                    </dd>
+                                </dl>
+                                <p class="p-3 bg-blue-500"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for medium level" v-model="quizData.points_medium" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
-                            <dl class="font-normal">
-                                <dd>- Question skip option available</dd>
-                                <dd>- Wrong answers will instantly end the quiz</dd>
-                            </dl>
+                            <div class="flex justify-between items-center">
+                                <dl class="font-normal">
+                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span></dd>
+                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-700"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for hard level" v-model="quizData.points_hard" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Expert" id="expert" v-model="quizData.expert">
-                            <dl class="font-normal">
-                                <dd>- Question skip option not available</dd>
-                                <dd>- Wrong answers will instantly end the quiz</dd>
-                            </dl>
+                            <div class="flex justify-between items-center">
+                                <dl class="font-normal">
+                                    <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
+                                    </dd>
+                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-900"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for expert level" v-model="quizData.points_expert" />
                     </div>
@@ -371,25 +387,34 @@ onMounted(async () => {
                 <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
-                            <dl class="font-normal">
-                                <dd>- Wild guess option</dd>
-                            </dl>
+                            <div class="flex justify-between">
+                                <dl class="font-normal">
+                                    <dd>- Wild guess option</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-300"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for easy level" v-model="quizData.points_easy" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Medium" id="medium" v-model="quizData.medium">
-                            <dl class="font-normal">
-                                <dd>- Hint skip option available</dd>
-                            </dl>
+                            <div class="flex justify-between">
+                                <dl class="font-normal">
+                                    <dd>- Hint skip option available</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-500"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for medium level" v-model="quizData.points_medium" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
-                            <dl class="font-normal">
-                                <dd>- Need to follow the order strictly</dd>
-                            </dl>
+                            <div class="flex justify-between">
+                                <dl class="font-normal">
+                                    <dd>- Need to follow the order strictly</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-700"></p>
+                            </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for hard level" v-model="quizData.points_hard" />
                     </div>
