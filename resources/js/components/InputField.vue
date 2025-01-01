@@ -24,7 +24,7 @@ const model = defineModel()
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
         <div :class="divClass">
             <input :type="type" v-model="model"
-                :class="['text-sm w-full rounded-md border border-solid border-gray-500 bg-white px-3 py-2.5 h-10 font-semibold text-gray-700 focus:border-blue-600 focus:outline-none', inputClass]"
+                :class="['text-sm w-full rounded-md border border-solid border-gray-500 px-3 py-2.5 h-10 font-semibold text-gray-700 focus:border-blue-600 focus:outline-none', inputClass]"
                 :placeholder="placeholder" />
             <p v-for="(error, errorId) in errors" :key="errorId" class="text-red-500 font-bold text-sm">
                 {{ error }}

@@ -136,6 +136,8 @@ onMounted(async () => {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
         quizDetails.value = response.data.quiz_details;
 
+        const isNewQuiz = quizDetails.value.time.length === 0
+
         if ('guess_and_type' === quizDetails.value.type) {
             gatAnswers.value = quizDetails.value.question.length ? JSON.parse(quizDetails.value.question[0].content) : {}
 
@@ -181,10 +183,10 @@ onMounted(async () => {
 
         quizData.tags = quizDetails.value.tags
 
-        quizData.easy = quizDetails.value.easy ? true : false
-        quizData.medium = quizDetails.value.medium ? true : false
-        quizData.hard = quizDetails.value.hard ? true : false
-        quizData.expert = quizDetails.value.expert ? true : false
+        quizData.easy = quizDetails.value.easy || isNewQuiz ? true : false
+        quizData.medium = quizDetails.value.medium || isNewQuiz ? true : false
+        quizData.hard = quizDetails.value.hard || isNewQuiz ? true : false
+        quizData.expert = quizDetails.value.expert || isNewQuiz ? true : false
 
         quizData.points_easy = quizDetails.value.points_easy
         quizData.points_medium = quizDetails.value.points_medium
@@ -213,7 +215,7 @@ onMounted(async () => {
             <div class="md:flex justify-between">
                 <h2 class="text-xl font-bold md:mb-4 md:pl-2">General information</h2>
                 <h2 class="text-sm font-semibold mb-4 md:pr-2">
-                    {{ quizDetails.type }}
+                    {{ quizDetails.type.toUpperCase().replace(/_/g, ' ') }}
                 </h2>
             </div>
 

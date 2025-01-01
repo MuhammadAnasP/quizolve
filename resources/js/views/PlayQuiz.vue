@@ -318,7 +318,7 @@ onMounted(async () => {
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Type</p>
                     <dl class="font-normal">
-                        <dd>- {{ quizDetails.type }}</dd>
+                        <dd>- {{ quizDetails.type.toUpperCase().replace(/_/g, ' ') }}</dd>
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">

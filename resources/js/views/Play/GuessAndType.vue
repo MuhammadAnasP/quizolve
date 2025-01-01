@@ -27,6 +27,7 @@ const selectedRows = ref([])
 const remainingRows = ref([])
 const currentRowIndex = ref(0)
 const userScore = ref(0)
+const indicatorClass = ref('bg-black')
 
 const showLoginModal = ref(false)
 
@@ -60,6 +61,10 @@ const checkMatchForSpecificRow = () => {
         selectedRows.value.push(currentRowIndex.value);
         userScore.value++;
         userInput.value = ''
+        indicatorClass.value = 'bg-green-500'
+        setTimeout(() => {
+            indicatorClass.value = 'bg-black'
+        }, 250);
         nextRow()
     }
 }
@@ -77,6 +82,10 @@ const checkMatchesForAllRows = () => {
     });
     if (matchFound) {
         userInput.value = ''
+        indicatorClass.value = 'bg-green-500'
+        setTimeout(() => {
+            indicatorClass.value = 'bg-black'
+        }, 250);
     }
 }
 
@@ -248,9 +257,12 @@ onMounted(async () => {
                 </ButtonSecondary>
             </div>
 
-            <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
+            <div v-if="quizStatus.onGoing" class="flex items-center gap-1">
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
-                <InputField @input="handleInputChange" v-model="userInput" divClass="mb-0" inputClass="border-2" />
+                <p :class="['py-4 px-2', indicatorClass]"></p>
+                <InputField @input="handleInputChange" v-model="userInput" placeholder="Type here..." divClass="mb-0"
+                    inputClass="border-2" />
+                <p :class="['py-4 px-2', indicatorClass]"></p>
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
             </div>
 
