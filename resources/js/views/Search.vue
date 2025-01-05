@@ -19,6 +19,7 @@ const filteredQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
+const totalCount = ref(0)
 const categories = ref([])
 
 const searchData = reactive({
@@ -26,15 +27,18 @@ const searchData = reactive({
     subCategories: [],
     category: '',
     type: '',
-    duration: '',
     time: '',
-    variant: ''
+    period: '',
+    points: ''
 })
 
 const isLoading = ref(true)
 const isResultLoading = ref(false)
 
-const fetchQuizzes = async (page = 1) => {
+const fetchQuizzes = async (page = 1, filter = false) => {
+    if (filter) {
+        page = 1;
+    }
     isResultLoading.value = true
     try {
         const params = new URLSearchParams({
@@ -43,6 +47,7 @@ const fetchQuizzes = async (page = 1) => {
         });
         const response = await axios.get(`/quizzes/search?${params.toString()}`);
         filteredQuizzes.value = response.data.search_results;
+        totalCount.value = response.data.total_count;
         router.push({ path: '/search', query: { page } });
         isResultLoading.value = false
     } catch (error) {
@@ -57,10 +62,6 @@ onMounted(async () => {
     const page = parseInt(route.query.page) || 1;
     fetchQuizzes(page);
 });
-
-watch(() => route.query.page, (newPage) => {
-    fetchQuizzes(parseInt(newPage) || 1);
-});
 </script>
 
 <template>
@@ -69,7 +70,6 @@ watch(() => route.query.page, (newPage) => {
             <Loader v-if="isLoading" />
             <div v-else>
                 <h1 class="text-3xl mb-5">Quizzes</h1>
-                {{ searchData }}
                 <div class="flex flex-col md:flex-row gap-3 py-5 justify-end">
                     <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0"
                         placeholder="Search by keyword" />
@@ -87,12 +87,12 @@ watch(() => route.query.page, (newPage) => {
                         <option v-for="(type, key) in getQuizTypes()" :key="key" :value="key">{{ type }}</option>
                     </select>
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.duration">
+                        v-model="searchData.time">
                         <option value="">All durations</option>
-                        <option v-for="(duration, key) in getTimes()" :key="key" :value="key">{{ duration }}</option>
+                        <option v-for="(time, key) in getTimes()" :key="key" :value="key">{{ time }}</option>
                     </select>
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.time">
+                        v-model="searchData.period">
                         <option value="">All times</option>
                         <option value="day">Last 24 hours</option>
                         <option value="week">Last 7 days</option>
@@ -100,19 +100,24 @@ watch(() => route.query.page, (newPage) => {
                         <option value="year">Last 12 months</option>
                     </select>
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.variant">
+                        v-model="searchData.points">
                         <option value="">All variants</option>
                         <option value="yes">With points</option>
                         <option value="no">Without points</option>
                     </select>
-                    <ButtonSecondary @click="fetchQuizzes">FILTER</ButtonSecondary>
+                    <ButtonSecondary @click="fetchQuizzes(1, true)">FILTER</ButtonSecondary>
                 </div>
                 <hr class="mb-5 border-t-4 border-blue-800">
                 <Loader v-if="isResultLoading" />
                 <div v-else>
-                    <div v-if="filteredQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                        <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
-                            <QuizCard :details="featuredQuiz" />
+                    <div v-if="filteredQuizzes.data.length">
+                        <h1 class="text-lg text-green-600 font-semibold mb-4">
+                            {{ totalCount + (1 === totalCount ? ' quiz' : ' quizzes') }} found
+                        </h1>
+                        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                            <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
+                                <QuizCard :details="featuredQuiz" />
+                            </div>
                         </div>
                     </div>
                     <div v-else>

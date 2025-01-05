@@ -31,11 +31,11 @@ class SearchController extends Controller
             $query = Quiz::with(['category', 'answer'])->where('private', 0)->where('status', 'published');
         }
 
-        if (isset($request['q'])) {
+        if (isset($request['keyword'])) {
             $query->where(function ($q) use ($request) {
-                $q->where('title', 'LIKE', '%' . $request['q'] . '%')
-                    ->orWhere('description', 'LIKE', '%' . $request['q'] . '%')
-                    ->orWhere('tags', 'LIKE', '%' . $request['q'] . '%');
+                $q->where('title', 'LIKE', '%' . $request['keyword'] . '%')
+                    ->orWhere('description', 'LIKE', '%' . $request['keyword'] . '%')
+                    ->orWhere('tags', 'LIKE', '%' . $request['keyword'] . '%');
             });
         }
 
