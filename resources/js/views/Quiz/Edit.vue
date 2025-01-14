@@ -131,6 +131,22 @@ const doUpdateQuiz = async (type = 'save') => {
     button.value = false
 }
 
+const deleteItem = (key) => {
+    switch (quizData.type) {
+        case 'guess_and_type':
+            quizData.gat_data.answers.splice(key, 1);
+            break;
+        case 'multiple_options':
+            quizData.mto_data.questions.splice(key, 1);
+            break;
+        case 'items_pick':
+            quizData.ip_data.questions.splice(key, 1);
+            break;
+        default:
+            break;
+    }
+}
+
 onMounted(async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
@@ -355,7 +371,8 @@ onMounted(async () => {
                 <div v-if="'multiple_options' === quizDetails.type">
                     <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
                     <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
-                        :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title">
+                        :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title"
+                        @delete-icon-clicked="deleteItem(key)">
                         <div>
                             <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
                             <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex"
@@ -375,7 +392,8 @@ onMounted(async () => {
                     <div class="quiz-ip-block accordion-block">
                         <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
                         <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
-                            :title="generateAccordionTitle(ipQuestion.title, key)" :isOpen="'' === ipQuestion.title">
+                            :title="generateAccordionTitle(ipQuestion.title, key)" :isOpen="'' === ipQuestion.title"
+                            @delete-icon-clicked="deleteItem(key)">
                             <TextareaField class="w-full" label="Question" v-model="ipQuestion.title" />
                             <TextareaField class="w-full" label='Answers (Use "|" to separate items)'
                                 v-model="ipQuestion.content" />
@@ -451,7 +469,8 @@ onMounted(async () => {
                     </div>
 
                     <Accordion v-for="(gatAnswer, key) in quizData.gat_data.answers" :key="key"
-                        :title="generateAccordionTitle(gatAnswer.answer, key)" :isOpen="'' === gatAnswer.answer">
+                        :title="generateAccordionTitle(gatAnswer.answer, key)" :isOpen="'' === gatAnswer.answer"
+                        @delete-icon-clicked="deleteItem(key)">
                         <div class="md:flex">
                             <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Hint" v-model="gatAnswer.hint" />
                             <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Answer"
