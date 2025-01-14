@@ -1,6 +1,5 @@
 <script setup>
-import { ref, nextTick, markRaw } from 'vue'
-import { onMounted } from 'vue'
+import { ref, nextTick, markRaw, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '../store/authStore';
 
@@ -15,7 +14,7 @@ import LoginModal from '../components/LoginModal.vue';
 const authStore = useAuthStore()
 
 const route = useRoute()
-const quizId = Number(route.params.id)
+let quizId = Number(route.params.id)
 
 let currentComponent = markRaw('');
 
@@ -102,7 +101,7 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
     }
 }
 
-onMounted(async () => {
+const getQuizData = async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/play/`)
 
@@ -145,14 +144,14 @@ onMounted(async () => {
             }
         }
 
-        if (quizDetails.value.points_hard && quizDetails.value.points_hard) {
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_hard) {
             pointsHard.value = quizDetails.value.points_hard;
             if (data.value.attempts_count) {
                 pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
             }
         }
 
-        if (quizDetails.value.points_expert && quizDetails.value.points_expert) {
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_expert) {
             pointsExpert.value = quizDetails.value.points_expert;
             if (data.value.attempts_count) {
                 pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
@@ -161,6 +160,15 @@ onMounted(async () => {
     } catch (error) {
         console.error('Error fetching data: ', error)
     }
+}
+
+watch(() => route.params.id, (newQuizId) => {
+    quizId = newQuizId
+    getQuizData();
+});
+
+onMounted(() => {
+    getQuizData();
 });
 </script>
 <template>

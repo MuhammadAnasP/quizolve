@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../store/authStore'
 
 import ButtonSecondary from '../components/ButtonSecondary.vue'
+import ButtonLoader from '../components/ButtonLoader.vue'
 import Typewriter from '../components/TypeWriter.vue'
 
 const route = useRoute()
@@ -13,6 +14,7 @@ const isHomePage = ref(route.path === '/')
 const showProfileMenu = ref(false)
 const showMobileMenu = ref(false)
 const searchKeyword = ref('')
+const isRandomQuizLoading = ref(false)
 
 const toggleProfileMenu = () => {
     showProfileMenu.value = !showProfileMenu.value
@@ -26,8 +28,17 @@ const doSearch = () => {
     router.push('/search?q=' + searchKeyword.value)
 }
 
-const playRandom = () => {
-    console.log('random');
+const playRandom = async () => {
+    isRandomQuizLoading.value = true;
+    try {
+        const response = await axios.get('/quizzes/random')
+        if (response.status === 200 && response.data?.id) {
+            router.push('/quiz/play/' + response.data.id + '/' + response.data.title.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-'))
+        }
+    } catch (error) {
+        console.error('Random quiz loading failed: ', error)
+    }
+    isRandomQuizLoading.value = false
 }
 
 const doLogout = () => {
@@ -156,7 +167,10 @@ watch(
     <div v-if="authStore.isLoggedIn"
         class="flex justify-between items-center w-full p-5 md:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
         <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
-        <ButtonSecondary @click="playRandom" customClass="bg-blue-200">Play random quiz</ButtonSecondary>
+        <ButtonSecondary @click="playRandom" customClass="bg-blue-200">
+            <span v-if="!isRandomQuizLoading">Play random quiz</span>
+            <ButtonLoader v-else />
+        </ButtonSecondary>
     </div>
     <div v-if="isHomePage" class="w-full p-5 md:p-6 bg-black font-mono">
         <h1 class="md:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
