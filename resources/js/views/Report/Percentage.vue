@@ -13,7 +13,10 @@ const props = defineProps({
             </tr>
         </thead>
         <tbody class="p-3">
-            <tr v-for="(quizData, key) in data" :key="key" class="odd:bg-white even:bg-gray-100">
+            <tr v-if="!Object.keys(data).length">
+                <td class="p-3 text-center" colspan="2">You haven't created any questions or answers for this quiz</td>
+            </tr>
+            <tr v-else v-for="(quizData, key) in data" :key="key" class="odd:bg-white even:bg-gray-100">
                 <td v-html="quizData.title" class="p-3 col-2-3"></td>
                 <td class="p-3 col-1-3">
                     <div class="w-full bg-gray-400 rounded-md">

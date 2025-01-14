@@ -172,7 +172,8 @@ class QuizController extends Controller
             $quiz->subcategory()->sync($request['subcategories']);
         }
 
-        $question_data = [];
+        $question_data = $updated_questions = [];
+        $question_og_list = Question::where('quiz_id', $quiz_id)->pluck('id');
         if ($quiz->type) {
             $quiz_type = $quiz->type;
             if ('multiple_options' === $quiz_type) {
@@ -190,6 +191,7 @@ class QuizController extends Controller
                             }
                         }
                         if (! empty($mto_question['id'])) {
+                            $updated_questions[] = $mto_question['id'];
                             $question_obj = Question::find($mto_question['id']);
                             if ($question_obj) {
                                 $question_data = [
@@ -207,12 +209,22 @@ class QuizController extends Controller
                             Question::create($question_data);
                         }
                     }
+                    $updated_questions = collect($updated_questions);
+                    $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
+                    if (!empty($deleted_questions)) {
+                        foreach ($deleted_questions as $deleted_question_id) {
+                            DB::table('questions')->where('id', $deleted_question_id)->delete();
+                        }
+                    }
+                } else {
+                    DB::table('questions')->where('quiz_id', $quiz_id)->delete();
                 }
             } else if ('items_pick' === $quiz_type) {
                 $ip_request = $request['ip_data'];
                 if ($ip_request['questions']) {
                     foreach ($ip_request['questions'] as $ip_question) {
                         if (! empty($ip_question['id'])) {
+                            $updated_questions[] = $ip_question['id'];
                             $question_obj = Question::find($ip_question['id']);
                             if ($question_obj) {
                                 $question_data = [
@@ -230,6 +242,15 @@ class QuizController extends Controller
                             Question::create($question_data);
                         }
                     }
+                    $updated_questions = collect($updated_questions);
+                    $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
+                    if (!empty($deleted_questions)) {
+                        foreach ($deleted_questions as $deleted_question_id) {
+                            DB::table('questions')->where('id', $deleted_question_id)->delete();
+                        }
+                    }
+                } else {
+                    DB::table('questions')->where('quiz_id', $quiz_id)->delete();
                 }
             } else if ('guess_and_type' === $quiz_type) {
                 $gat_request = $request['gat_data'];
@@ -457,7 +478,7 @@ class QuizController extends Controller
         $difficulty_level = $request['difficulty_level'];
         $user_type = $request['user_type'];
 
-        $quiz_details = Quiz::select('user_id', 'type')->where('status', 'published')->find($quiz_id);
+        $quiz_details = Quiz::select('user_id', 'type')->find($quiz_id);
 
         if (empty($quiz_details)) {
             return;
@@ -574,54 +595,57 @@ class QuizController extends Controller
             $question_data = Question::where('quiz_id', $quiz_id)->get();
             $question_data = $question_data[0]->content;
             $question_data = json_decode($question_data);
-            $answer_keys   = array_column($question_data->answers, 'answer');
 
-            if (! empty($answer_keys)) {
+            if (isset($question_data->answers)) {
+                $answer_keys   = array_column($question_data->answers, 'answer');
 
-                $query = Answer::where('quiz_id', $quiz_id);
+                if (! empty($answer_keys)) {
 
-                if (! empty($difficulty_level)) {
-                    $query->where('level', $difficulty_level);
-                }
+                    $query = Answer::where('quiz_id', $quiz_id);
 
-                if (! empty($user_type)) {
-                    if ('guests' === $user_type) {
-                        $query->where('user_id', 0);
-                    } else {
-                        $query->whereNot('user_id', 0);
+                    if (! empty($difficulty_level)) {
+                        $query->where('level', $difficulty_level);
                     }
-                }
 
-                $answer = $query->get();
-
-                if ($answer) {
-                    foreach ($answer as $answer_item) {
-                        $answer_data = $answer_item->content;
-                        $answer_data = html_entity_decode($answer_data);
-                        $answer_data = json_decode($answer_data);
-                        $result[]    = $answer_data->result;
+                    if (! empty($user_type)) {
+                        if ('guests' === $user_type) {
+                            $query->where('user_id', 0);
+                        } else {
+                            $query->whereNot('user_id', 0);
+                        }
                     }
-                }
 
-                foreach ($answer_keys as $answer_key) {
-                    $count = 0;
-                    $score = 0;
-                    if (! empty($result)) {
-                        foreach ($result as $res_val) {
-                            if ($res_val && isset($res_val->{$answer_key})) {
-                                if ($res_val->{$answer_key}) {
-                                    $count += 1;
-                                    if ('true' === $res_val->{$answer_key}) {
-                                        $score += 1;
+                    $answer = $query->get();
+
+                    if ($answer) {
+                        foreach ($answer as $answer_item) {
+                            $answer_data = $answer_item->content;
+                            $answer_data = html_entity_decode($answer_data);
+                            $answer_data = json_decode($answer_data);
+                            $result[]    = $answer_data->result;
+                        }
+                    }
+
+                    foreach ($answer_keys as $answer_key) {
+                        $count = 0;
+                        $score = 0;
+                        if (! empty($result)) {
+                            foreach ($result as $res_val) {
+                                if ($res_val && isset($res_val->{$answer_key})) {
+                                    if ($res_val->{$answer_key}) {
+                                        $count += 1;
+                                        if ('true' === $res_val->{$answer_key}) {
+                                            $score += 1;
+                                        }
                                     }
                                 }
                             }
                         }
+                        $data[$answer_key] = [
+                            'title'      => $answer_key,
+                            'percentage' => ! empty($count) ? round($score * 100 / $count, 2) : 0
+                        ];
                     }
-                    $data[$answer_key] = [
-                        'title'      => $answer_key,
-                        'percentage' => ! empty($count) ? round($score * 100 / $count, 2) : 0
-                    ];
                 }
             }
         }

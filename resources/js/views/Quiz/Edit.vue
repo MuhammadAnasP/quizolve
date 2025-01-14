@@ -59,7 +59,6 @@ const quizData = reactive({
 
 const quizDetails = ref({})
 const gatAnswers = ref({})
-const mtoAnswers = ref({})
 const categories = ref({})
 const isLoading = ref(true)
 const isSaveButtonLoading = ref(false)
@@ -115,12 +114,9 @@ const doUpdateQuiz = async (type = 'save') => {
     button.value = true
     try {
         const response = await axios.post(`/quizzes/${quizId}/edit`, quizData)
-        if (response.status === 201 && response.data?.quiz_id) {
-            console.log('success 1');
-            // const quizId = response.data.quiz_id
-            // router.push(`/quiz/edit/${quizId}`)
+        if (response.status === 201) {
+            router.push(`/contributions/quiz/${quizId}`)
         }
-        console.log('success 2');
     } catch (error) {
         if (error.response && error.response.status === 422) {
             errors.value = error.response.data.errors
@@ -162,7 +158,7 @@ onMounted(async () => {
             quizData.gat_data.answer_title = gatAnswers.value.answer_title
             quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false
             quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title
-            quizData.gat_data.question_id = quizDetails.value.question[0].id
+            quizData.gat_data.question_id = quizDetails.value.question[0] ? quizDetails.value.question[0].id : ''
 
             quizData.gat_data.answers = undefined !== gatAnswers.value.answers ? gatAnswers.value.answers : [];
         } else if ('multiple_options' === quizDetails.value.type) {
