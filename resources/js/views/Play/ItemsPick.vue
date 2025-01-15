@@ -25,6 +25,8 @@ const itemsList = ref([])
 const addedItems = ref([])
 const userScore = ref(0)
 const remainingGuesses = ref(0);
+const guessAlertPoint = ref(0);
+const itemColor = ref([]);
 
 const showLoginModal = ref(false)
 
@@ -106,15 +108,23 @@ const pickItem = (item) => {
         userScore.value++;
 
         if (!addedItems.value.includes(item)) {
+            itemColor.value[item] = 'bg-green-500';
             addedItems.value.push(item)
+        } else {
+            itemColor.value[item] = 'bg-orange-500';
         }
 
         if (currentItemList.every(item => addedItems.value.includes(item))) {
             attended.value.push(currentIndex.value)
             nextQuestion();
         }
+    } else {
+        itemColor.value[item] = 'bg-red-500';
     }
 
+    setTimeout(() => {
+        itemColor.value[item] = 'bg-gray-300';
+    }, 200);
 }
 
 const previousQuestion = () => {
@@ -179,9 +189,16 @@ onMounted(async () => {
 
     questionCount.value = remainingGuesses.value = props.quizDetails.question.length;
 
+    guessAlertPoint.value = Math.round(remainingGuesses.value / 5);
+
     itemsList.value = props.quizDetails.question.map(item => {
         return item.content.split('|').map(contentItem => contentItem.trim());
     }).flat();
+
+    for (let i = itemsList.value.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [itemsList.value[i], itemsList.value[j]] = [itemsList.value[j], itemsList.value[i]];
+    }
 
     userResult.value = itemsList.value.reduce((acc, key) => {
         acc[key] = 'false';
@@ -239,8 +256,10 @@ onMounted(async () => {
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>&nbsp;
                 <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
-                <h1 class="text-3xl font-bold text-white bg-black text-center mr-3 min-w-[100px] rounded-md">{{
-                    remainingGuesses }}</h1>
+                <h1 class="text-3xl font-bold text-white text-center mr-3 min-w-[100px] rounded-md" :class="{
+                    'bg-black': remainingGuesses > guessAlertPoint,
+                    'bg-red-500': remainingGuesses <= guessAlertPoint
+                }">{{ remainingGuesses }}</h1>
                 <h1 class="text-3xl font-bold">{{ userScore + '/' + questionCount }}</h1>
             </div>
         </div>
@@ -267,9 +286,9 @@ onMounted(async () => {
                 </div>
                 <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
             </div>
-            <div class="flex flex-wrap gap-4 justify-center ip-items-list mt-3">
-                <span v-for="(item, key) in itemsList" @click="pickItem(item)"
-                    class="p-3 bg-gray-300 cursor-pointer ip-item" :key="key">
+            <div class="flex flex-wrap gap-4 justify-center mt-3">
+                <span v-for="(item, key) in itemsList" @click="pickItem(item)" class="bg-gray-300 p-3 cursor-pointer"
+                    :class="itemColor[item]" :key="key">
                     {{ item }}
                 </span>
             </div>

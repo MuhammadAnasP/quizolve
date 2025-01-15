@@ -216,7 +216,8 @@ onMounted(async () => {
             </div>
 
             <div class="flex gap-4 mt-5 md:mt-0 items-center">
-                <h1 v-if="quizStatus.notStarted" @click="changeSettings" class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
+                <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                    class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
                 &nbsp;
                 <svg v-if="quizDetails.shuffle_question" width="18" height="18" class="text-blue-900 mt-1"
                     viewBox="0 0 25 25" fill="white">
@@ -254,7 +255,7 @@ onMounted(async () => {
                         'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
                         'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
                         'bg-gray-300': !isSelected(currentItemOption)
-                    }" class="my-3 p-5 cursor-pointer mto-option-item">
+                    }" class="my-3 p-5 cursor-pointer">
                     {{ currentItemOption.label }}
                 </div>
             </div>
