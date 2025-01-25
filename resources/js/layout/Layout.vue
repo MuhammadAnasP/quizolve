@@ -25,7 +25,7 @@ const toggleMobileMenu = () => {
 }
 
 const doSearch = () => {
-    router.push('/search?q=' + searchKeyword.value)
+    router.push('/search?keyword=' + searchKeyword.value)
 }
 
 const playRandom = async () => {

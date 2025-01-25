@@ -5,6 +5,7 @@ import { useAuthStore } from '../../store/authStore';
 import InputField from '../../components/InputField.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import LoginModal from '../../components/LoginModal.vue';
+import SettingsModal from '../../components/SettingsModal.vue';
 
 const emits = defineEmits()
 const authStore = useAuthStore();
@@ -30,6 +31,7 @@ const userScore = ref(0)
 const indicatorClass = ref('bg-black')
 
 const showLoginModal = ref(false)
+const showSettingsModal = ref(false);
 
 const quizStatus = reactive({
     notStarted: true,
@@ -39,10 +41,14 @@ const quizStatus = reactive({
 
 const changeSettings = () => {
     if (authStore.isLoggedIn) {
-        // Change settings
+        showSettingsModal.value = true;
     } else {
         showLoginModal.value = true
     }
+}
+
+const updateTime = (time) => {
+    props.quizDetails.time = time;
 }
 
 const handleInputChange = () => {
@@ -245,6 +251,7 @@ onMounted(async () => {
 <template>
     <div class="border-t-2 border-blue-100">
         <LoginModal v-model:display="showLoginModal" />
+        <SettingsModal v-model:display="showSettingsModal" :quizTime="quizDetails.time" @time-updated="updateTime" />
         <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
             id="sticky-header" ref="stickyHeader"
             :class="['md:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">

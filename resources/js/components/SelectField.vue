@@ -1,6 +1,7 @@
 <script setup>
 const props = defineProps({
     label: String,
+    divClass: String,
     inputClass: String,
     options: Object,
     errors: {
@@ -12,7 +13,7 @@ const model = defineModel()
 </script>
 
 <template>
-    <div class="mb-3">
+    <div :class="['mb-3', divClass]">
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
         <select :class="['rounded-md border border-solid border-gray-500 p-2 w-full cursor-pointer h-10', inputClass]"
             v-model="model">
