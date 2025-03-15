@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ForgotPassword;
 use App\Models\Answer;
 use App\Models\Blog;
 use App\Models\Category;
@@ -16,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
@@ -33,6 +35,9 @@ class UserController extends Controller
             ->select('id', 'username', 'email')
             ->where('id', Auth::user()->id)
             ->firstOrFail();
+
+            // Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new ForgotPassword());
+
         return response()->json($user_details);
     }
 

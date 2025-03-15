@@ -270,7 +270,7 @@ onMounted(async () => {
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
                 <p :class="['py-4 px-2', indicatorClass]"></p>
                 <InputField @input="handleInputChange" v-model="userInput" placeholder="Type here..." divClass="mb-0"
-                    inputClass="border-2" />
+                    :inline="true" inputClass="border-2" />
                 <p :class="['py-4 px-2', indicatorClass]"></p>
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
             </div>

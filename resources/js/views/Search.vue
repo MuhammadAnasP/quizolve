@@ -96,7 +96,7 @@ watch(route, () => {
             <div v-else>
                 <h1 class="text-3xl mb-5">Quizzes</h1>
                 <div class="flex flex-col md:flex-row gap-3 py-5 justify-end">
-                    <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0"
+                    <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
                         placeholder="Search by keyword" />
                     <!-- <InputField @input="searchSubCategory" v-model="subCategoryKeyword" class="flex-1" divClass="mb-0"
                         placeholder="Search by subcategory" /> -->
