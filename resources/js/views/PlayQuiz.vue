@@ -10,6 +10,7 @@ import PercentageReport from './Report/Percentage.vue'
 import Loader from '../components/Loader.vue';
 import Comments from '../components/Comments.vue';
 import LoginModal from '../components/LoginModal.vue';
+import Star from '../components/icons/Star.vue';
 
 const authStore = useAuthStore()
 
@@ -109,7 +110,7 @@ const getQuizData = async () => {
         quizDetails.value = response.data.quiz_details
         reaction.value = response.data.reaction
         ratingDetails.value = response.data.rating
-        playsCount.value = response.data.plays_count
+        playsCount.value = quizDetails.value.plays
 
         isLoading.value = false
 
@@ -279,11 +280,7 @@ onMounted(() => {
         <div class="md:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex justify-between quiz-overall-rating-block">
                 <div class="flex space-x-1 items-center">
-                    <svg v-for="key in Math.floor(ratingDetails.average_rating)" :key="key" class="w-6 text-yellow-400"
-                        fill="currentColor" viewBox="0 0 25 25" stroke="none">
-                        <path
-                            d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
+                    <Star v-for="key in Math.floor(ratingDetails.average_rating)" :key="key" class="w-6 h-6 text-yellow-400" />
                     <svg v-if="averageRatingPercentage(ratingDetails.average_rating)" class="w-6" fill="none"
                         viewBox="0 0 25 25" stroke="none">
                         <defs>
@@ -297,11 +294,7 @@ onMounted(() => {
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"
                             fill="url(#half-color)" />
                     </svg>
-                    <svg v-for="key in (4 - remainingStars)" class="w-6 text-gray-300" fill="currentColor"
-                        viewBox="0 0 25 25" stroke="none">
-                        <path
-                            d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
+                    <Star v-for="key in (4 - remainingStars)" :key="key" class="w-6 h-6 text-gray-300" />
                 </div>
                 <p>{{ ratingDetails.average_rating }} out of {{ 1 === ratingDetails.rating_count ? '1 rating' :
                     ratingDetails.rating_count + ' ratings' }}</p>

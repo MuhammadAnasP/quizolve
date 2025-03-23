@@ -366,7 +366,6 @@ class QuizController extends Controller
             'max_attempted'       => $max_attempted,
             'reaction'            => $reaction,
             'rating'              => $rating,
-            'plays_count'         => Answer::where('quiz_id', $quiz_id)->count(),
             // 'latest_quizzes'      => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->latest()->take(10)->get(),
             // 'featured_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('featured', 1)->inRandomOrder()->take(10)->get(),
             // 'category_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('category_id', $quiz_details['category_id'])->inRandomOrder()->take(10)->get(),
@@ -411,6 +410,8 @@ class QuizController extends Controller
 
             $user_points = $user_level = 0;
             $level_up = false;
+
+            Quiz::where('id', $quiz_id)->increment('plays');
 
             if (Auth::user()) {
                 if ($quiz->points_eligibility && $answer_content['total_time'] <= $quiz->time) {

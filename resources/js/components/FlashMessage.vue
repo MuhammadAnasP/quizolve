@@ -31,6 +31,7 @@ const textClass = computed(() => {
     }
 })
 </script>
+
 <template>
     <div :class="['p-4 rounded-md mb-5 border', divClass]">
         <p :class="['font-semibold', textClass]">{{ props.content }}</p>

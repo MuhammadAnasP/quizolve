@@ -1,13 +1,14 @@
 <script setup>
-import { ref, reactive, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '../store/authStore'
+import { ref, reactive, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../store/authStore';
 
 import InputField from './InputField.vue';
-import ButtonPrimary from '../components/ButtonPrimary.vue'
+import ButtonPrimary from '../components/ButtonPrimary.vue';
+import Close from '../components/icons/Close.vue';
 
-const router = useRouter()
-const authStore = useAuthStore()
+const router = useRouter();
+const authStore = useAuthStore();
 const emit = defineEmits();
 
 const props = defineProps({
@@ -15,27 +16,27 @@ const props = defineProps({
         type: Boolean,
         default: false
     }
-})
+});
 
-const displayModal = ref(props.display)
+const displayModal = ref(props.display);
 const loginData = reactive({
     email: '',
     password: ''
-})
-const errors = ref({})
+});
+const errors = ref({});
 
 const doLogin = async () => {
     try {
-        const response = await axios.post('/login', loginData)
+        const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
-            authStore.setUserData(response.data)
-            router.push('/')
+            authStore.setUserData(response.data);
+            router.push('/');
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Login failed: ', error)
+            console.error('Login failed: ', error);
         }
     }
 }
@@ -74,9 +75,7 @@ watch(() => props.display, (newVal) => {
                 </p>
             </div>
             <button @click="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
+                <Close class="w-6 h-6" />
             </button>
         </div>
     </div>

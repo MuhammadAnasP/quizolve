@@ -37,6 +37,7 @@ return new class extends Migration
             $table->tinyInteger('points_drop_percentage');
             $table->boolean('featured');
             $table->boolean('private');
+            $table->integer('plays');
             $table->string('status', 10);
             $table->string('tags', 400);
             $table->timestamps();
