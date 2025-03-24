@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ForgotPassword;
+use App\Mail\WelcomeUser;
 use App\Models\Answer;
 use App\Models\Blog;
 use App\Models\Category;
@@ -21,12 +21,24 @@ use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
+    /**
+     * Retrieves the registration status of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the registration status of the user.
+     */
     public function get_registration_status()
     {
         $user_details_exists = UserDetail::where('user_id', Auth::user()->id)->exists();
         return response()->json($user_details_exists);
     }
 
+    /**
+     * Retrieves the profile details of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the profile details.
+     */
     public function my_profile()
     {
         $user_details = User::with(['user_detail' => function ($query) {
@@ -36,11 +48,16 @@ class UserController extends Controller
             ->where('id', Auth::user()->id)
             ->firstOrFail();
 
-            // Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new ForgotPassword());
-
+        Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new WelcomeUser());
         return response()->json($user_details);
     }
 
+    /**
+     * Retrieves the settings details of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the settings details.
+     */
     public function settings()
     {
         $user_details = UserDetail::where('user_id', Auth::user()->id)->firstOrFail();
@@ -71,6 +88,13 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Saves the settings details of the logged in user.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the settings saving status.
+     */
     public function save_settings(Request $request)
     {
         $user_details = UserDetail::where('user_id', Auth::user()->id)->first();
@@ -138,6 +162,13 @@ class UserController extends Controller
         }
     }
 
+    /**
+     * Retrieves the profile details of a user.
+     *
+     * @since    1.0.0
+     * @param    int    $user_id                The ID of the user for which the profie details are to be viewed.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the profile details.
+     */
     public function profile($user_id)
     {
         $user_details = User::select('id', 'username')
@@ -189,6 +220,13 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the handpicked quizzes based on the preferences of the logged in user.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the handpicked quizzes details.
+     */
     public function get_handpicked(Request $request)
     {
         $categories = $subcategories = [];
@@ -236,6 +274,12 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the data to be displayed in the contributions dashboard of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributions data.
+     */
     public function contributions()
     {
         $quiz_ids = Quiz::where('user_id', Auth::user()->id)->where('status', 'published')->pluck('id');
@@ -270,12 +314,25 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the contributed quizzes list of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quizzes list.
+     */
     public function get_contributed_quiz_list()
     {
         $data = Auth::user()->quiz()->select('id', 'title', 'type', 'status')->latest()->paginate(20);
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the data of a specific contributed quiz of the logged in user.
+     *
+     * @since    1.0.0
+     * @param    int    $quiz_id                The ID of the quiz for which details are to be displayed.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz data.
+     */
     public function get_contributed_quiz_details($quiz_id)
     {
         $quiz_details = Quiz::findOrFail($quiz_id);
@@ -310,6 +367,12 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the data to be displayed in the participations dashboard of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participations data.
+     */
     public function participations()
     {
         $user_id = Auth::id();
@@ -347,6 +410,12 @@ class UserController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Retrieves the participated quizzes list of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated quizzes list.
+     */
     public function get_participated_quiz_list()
     {
         $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);

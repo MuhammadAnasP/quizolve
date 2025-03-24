@@ -29,7 +29,7 @@ const errors = ref({})
 const doCreateQuiz = async () => {
     isButtonLoading.value = true
     try {
-        const response = await axios.post('/quiz/create', quizData)
+        const response = await axios.post('/quizzes/create', quizData)
         if (response.status === 201 && response.data?.quiz_id) {
             const quizId = response.data.quiz_id
             router.push(`/quiz/edit/${quizId}`)

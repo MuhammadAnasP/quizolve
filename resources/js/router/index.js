@@ -1,38 +1,43 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router';
 
-import Home from '../views/Home.vue'
-import Featured from '../views/Featured.vue'
-import Search from '../views/Search.vue'
-import Blog from '../views/Blog/Main.vue'
-import BlogDetail from '../views/Blog/Detail.vue'
-import ManageBlog from '../views/Blog/Manage.vue'
-import Login from '../views/Auth/Login.vue'
-import Register from '../views/Auth/Register.vue'
-import UserSetup from '../views/UserSetup.vue'
-import ForgotPassword from '../views/Auth/ForgotPassword.vue'
+import Home from '../views/Home.vue';
+import Featured from '../views/Featured.vue';
+import Search from '../views/Search.vue';
 
-import Handpicked from '../views/Handpicked.vue'
-import CreateQuiz from '../views/Quiz/Create.vue'
-import EditQuiz from '../views/Quiz/Edit.vue'
+import Blog from '../views/Blog/Main.vue';
+import BlogDetail from '../views/Blog/Detail.vue';
+import ManageBlog from '../views/Blog/Manage.vue';
 
-import Contributions from '../views/Contributions/Main.vue'
-import ContributionsQuizList from '../views/Contributions/QuizList.vue'
-import ContributionsQuizDetails from '../views/Contributions/QuizDetail.vue'
-import ContributionsBlogList from '../views/Contributions/BlogList.vue'
+import Login from '../views/Auth/Login.vue';
+import Register from '../views/Auth/Register.vue';
+import UserSetup from '../views/UserSetup.vue';
+import ForgotPassword from '../views/Auth/ForgotPassword.vue';
 
-import Participations from '../views/Participations/Main.vue'
-import ParticipationsQuizList from '../views/Participations/QuizList.vue'
+import Handpicked from '../views/Handpicked.vue';
 
-import PrivacyPolicy from '../views/PrivacyPolicy.vue'
-import About from '../views/About.vue'
-import Contact from '../views/Contact.vue'
-import PlayQuiz from '../views/PlayQuiz.vue'
-import Profile from '../views/Profile.vue'
-import MyProfile from '../views/MyProfile.vue'
-import Settings from '../views/Settings/Main.vue'
-import BasicTab from '../views/Settings/BasicTab.vue'
-import PreferencesTab from '../views/Settings/PreferencesTab.vue'
-import PasswordTab from '../views/Settings/PasswordTab.vue'
+import CreateQuiz from '../views/Quiz/Create.vue';
+import EditQuiz from '../views/Quiz/Edit.vue';
+
+import Contributions from '../views/Contributions/Main.vue';
+import ContributionsQuizList from '../views/Contributions/QuizList.vue';
+import ContributionsQuizDetails from '../views/Contributions/QuizDetail.vue';
+import ContributionsBlogList from '../views/Contributions/BlogList.vue';
+
+import Participations from '../views/Participations/Main.vue';
+import ParticipationsQuizList from '../views/Participations/QuizList.vue';
+
+import PrivacyPolicy from '../views/PrivacyPolicy.vue';
+import About from '../views/About.vue';
+import Contact from '../views/Contact.vue';
+
+import PlayQuiz from '../views/PlayQuiz.vue';
+
+import Profile from '../views/Profile.vue';
+import MyProfile from '../views/MyProfile.vue';
+import Settings from '../views/Settings/Main.vue';
+import BasicTab from '../views/Settings/BasicTab.vue';
+import PreferencesTab from '../views/Settings/PreferencesTab.vue';
+import PasswordTab from '../views/Settings/PasswordTab.vue';
 
 const routes = [
     {
