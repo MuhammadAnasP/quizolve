@@ -48,7 +48,7 @@ watch(() => route.query.page, (newPage) => {
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
             <Loader v-if="isLoading" />
             <div v-else>
-                <div v-if="featuredQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                <div v-if="featuredQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                     <div v-for="(featuredQuiz, quizId) in featuredQuizzes.data" :key="quizId">
                         <QuizCard :details="featuredQuiz" />
                     </div>

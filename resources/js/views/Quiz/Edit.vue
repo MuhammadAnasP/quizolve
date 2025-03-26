@@ -224,30 +224,30 @@ onMounted(async () => {
             {{ 'draft' === quizDetails.status ? 'Setup' : 'Edit' }} quiz
         </h1>
         <div class="quiz-creation-section bg-gray-50 border border-gray-300 px-2 py-5">
-            <div class="md:flex justify-between">
-                <h2 class="text-xl font-bold md:mb-4 md:pl-2">General information</h2>
-                <h2 class="text-sm font-semibold mb-4 md:pr-2">
+            <div class="lg:flex justify-between">
+                <h2 class="text-xl font-bold lg:mb-4 lg:pl-2">General information</h2>
+                <h2 class="text-sm font-semibold mb-4 lg:pr-2">
                     {{ quizDetails.type.toUpperCase().replace(/_/g, ' ') }}
                 </h2>
             </div>
 
-            <div class="md:flex">
-                <InputField class="flex-1 md:flex-none md:w-1/2 md:p-2" label="Quiz title" v-model="quizData.title" />
-                <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Category" v-model="quizData.category_id"
+            <div class="lg:flex">
+                <InputField class="flex-1 lg:flex-none lg:w-1/2 lg:p-2" label="Quiz title" v-model="quizData.title" />
+                <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Category" v-model="quizData.category_id"
                     :options="categories" :errors="errors.category_id" />
-                <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Quiz time" v-model="quizData.time"
+                <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Quiz time" v-model="quizData.time"
                     :options="getTimes()" :errors="errors.time" />
             </div>
 
-            <TextareaField class="flex-1 md:flex-none md:w-full md:p-2" label="Quiz description (maximum 1000 characters)"
+            <TextareaField class="flex-1 lg:flex-none lg:w-full lg:p-2" label="Quiz description (maximum 1000 characters)"
                 v-model="quizData.description" />
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-            <div class="mb-4 md:pl-2">
+            <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Advanced settings</h1>
             </div>
 
-            <div class="md:pl-2">
+            <div class="lg:pl-2">
                 <SingleCheckboxField label="Mark this as a private quiz"
                     extraLabel="A link will be provided to access private quizzes. You can share this link to the players/contestants."
                     v-model="quizData.private" />
@@ -256,17 +256,17 @@ onMounted(async () => {
             </div>
 
             <InputField label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts)"
-                class="flex-1 md:flex-none md:w-1/4 md:p-2" v-model="quizData.max_attempts" />
+                class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" v-model="quizData.max_attempts" />
 
-            <SelectField class="flex-1 md:flex-none md:w-1/4 md:p-2 mb-3" label="Points drop percentage per attempts"
+            <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3" label="Points drop percentage per attempts"
                 :options="{ 100: 100, 75: 75, 50: 50, 25: 25, 0: 0 }" v-model="quizData.points_drop_percentage" />
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-            <div class="mb-4 md:pl-2">
+            <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz subcategories</h1>
             </div>
 
-            <!-- <div class="md:p-2">
+            <!-- <div class="lg:p-2">
                 <x-form-field type="input_search" input_class="subcategory-search-input"
                     placeholder="Search subcategories" />
                 <div id="dropdownContent"
@@ -289,17 +289,17 @@ onMounted(async () => {
             </div> -->
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-            <div class="mb-4 md:pl-2">
+            <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz tags and keywords</h1>
                 <p class="font-semibold text-sm text-slate-700">Use "|" to separate items (maximum 400 characters).</p>
             </div>
 
-            <div class="md:p-2">
+            <div class="lg:p-2">
                 <TextareaField v-model="quizData.tags" />
             </div>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-            <div class="mb-4 md:pl-2">
+            <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Difficulty levels</h1>
                 <p class="font-semibold text-sm text-slate-700">
                     Click to select or unselect. Atleast one difficulty level required.</p>
@@ -307,7 +307,7 @@ onMounted(async () => {
             </div>
 
             <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
-                <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-2 lg:grid-cols-4">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
                             <div class="flex justify-between items-center">
@@ -365,7 +365,7 @@ onMounted(async () => {
                 <hr class="mb-6 mx-2 border-t-4 border-blue-800">
 
                 <div v-if="'multiple_options' === quizDetails.type">
-                    <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
+                    <h2 class="text-xl font-bold mb-4 lg:pl-2">Questions and answers</h2>
                     <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
                         :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title"
                         @delete-icon-clicked="deleteItem(key)">
@@ -386,7 +386,7 @@ onMounted(async () => {
 
                 <div v-else>
                     <div class="quiz-ip-block accordion-block">
-                        <h2 class="text-xl font-bold mb-4 md:pl-2">Questions and answers</h2>
+                        <h2 class="text-xl font-bold mb-4 lg:pl-2">Questions and answers</h2>
                         <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
                             :title="generateAccordionTitle(ipQuestion.title, key)" :isOpen="'' === ipQuestion.title"
                             @delete-icon-clicked="deleteItem(key)">
@@ -400,7 +400,7 @@ onMounted(async () => {
             </div>
 
             <div v-else-if="'guess_and_type' === quizData.type">
-                <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
                             <div class="flex justify-between">
@@ -438,11 +438,11 @@ onMounted(async () => {
                 <input type="hidden" name="expert" value="0">
 
                 <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-                <div class="mb-4 md:pl-2">
+                <div class="mb-4 lg:pl-2">
                     <h1 class="text-xl font-bold">Heading settings</h1>
                 </div>
 
-                <div class="md:p-2 grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
                         <InputField label="Hint" v-model="quizData.gat_data.answer_hint_title" />
                         <SingleCheckboxField label="Make the hints column visible"
@@ -460,20 +460,20 @@ onMounted(async () => {
 
                 <div class="quiz-gat-block accordion-block">
                     <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-                    <div class="mb-4 md:pl-2">
+                    <div class="mb-4 lg:pl-2">
                         <h1 class="text-xl font-bold">Answer details</h1>
                     </div>
 
                     <Accordion v-for="(gatAnswer, key) in quizData.gat_data.answers" :key="key"
                         :title="generateAccordionTitle(gatAnswer.answer, key)" :isOpen="'' === gatAnswer.answer"
                         @delete-icon-clicked="deleteItem(key)">
-                        <div class="md:flex">
-                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Hint" v-model="gatAnswer.hint" />
-                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Answer"
+                        <div class="lg:flex">
+                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Hint" v-model="gatAnswer.hint" />
+                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Answer"
                                 v-model="gatAnswer.answer" />
-                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Extra match"
+                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra match"
                                 v-model="gatAnswer.extra_match" />
-                            <InputField class="flex-1 md:flex-none md:w-1/4 md:p-2" label="Extra hint"
+                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra hint"
                                 v-model="gatAnswer.extra_hint" />
                         </div>
                     </Accordion>
@@ -482,11 +482,11 @@ onMounted(async () => {
             </div>
 
             <div class="flex justify-end gap-4 mt-5">
-                <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="md:w-auto w-1/3">
+                <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="lg:w-auto w-1/3">
                     <span v-if="!isDraftButtonLoading">Draft</span>
                     <ButtonLoader v-else />
                 </ButtonSecondary>
-                <div class="md:w-1/4 w-2/3">
+                <div class="lg:w-1/4 w-2/3">
                     <ButtonPrimary @click="doUpdateQuiz()" customClass="w-full">
                         <span v-if="!isSaveButtonLoading">Save changes</span>
                         <ButtonLoader v-else />

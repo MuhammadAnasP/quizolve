@@ -46,11 +46,11 @@ onMounted(async () => {
 <template>
     <Loader v-if="isLoading" />
     <div v-else>
-        <div class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
-            <div class="w-full md:w-1/3 mb-6 md:mb-0">
+        <div class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
+            <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
                 <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
             </div>
-            <div class="w-full md:w-2/3 md:pl-6">
+            <div class="w-full lg:w-2/3 lg:pl-6">
                 <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
                 <div v-if="userDetails.user_detail"
                     class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
@@ -67,7 +67,7 @@ onMounted(async () => {
                 <h1 class="text-3xl flex-1">Contributions</h1>
             </div>
             <div v-if="showStats" class="mb-5">
-                <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+                <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
                     <StatCard label="quizzes" :value="quizStats.quizzes" />
                     <StatCard label="plays" :value="quizStats.plays" />
                     <StatCard label="likes" :value="quizStats.likes" />

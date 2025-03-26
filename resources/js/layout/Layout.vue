@@ -61,14 +61,14 @@ watch(
 </script>
 
 <template>
-    <nav class="bg-gradient-to-b from-blue-900 to-black p-5 md:p-6">
+    <nav class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
         <div class="flex justify-between items-center gap-3">
             <div class="text-white text-lg font-bold">
                 <router-link to="/">
                     <img width="150" src="../assets/images/logo/logo.png" />
                 </router-link>
             </div>
-            <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
+            <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-blue-300 font-semibold">
                     Featured quizzes
@@ -78,7 +78,7 @@ watch(
                     Handpicked quizzes
                 </router-link>
             </div>
-            <div class="relative w-full md:w-1/3">
+            <div class="relative w-full lg:w-1/3">
                 <form @submit.prevent="doSearch">
                     <input type="text" value="" v-model="searchKeyword"
                         class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -88,7 +88,7 @@ watch(
                     </button>
                 </form>
             </div>
-            <div v-if="authStore.isLoggedIn" class="hidden md:flex space-x-6 items-center">
+            <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/contributions" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-blue-300 font-semibold">
                     Contributions
@@ -120,7 +120,7 @@ watch(
                     </div>
                 </div>
             </div>
-            <div v-else class="hidden md:flex space-x-6 items-center">
+            <div v-else class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-blue-300 font-semibold">Featured
                     quizzes</router-link>
@@ -131,7 +131,7 @@ watch(
                 <router-link to="/login" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-blue-300 font-semibold">Login</router-link>
             </div>
-            <div class="md:hidden">
+            <div class="lg:hidden">
                 <button @click="toggleMobileMenu" class="text-white focus:outline-none">
                     <img v-if="authStore.isLoggedIn" width="60" class="rounded-full"
                         src="../assets/images/avatars/thumbnails/user.png" alt="">
@@ -139,7 +139,7 @@ watch(
                 </button>
             </div>
         </div>
-        <div @click="toggleMobileMenu" v-if="showMobileMenu" class="hidden-menu md:hidden">
+        <div @click="toggleMobileMenu" v-if="showMobileMenu" class="hidden-menu lg:hidden">
             <router-link to="/featured" class="block px-4 py-2 text-white">Featured quizzes</router-link>
             <div v-if="authStore.isLoggedIn">
                 <router-link to="/handpicked?filter=subcategory" class="block px-4 py-2 text-white">
@@ -164,25 +164,25 @@ watch(
         </div>
     </nav>
     <div v-if="authStore.isLoggedIn"
-        class="flex justify-between items-center w-full p-5 md:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
+        class="flex justify-between items-center w-full p-5 lg:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
         <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
         <ButtonSecondary @click="playRandom" customClass="bg-blue-200">
             <span v-if="!isRandomQuizLoading">Play random quiz</span>
             <ButtonLoader v-else />
         </ButtonSecondary>
     </div>
-    <div v-if="isHomePage" class="w-full p-5 md:p-6 bg-black font-mono">
-        <h1 class="md:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
-        <h1 class="md:text-xl text-white">Your brain's best workout!</h1>
+    <div v-if="isHomePage" class="w-full p-5 lg:p-6 bg-black font-mono">
+        <h1 class="lg:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
+        <h1 class="lg:text-xl text-white">Your brain's best workout!</h1>
         <hr class="border-t-2 border-dashed border-gray-500 my-4" />
-        <h1 class="md:text-3xl text-xl text-white my-5">Dive in and test yourself, or craft your own quizzes focused on
+        <h1 class="lg:text-3xl text-xl text-white my-5">Dive in and test yourself, or craft your own quizzes focused on
             <Typewriter />
         </h1>
     </div>
-    <section class="p-5 md:p-6">
+    <section class="p-5 lg:p-6">
         <router-view />
     </section>
-    <footer class="bg-gradient-to-b from-blue-900 to-black p-5 md:p-6">
+    <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
         <div class="flex flex-row justify-between items-start">
             <div>
                 <router-link to="/">
@@ -190,8 +190,8 @@ watch(
                 </router-link>
                 <p class="mt-2 text-white">Your brain's best workout!</p>
             </div>
-            <div class="hidden md:block">
-                <div class="grid gap-4 md:grid-cols-5">
+            <div class="hidden lg:block">
+                <div class="grid gap-4 lg:grid-cols-5">
                     <!-- categories here -->
                 </div>
                 <div class="flex justify-center mt-4">
@@ -200,7 +200,7 @@ watch(
                 <p class="text-white text-xs mt-4 text-center">© 2024 Quizolv. All rights reserved.</p>
             </div>
             <div>
-                <div class="flex flex-col md:flex-row md:gap-5">
+                <div class="flex flex-col lg:flex-row lg:gap-5">
                     <router-link to="/" class="font-semibold text-white hover:text-blue-300"
                         active-class="text-blue-300 font-semibold">Home</router-link>
                     <router-link to="/privacy-policy" class="font-semibold text-white hover:text-blue-300"
@@ -212,7 +212,7 @@ watch(
                     <router-link to="/contact" class="font-semibold text-white hover:text-blue-300"
                         active-class="text-blue-300 font-semibold">Contact</router-link>
                 </div>
-                <div class="flex flex-col items-center space-y-4 hidden md:block mt-5">
+                <div class="flex flex-col items-center space-y-4 hidden lg:block mt-5">
                     <div class="flex items-center gap-5">
                         <a href="" target="_blank">
                             <Instagram />
@@ -227,7 +227,7 @@ watch(
                 </div>
             </div>
         </div>
-        <div class="flex space-x-4 md:hidden">
+        <div class="flex space-x-4 lg:hidden">
             <div class="flex items-center gap-5">
                 <a href="" target="_blank">
                     <Instagram />

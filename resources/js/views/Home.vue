@@ -28,7 +28,7 @@ onMounted(async () => {
     <div v-else class="mx-auto">
         <div class="mb-5">
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
-            <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                 <div v-for="(featuredQuiz, quizId) in featuredQuizzes" :key="quizId">
                     <QuizCard :details="featuredQuiz" />
                 </div>
@@ -37,7 +37,7 @@ onMounted(async () => {
         <hr class="my-6 border-t-4 border-blue-800">
         <div class="mb-5">
             <h1 class="text-3xl mb-5">Latest quizzes</h1>
-            <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                 <div v-for="(latestQuiz, quizId) in latestQuizzes" :key="quizId">
                     <QuizCard :details="latestQuiz" />
                 </div>

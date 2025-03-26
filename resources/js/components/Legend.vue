@@ -9,7 +9,7 @@ const authStore = useAuthStore()
 
 <template>
     <hr class="my-5 border-t-4 border-blue-800">
-    <div class="legend md:flex gap-5 justify-end">
+    <div class="legend lg:flex gap-5 justify-end">
         <div class="flex gap-1 items-center">
             <div class="bg-blue-300 p-2"></div>
             <p>Easy</p>

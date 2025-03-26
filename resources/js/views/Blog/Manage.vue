@@ -27,8 +27,8 @@ const doSaveBlog = () => {
 <template>
     <div class="mx-auto">
         <h1 class="text-3xl mb-3">Create blog</h1>
-        <section class="md:flex">
-            <div class="md:w-3/4 sm:pr-5">
+        <section class="lg:flex">
+            <div class="lg:w-3/4 sm:pr-5">
                 <form @submit.prevent="doSaveBlog">
                     <InputField label="Title" v-model="blogData.title" />
                     <TextareaField label="Highlight content" v-model="blogData.highlighted_content" />
@@ -41,7 +41,7 @@ const doSaveBlog = () => {
                     </div>
                 </form>
             </div>
-            <div class="md:w-1/4">
+            <div class="lg:w-1/4">
                 <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" />
             </div>
         </section>

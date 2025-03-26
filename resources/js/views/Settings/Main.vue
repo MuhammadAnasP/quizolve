@@ -47,8 +47,8 @@ onMounted(async () => {
     <h1 class="text-3xl">Settings</h1>
     <Loader v-if="isLoading" />
     <div v-else>
-        <section class="md:flex hidden md-block">
-            <div class="md:w-3/4 border-black mb-5 sm:pr-5 mt-5">
+        <section class="lg:flex hidden md-block">
+            <div class="lg:w-3/4 border-black mb-5 sm:pr-5 mt-5">
                 <div class="flex shadow-lg">
                     <div class="flex flex-col border-l-2 border-t-2 border-b-2 w-1/3 bg-gray-100">
                         <router-link to="/my-profile/edit/basic" active-class="bg-white">
@@ -67,12 +67,12 @@ onMounted(async () => {
                     </div>
                 </div>
             </div>
-            <div class="md:w-1/4">
+            <div class="lg:w-1/4">
                 <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
             </div>
         </section>
 
-        <section class="md:hidden mt-5">
+        <section class="lg:hidden mt-5">
             <div class="flex shadow-lg">
                 <div class="flex flex-row w-full bg-gray-100">
                     <router-link to="/my-profile/edit/basic" active-class="bg-white">

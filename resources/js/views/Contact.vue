@@ -35,8 +35,8 @@ const doContact = async () => {
 }
 </script>
 <template>
-    <section class="md:flex">
-        <div class="md:w-3/4 border-black mb-5 sm:pr-5">
+    <section class="lg:flex">
+        <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
             <FlashMessage v-if="isSubmitted" type="success" content="Form submitted successfully!" />
             <h1 class="text-3xl">Contact us</h1>
             <div class="mt-5">
@@ -49,7 +49,7 @@ const doContact = async () => {
                 </form>
             </div>
         </div>
-        <div class="md:w-1/4">
+        <div class="lg:w-1/4">
             <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
         </div>
     </section>

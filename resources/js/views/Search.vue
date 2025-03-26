@@ -95,7 +95,7 @@ watch(route, () => {
             <Loader v-if="isLoading" />
             <div v-else>
                 <h1 class="text-3xl mb-5">Quizzes</h1>
-                <div class="flex flex-col md:flex-row gap-3 py-5 justify-end">
+                <div class="flex flex-col lg:flex-row gap-3 py-5 justify-end">
                     <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
                         placeholder="Search by keyword" />
                     <!-- <InputField @input="searchSubCategory" v-model="subCategoryKeyword" class="flex-1" divClass="mb-0"
@@ -139,7 +139,7 @@ watch(route, () => {
                         <h1 class="text-lg text-green-600 font-semibold mb-4">
                             {{ totalCount + (1 === totalCount ? ' quiz' : ' quizzes') }} found
                         </h1>
-                        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                             <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
                                 <QuizCard :details="featuredQuiz" />
                             </div>

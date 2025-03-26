@@ -63,8 +63,8 @@ onMounted(async () => {
 
 <template>
     <Loader v-if="isLoading" />
-    <section v-else class="md:flex">
-        <div class="md:w-3/4 border-black mb-5 sm:pr-5">
+    <section v-else class="lg:flex">
+        <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
             <h1 class="text-3xl">Create a new quiz</h1>
             <div class="mt-5">
                 <form @submit.prevent="doCreateQuiz">
@@ -84,7 +84,7 @@ onMounted(async () => {
                 </form>
             </div>
         </div>
-        <div class="md:w-1/4">
+        <div class="lg:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
                 <h1 class="text-xl font-semibold">Quiz types</h1>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">

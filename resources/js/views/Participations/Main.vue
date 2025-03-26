@@ -37,7 +37,7 @@ onMounted(async () => {
     <Loader v-if="isLoading" />
     <div v-else>
         <div class="my-5">
-            <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+            <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
                 <StatCard label="quizzes" :value="quizStats.quizzes" />
                 <StatCard label="plays" :value="quizStats.plays" />
                 <StatCard label="likes" :value="quizStats.likes" />

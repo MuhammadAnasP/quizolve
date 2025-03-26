@@ -23,8 +23,8 @@ onMounted(async () => {
 
 <template>
     <Loader v-if="isLoading" />
-    <div v-else class="bg-white rounded-lg shadow-lg flex flex-col md:flex-row p-3">
-        <div class="w-full md:w-1/3 mb-6 md:mb-0">
+    <div v-else class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
+        <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
             <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
             <input type="hidden" name="image" id="blog-image-path">
             <!-- <x-image-cropper module="profile" /> -->
@@ -34,9 +34,9 @@ onMounted(async () => {
                 <input type="file" module="profile" id="cropper-image-upload" class="hidden" />
             </label>
         </div>
-        <div class="w-full md:w-2/3">
+        <div class="w-full lg:w-2/3">
             <div class="flex justify-between items-center">
-                <h2 class="text-2xl md:text-3xl font-semibold mb-2">{{ userDetails.username }}</h2>
+                <h2 class="text-2xl lg:text-3xl font-semibold mb-2">{{ userDetails.username }}</h2>
                 <router-link to="/my-profile/edit/basic">
                     <Pencil class="w-6 h-6" />
                 </router-link>

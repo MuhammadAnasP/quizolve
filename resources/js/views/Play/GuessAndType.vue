@@ -255,14 +255,14 @@ onMounted(async () => {
         <SettingsModal v-model:display="showSettingsModal" :quizTime="quizDetails.time" @time-updated="updateTime" />
         <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
             id="sticky-header" ref="stickyHeader"
-            :class="['md:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
-            <div v-if="quizStatus.notStarted" class="flex items-center md:w-2/3 gap-3">
+            :class="['lg:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
+            <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
                 <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
                     <option v-if="quizDetails.medium" value="medium">Medium</option>
                     <option v-if="quizDetails.hard" value="hard">Hard</option>
                 </select>
-                <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full md:w-1/2">
+                <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
                     PLAY QUIZ
                 </ButtonSecondary>
             </div>
@@ -277,7 +277,7 @@ onMounted(async () => {
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex gap-4">
-                <ButtonSecondary @click="submitQuizResults" customClass="mt-5 md:mt-0">GIVE UP</ButtonSecondary>
+                <ButtonSecondary @click="submitQuizResults" customClass="mt-5 lg:mt-0">GIVE UP</ButtonSecondary>
             </div>
 
             <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
@@ -285,7 +285,7 @@ onMounted(async () => {
                 <ButtonSecondary @click="emits('view-stats', difficultyLevel)">VIEW STATS</ButtonSecondary>
             </div>
 
-            <div class="flex gap-4 mt-5 md:mt-0 items-center">
+            <div class="flex gap-4 mt-5 lg:mt-0 items-center">
                 <h1 v-if="quizStatus.notStarted" @click="changeSettings"
                     class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
                 &nbsp;

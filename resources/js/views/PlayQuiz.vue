@@ -175,12 +175,12 @@ onMounted(() => {
 <template>
     <LoginModal v-model:display="showLoginModal" />
     <Loader v-if="isLoading" />
-    <section v-else class="md:flex">
-        <div class="md:w-3/4 border-black mb-5 sm:pr-5">
+    <section v-else class="lg:flex">
+        <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
             <h2 class="text-4xl font-semibold">{{ quizDetails.title }}</h2>
             <div class="mt-2 mb-5">
                 {{ quizDetails.description }}
-                <p><a href="#quiz-mobile-details" class="md:hidden text-blue-800">View details</a></p>
+                <p><a href="#quiz-mobile-details" class="lg:hidden text-blue-800">View details</a></p>
             </div>
             <div class="flex flex-wrap justify-between items-center py-5 border-t-4 border-blue-800">
                 <div class="flex flex-wrap gap-5 items-center">
@@ -215,12 +215,12 @@ onMounted(() => {
                         </div>
                         <input type="hidden" id="quiz-user-rating" value="0">
                     </div>
-                    <p class="text-lg text-gray-500 hidden md:block">|</p>
-                    <p class="text-sm font-semibold hidden md:block"><span class="quiz-plays-count">{{ playsCount
+                    <p class="text-lg text-gray-500 hidden lg:block">|</p>
+                    <p class="text-sm font-semibold hidden lg:block"><span class="quiz-plays-count">{{ playsCount
                     }}</span> {{ 1 === playsCount ? 'PLAY' : 'PLAYS' }}</p>
                 </div>
                 <div v-if="quizDetails && quizDetails.category"
-                    class="md:flex flex-wrap gap-5 items-center hidden md:block">
+                    class="lg:flex flex-wrap gap-5 items-center hidden lg:block">
                     <p class="text-sm font-semibold">
                         <router-link :to="'/search?category=' + quizDetails.category_id">
                             {{ quizDetails.category.title.toUpperCase() }}
@@ -271,13 +271,13 @@ onMounted(() => {
             <div class="border-t-4 border-blue-800 mt-5">
                 <Comments module="quizzes" :id="quizDetails.id" />
             </div>
-            <div class="border-t-4 border-blue-800 mt-5 hidden md:block">
+            <div class="border-t-4 border-blue-800 mt-5 hidden lg:block">
                 <div class="flex justify-between gap-5">
 
                 </div>
             </div>
         </div>
-        <div class="md:w-1/4">
+        <div class="lg:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex justify-between quiz-overall-rating-block">
                 <div class="flex space-x-1 items-center">
                     <Star v-for="key in Math.floor(ratingDetails.average_rating)" :key="key" class="w-6 h-6 text-yellow-400" />
@@ -299,7 +299,7 @@ onMounted(() => {
                 <p>{{ ratingDetails.average_rating }} out of {{ 1 === ratingDetails.rating_count ? '1 rating' :
                     ratingDetails.rating_count + ' ratings' }}</p>
             </div>
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 md:hidden" id="quiz-mobile-details">
+            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 lg:hidden" id="quiz-mobile-details">
                 <h1 class="text-xl font-semibold">Quiz details</h1>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Creator</p>
@@ -440,7 +440,7 @@ onMounted(() => {
                     </div>
                 </div>
             </div>
-            <div class="md:hidden">
+            <div class="lg:hidden">
                 <!-- <x-quiz-quick-list heading="Subcategory quizzes" :quizzes="$subcategory_quizzes" />
                 <x-quiz-quick-list heading="Category quizzes" :quizzes="$category_quizzes" />
                 <x-quiz-quick-list heading="Featured quizzes" :quizzes="$featured_quizzes" /> -->

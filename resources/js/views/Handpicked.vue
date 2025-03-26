@@ -48,8 +48,8 @@ watch(() => route.query.page, (newPage) => {
 </script>
 
 <template>
-    <div class="md:flex items-center justify-between">
-        <h1 class="text-3xl mb-5 hidden md:block">Quizzes for you</h1>
+    <div class="lg:flex items-center justify-between">
+        <h1 class="text-3xl mb-5 hidden lg:block">Quizzes for you</h1>
         <div class="flex gap-3 py-5 justify-end">
             <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer" v-model="filter">
                 <option value="subcategory">Based on subcategory</option>
@@ -67,7 +67,7 @@ watch(() => route.query.page, (newPage) => {
                     We could not find quizzes matching your subcategory preferences. You can set it from
                     <a href="/my-profile/edit/preferences" class="text-blue-700 hover:underline">here</a>.
                 </p>
-                <div v-if="handpickedQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                <div v-if="handpickedQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                     <div v-for="(handpickedQuiz, quizId) in handpickedQuizzes.data" :key="quizId">
                         <QuizCard :details="handpickedQuiz" />
                     </div>

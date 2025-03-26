@@ -42,8 +42,8 @@ onMounted(async () => {
 
 <template>
     <Loader v-if="isLoading" />
-    <section v-else class="md:flex">
-        <div class="md:w-3/4 border-black mb-5 sm:pr-5">
+    <section v-else class="lg:flex">
+        <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
             <h2 class="text-4xl font-semibold">{{ blog.title }}</h2>
             <div class="flex gap-5 my-5 items-center">
                 <div v-if="blog.user" class="flex gap-5 flex-1">
@@ -66,7 +66,7 @@ onMounted(async () => {
                 <Comments module="blogs" :id="blog.id" />
             </div>
         </div>
-        <div class="md:w-1/4">
+        <div class="lg:w-1/4">
             <QuizSideList heading="Latest quizzes" :quizzes="sideList" />
         </div>
     </section>

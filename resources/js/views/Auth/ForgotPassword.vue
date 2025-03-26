@@ -8,12 +8,12 @@ const email = ref('')
 const errors = ref({})
 </script>
 <template>
-    <section class="-m-5 md:-m-6">
+    <section class="-m-5 lg:-m-6">
         <div class="relative flex overflow-hidden">
             <div class="container">
                 <div class="flex flex-wrap">
                     <div
-                        class="flex flex-col w-full max-w-full px-3 mx-auto md:flex-0 shrink-0 md:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
+                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
                         <div class="relative min-w-0 mt-10">
                             <div class="p-1 pb-0">
                                 <h1 class="font-bold text-xl">Forgot password?</h1>
@@ -33,8 +33,8 @@ const errors = ref({})
                             </div>
                         </div>
                     </div>
-                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 md:w-6/12 bg-blue-950">
-                        <!-- <div class="absolute w-3/5 h-full -mr-32 md:block">
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
+                        <!-- <div class="absolute w-3/5 h-full -mr-32 lg:block">
                             <div class="absolute inset-x-0 h-full"
                                 style="background-image: url({{ asset('/images/admin/curved14.jpg') }})"></div>
                         </div> -->
