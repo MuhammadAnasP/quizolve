@@ -48,7 +48,7 @@ class UserController extends Controller
             ->where('id', Auth::user()->id)
             ->firstOrFail();
 
-        Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new WelcomeUser());
+        // Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new WelcomeUser());
         return response()->json($user_details);
     }
 

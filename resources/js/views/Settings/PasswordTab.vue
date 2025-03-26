@@ -1,9 +1,11 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive } from 'vue';
 
-import InputField from '../../components/InputField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import InputField from '../../components/InputField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
+
+const emits = defineEmits(['settings-saved']);
 
 const props = defineProps({
     userDetails: Object,
@@ -15,20 +17,19 @@ const passwordData = reactive({
     current_password: '',
     new_password: '',
     new_password_confirmation: ''
-})
+});
 
-const isLoading = ref(false)
-const errors = ref({})
+const isLoading = ref(false);
+const errors = ref({});
 
 const doUpdatePassword = () => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
-
+        emits('settings-saved');
     } catch (error) {
         console.log('Error updating password ', error);
     }
 }
-
 </script>
 
 <template>

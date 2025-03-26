@@ -1,24 +1,45 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue';
 
 import Loader from '../../components/Loader.vue';
+import FlashMessage from '../../components/FlashMessage.vue';
 
-const userDetails = ref([])
-const preferences = ref([])
-const categories = ref([])
-const isLoading = ref(true)
+const userDetails = ref([]);
+const preferences = ref([]);
+const categories = ref([]);
+const alert = reactive({
+    type : '',
+    content : ''
+});
+const isLoading = ref(true);
 
-onMounted(async () => {
+const loadSettingsData = async () => {
     try {
         const response = await axios.get('/settings');
 
         userDetails.value = response.data.user_details;
         preferences.value = response.data.preferences;
         categories.value = response.data.categories;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching user details: ', error);
     }
+}
+
+const handleSettingsSaved = (alertType, alertContent) => {
+    loadSettingsData();
+
+    alert.type = alertType;
+    alert.content = alertContent;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+        alert.type = '';
+        alert.content = '';
+    }, 2000);
+}
+
+onMounted(async () => {
+    loadSettingsData();
 });
 </script>
 
@@ -41,7 +62,8 @@ onMounted(async () => {
                         </router-link>
                     </div>
                     <div class="w-2/3 py-2 px-5 border-r-2 border-t-2 border-b-2 ">
-                        <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" />
+                        <FlashMessage v-if="alert.type && alert.content" :type="alert.type" :content="alert.content" />
+                        <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" @settings-saved="handleSettingsSaved" />
                     </div>
                 </div>
             </div>
@@ -65,7 +87,8 @@ onMounted(async () => {
                 </div>
             </div>
             <div class="my-6">
-                <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" />
+                <FlashMessage v-if="alert.type && alert.content" :type="alert.type" :content="alert.content" />
+                <router-view :userDetails="userDetails" :preferences="preferences" :categories="categories" @settings-saved="handleSettingsSaved" />
             </div>
             <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
         </section>

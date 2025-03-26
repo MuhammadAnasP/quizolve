@@ -1,58 +1,51 @@
 <script setup>
-import { ref, reactive, watch } from 'vue'
-import { getYears, getCountries } from '../../utils/utils'
+import { ref, reactive } from 'vue';
+import { getYears, getCountries } from '../../utils/utils';
 
-import InputField from '../../components/InputField.vue'
-import TextareaField from '../../components/TextareaField.vue'
-import SelectField from '../../components/SelectField.vue'
-import RadioField from '../../components/RadioField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import InputField from '../../components/InputField.vue';
+import TextareaField from '../../components/TextareaField.vue';
+import SelectField from '../../components/SelectField.vue';
+import RadioField from '../../components/RadioField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
+
+const emits = defineEmits(['settings-saved']);
 
 const props = defineProps({
     userDetails: Object,
     preferences: Object,
     categories: Object
-})
+});
 
 const basicData = reactive({
-    description: '',
-    gender: '',
-    dob_year: '',
-    city: '',
-    country: '',
+    description: props.userDetails.description,
+    gender: props.userDetails.gender,
+    dob_year: props.userDetails.dob_year,
+    city: props.userDetails.city,
+    country: props.userDetails.country,
     settings_type: 'basic_details'
-})
+});
 
-const isLoading = ref(false)
-const errors = ref({})
+const isLoading = ref(false);
+const errors = ref({});
 
 const doSaveBasicDetails = async () => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
-        const response = await axios.post('/settings', basicData)
+        const response = await axios.post('/settings', basicData);
         if (response.status === 201) {
-            console.log('success');
+            emits('settings-saved', 'success', 'Basic details saved successfully');
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Could not save basic details: ', error)
+            emits('settings-saved', 'error', 'Could not save basic details');
+            console.error('Could not save basic details: ', error);
         }
     }
-    isLoading.value = false
+    isLoading.value = false;
 }
-
-watch(() => props.userDetails, (newUserDetails) => {
-    if (newUserDetails) {
-        basicData.description = newUserDetails.description || '';
-        basicData.gender = newUserDetails.gender || '';
-        basicData.dob_year = newUserDetails.dob_year || '';
-        basicData.city = newUserDetails.city || '';
-        basicData.country = newUserDetails.country || '';
-    }
-}, { immediate: true })
 </script>
 
 <template>

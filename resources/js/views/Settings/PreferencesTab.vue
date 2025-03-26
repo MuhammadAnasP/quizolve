@@ -1,54 +1,48 @@
 <script setup>
-import { ref, reactive, watch, onMounted } from 'vue'
-import { getDifficultyLevels } from '../../utils/utils'
+import { ref, reactive } from 'vue';
+import { getDifficultyLevels } from '../../utils/utils';
 
-import SelectField from '../../components/SelectField.vue'
-import SingleCheckboxField from '../../components/SingleCheckboxField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import SelectField from '../../components/SelectField.vue';
+import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
+
+const emits = defineEmits(['settings-saved']);
 
 const props = defineProps({
     userDetails: Object,
     preferences: Object,
     categories: Object
-})
+});
 
 const preferencesData = reactive({
-    default_difficulty_level: '',
-    contribution_stats: '',
-    user_categories: [],
-    user_subcategories: [],
+    default_difficulty_level: props.preferences.default_difficulty_level,
+    contribution_stats: props.preferences.contribution_stats,
+    user_categories: props.preferences.user_categories,
+    user_subcategories: props.preferences.user_subcategories,
     settings_type: 'preferences'
-})
+});
 
-const isLoading = ref(false)
-const errors = ref({})
+const isLoading = ref(false);
+const errors = ref({});
 
 const doSavePreferencesDetails = async () => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
-        const response = await axios.post('/settings', preferencesData)
+        const response = await axios.post('/settings', preferencesData);
         if (response.status === 201) {
-            console.log('success');
+            emits('settings-saved', 'success', 'User preferences saved successfully');
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Could not save preferences details: ', error)
+            emits('settings-saved', 'error', 'Could not save preferences details');
+            console.error('Could not save preferences details: ', error);
         }
     }
-    isLoading.value = false
+    isLoading.value = false;
 }
-
-watch(() => props.preferences, (newPreferences) => {
-    if (newPreferences) {
-        preferencesData.default_difficulty_level = newPreferences.default_difficulty_level || '';
-        preferencesData.contribution_stats = newPreferences.contribution_stats || '';
-        preferencesData.user_categories = newPreferences.user_categories || [];
-        preferencesData.user_subcategories = newPreferences.user_subcategories || [];
-    }
-}, { immediate: true })
 </script>
 
 <template>

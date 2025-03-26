@@ -1,40 +1,40 @@
 <script setup>
-import { ref, reactive } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '../../store/authStore'
+import { ref, reactive } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../../store/authStore';
 
-import InputField from '../../components/InputField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import InputField from '../../components/InputField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
 
-const router = useRouter()
-const authStore = useAuthStore()
+const router = useRouter();
+const authStore = useAuthStore();
 
 const loginData = reactive({
     email: '',
     password: ''
-})
-const isLoading = ref(false)
-const errors = ref({})
+});
+const isLoading = ref(false);
+const errors = ref({});
 
 const doLogin = async () => {
     isLoading.value = true;
     try {
-        const response = await axios.post('/login', loginData)
+        const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
             const statusResponse = await axios.get('/registration-status');
-            response.data.registration_completed = statusResponse.data
-            authStore.setUserData(response.data)
-            router.push('/')
+            response.data.registration_completed = statusResponse.data;
+            authStore.setUserData(response.data);
+            router.push('/');
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Login failed: ', error)
+            console.error('Login failed: ', error);
         }
     }
-    isLoading.value = false
+    isLoading.value = false;
 }
 </script>
 <template>
