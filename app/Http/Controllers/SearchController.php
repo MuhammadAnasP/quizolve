@@ -14,8 +14,8 @@ class SearchController extends Controller
      * Load quiz search page with results.
      *
      * @since    1.0.0
-     * @param    \Illuminate\Http\Request $request The request object containing user input.
-     * @return   \Illuminate\View\View             The search result view.
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the search results and data.
      */
     public function get_result(Request $request)
     {

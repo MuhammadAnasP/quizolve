@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\DB;
 
 class QuizController extends Controller
 {
+    /**
+     * Retrieves the latest quizzes.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the latest quizzes.
+     */
     public function get_latest()
     {
         if (Auth::user()) {
@@ -33,6 +39,12 @@ class QuizController extends Controller
         return response()->json($latest_quizzes);
     }
 
+    /**
+     * Retrieves the featured quizzes.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the featured quizzes.
+     */
     public function get_featured()
     {
         if (Auth::user()) {
@@ -45,16 +57,30 @@ class QuizController extends Controller
         } else {
             $query = Quiz::with(['category'])->where('private', 0)->where('status', 'published')->where('featured', 1);
         }
+
         $featured_quizzes = $query->latest()->paginate(30);
+
         return response()->json($featured_quizzes);
     }
 
+    /**
+     * Retrieves the quick list of quizzes.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quick list of quizzes.
+     */
     public function get_quick_list()
     {
         $quick_list = Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get();
         return response()->json($quick_list);
     }
 
+    /**
+     * Retrieves the random quiz details.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the ramdom quiz details.
+     */
     public function random_quiz()
     {
         if (Auth::user()) {
@@ -68,6 +94,13 @@ class QuizController extends Controller
         }
     }
 
+    /**
+     * Create quiz.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the quiz creation status and id.
+     */
     public function create(Request $request)
     {
         $quiz_basic_data = $request->validate([
