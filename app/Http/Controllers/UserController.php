@@ -163,6 +163,37 @@ class UserController extends Controller
     }
 
     /**
+     * Saves the avatar of the logged in user.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the avatar saving status and path.
+     */
+    public function save_avatar(Request $request)
+    {
+        $request->validate([
+            'profile_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $user_detail = UserDetail::where('user_id', Auth::user()->id)->first();
+
+        if (!$user_detail) {
+            return response()->json(['error' => 'User not found'], 404);
+        }
+
+        $image = $request->file('profile_photo');
+
+        $image_name = uniqid() . '.' . $image->getClientOriginalExtension();
+
+        $image->storeAs('images/user', $image_name, 'public');
+
+        $user_detail->image = $image_path = 'storage/images/user/' . $image_name;
+        $user_detail->save();
+
+        return response()->json(['message' => 'Profile photo uploaded successfully', 'path' => $image_path]);
+    }
+
+    /**
      * Retrieves the profile details of a user.
      *
      * @since    1.0.0

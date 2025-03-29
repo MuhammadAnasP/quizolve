@@ -16,6 +16,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my_profile', [UserController::class, 'my_profile']);
     Route::get('/settings', [UserController::class, 'settings']);
     Route::post('/settings', [UserController::class, 'save_settings']);
+    Route::post('/avatar', [UserController::class, 'save_avatar']);
 
     Route::get('/profile/{id}', [UserController::class, 'profile']);
 

@@ -6,6 +6,7 @@ import 'cropperjs/dist/cropper.css';
 
 import Loader from '../components/Loader.vue';
 import Pencil from '../components/icons/Pencil.vue';
+import FileUpload from '../components/FileUpload.vue';
 
 const userDetails = ref([]);
 const isLoading = ref(true);
@@ -25,14 +26,7 @@ onMounted(async () => {
     <Loader v-if="isLoading" />
     <div v-else class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
         <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-            <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
-            <input type="hidden" name="image" id="blog-image-path">
-            <!-- <x-image-cropper module="profile" /> -->
-            <label for="cropper-image-upload" class="flex items-center justify-center cursor-pointer">
-                <Pencil class="w-6 h-6 mr-2" />
-                <span>Edit</span>
-                <input type="file" module="profile" id="cropper-image-upload" class="hidden" />
-            </label>
+            <FileUpload :imageName="userDetails.user_detail.image" />
         </div>
         <div class="w-full lg:w-2/3">
             <div class="flex justify-between items-center">
