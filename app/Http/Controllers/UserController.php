@@ -171,26 +171,54 @@ class UserController extends Controller
      */
     public function save_avatar(Request $request)
     {
-        $request->validate([
-            'profile_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        try {
+            $request->validate([
+                'profile_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
 
-        $user_detail = UserDetail::where('user_id', Auth::user()->id)->first();
+            $user_detail = UserDetail::where('user_id', Auth::user()->id)->first();
 
-        if (!$user_detail) {
-            return response()->json(['error' => 'User not found'], 404);
+            if (!$user_detail) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'User not found',
+                    'path' => null
+                ], 404);
+            }
+
+            $image = $request->file('profile_photo');
+
+            $image_name = uniqid() . '.' . $image->getClientOriginalExtension();
+
+            $image->storeAs('images/user', $image_name, 'public');
+
+            $user_detail->image = '/storage/images/user/' . $image_name;
+            $user_detail->save();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Profile photo uploaded successfully',
+                'path' => 'storage/images/user/' . $image_name
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+                'path' => null
+            ], 400);
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Database error: ' . $e->getMessage(),
+                'path' => null
+            ], 500);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'An unexpected error occurred: ' . $e->getMessage(),
+                'path' => null
+            ], 500);
         }
-
-        $image = $request->file('profile_photo');
-
-        $image_name = uniqid() . '.' . $image->getClientOriginalExtension();
-
-        $image->storeAs('images/user', $image_name, 'public');
-
-        $user_detail->image = $image_path = 'storage/images/user/' . $image_name;
-        $user_detail->save();
-
-        return response()->json(['message' => 'Profile photo uploaded successfully', 'path' => $image_path]);
     }
 
     /**

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, nextTick } from 'vue';
+import { ref, reactive, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import VueCropper from 'vue-cropperjs';
 import axios from 'axios';
@@ -7,6 +7,7 @@ import axios from 'axios';
 import ButtonSecondary from './ButtonSecondary.vue';
 import Pencil from './icons/Pencil.vue';
 import Close from './icons/Close.vue';
+import FlashMessage from './FlashMessage.vue';
 
 const props = defineProps({
     imageName: String,
@@ -17,6 +18,10 @@ const mimeType = ref('');
 const cropedImage = ref('');
 const selectedFile = ref('');
 const dialog = ref(false);
+const alert = reactive({
+    type: '',
+    content: ''
+});
 
 const cropperRef = ref(null);
 const fileInput = ref(null);
@@ -39,8 +44,16 @@ const saveImage = () => {
             axios
                 .post(`/avatar`, formData)
                 .then((response) => {
-                    imageName.value = response.data.path;
-                    console.log(response.data);
+                    response = response.data;
+                    if (response.status === 'success') {
+                        imageName.value = response.path;
+                    }
+                    alert.type = response.status;
+                    alert.content = response.message;
+                    setTimeout(() => {
+                        alert.type = '';
+                        alert.content = '';
+                    }, 2000);
                 })
                 .catch((error) => {
                     console.error(error);
@@ -77,16 +90,19 @@ const closeModal = () => {
 
 <template>
     <div>
+        <FlashMessage v-if="alert.type && alert.content" :type="alert.type" :content="alert.content" mode="popup" />
         <div class="flex flex-col items-center">
             <img :src="imageName" class="w-32 h-32 rounded-full object-cover" alt="Profile Image" />
             <Pencil @click="triggerFileInput" class="w-6 h-6 mt-2 cursor-pointer" />
             <input ref="fileInput" type="file" class="hidden" @change="onFileSelect" />
         </div>
 
-        <div v-if="dialog" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center w-full">
-            <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0 flex flex-col">
+        <div v-if="dialog" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+            <div
+                class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0 flex flex-col max-w-[90vw] max-h-[90vh] overflow-auto">
                 <div v-if="selectedFile">
-                    <VueCropper v-show="selectedFile" ref="cropperRef" :src="selectedFile" alt="Source Image" :aspect-ratio="1" />
+                    <VueCropper v-show="selectedFile" ref="cropperRef" :src="selectedFile" alt="Source Image"
+                        :aspect-ratio="1" class="max-h-[75vh] max-w-full" />
                 </div>
                 <div class="justify-end flex w-full mt-4">
                     <ButtonSecondary @click="saveImage(), closeModal()">Upload</ButtonSecondary>
@@ -98,3 +114,10 @@ const closeModal = () => {
         </div>
     </div>
 </template>
+
+<style scoped>
+.vue-cropperjs-container {
+    max-height: 75vh;
+    max-width: 100%;
+}
+</style>
