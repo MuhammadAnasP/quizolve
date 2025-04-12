@@ -41,7 +41,7 @@ const doLogin = async () => {
     <section class="-m-5 lg:-m-6">
         <div class="relative flex overflow-hidden">
             <div class="container">
-                <div class="flex flex-wrap h-auto lg:h-[70vh]">
+                <div class="flex flex-wrap">
                     <div
                         class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
                         <div class="relative min-w-0 mt-10 lg:mt-24">

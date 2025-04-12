@@ -70,11 +70,11 @@ watch(
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">
+                    active-class="text-cyan-300 font-semibold">
                     Featured quizzes
                 </router-link>
                 <router-link to="/handpicked?filter=subcategory" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">
+                    active-class="text-cyan-300 font-semibold">
                     Handpicked quizzes
                 </router-link>
             </div>
@@ -90,22 +90,21 @@ watch(
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/contributions" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">
+                    active-class="text-cyan-300 font-semibold">
                     Contributions
                 </router-link>
                 <router-link to="/participations" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">
+                    active-class="text-cyan-300 font-semibold">
                     Participations
                 </router-link>
                 <router-link to="/blog" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">Blog</router-link>
+                    active-class="text-cyan-300 font-semibold">Blog</router-link>
                 <router-link to="/quiz/create" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">
+                    active-class="text-cyan-300 font-semibold">
                     Create quiz
                 </router-link>
                 <div @click="toggleProfileMenu" class="relative inline-block text-left">
-                    <img width="40" class="cursor-pointer rounded-full" src="../assets/images/avatars/thumbnails/user.png"
-                        alt="">
+                    <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image" alt="">
                     <div v-if="showProfileMenu"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
@@ -122,19 +121,19 @@ watch(
             </div>
             <div v-else class="hidden lg:flex space-x-6 items-center">
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">Featured
+                    active-class="text-cyan-300 font-semibold">Featured
                     quizzes</router-link>
                 <router-link to="/blog" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">Blog</router-link>
+                    active-class="text-cyan-300 font-semibold">Blog</router-link>
                 <router-link to="/register" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">Register</router-link>
+                    active-class="text-cyan-300 font-semibold">Register</router-link>
                 <router-link to="/login" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-blue-300 font-semibold">Login</router-link>
+                    active-class="text-cyan-300 font-semibold">Login</router-link>
             </div>
             <div class="lg:hidden">
                 <button @click="toggleMobileMenu" class="text-white focus:outline-none">
-                    <img v-if="authStore.isLoggedIn" width="60" class="rounded-full"
-                        src="../assets/images/avatars/thumbnails/user.png" alt="">
+                    <img v-if="authStore.isLoggedIn" width="60" class="rounded-full" :src="authStore.userData.user_image"
+                        alt="">
                     <Hamburger v-else class="w-6 h-6" />
                 </button>
             </div>
@@ -202,15 +201,15 @@ watch(
             <div>
                 <div class="flex flex-col lg:flex-row lg:gap-5">
                     <router-link to="/" class="font-semibold text-white hover:text-blue-300"
-                        active-class="text-blue-300 font-semibold">Home</router-link>
+                        active-class="text-cyan-300 font-semibold">Home</router-link>
                     <router-link to="/privacy-policy" class="font-semibold text-white hover:text-blue-300"
-                        active-class="text-blue-300 font-semibold">
+                        active-class="text-cyan-300 font-semibold">
                         Privacy policy
                     </router-link>
                     <router-link to="/about" class="font-semibold text-white hover:text-blue-300"
-                        active-class="text-blue-300 font-semibold">About</router-link>
+                        active-class="text-cyan-300 font-semibold">About</router-link>
                     <router-link to="/contact" class="font-semibold text-white hover:text-blue-300"
-                        active-class="text-blue-300 font-semibold">Contact</router-link>
+                        active-class="text-cyan-300 font-semibold">Contact</router-link>
                 </div>
                 <div class="flex flex-col items-center space-y-4 hidden lg:block mt-5">
                     <div class="flex items-center gap-5">

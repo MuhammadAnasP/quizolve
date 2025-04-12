@@ -6,6 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Models\UserDetail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -26,8 +27,19 @@ class FortifyServiceProvider extends ServiceProvider
             public function toResponse($request)
             {
                 $user = $request->user();
+
+                $user_image = '';
+                $user_details = UserDetail::where('user_id', $user->id)->select('image')->first();
+                if ($user_details) {
+                    $user_image = $user_details->image;
+                }
                 return $request->wantsJson()
-                    ? response()->json(['two_factor' => false, 'user_id' => $user->id, 'username' => $user->username])
+                    ? response()->json([
+                        'two_factor' => false,
+                        'user_id'    => $user->id,
+                        'username'   => $user->username,
+                        'user_image' => $user_image
+                    ])
                     : redirect()->intended(Fortify::redirects('login'));
             }
         });

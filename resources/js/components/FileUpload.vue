@@ -1,6 +1,6 @@
 <script setup>
 import { ref, reactive, nextTick } from 'vue';
-import { useRoute } from 'vue-router';
+import { useAuthStore } from '../store/authStore';
 import VueCropper from 'vue-cropperjs';
 import axios from 'axios';
 
@@ -8,6 +8,8 @@ import ButtonSecondary from './ButtonSecondary.vue';
 import Pencil from './icons/Pencil.vue';
 import Close from './icons/Close.vue';
 import FlashMessage from './FlashMessage.vue';
+
+const authStore = useAuthStore();
 
 const props = defineProps({
     imageName: String,
@@ -25,8 +27,6 @@ const alert = reactive({
 
 const cropperRef = ref(null);
 const fileInput = ref(null);
-
-const route = useRoute();
 
 const triggerFileInput = () => {
     if (fileInput.value) {
@@ -47,6 +47,7 @@ const saveImage = () => {
                     response = response.data;
                     if (response.status === 'success') {
                         imageName.value = response.path;
+                        authStore.updateUserData('user_image', imageName.value);
                     }
                     alert.type = response.status;
                     alert.content = response.message;

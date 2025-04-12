@@ -9,6 +9,13 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.setItem('userData', JSON.stringify(data))
     }
 
+    const updateUserData = (key, value) => {
+        if (userData.value) {
+            userData.value[key] = value;
+            localStorage.setItem('userData', JSON.stringify(userData.value));
+        }
+    };
+
     const clearUserData = () => {
         userData.value = null
         localStorage.removeItem('userData')
@@ -19,6 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
     return {
         userData,
         setUserData,
+        updateUserData,
         clearUserData,
         isLoggedIn
     }
