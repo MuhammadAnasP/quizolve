@@ -49,7 +49,11 @@ class FortifyServiceProvider extends ServiceProvider
             {
                 $user = $request->user();
                 return $request->wantsJson()
-                    ? response()->json(['user_id' => $user->id, 'username' => $user->username])
+                    ? response()->json([
+                        'user_id' => $user->id,
+                        'username' => $user->username,
+                        'user_image' => '/images/avatars/thumbnails/user.png'
+                    ])
                     : redirect()->intended(Fortify::redirects('register'));
             }
         });

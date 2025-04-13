@@ -34,6 +34,40 @@ class UserController extends Controller
     }
 
     /**
+     * Save user details.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the user details.
+     */
+    public function save_user_details(Request $request)
+    {
+        $form_data_validated = $request->validate([
+            'gender'     => 'required|string|in:male,female',
+            'dob_year'   => 'required',
+            'city'       => 'required|string',
+            'country'    => 'required|string'
+        ]);
+
+        $form_data_extra = [
+            'user_id'         => Auth::user()->id,
+            'description'     => '',
+            'preference'      => '', // json_encode(['categories' => $request['categories']]),
+            'points'          => 0,
+            'level'           => 1,
+            'activity_points' => 1,
+            'grade'           => 1,
+            'image'           => '/images/avatars/' . $request['gender'] . '.png',
+            'status'          => 'Active'
+        ];
+
+        $form_data = array_merge($form_data_validated, $form_data_extra);
+
+        $user_details = UserDetail::create($form_data);
+        return response()->json($user_details);
+    }
+
+    /**
      * Retrieves the profile details of the logged in user.
      *
      * @since    1.0.0

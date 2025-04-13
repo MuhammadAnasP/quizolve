@@ -1,21 +1,45 @@
 <script setup>
-import { ref, reactive, watch, onMounted } from 'vue'
-import { getYears, getCountries } from '../utils/utils'
+import { ref, reactive } from 'vue';
+import { getYears, getCountries } from '../utils/utils';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../store/authStore';
 
-import InputField from '../components/InputField.vue'
-import SelectField from '../components/SelectField.vue'
-import RadioField from '../components/RadioField.vue'
-import ButtonPrimary from '../components/ButtonPrimary.vue'
-import ButtonLoader from '../components/ButtonLoader.vue'
+import InputField from '../components/InputField.vue';
+import SelectField from '../components/SelectField.vue';
+import RadioField from '../components/RadioField.vue';
+import ButtonPrimary from '../components/ButtonPrimary.vue';
+import ButtonLoader from '../components/ButtonLoader.vue';
+
+const router = useRouter();
+const authStore = useAuthStore();
 
 const userDetails = reactive({
-    gender: '',
+    gender: 'male',
     dob_year: '',
     city: '',
     country: ''
-})
-const isLoading = ref(false)
-const errors = ref({})
+});
+const isLoading = ref(false);
+const errors = ref({});
+
+const doSave = async () => {
+    isLoading.value = true;
+    try {
+        const response = await axios.post('/user-setup', userDetails);
+        if (response.status === 200) {
+            authStore.updateUserData('registration_completed', true);
+            authStore.updateUserData('user_image', response.data.image);
+            router.push('/');
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors;
+        } else {
+            console.error('User setup failed: ', error);
+        }
+    }
+    isLoading.value = false;
+};
 </script>
 
 <template>
@@ -30,7 +54,7 @@ const errors = ref({})
                                 <h1 class="text-3xl mb-5">User details</h1>
                             </div>
                             <div class="flex-auto p-1">
-                                <form method="POST">
+                                <form @submit.prevent="doSave">
                                     <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }"
                                         v-model="userDetails.gender" :errors="errors.gender" />
                                     <SelectField label="Year of birth" :options="getYears()" v-model="userDetails.dob_year"
@@ -51,7 +75,7 @@ const errors = ref({})
                                             @endforeach
                                         @endif -->
                                     </div>
-                                    <p class="mt-5 -mb-3">NOTE: You can always change these settings from my profile page
+                                    <p class="mt-5">NOTE: You can always change these settings from my profile page
                                     </p>
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Save</span>
@@ -61,10 +85,7 @@ const errors = ref({})
                             </div>
                         </div>
                     </div>
-                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12">
-                        <div class="absolute w-3/5 h-full -mr-32 lg:block">
-                        </div>
-                    </div>
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950"></div>
                 </div>
             </div>
         </div>
