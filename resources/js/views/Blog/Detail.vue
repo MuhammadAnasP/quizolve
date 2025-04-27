@@ -52,7 +52,7 @@ onMounted(async () => {
                     </p>
                     <p class="text-md text-gray-400">{{ formatDate(blog.created_at) }}</p>
                 </div>
-                <router-link v-if="authStore.isLoggedIn && blog.user && blog.user.id === authStore.userData.id"
+                <router-link v-if="authStore.isLoggedIn && blog.user && blog.user.id === authStore.userData.user_id"
                     :to="'/blog/edit/' + blog.id">
                     <ButtonPrimary>Edit</ButtonPrimary>
                 </router-link>

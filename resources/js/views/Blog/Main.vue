@@ -1,25 +1,29 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue';
 import { useAuthStore } from '../../store/authStore';
+import { useRoute } from 'vue-router';
 
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import QuizSideList from '../../components/QuizSideList.vue';
 import Loader from '../../components/Loader.vue'
 import FlashMessage from '../../components/FlashMessage.vue';
 
-const authStore = useAuthStore()
+const authStore = useAuthStore();
 
-const blogs = ref([])
-const sideList = ref([])
-const isLoading = ref(true)
+const route = useRoute();
+const status = ref('');
+
+const blogs = ref([]);
+const sideList = ref([]);
+const isLoading = ref(true);
 
 const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 const formatDate = (date_val) => {
-    const date = new Date(date_val)
-    return date.toLocaleString()
+    const date = new Date(date_val);
+    return date.toLocaleString();
 };
 
 onMounted(async () => {
@@ -30,10 +34,15 @@ onMounted(async () => {
         ]);
         blogs.value = blogResponse.data.data;
         sideList.value = sideListResponse.data;
+        status.value = route.query.status;
         isLoading.value = false
     } catch (error) {
         console.error('Error fetching data: ', error);
     }
+
+    setTimeout(() => {
+        status.value = '';
+    }, 2000);
 });
 </script>
 
@@ -47,6 +56,8 @@ onMounted(async () => {
     <Loader v-if="isLoading" />
     <section v-else class="lg:flex">
         <div class="lg:w-3/4 border-black mt-2 sm:pr-5">
+            <FlashMessage v-if="'created' === status" type="success" content="Blog created successfully!" />
+            <FlashMessage v-else-if="'updated' === status" type="success" content="Blog updated successfully!" />
             <FlashMessage v-if="!blogs.length" type="error" content="No blogs found" />
             <div v-else v-for="(blog, key) in blogs" :key="key">
                 <router-link :to="'/blog/' + blog.id + '/' + createSlug(blog.title)">

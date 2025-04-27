@@ -10,6 +10,73 @@ use Illuminate\Support\Facades\Auth;
 class BlogController extends Controller
 {
     /**
+     * Create a new blog.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response indicating success or failure.
+     */
+    public function create(Request $request)
+    {
+        if (! Auth::check()) {
+            return response()->json(['error' => 'You must be logged in to create a blog.'], 400);
+        }
+
+        $form_data_validated = $request->validate([
+            'title'               => 'required|string|max:255',
+            'highlighted_content' => 'required|string|max:800',
+            'content'             => 'required|string'
+        ]);
+
+        $form_data_extra = [
+            'user_id' => Auth::user()->id,
+            'image'   => ! empty($request['image']) ? $request['image'] : '/images/blog/placeholder.png',
+            'status'  => 'published'
+        ];
+
+        $form_data = array_merge($form_data_validated, $form_data_extra);
+
+        Blog::create($form_data);
+
+        return response()->json([
+            'message' => 'Blog created successfully'
+        ], 201);
+    }
+
+    /**
+     * Update a blog.
+     *
+     * @since    1.0.0
+     * @param    int                        $blog_id    The ID of the blog to update.
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response indicating success or failure.
+     */
+    public function edit($blog_id, Request $request)
+    {
+        if (! Auth::check()) {
+            return response()->json(['error' => 'You must be logged in to edit a blog.'], 400);
+        }
+
+        $form_data_validated = $request->validate([
+            'title'               => 'required|string|max:255',
+            'highlighted_content' => 'required|string|max:800',
+            'content'             => 'required|string',
+            // 'image'               => 'required|string'
+        ]);
+
+        $blog = Blog::findOrFail($blog_id);
+
+        if ($blog->user_id === Auth::user()->id) {
+            $blog->update($form_data_validated);
+            return response()->json([
+                'message' => 'Blog updated successfully'
+            ], 201);
+        }
+
+        return response()->json(['error' => 'You do not have permission to edit this blog.'], 403);
+    }
+
+    /**
      * Retrieves the list of blog posts to be displayed on the main blogs page.
      *
      * @since    1.0.0

@@ -212,7 +212,7 @@ onMounted(async () => {
 
         isLoading.value = false
     } catch (error) {
-        console.error('Error fetching categories: ', error);
+        console.error('Error fetching quiz data: ', error);
     }
 });
 </script>

@@ -1,16 +1,16 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import { getQuizTypes } from '../../utils/utils'
+import { ref, reactive, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { getQuizTypes } from '../../utils/utils';
 
-import InputField from '../../components/InputField.vue'
-import SelectField from '../../components/SelectField.vue'
-import SingleCheckboxField from '../../components/SingleCheckboxField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import Loader from '../../components/Loader.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import InputField from '../../components/InputField.vue';
+import SelectField from '../../components/SelectField.vue';
+import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import Loader from '../../components/Loader.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
 
-const router = useRouter()
+const router = useRouter();
 
 const quizData = reactive({
     title: '',
@@ -18,30 +18,30 @@ const quizData = reactive({
     type: '',
     options_count: '4',
     mc_rich_question: ''
-})
-const categories = ref({})
+});
+const categories = ref({});
 const quizTypes = getQuizTypes();
-const optionsCount = ref({})
-const isLoading = ref(true)
-const isButtonLoading = ref(false)
-const errors = ref({})
+const optionsCount = ref({});
+const isLoading = ref(true);
+const isButtonLoading = ref(false);
+const errors = ref({});
 
 const doCreateQuiz = async () => {
-    isButtonLoading.value = true
+    isButtonLoading.value = true;
     try {
-        const response = await axios.post('/quizzes/create', quizData)
+        const response = await axios.post('/quizzes/create', quizData);
         if (response.status === 201 && response.data?.quiz_id) {
-            const quizId = response.data.quiz_id
-            router.push(`/quiz/edit/${quizId}`)
+            const quizId = response.data.quiz_id;
+            router.push(`/quiz/edit/${quizId}`);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Quiz creation failed: ', error)
+            console.error('Quiz creation failed: ', error);
         }
     }
-    isButtonLoading.value = false
+    isButtonLoading.value = false;
 };
 
 onMounted(async () => {
@@ -54,7 +54,7 @@ onMounted(async () => {
         for (let i = 1; i <= 10; i++) {
             optionsCount.value[i] = i;
         }
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching categories: ', error);
     }
