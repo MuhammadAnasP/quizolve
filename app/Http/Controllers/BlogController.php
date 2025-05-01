@@ -47,7 +47,7 @@ class BlogController extends Controller
      * Update a blog.
      *
      * @since    1.0.0
-     * @param    int                        $blog_id    The ID of the blog to update.
+     * @param    int                        $blog_id    The ID of the blog to be updated.
      * @param    \Illuminate\Http\Request   $request    The request object containing user input.
      * @return   \Illuminate\Http\JsonResponse          JSON response indicating success or failure.
      */
@@ -74,6 +74,29 @@ class BlogController extends Controller
         }
 
         return response()->json(['error' => 'You do not have permission to edit this blog.'], 403);
+    }
+
+     /**
+     * Delete a blog.
+     *
+     * @since    1.0.0
+     * @param    int    $blog_id                The ID of the blog to be deleted.
+     * @return   \Illuminate\Http\JsonResponse  A JSON response with blog deletion status.
+     */
+    public function delete($blog_id)
+    {
+        if (! Auth::user()) {
+            return response()->json(['error' => 'You must be logged in to delete a blog.'], 400);
+        }
+
+        $blog = Blog::find($blog_id);
+
+        if ($blog && $blog->user_id === Auth::id()) {
+            $blog->delete();
+            return response()->json(['message' => 'Blog deleted successfully.'], 200);
+        }
+
+        return response()->json(['error' => 'You do not have permission to delete this blog.'], 403);
     }
 
     /**

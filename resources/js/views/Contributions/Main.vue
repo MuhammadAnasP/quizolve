@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue';
 
 import StatCard from '../../components/StatCard.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
@@ -7,17 +7,18 @@ import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
 import Pencil from '../../components/icons/Pencil.vue';
 import Trash from '../../components/icons/Trash.vue';
+import DeletionModal from '../../components/DeletionModal.vue';
+import FlashMessage from '../../components/FlashMessage.vue'
 
-const quizStats = ref([])
-const userQuizzes = ref([])
-const userBlogs = ref([])
-const isLoading = ref(true)
+const quizStats = ref([]);
+const userQuizzes = ref([]);
+const userBlogs = ref([]);
+const blogDeleteItem = ref({});
+const isLoading = ref(true);
+const showDeletionModal = ref(false);
+const deletionSuccess = ref('');
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
-}
-
-onMounted(async () => {
+const loadContributionData = async () => {
     try {
         const { data } = await axios.get('/contributions');
         const { quiz_stats, user_quizzes, user_blogs } = data;
@@ -25,14 +26,42 @@ onMounted(async () => {
         quizStats.value = quiz_stats;
         userQuizzes.value = user_quizzes;
         userBlogs.value = user_blogs;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching contributions data: ', error);
     }
+}
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+const setupDeletion = (item) => {
+    showDeletionModal.value = true;
+    blogDeleteItem.value = item;
+}
+
+const deleteBlog = async (id) => {
+    const response = await axios.delete(`blogs/${id}`)
+    if (response.status === 200 && response.data.message) {
+        deletionSuccess.value = response.data.message;
+        showDeletionModal.value = false;
+        isLoading.value = true;
+        loadContributionData();
+        setTimeout(() => {
+            deletionSuccess.value = null;
+        }, 2000);
+    }
+}
+
+onMounted(async () => {
+    loadContributionData();
 });
 </script>
 
 <template>
+    <FlashMessage v-if="deletionSuccess" type="success" mode="popup" :content="deletionSuccess" />
+    <DeletionModal v-model:display="showDeletionModal" type="blog" :deletionItem="blogDeleteItem" @delete-item="deleteBlog" />
     <h1 class="text-3xl">Contributions</h1>
     <Loader v-if="isLoading" />
     <div v-else>
@@ -124,7 +153,7 @@ onMounted(async () => {
                             <router-link :to="`/blog/edit/${userBlog.id}`">
                                 <Pencil class="w-6 h-6" />
                             </router-link>
-                            <Trash class="w-6 h-6 cursor-pointer" />
+                            <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
                         </td>
                     </tr>
                     <tr v-if="!userBlogs.length">

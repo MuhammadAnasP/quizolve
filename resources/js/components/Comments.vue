@@ -1,11 +1,11 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue';
 import { useAuthStore } from '../store/authStore';
-import { getTimeElapsedString } from '../utils/utils'
+import { getTimeElapsedString } from '../utils/utils';
 
 import TextareaField from './TextareaField.vue';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
-import FlashMessage from '../components/FlashMessage.vue'
+import FlashMessage from '../components/FlashMessage.vue';
 import Loader from './Loader.vue';
 import LoginModal from './LoginModal.vue';
 import Trash from '../components/icons/Trash.vue';
@@ -15,84 +15,84 @@ const props = defineProps({
     id: Number
 });
 
-const authStore = useAuthStore()
+const authStore = useAuthStore();
 
-const commentsCount = ref(0)
-const comments = ref([])
-const showAddCommentBlock = ref(false)
-const isLoading = ref(false)
-const commentsLoaded = ref(false)
-const commentSuccess = ref('')
-const showLoginModal = ref(false)
-const errors = ref({})
+const commentsCount = ref(0);
+const comments = ref([]);
+const showAddCommentBlock = ref(false);
+const isLoading = ref(false);
+const commentsLoaded = ref(false);
+const commentSuccess = ref('');
+const showLoginModal = ref(false);
+const errors = ref({});
 
 const commentData = reactive({
     comment: ''
 });
 
 const showComments = async () => {
-    isLoading.value = true
-    const commentsResponse = await axios.get(`/${props.module}/${props.id}/comments`)
+    isLoading.value = true;
+    const commentsResponse = await axios.get(`/${props.module}/${props.id}/comments`);
     comments.value = commentsResponse.data;
-    isLoading.value = false
-    commentsLoaded.value = true
+    isLoading.value = false;
+    commentsLoaded.value = true;
 }
 
 const addComment = () => {
     if (authStore.isLoggedIn) {
-        showAddCommentBlock.value = true
+        showAddCommentBlock.value = true;
     } else {
-        showLoginModal.value = true
+        showLoginModal.value = true;
     }
 }
 
 const saveComment = async () => {
     try {
-        const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData)
+        const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData);
         if (response.status === 201 && response.data.comment.id) {
             commentsCount.value++;
-            commentSuccess.value = response.data.message
-            commentData.comment = ''
-            showAddCommentBlock.value = false
-            showComments()
+            commentSuccess.value = response.data.message;
+            commentData.comment = '';
+            showAddCommentBlock.value = false;
+            showComments();
             setTimeout(() => {
                 commentSuccess.value = null;
             }, 2000);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Commenting failed: ', error)
+            console.error('Commenting failed: ', error);
         }
     }
 }
 
 const deleteComment = async (commentId) => {
     try {
-        const response = await axios.delete(`${props.module}/${props.id}/comments/${commentId}`)
+        const response = await axios.delete(`${props.module}/${props.id}/comments/${commentId}`);
         if (response.status === 200 && response.data.message) {
             commentsCount.value--;
-            commentSuccess.value = response.data.message
-            showAddCommentBlock.value = false
-            showComments()
+            commentSuccess.value = response.data.message;
+            showAddCommentBlock.value = false;
+            showComments();
             setTimeout(() => {
                 commentSuccess.value = null;
             }, 2000);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Comment deletion failed: ', error)
+            console.error('Comment deletion failed: ', error);
         }
     }
 }
 
 onMounted(async () => {
     try {
-        const commentsCountResponse = await axios.get(`/${props.module}/${props.id}/comments/count`)
-        commentsCount.value = commentsCountResponse.data
+        const commentsCountResponse = await axios.get(`/${props.module}/${props.id}/comments/count`);
+        commentsCount.value = commentsCountResponse.data;
     } catch (error) {
         console.error('Error fetching comments count: ', error);
     }
