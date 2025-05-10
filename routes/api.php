@@ -42,6 +42,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/blogs/create', [BlogController::class, 'create']);
     Route::post('/blogs/{id}/edit', [BlogController::class, 'edit']);
     Route::delete('/blogs/{id}', [BlogController::class, 'delete']);
+    Route::post('/blogs/image', [BlogController::class, 'upload_image']);
+    Route::get('/contributions/blogs', [BlogController::class, 'get_contributed_blog_list']);
     Route::post('/blogs/{id}/comments', [BlogController::class, 'add_comment']);
     Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
 });

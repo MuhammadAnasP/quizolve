@@ -100,6 +100,60 @@ class BlogController extends Controller
     }
 
     /**
+     * Upload the image for blog.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the uploaded blog image path.
+     */
+    public function upload_image(Request $request)
+    {
+        try {
+            $request->validate([
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
+
+            $image = $request->file('image');
+
+            $image_name = uniqid() . '.' . $image->getClientOriginalExtension();
+
+            $image->storeAs('images/blog', $image_name, 'public');
+
+            $blog_id = $request->input('id') ?? 0;
+
+            if ($blog_id) {
+                $blog = Blog::find($blog_id);
+                $blog->image = '/storage/images/blog/' . $image_name;
+                $blog->save();
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Blog image uploaded successfully',
+                'path' => '/storage/images/blog/' . $image_name
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+                'path' => null
+            ], 400);
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Database error: ' . $e->getMessage(),
+                'path' => null
+            ], 500);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'An unexpected error occurred: ' . $e->getMessage(),
+                'path' => null
+            ], 500);
+        }
+    }
+
+    /**
      * Retrieves the list of blog posts to be displayed on the main blogs page.
      *
      * @since    1.0.0
@@ -133,6 +187,18 @@ class BlogController extends Controller
         }])->findOrFail($blog_id);
 
         return response()->json($blog);
+    }
+
+    /**
+     * Load user contributions blog list page.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\View\View The contributions blog list view.
+     */
+    public function get_contributed_blog_list()
+    {
+        $blogs = Auth::user()->blog()->select('id', 'title', 'status')->latest()->paginate(20);
+        return response()->json($blogs);
     }
 
     /**

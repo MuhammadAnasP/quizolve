@@ -63,7 +63,7 @@ onMounted(async () => {
                 <router-link :to="'/blog/' + blog.id + '/' + createSlug(blog.title)">
                     <div class="lg:flex gap-5 mb-5 shadow-lg">
                         <div class="lg:w-1/2">
-                            <img class="w-full" src="" alt="Blog image">
+                            <img class="w-full" :src="blog.image" alt="Blog image">
                         </div>
                         <div class="lg:w-1/2 p-3">
                             <h1 class="text-3xl">{{ blog.title }}</h1>

@@ -10,9 +10,19 @@ import Close from './icons/Close.vue';
 import FlashMessage from './FlashMessage.vue';
 
 const authStore = useAuthStore();
+const emits = defineEmits();
 
 const props = defineProps({
     imageName: String,
+    type: String,
+    mode: {
+        default: 'edit',
+        type: String
+    },
+    id: {
+        default: 0,
+        type: Number
+    }
 });
 
 const imageName = ref(props.imageName);
@@ -39,26 +49,44 @@ const saveImage = () => {
         cropedImage.value = cropperRef.value.getCroppedCanvas().toDataURL();
         cropperRef.value.getCroppedCanvas().toBlob((blob) => {
             const formData = new FormData();
-            formData.append('profile_photo', blob, 'name.jpeg');
 
-            axios
-                .post(`/avatar`, formData)
-                .then((response) => {
-                    response = response.data;
-                    if (response.status === 'success') {
-                        imageName.value = response.path;
-                        authStore.updateUserData('user_image', imageName.value);
-                    }
-                    alert.type = response.status;
-                    alert.content = response.message;
-                    setTimeout(() => {
-                        alert.type = '';
-                        alert.content = '';
-                    }, 2000);
-                })
-                .catch((error) => {
-                    console.error(error);
-                });
+            var endPoint = '';
+            if ('profile' === props.type) {
+                formData.append('profile_photo', blob, 'name.jpeg');
+                endPoint = '/avatar';
+            } else if ('blog' === props.type) {
+                formData.append('image', blob, 'name.jpeg');
+                if (props.id !== 0 && props.id !== '') {
+                    formData.append('id', props.id);
+                }
+                endPoint = '/blogs/image';
+            }
+
+            if (endPoint !== '') {
+                axios
+                    .post(endPoint, formData)
+                    .then((response) => {
+                        response = response.data;
+                        if (response.status === 'success') {
+                            imageName.value = response.path;
+                            if ('profile' === props.type) {
+                                authStore.updateUserData('user_image', imageName.value);
+                            } else {
+                                emits('item-image', imageName.value);
+                            }
+                        }
+                        alert.type = response.status;
+                        alert.content = response.message;
+                        setTimeout(() => {
+                            alert.type = '';
+                            alert.content = '';
+                        }, 2000);
+                    })
+                    .catch((error) => {
+                        console.error(error);
+                    });
+            }
+
         }, mimeType.value);
     }
 };
@@ -91,11 +119,25 @@ const closeModal = () => {
 
 <template>
     <div>
-        <FlashMessage v-if="alert.type && alert.content" :type="alert.type" :content="alert.content" mode="popup" />
-        <div class="flex flex-col items-center">
+        <FlashMessage v-if="alert.type && alert.content && !('blog' === type && 'add' === mode)" :type="alert.type"
+            :content="alert.content" mode="popup" />
+        <div v-if="'profile' === type" class="flex flex-col items-center">
             <img :src="imageName" class="w-32 h-32 rounded-full object-cover" alt="Profile Image" />
             <Pencil @click="triggerFileInput" class="w-6 h-6 mt-2 cursor-pointer" />
             <input ref="fileInput" type="file" class="hidden" @change="onFileSelect" />
+        </div>
+        <div v-else-if="'blog' === type">
+            <div v-if="'add' === mode">
+                <img v-if="imageName" :src="imageName" class="object-cover" alt="Profile Image" />
+                <div @click="triggerFileInput" class="cursor-pointer underline font-bold text-blue-800">{{ imageName ?
+                    'Edit' : 'Add' }} image</div>
+                <input ref="fileInput" type="file" class="hidden" @change="onFileSelect" />
+            </div>
+            <div v-else-if="'edit' === mode">
+                <img :src="imageName" class="object-cover" alt="Profile Image" />
+                <div @click="triggerFileInput" class="cursor-pointer underline font-bold text-blue-800">Edit image</div>
+                <input ref="fileInput" type="file" class="hidden" @change="onFileSelect" />
+            </div>
         </div>
 
         <div v-if="dialog" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
@@ -103,7 +145,7 @@ const closeModal = () => {
                 class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0 flex flex-col max-w-[90vw] max-h-[90vh] overflow-auto">
                 <div v-if="selectedFile">
                     <VueCropper v-show="selectedFile" ref="cropperRef" :src="selectedFile" alt="Source Image"
-                        :aspect-ratio="1" class="max-h-[75vh] max-w-full" />
+                        :aspect-ratio="'profile' === type ? 1 : 1.5" class="max-h-[75vh] max-w-full" />
                 </div>
                 <div class="justify-end flex w-full mt-4">
                     <ButtonSecondary @click="saveImage(), closeModal()">Upload</ButtonSecondary>

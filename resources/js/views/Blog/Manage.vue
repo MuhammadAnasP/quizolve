@@ -2,6 +2,7 @@
 import { ref, reactive, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import FileUpload from '../../components/FileUpload.vue';
 import InputField from '../../components/InputField.vue';
 import TextareaField from '../../components/TextareaField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
@@ -21,6 +22,8 @@ const blogData = reactive({
 const isLoading = ref(true);
 const isButtonLoading = ref(false);
 
+const errors = ref({});
+
 const doSaveBlog = async () => {
     isButtonLoading.value = true;
     try {
@@ -30,7 +33,6 @@ const doSaveBlog = async () => {
         } else {
             response = await axios.post('/blogs/create', blogData);
         }
-        isButtonLoading.value = false;
         if (response.status === 201) {
             router.push({
                 path: '/blog',
@@ -38,8 +40,17 @@ const doSaveBlog = async () => {
             });
         }
     } catch (error) {
-        console.error('Error creating blog: ', error);
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors;
+        } else {
+            console.error('Error creating blog: ', error);
+        }
     }
+    isButtonLoading.value = false;
+}
+
+const loadImageValue = (image) => {
+    blogData.image = image;
 }
 
 onMounted(async () => {
@@ -49,6 +60,7 @@ onMounted(async () => {
             blogData.title = response.data.title;
             blogData.highlighted_content = response.data.highlighted_content;
             blogData.content = response.data.content;
+            blogData.image = response.data.image;
         }
         isLoading.value = false;
     } catch {
@@ -64,9 +76,13 @@ onMounted(async () => {
         <section class="lg:flex">
             <div class="lg:w-3/4 sm:pr-5">
                 <form @submit.prevent="doSaveBlog">
-                    <InputField label="Title" v-model="blogData.title" />
-                    <TextareaField label="Highlight content" v-model="blogData.highlighted_content" />
-                    <TextareaField label="Content" v-model="blogData.content" />
+                    <InputField label="Title" v-model="blogData.title" :errors="errors.title" />
+                    <TextareaField label="Highlight content" v-model="blogData.highlighted_content" :errors="errors.highlighted_content" />
+                    <TextareaField label="Content" v-model="blogData.content" :errors="errors.content" />
+                    <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
+                        <FileUpload v-if="blogId" type="blog" mode="edit" :id="blogId" :imageName="blogData.image" />
+                        <FileUpload v-else type="blog" mode="add" :imageName="blogData.image" @item-image="loadImageValue" />
+                    </div>
                     <div class="w-full">
                         <ButtonPrimary customClass="mt-2">
                             <span v-if="!isButtonLoading">Save</span>

@@ -57,7 +57,7 @@ onMounted(async () => {
                     <ButtonPrimary>Edit</ButtonPrimary>
                 </router-link>
             </div>
-            <img class="mt-5 w-full" src="" alt="Blog image">
+            <img class="mt-5 w-full" :src="blog.image" alt="Blog image">
             <div class="bg-blue-100 my-5">
                 <p class="p-5">{{ blog.highlighted_content }}</p>
             </div>

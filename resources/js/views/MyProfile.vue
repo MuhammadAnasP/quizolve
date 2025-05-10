@@ -26,7 +26,7 @@ onMounted(async () => {
     <Loader v-if="isLoading" />
     <div v-else class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
         <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-            <FileUpload :imageName="userDetails.user_detail.image" />
+            <FileUpload type="profile" :imageName="userDetails.user_detail.image" />
         </div>
         <div class="w-full lg:w-2/3">
             <div class="flex justify-between items-center">
