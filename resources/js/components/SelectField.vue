@@ -9,7 +9,7 @@ const props = defineProps({
         default: []
     }
 });
-const model = defineModel()
+const model = defineModel();
 </script>
 
 <template>

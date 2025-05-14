@@ -4,7 +4,7 @@ const props = defineProps({
         type: Number,
         default: 6
     }
-})
+});
 </script>
 
 <template>

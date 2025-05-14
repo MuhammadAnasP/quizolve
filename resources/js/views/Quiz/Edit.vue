@@ -1,23 +1,23 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { getTimes } from '../../utils/utils'
+import { ref, reactive, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { getTimes } from '../../utils/utils';
 
-import InputField from '../../components/InputField.vue'
-import SelectField from '../../components/SelectField.vue'
-import TextareaField from '../../components/TextareaField.vue'
-import SingleCheckboxField from '../../components/SingleCheckboxField.vue'
-import SingleRadioField from '../../components/SingleRadioField.vue'
-import RichCheckbox from '../../components/RichCheckbox.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonSecondary from '../../components/ButtonSecondary.vue'
-import Accordion from '../../components/Accordion.vue'
-import Loader from '../../components/Loader.vue'
-import ButtonLoader from '../../components/ButtonLoader.vue'
+import InputField from '../../components/InputField.vue';
+import SelectField from '../../components/SelectField.vue';
+import TextareaField from '../../components/TextareaField.vue';
+import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
+import SingleRadioField from '../../components/SingleRadioField.vue';
+import RichCheckbox from '../../components/RichCheckbox.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonSecondary from '../../components/ButtonSecondary.vue';
+import Accordion from '../../components/Accordion.vue';
+import Loader from '../../components/Loader.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
 
-const router = useRouter()
-const route = useRoute()
-const quizId = Number(route.params.id)
+const router = useRouter();
+const route = useRoute();
+const quizId = Number(route.params.id);
 
 const quizData = reactive({
     title: '',
@@ -55,16 +55,16 @@ const quizData = reactive({
     ip_data: {
         questions: []
     }
-})
+});
 
-const quizDetails = ref({})
-const gatAnswers = ref({})
-const categories = ref({})
-const isLoading = ref(true)
-const isSaveButtonLoading = ref(false)
-const isDraftButtonLoading = ref(false)
+const quizDetails = ref({});
+const gatAnswers = ref({});
+const categories = ref({});
+const isLoading = ref(true);
+const isSaveButtonLoading = ref(false);
+const isDraftButtonLoading = ref(false);
 
-const errors = ref({})
+const errors = ref({});
 
 const addGatItem = () => {
     quizData.gat_data.answers.push({
@@ -73,7 +73,7 @@ const addGatItem = () => {
         extra_match: '',
         extra_hint: ''
     });
-};
+}
 
 const addMtoItem = () => {
     quizData.mto_data.questions.push({
@@ -84,14 +84,14 @@ const addMtoItem = () => {
             is_correct: false
         }))
     });
-};
+}
 
 const addIpItem = () => {
     quizData.ip_data.questions.push({
         title: '',
         content: ''
     });
-};
+}
 
 const generateAccordionTitle = (answer, key) => {
     const beforeColon = ('guess_and_type' === quizData.type ? 'Answer' : 'Question') + ' #' + (key + 1);
@@ -111,20 +111,20 @@ const doUpdateQuiz = async (type = 'save') => {
         button = isDraftButtonLoading;
         quizData.draft_quiz = true;
     }
-    button.value = true
+    button.value = true;
     try {
-        const response = await axios.post(`/quizzes/${quizId}/edit`, quizData)
+        const response = await axios.post(`/quizzes/${quizId}/edit`, quizData);
         if (response.status === 201) {
-            router.push(`/contributions/quiz/${quizId}`)
+            router.push(`/contributions/quiz/${quizId}`);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Quiz updation failed: ', error)
+            console.error('Quiz updation failed: ', error);
         }
     }
-    button.value = false
+    button.value = false;
 }
 
 const deleteItem = (key) => {
@@ -148,17 +148,17 @@ onMounted(async () => {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
         quizDetails.value = response.data.quiz_details;
 
-        const isNewQuiz = quizDetails.value.time.length === 0
+        const isNewQuiz = quizDetails.value.time.length === 0;
 
         if ('guess_and_type' === quizDetails.value.type) {
-            gatAnswers.value = quizDetails.value.question.length ? JSON.parse(quizDetails.value.question[0].content) : {}
+            gatAnswers.value = quizDetails.value.question.length ? JSON.parse(quizDetails.value.question[0].content) : {};
 
-            quizData.gat_data.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false
-            quizData.gat_data.answer_hint_title = gatAnswers.value.answer_hint_title
-            quizData.gat_data.answer_title = gatAnswers.value.answer_title
-            quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false
-            quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title
-            quizData.gat_data.question_id = quizDetails.value.question[0] ? quizDetails.value.question[0].id : ''
+            quizData.gat_data.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false;
+            quizData.gat_data.answer_hint_title = gatAnswers.value.answer_hint_title;
+            quizData.gat_data.answer_title = gatAnswers.value.answer_title;
+            quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false;
+            quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title;
+            quizData.gat_data.question_id = quizDetails.value.question[0] ? quizDetails.value.question[0].id : '';
 
             quizData.gat_data.answers = undefined !== gatAnswers.value.answers ? gatAnswers.value.answers : [];
         } else if ('multiple_options' === quizDetails.value.type) {
@@ -179,38 +179,38 @@ onMounted(async () => {
             });
         }
 
-        quizData.title = quizDetails.value.title
-        quizData.category_id = quizDetails.value.category_id
-        quizData.type = quizDetails.value.type
-        quizData.description = quizDetails.value.description
-        quizData.time = quizDetails.value.time
+        quizData.title = quizDetails.value.title;
+        quizData.category_id = quizDetails.value.category_id;
+        quizData.type = quizDetails.value.type;
+        quizData.description = quizDetails.value.description;
+        quizData.time = quizDetails.value.time;
 
-        quizData.options_count = quizDetails.value.options_count
+        quizData.options_count = quizDetails.value.options_count;
 
-        quizData.private = quizDetails.value.private ? true : false
-        quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false
-        quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false
-        quizData.max_attempts = quizDetails.value.max_attempts
-        quizData.points_drop_percentage = quizDetails.value.points_drop_percentage
+        quizData.private = quizDetails.value.private ? true : false;
+        quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
+        quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
+        quizData.max_attempts = quizDetails.value.max_attempts;
+        quizData.points_drop_percentage = quizDetails.value.points_drop_percentage;
 
-        quizData.tags = quizDetails.value.tags
+        quizData.tags = quizDetails.value.tags;
 
-        quizData.easy = quizDetails.value.easy || isNewQuiz ? true : false
-        quizData.medium = quizDetails.value.medium || isNewQuiz ? true : false
-        quizData.hard = quizDetails.value.hard || isNewQuiz ? true : false
-        quizData.expert = quizDetails.value.expert || isNewQuiz ? true : false
+        quizData.easy = quizDetails.value.easy || isNewQuiz ? true : false;
+        quizData.medium = quizDetails.value.medium || isNewQuiz ? true : false;
+        quizData.hard = quizDetails.value.hard || isNewQuiz ? true : false;
+        quizData.expert = quizDetails.value.expert || isNewQuiz ? true : false;
 
-        quizData.points_easy = quizDetails.value.points_easy
-        quizData.points_medium = quizDetails.value.points_medium
-        quizData.points_hard = quizDetails.value.points_hard
-        quizData.points_expert = quizDetails.value.points_expert
+        quizData.points_easy = quizDetails.value.points_easy;
+        quizData.points_medium = quizDetails.value.points_medium;
+        quizData.points_hard = quizDetails.value.points_hard;
+        quizData.points_expert = quizDetails.value.points_expert;
 
         categories.value = response.data.categories.reduce((acc, item) => {
             acc[item.id] = item.title;
             return acc;
         }, {});
 
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching quiz data: ', error);
     }

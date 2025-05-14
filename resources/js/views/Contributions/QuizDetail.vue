@@ -1,38 +1,38 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, reactive, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 
-import StatCard from '../../components/StatCard.vue'
-import PercentageReport from './../Report/Percentage.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
-import ButtonSecondary from '../../components/ButtonSecondary.vue'
-import Loader from '../../components/Loader.vue'
+import StatCard from '../../components/StatCard.vue';
+import PercentageReport from './../Report/Percentage.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import ButtonSecondary from '../../components/ButtonSecondary.vue';
+import Loader from '../../components/Loader.vue';
 
-const route = useRoute()
-const quizId = Number(route.params.id)
-const quizStats = ref([])
-const quizDetails = ref([])
-const statsData = ref({})
-const isLoading = ref(true)
-const statsLoading = ref(false)
+const route = useRoute();
+const quizId = Number(route.params.id);
+const quizStats = ref([]);
+const quizDetails = ref([]);
+const statsData = ref({});
+const isLoading = ref(true);
+const statsLoading = ref(false);
 const filterData = reactive({
     difficultyLevel: '',
     userType: ''
-})
+});
 
 const viewStats = async () => {
-    statsLoading.value = true
+    statsLoading.value = true;
     try {
         const statsResponse = await axios.get(`/quizzes/${quizId}/stats`, {
             params: {
                 difficulty_level: filterData.difficultyLevel,
                 user_type: filterData.userType
             }
-        })
-        statsData.value = statsResponse.data
-        statsLoading.value = false
+        });
+        statsData.value = statsResponse.data;
+        statsLoading.value = false;
     } catch (error) {
-        console.error('Error fetching report: ', error)
+        console.error('Error fetching report: ', error);
     }
 }
 
@@ -43,8 +43,8 @@ onMounted(async () => {
 
         quizStats.value = quiz_stats;
         quizDetails.value = quiz_details;
-        isLoading.value = false
-        viewStats()
+        isLoading.value = false;
+        viewStats();
     } catch (error) {
         console.error('Error fetching contributions data: ', error);
     }

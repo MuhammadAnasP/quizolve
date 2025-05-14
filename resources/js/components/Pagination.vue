@@ -1,5 +1,5 @@
 <script setup>
-import ButtonSecondary from './ButtonSecondary.vue'
+import ButtonSecondary from './ButtonSecondary.vue';
 
 const props = defineProps({
     currentPage: {
@@ -18,7 +18,7 @@ const changePage = (page) => {
     if (page >= 1 && page <= props.lastPage) {
         emit('page-change', page);
     }
-};
+}
 </script>
 
 <template>

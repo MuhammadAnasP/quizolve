@@ -1,7 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { getGrade } from '../utils/utils';
-import { VueCropper } from 'vue-cropperjs';
 import 'cropperjs/dist/cropper.css';
 
 import Loader from '../components/Loader.vue';

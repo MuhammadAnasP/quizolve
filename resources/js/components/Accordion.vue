@@ -13,7 +13,7 @@ const props = defineProps({
     }
 });
 
-const emits = defineEmits()
+const emits = defineEmits();
 
 const isOpen = ref(props.isOpen);
 
@@ -22,7 +22,7 @@ const downArrow = '<svg class="w-6" viewBox="0 0 20 20" fill="currentColor"><pat
 
 const toggleAccordion = () => {
     isOpen.value = !isOpen.value;
-};
+}
 </script>
 
 <template>

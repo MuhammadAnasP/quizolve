@@ -3,8 +3,8 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import QuizCard from '../components/QuizCard.vue';
-import ButtonSecondary from '../components/ButtonSecondary.vue'
-import FlashMessage from '../components/FlashMessage.vue'
+import ButtonSecondary from '../components/ButtonSecondary.vue';
+import FlashMessage from '../components/FlashMessage.vue';
 import Pagination from '../components/Pagination.vue';
 import Legend from '../components/Legend.vue';
 import Loader from '../components/Loader.vue';
@@ -17,13 +17,13 @@ const handpickedQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
-const noSubCategotyMatch = ref(false)
+const noSubCategotyMatch = ref(false);
 
-const filter = ref('subcategory')
-const isLoading = ref(true)
+const filter = ref('subcategory');
+const isLoading = ref(true);
 
 const fetchQuizzes = async (page = 1) => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
         const response = await axios.get('/quizzes/handpicked', {
             params: { page, filter: filter.value }
@@ -31,7 +31,7 @@ const fetchQuizzes = async (page = 1) => {
         handpickedQuizzes.value = response.data.handpicked_quizzes;
         noSubCategotyMatch.value = response.data.no_subcategory_matches;
         router.push({ path: '/handpicked', query: { page } });
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching handpicked quizzes: ', error);
     }

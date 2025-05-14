@@ -14,9 +14,9 @@ const props = defineProps({
         default: false
     },
     quizTime: String
-})
+});
 
-const displayModal = ref(props.display)
+const displayModal = ref(props.display);
 const quizTime = ref(props.quizTime);
 
 const updateQuizTime = () => {
@@ -27,7 +27,7 @@ const updateQuizTime = () => {
 const closeModal = () => {
     displayModal.value = false;
     emit('update:display', false);
-};
+}
 
 watch(() => props.display, (newVal) => {
     displayModal.value = newVal;

@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router';
 
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import QuizSideList from '../../components/QuizSideList.vue';
-import Loader from '../../components/Loader.vue'
+import Loader from '../../components/Loader.vue';
 import FlashMessage from '../../components/FlashMessage.vue';
 
 const authStore = useAuthStore();
@@ -24,7 +24,7 @@ const createSlug = (text) => {
 const formatDate = (date_val) => {
     const date = new Date(date_val);
     return date.toLocaleString();
-};
+}
 
 onMounted(async () => {
     try {
@@ -35,7 +35,7 @@ onMounted(async () => {
         blogs.value = blogResponse.data.data;
         sideList.value = sideListResponse.data;
         status.value = route.query.status;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching data: ', error);
     }

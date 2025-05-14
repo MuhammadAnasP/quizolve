@@ -10,7 +10,7 @@ const props = defineProps({
 
 const emit = defineEmits(['update:is_correct']);
 
-const model = defineModel()
+const model = defineModel();
 
 const onChange = () => {
     emit('update:is_correct', model);

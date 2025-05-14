@@ -44,7 +44,7 @@ const doLogin = async () => {
 const closeModal = () => {
     displayModal.value = false;
     emit('update:display', false);
-};
+}
 
 watch(() => props.display, (newVal) => {
     displayModal.value = newVal;

@@ -1,21 +1,21 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue';
 
 import StatCard from '../../components/StatCard.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import Loader from '../../components/Loader.vue';
 
-const quizStats = ref([])
-const userPlays = ref([])
-const isLoading = ref(true)
+const quizStats = ref([]);
+const userPlays = ref([]);
+const isLoading = ref(true);
 
 const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 const formatDate = (date_val) => {
-    const date = new Date(date_val)
-    return date.toLocaleString()
+    const date = new Date(date_val);
+    return date.toLocaleString();
 }
 
 onMounted(async () => {
@@ -25,7 +25,7 @@ onMounted(async () => {
 
         quizStats.value = quiz_stats;
         userPlays.value = user_plays;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching participations data: ', error);
     }

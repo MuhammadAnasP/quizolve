@@ -15,17 +15,17 @@ const contributedBlogs = ref({
     current_page: 1,
     last_page: 1
 });
-const isLoading = ref(true)
+const isLoading = ref(true);
 
 const fetchBlogs = async (page = 1) => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
         const response = await axios.get('/contributions/blogs', {
             params: { page }
         });
         contributedBlogs.value = response.data;
         router.push({ path: '/contributions/blog', query: { page } });
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching contributed blogs: ', error);
     }

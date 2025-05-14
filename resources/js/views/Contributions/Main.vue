@@ -8,7 +8,7 @@ import Eye from '../../components/icons/Eye.vue';
 import Pencil from '../../components/icons/Pencil.vue';
 import Trash from '../../components/icons/Trash.vue';
 import DeletionModal from '../../components/DeletionModal.vue';
-import FlashMessage from '../../components/FlashMessage.vue'
+import FlashMessage from '../../components/FlashMessage.vue';
 
 const quizStats = ref([]);
 const userQuizzes = ref([]);
@@ -42,7 +42,7 @@ const setupDeletion = (item) => {
 }
 
 const deleteBlog = async (id) => {
-    const response = await axios.delete(`blogs/${id}`)
+    const response = await axios.delete(`blogs/${id}`);
     if (response.status === 200 && response.data.message) {
         deletionSuccess.value = response.data.message;
         showDeletionModal.value = false;

@@ -19,9 +19,10 @@ const truncateDescription = (description) => {
 }
 
 const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 </script>
+
 <template>
     <div class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
         <router-link :to="'/quiz/play/' + details.id + '/' + createSlug(details.title)">

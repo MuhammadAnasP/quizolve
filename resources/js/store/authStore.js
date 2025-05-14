@@ -1,12 +1,12 @@
-import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { defineStore } from 'pinia';
+import { ref, computed } from 'vue';
 
 export const useAuthStore = defineStore('auth', () => {
-    const userData = ref(JSON.parse(localStorage.getItem('userData')) || null)
+    const userData = ref(JSON.parse(localStorage.getItem('userData')) || null);
 
     const setUserData = (data) => {
-        userData.value = data
-        localStorage.setItem('userData', JSON.stringify(data))
+        userData.value = data;
+        localStorage.setItem('userData', JSON.stringify(data));
     }
 
     const updateUserData = (key, value) => {
@@ -14,11 +14,11 @@ export const useAuthStore = defineStore('auth', () => {
             userData.value[key] = value;
             localStorage.setItem('userData', JSON.stringify(userData.value));
         }
-    };
+    }
 
     const clearUserData = () => {
-        userData.value = null
-        localStorage.removeItem('userData')
+        userData.value = null;
+        localStorage.removeItem('userData');
     }
 
     const isLoggedIn = computed(() => !!userData.value);
@@ -29,5 +29,5 @@ export const useAuthStore = defineStore('auth', () => {
         updateUserData,
         clearUserData,
         isLoggedIn
-    }
-})
+    };
+});

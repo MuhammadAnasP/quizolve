@@ -13,25 +13,25 @@ const participatedQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
-const isLoading = ref(true)
+const isLoading = ref(true);
 
 const fetchQuizzes = async (page = 1) => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
         const response = await axios.get('/participations/quizzes', {
             params: { page }
         });
         participatedQuizzes.value = response.data;
         router.push({ path: '/participations/quiz', query: { page } });
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching participated quizzes: ', error);
     }
 };
 
 const formatDate = (date_val) => {
-    const date = new Date(date_val)
-    return date.toLocaleString()
+    const date = new Date(date_val);
+    return date.toLocaleString();
 }
 
 onMounted(() => {

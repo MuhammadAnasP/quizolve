@@ -1,39 +1,40 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive } from 'vue';
 
-import InputField from '../components/InputField.vue'
-import TextareaField from '../components/TextareaField.vue'
-import ButtonPrimary from '../components/ButtonPrimary.vue'
-import FlashMessage from '../components/FlashMessage.vue'
+import InputField from '../components/InputField.vue';
+import TextareaField from '../components/TextareaField.vue';
+import ButtonPrimary from '../components/ButtonPrimary.vue';
+import FlashMessage from '../components/FlashMessage.vue';
 
 const formData = reactive({
     userId: '',
     name: '',
     email: '',
     message: ''
-})
-const isSubmitted = ref(false)
+});
+const isSubmitted = ref(false);
 const errors = ref({});
 
 const doContact = async () => {
     try {
-        const response = await axios.post('/contact', formData)
+        const response = await axios.post('/contact', formData);
         if (response.status === 200) {
-            isSubmitted.value = true
-            formData.name = ''
-            formData.email = ''
-            formData.message = ''
-            errors.value = []
+            isSubmitted.value = true;
+            formData.name = '';
+            formData.email = '';
+            formData.message = '';
+            errors.value = [];
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
-            errors.value = error.response.data.errors
+            errors.value = error.response.data.errors;
         } else {
-            console.error('Contact form submission failed: ', error)
+            console.error('Contact form submission failed: ', error);
         }
     }
 }
 </script>
+
 <template>
     <section class="lg:flex">
         <div class="lg:w-3/4 border-black mb-5 sm:pr-5">

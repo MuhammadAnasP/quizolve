@@ -1,12 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 
-import InputField from '../../components/InputField.vue'
-import ButtonPrimary from '../../components/ButtonPrimary.vue'
+import InputField from '../../components/InputField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
 
-const email = ref('')
-const errors = ref({})
+const email = ref('');
+const errors = ref({});
 </script>
+
 <template>
     <section class="-m-5 lg:-m-6">
         <div class="relative flex overflow-hidden">

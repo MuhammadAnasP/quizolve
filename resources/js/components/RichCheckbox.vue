@@ -3,7 +3,7 @@ const props = defineProps({
     label: String,
     id: String
 });
-const model = defineModel()
+const model = defineModel();
 </script>
 
 <template>

@@ -1,10 +1,10 @@
 <script setup>
-import { useAuthStore } from '../store/authStore'
+import { useAuthStore } from '../store/authStore';
 
 import Shuffle from './icons/Shuffle.vue';
 import Star from './icons/Star.vue';
 
-const authStore = useAuthStore()
+const authStore = useAuthStore();
 </script>
 
 <template>

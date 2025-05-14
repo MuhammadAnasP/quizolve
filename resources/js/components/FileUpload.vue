@@ -42,7 +42,7 @@ const triggerFileInput = () => {
     if (fileInput.value) {
         fileInput.value.click();
     }
-};
+}
 
 const saveImage = () => {
     if (cropperRef.value) {
@@ -89,7 +89,7 @@ const saveImage = () => {
 
         }, mimeType.value);
     }
-};
+}
 
 const onFileSelect = (e) => {
     const file = e.target.files[0];
@@ -110,11 +110,11 @@ const onFileSelect = (e) => {
     } else {
         alert('Sorry, FileReader API not supported');
     }
-};
+}
 
 const closeModal = () => {
     dialog.value = false;
-};
+}
 </script>
 
 <template>

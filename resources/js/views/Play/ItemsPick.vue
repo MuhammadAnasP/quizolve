@@ -6,51 +6,51 @@ import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import LoginModal from '../../components/LoginModal.vue';
 import Shuffle from '../../components/icons/Shuffle.vue';
 
-const emits = defineEmits()
+const emits = defineEmits();
 const authStore = useAuthStore();
 
 const props = defineProps({
     quizDetails: Object,
     userPreferences: String,
     maxAttempted: Boolean
-})
+});
 
-const difficultyLevel = ref('')
-const questionCount = ref(0)
+const difficultyLevel = ref('');
+const questionCount = ref(0);
 
-const attended = ref([])
-const userResult = ref({})
-const currentIndex = ref(0)
-const currentItem = ref({})
-const itemsList = ref([])
-const addedItems = ref([])
-const userScore = ref(0)
+const attended = ref([]);
+const userResult = ref({});
+const currentIndex = ref(0);
+const currentItem = ref({});
+const itemsList = ref([]);
+const addedItems = ref([]);
+const userScore = ref(0);
 const remainingGuesses = ref(0);
 const guessAlertPoint = ref(0);
 const itemColor = ref([]);
 
-const showLoginModal = ref(false)
+const showLoginModal = ref(false);
 
 const quizStatus = reactive({
     notStarted: true,
     onGoing: false,
     concluded: false
-})
+});
 
 const changeSettings = () => {
     if (authStore.isLoggedIn) {
         // Change settings
     } else {
-        showLoginModal.value = true
+        showLoginModal.value = true;
     }
 }
 
 const startQuiz = () => {
-    quizStatus.notStarted = false
-    quizStatus.onGoing = true
-    emits('quiz-started')
-    startCountDown()
-    setupQuestion()
+    quizStatus.notStarted = false;
+    quizStatus.onGoing = true;
+    emits('quiz-started');
+    startCountDown();
+    setupQuestion();
 }
 
 const quizTime = props.quizDetails.time * 1000;
@@ -63,7 +63,7 @@ const startCountDown = () => {
     endTime.value = new Date().getTime() + quizTime;
     timeRemaining.value = endTime.value - new Date().getTime();
     timer = setInterval(updateCountdown, 100);
-};
+}
 
 const updateCountdown = () => {
     const now = new Date().getTime();
@@ -80,7 +80,7 @@ const updateCountdown = () => {
         submitQuizResults();
         return;
     }
-};
+}
 
 const formattedTime = computed(() => {
     const minutes = Math.floor(timeRemaining.value / (1000 * 60));
@@ -103,20 +103,20 @@ const pickItem = (item) => {
     }
 
     if (currentItem.value.content.includes(item)) {
-        let currentItemList = currentItem.value.content.split('|').map(item => item.trim())
+        let currentItemList = currentItem.value.content.split('|').map(item => item.trim());
 
         userResult.value[item] = 'true';
         userScore.value++;
 
         if (!addedItems.value.includes(item)) {
             itemColor.value[item] = 'bg-green-500';
-            addedItems.value.push(item)
+            addedItems.value.push(item);
         } else {
             itemColor.value[item] = 'bg-orange-500';
         }
 
         if (currentItemList.every(item => addedItems.value.includes(item))) {
-            attended.value.push(currentIndex.value)
+            attended.value.push(currentIndex.value);
             nextQuestion();
         }
     } else {
@@ -151,12 +151,12 @@ const nextQuestionResult = () => {
 }
 
 const setupQuestion = (type = 'question') => {
-    currentItem.value = props.quizDetails.question[currentIndex.value]
+    currentItem.value = props.quizDetails.question[currentIndex.value];
 }
 
 const submitQuizResults = async () => {
-    quizStatus.onGoing = false
-    quizStatus.concluded = true
+    quizStatus.onGoing = false;
+    quizStatus.concluded = true;
 
     const quizResults = {
         quiz_id: props.quizDetails.id,
@@ -166,22 +166,22 @@ const submitQuizResults = async () => {
         user_time: Math.floor(timeRemaining.value / 1000),
         total_time: props.quizDetails.time,
         result: userResult.value
-    }
+    };
 
     try {
-        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults)
+        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults);
         if (response.status === 201) {
-            emits('quiz-submitted')
+            emits('quiz-submitted');
             // User levelup modal and other updates here.
         }
     } catch (error) {
-        console.error('quiz submission failed: ', error)
+        console.error('quiz submission failed: ', error);
     }
     clearInterval(timer);
 }
 
 onMounted(async () => {
-    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy'
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
 
     if (!props.quizDetails[difficultyLevel.value]) {
         const levelList = ['easy', 'medium', 'hard'];

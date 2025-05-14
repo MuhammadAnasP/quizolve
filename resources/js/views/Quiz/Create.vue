@@ -42,7 +42,7 @@ const doCreateQuiz = async () => {
         }
     }
     isButtonLoading.value = false;
-};
+}
 
 onMounted(async () => {
     try {

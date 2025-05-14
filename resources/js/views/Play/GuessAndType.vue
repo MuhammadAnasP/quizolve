@@ -8,43 +8,43 @@ import LoginModal from '../../components/LoginModal.vue';
 import SettingsModal from '../../components/SettingsModal.vue';
 import Shuffle from '../../components//icons/Shuffle.vue';
 
-const emits = defineEmits()
+const emits = defineEmits();
 const authStore = useAuthStore();
 
 const props = defineProps({
     quizDetails: Object,
     userPreferences: String,
     maxAttempted: Boolean
-})
+});
 
-const quizData = ref({})
-const difficultyLevel = ref('')
+const quizData = ref({});
+const difficultyLevel = ref('');
 
 const stickyHeader = ref(null);
 const isSticky = ref(false);
 const stickyTop = ref(0);
 
-const userInput = ref('')
-const selectedRows = ref([])
-const remainingRows = ref([])
-const currentRowIndex = ref(0)
-const userScore = ref(0)
-const indicatorClass = ref('bg-black')
+const userInput = ref('');
+const selectedRows = ref([]);
+const remainingRows = ref([]);
+const currentRowIndex = ref(0);
+const userScore = ref(0);
+const indicatorClass = ref('bg-black');
 
-const showLoginModal = ref(false)
+const showLoginModal = ref(false);
 const showSettingsModal = ref(false);
 
 const quizStatus = reactive({
     notStarted: true,
     onGoing: false,
     concluded: false
-})
+});
 
 const changeSettings = () => {
     if (authStore.isLoggedIn) {
         showSettingsModal.value = true;
     } else {
-        showLoginModal.value = true
+        showLoginModal.value = true;
     }
 }
 
@@ -54,9 +54,9 @@ const updateTime = (time) => {
 
 const handleInputChange = () => {
     if (difficultyLevel.value === 'easy') {
-        checkMatchesForAllRows()
+        checkMatchesForAllRows();
     } else {
-        checkMatchForSpecificRow()
+        checkMatchForSpecificRow();
     }
 }
 
@@ -67,12 +67,12 @@ const checkMatchForSpecificRow = () => {
     if (isMatching(answer, currentRowIndex.value)) {
         selectedRows.value.push(currentRowIndex.value);
         userScore.value++;
-        userInput.value = ''
-        indicatorClass.value = 'bg-green-500'
+        userInput.value = '';
+        indicatorClass.value = 'bg-green-500';
         setTimeout(() => {
-            indicatorClass.value = 'bg-black'
+            indicatorClass.value = 'bg-black';
         }, 250);
-        nextRow()
+        nextRow();
     }
 }
 
@@ -88,10 +88,10 @@ const checkMatchesForAllRows = () => {
         }
     });
     if (matchFound) {
-        userInput.value = ''
-        indicatorClass.value = 'bg-green-500'
+        userInput.value = '';
+        indicatorClass.value = 'bg-green-500';
         setTimeout(() => {
-            indicatorClass.value = 'bg-black'
+            indicatorClass.value = 'bg-black';
         }, 250);
     }
 }
@@ -126,7 +126,7 @@ const startCountDown = () => {
     endTime.value = new Date().getTime() + quizTime;
     timeRemaining.value = endTime.value - new Date().getTime();
     timer = setInterval(updateCountdown, 100);
-};
+}
 
 const updateCountdown = () => {
     const now = new Date().getTime();
@@ -143,13 +143,13 @@ const updateCountdown = () => {
         submitQuizResults();
         return;
     }
-};
+}
 
 const startQuiz = () => {
-    quizStatus.notStarted = false
-    quizStatus.onGoing = true
-    emits('quiz-started')
-    startCountDown()
+    quizStatus.notStarted = false;
+    quizStatus.onGoing = true;
+    emits('quiz-started');
+    startCountDown();
 }
 
 const selectRow = (index) => {
@@ -161,16 +161,16 @@ const selectRow = (index) => {
 }
 
 const submitQuizResults = async () => {
-    quizStatus.onGoing = false
-    quizStatus.concluded = true
+    quizStatus.onGoing = false;
+    quizStatus.concluded = true;
 
-    const result = {}
+    const result = {};
     quizData.value.answers.forEach((item, index) => {
         if (selectedRows.value.includes(index)) {
             result[item.answer] = 'true';
         } else {
             result[item.answer] = 'false';
-            remainingRows.value.push(index)
+            remainingRows.value.push(index);
         }
     });
 
@@ -182,18 +182,18 @@ const submitQuizResults = async () => {
         user_time: Math.floor(timeRemaining.value / 1000),
         total_time: props.quizDetails.time,
         result: result
-    }
+    };
 
     try {
-        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults)
+        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults);
         if (response.status === 201) {
-            emits('quiz-submitted')
+            emits('quiz-submitted');
             // User levelup modal and other updates here.
         }
     } catch (error) {
-        console.error('quiz submission failed: ', error)
+        console.error('quiz submission failed: ', error);
     }
-};
+}
 
 const formattedTime = computed(() => {
     const minutes = Math.floor(timeRemaining.value / (1000 * 60));
@@ -224,29 +224,29 @@ const onScroll = () => {
     } else {
         isSticky.value = false;
     }
-};
+}
 
 onBeforeUnmount(() => {
     window.removeEventListener('scroll', onScroll);
 });
 
 onMounted(async () => {
-    quizData.value = JSON.parse(props.quizDetails.question[0].content)
+    quizData.value = JSON.parse(props.quizDetails.question[0].content);
 
-    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy'
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
 
     if (!props.quizDetails[difficultyLevel.value]) {
         const levelList = ['easy', 'medium', 'hard'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
     if (props.quizDetails.shuffle_question) {
-        shuffleArray(quizData.value.answers)
+        shuffleArray(quizData.value.answers);
     }
     if (stickyHeader.value) {
         stickyTop.value = stickyHeader.value.offsetTop;
         window.addEventListener('scroll', onScroll);
     }
-})
+});
 </script>
 
 <template>

@@ -10,7 +10,7 @@ import ButtonLoader from '../../components/ButtonLoader.vue';
 import Loader from '../../components/Loader.vue';
 
 const router = useRouter();
-const route = useRoute()
+const route = useRoute();
 const blogId = Number(route.params.id) ?? 0;
 
 const blogData = reactive({

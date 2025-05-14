@@ -3,7 +3,7 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import QuizCard from '../components/QuizCard.vue';
-import FlashMessage from '../components/FlashMessage.vue'
+import FlashMessage from '../components/FlashMessage.vue';
 import Pagination from '../components/Pagination.vue';
 import Legend from '../components/Legend.vue';
 import Loader from '../components/Loader.vue';
@@ -16,21 +16,21 @@ const featuredQuizzes = ref({
     current_page: 1,
     last_page: 1
 });
-const isLoading = ref(true)
+const isLoading = ref(true);
 
 const fetchQuizzes = async (page = 1) => {
-    isLoading.value = true
+    isLoading.value = true;
     try {
         const response = await axios.get('/quizzes/featured', {
             params: { page }
         });
         featuredQuizzes.value = response.data;
         router.push({ path: '/featured', query: { page } });
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching featured quizzes: ', error);
     }
-};
+}
 
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;

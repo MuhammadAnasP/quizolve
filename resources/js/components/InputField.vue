@@ -26,7 +26,7 @@ const props = defineProps({
 });
 
 const isPasswordVisible = ref(false);
-const model = defineModel()
+const model = defineModel();
 </script>
 
 <template>

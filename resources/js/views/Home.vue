@@ -1,12 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import QuizCard from '../components/QuizCard.vue'
-import Legend from '../components/Legend.vue'
+import { ref, onMounted } from 'vue';
+import QuizCard from '../components/QuizCard.vue';
+import Legend from '../components/Legend.vue';
 import Loader from '../components/Loader.vue';
 
-const featuredQuizzes = ref([])
-const latestQuizzes = ref([])
-const isLoading = ref(true)
+const featuredQuizzes = ref([]);
+const latestQuizzes = ref([]);
+const isLoading = ref(true);
 
 onMounted(async () => {
     try {
@@ -16,7 +16,7 @@ onMounted(async () => {
         ]);
         featuredQuizzes.value = featuredResponse.data.data;
         latestQuizzes.value = latestResponse.data;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching quizzes: ', error);
     }

@@ -1,29 +1,29 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue';
 import { useAuthStore } from '../../store/authStore';
-import { useRoute } from 'vue-router'
+import { useRoute } from 'vue-router';
 
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import QuizSideList from '../../components/QuizSideList.vue';
-import Comments from '../../components/Comments.vue'
+import Comments from '../../components/Comments.vue';
 import Loader from '../../components/Loader.vue';
 
-const route = useRoute()
-const authStore = useAuthStore()
+const route = useRoute();
+const authStore = useAuthStore();
 
-const blogId = Number(route.params.id)
-const blog = ref([])
-const sideList = ref([])
-const isLoading = ref(true)
+const blogId = Number(route.params.id);
+const blog = ref([]);
+const sideList = ref([]);
+const isLoading = ref(true);
 
 const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 const formatDate = (date_val) => {
-    const date = new Date(date_val)
-    return date.toLocaleString()
-};
+    const date = new Date(date_val);
+    return date.toLocaleString();
+}
 
 onMounted(async () => {
     try {
@@ -31,9 +31,9 @@ onMounted(async () => {
             axios.get(`/blogs/${blogId}`),
             axios.get('/quizzes/quick')
         ]);
-        blog.value = blogResponse.data
+        blog.value = blogResponse.data;
         sideList.value = sideListResponse.data;
-        isLoading.value = false
+        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching data: ', error);
     }

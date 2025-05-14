@@ -1,60 +1,60 @@
 <script setup>
-import { ref, nextTick, markRaw, watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, nextTick, markRaw, watch, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
 
-import GuessAndType from './Play/GuessAndType.vue'
-import ItemsPick from './Play/ItemsPick.vue'
-import MultipleOptions from './Play/MultipleOptions.vue'
-import PercentageReport from './Report/Percentage.vue'
+import GuessAndType from './Play/GuessAndType.vue';
+import ItemsPick from './Play/ItemsPick.vue';
+import MultipleOptions from './Play/MultipleOptions.vue';
+import PercentageReport from './Report/Percentage.vue';
 import Loader from '../components/Loader.vue';
 import Comments from '../components/Comments.vue';
 import LoginModal from '../components/LoginModal.vue';
 import Star from '../components/icons/Star.vue';
 
-const authStore = useAuthStore()
+const authStore = useAuthStore();
 
-const route = useRoute()
-let quizId = Number(route.params.id)
+const route = useRoute();
+let quizId = Number(route.params.id);
 
 let currentComponent = markRaw('');
 
-const quizNotStarted = ref(true)
+const quizNotStarted = ref(true);
 
-const data = ref({})
-const quizDetails = ref({})
-const reaction = ref([])
-const ratingDetails = ref([])
-const remainingStars = ref(1)
-const playsCount = ref(0)
+const data = ref({});
+const quizDetails = ref({});
+const reaction = ref([]);
+const ratingDetails = ref([]);
+const remainingStars = ref(1);
+const playsCount = ref(0);
 
-const pointsEasy = ref(0)
-const pointsMedium = ref(0)
-const pointsHard = ref(0)
-const pointsExpert = ref(0)
+const pointsEasy = ref(0);
+const pointsMedium = ref(0);
+const pointsHard = ref(0);
+const pointsExpert = ref(0);
 
-const statsData = ref({})
-const showStats = ref(false)
-const statsLoading = ref(false)
-const statsDifficultyLevel = ref('')
+const statsData = ref({});
+const showStats = ref(false);
+const statsLoading = ref(false);
+const statsDifficultyLevel = ref('');
 const statsSection = ref(null);
 
-const isLoading = ref(true)
-const showLoginModal = ref(false)
+const isLoading = ref(true);
+const showLoginModal = ref(false);
 
 const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-')
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 const doReact = async (reactionType) => {
     if (authStore.isLoggedIn) {
         const reactionData = {
             reaction_type: reactionType
-        }
-        const response = await axios.post(`/quizzes/${quizId}/react`, reactionData)
-        reaction.value = response.data
+        };
+        const response = await axios.post(`/quizzes/${quizId}/react`, reactionData);
+        reaction.value = response.data;
     } else {
-        showLoginModal.value = true
+        showLoginModal.value = true;
     }
 }
 
@@ -62,59 +62,59 @@ const doRate = async (rating) => {
     if (authStore.isLoggedIn) {
         const ratingData = {
             rating: rating
-        }
-        const response = await axios.post(`/quizzes/${quizId}/rate`, ratingData)
-        ratingDetails.value = response.data
-        remainingStars.value = Math.floor(ratingDetails.value.average_rating)
+        };
+        const response = await axios.post(`/quizzes/${quizId}/rate`, ratingData);
+        ratingDetails.value = response.data;
+        remainingStars.value = Math.floor(ratingDetails.value.average_rating);
         if (remainingStars.value === ratingDetails.value.average_rating) {
             remainingStars.value -= 1;
         }
     } else {
-        showLoginModal.value = true
+        showLoginModal.value = true;
     }
 }
 
 const averageRatingPercentage = (averageRating) => {
     const decimalPart = averageRating - Math.floor(averageRating);
     const roundedDecimal = Math.round(decimalPart * 100) / 100;
-    return roundedDecimal * 100
+    return roundedDecimal * 100;
 }
 
 const viewStats = async (difficultyLevel = '', scroll = true) => {
     if (difficultyLevel === '') {
-        difficultyLevel = statsDifficultyLevel.value
+        difficultyLevel = statsDifficultyLevel.value;
     }
-    statsLoading.value = true
+    statsLoading.value = true;
     try {
         const statsResponse = await axios.get(`/quizzes/${quizDetails.value.id}/stats`, {
             params: { difficulty_level: difficultyLevel }
-        })
-        statsData.value = statsResponse.data
-        showStats.value = true
-        statsLoading.value = false
+        });
+        statsData.value = statsResponse.data;
+        showStats.value = true;
+        statsLoading.value = false;
         nextTick(() => {
             if (statsSection.value && scroll) {
                 statsSection.value.scrollIntoView({ behavior: 'smooth' });
             }
         });
     } catch (error) {
-        console.error('Error fetching stats: ', error)
+        console.error('Error fetching stats: ', error);
     }
 }
 
 const getQuizData = async () => {
     try {
-        const response = await axios.get(`/quizzes/${quizId}/play/`)
+        const response = await axios.get(`/quizzes/${quizId}/play/`);
 
-        data.value = response.data
-        quizDetails.value = response.data.quiz_details
-        reaction.value = response.data.reaction
-        ratingDetails.value = response.data.rating
-        playsCount.value = quizDetails.value.plays
+        data.value = response.data;
+        quizDetails.value = response.data.quiz_details;
+        reaction.value = response.data.reaction;
+        ratingDetails.value = response.data.rating;
+        playsCount.value = quizDetails.value.plays;
 
-        isLoading.value = false
+        isLoading.value = false;
 
-        remainingStars.value = Math.floor(ratingDetails.value.average_rating)
+        remainingStars.value = Math.floor(ratingDetails.value.average_rating);
         if (remainingStars.value === ratingDetails.value.average_rating) {
             remainingStars.value -= 1;
         }
@@ -159,12 +159,12 @@ const getQuizData = async () => {
             }
         }
     } catch (error) {
-        console.error('Error fetching data: ', error)
+        console.error('Error fetching data: ', error);
     }
 }
 
 watch(() => route.params.id, (newQuizId) => {
-    quizId = newQuizId
+    quizId = newQuizId;
     getQuizData();
 });
 
@@ -172,6 +172,7 @@ onMounted(() => {
     getQuizData();
 });
 </script>
+
 <template>
     <LoginModal v-model:display="showLoginModal" />
     <Loader v-if="isLoading" />

@@ -53,6 +53,7 @@ onMounted(() => {
     typeTopic(topics[currentTopicIndex]);
 });
 </script>
+
 <template>
     <span class="text-blue-500 font-semibold" id="typewriter">{{ currentTopic }}</span>
 </template>
