@@ -6,6 +6,7 @@ import { useAuthStore } from '../store/authStore';
 import InputField from './InputField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import Close from '../components/icons/Close.vue';
+import ButtonLoader from '../components/ButtonLoader.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -23,12 +24,16 @@ const loginData = reactive({
     email: '',
     password: ''
 });
+const isLoading = ref(false);
 const errors = ref({});
 
 const doLogin = async () => {
+    isLoading.value = true;
     try {
         const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
+            const statusResponse = await axios.get('/registration-status');
+            response.data.registration_completed = statusResponse.data;
             authStore.setUserData(response.data);
             router.push('/');
         }
@@ -39,6 +44,7 @@ const doLogin = async () => {
             console.error('Login failed: ', error);
         }
     }
+    isLoading.value = false;
 }
 
 const closeModal = () => {
@@ -66,7 +72,10 @@ watch(() => props.display, (newVal) => {
                         Forgot password?
                     </router-link>
                 </div>
-                <ButtonPrimary customClass="mt-3">LOGIN</ButtonPrimary>
+                <ButtonPrimary customClass="mt-3">
+                    <span v-if="!isLoading">Log In</span>
+                    <ButtonLoader v-else />
+                </ButtonPrimary>
             </form>
             <div class="p-1 text-center">
                 <p class="mx-auto text-sm">

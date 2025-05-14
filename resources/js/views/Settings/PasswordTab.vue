@@ -16,19 +16,33 @@ const props = defineProps({
 const passwordData = reactive({
     current_password: '',
     new_password: '',
-    new_password_confirmation: ''
+    new_password_confirmation: '',
+    settings_type: 'password_reset'
 });
 
 const isLoading = ref(false);
 const errors = ref({});
 
-const doUpdatePassword = () => {
+const doUpdatePassword = async () => {
     isLoading.value = true;
     try {
-        emits('settings-saved');
+        const response = await axios.post('/settings', passwordData);
+        if (response.status === 201) {
+            passwordData.current_password = '';
+            passwordData.new_password = '';
+            passwordData.new_password_confirmation = '';
+            errors.value = {};
+            emits('settings-saved', 'success', 'Password updated successfully');
+        }
     } catch (error) {
-        console.log('Error updating password ', error);
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors;
+        } else {
+            emits('settings-saved', 'error', 'Could not update password');
+            console.error('Could not update password: ', error);
+        }
     }
+    isLoading.value = false;
 }
 </script>
 

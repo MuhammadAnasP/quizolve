@@ -7,7 +7,6 @@ import ButtonPrimary from '../components/ButtonPrimary.vue';
 import FlashMessage from '../components/FlashMessage.vue';
 
 const formData = reactive({
-    userId: '',
     name: '',
     email: '',
     message: ''
@@ -42,7 +41,6 @@ const doContact = async () => {
             <h1 class="text-3xl">Contact us</h1>
             <div class="mt-5">
                 <form @submit.prevent="doContact">
-                    <input type="hidden" name="user_id" value="0" v-model="formData.userId" />
                     <InputField label="Name" v-model="formData.name" :errors="errors.name" />
                     <InputField type="email" label="Email" v-model="formData.email" :errors="errors.email" />
                     <TextareaField label="Message" v-model="formData.message" :errors="errors.message" />

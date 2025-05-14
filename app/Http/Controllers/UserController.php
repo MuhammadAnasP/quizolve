@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
@@ -173,9 +174,13 @@ class UserController extends Controller
             ]);
 
             if (! Hash::check($password_data['current_password'], Auth::user()->password)) {
-                return redirect()->back()->withErrors([
-                    'current_password' => 'The current password is not correct.'
-                ]);
+                $validator = Validator::make([], []);
+                $validator->getMessageBag()->add('current_password', 'The current password is incorrect.');
+
+                return response()->json([
+                    'status'  => 'error',
+                    'errors'  => $validator->errors()
+                ], 422);
             }
 
             if (Auth::user()->update(['password' => Hash::make($password_data['new_password'])])) {
