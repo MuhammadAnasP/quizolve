@@ -25,7 +25,7 @@ const createSlug = (text) => {
 
 <template>
     <div class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
-        <router-link :to="'/quiz/play/' + details.id + '/' + createSlug(details.title)">
+        <router-link :to="'/quiz/play/' + details.display_id + '/' + createSlug(details.title)">
             <div class="p-4">
                 <h2 :class="['text-xl font-bold', details.answer_count ? 'text-blue-700' : '']">{{ details.title }}</h2>
                 <div class="flex gap-3 mt-2">

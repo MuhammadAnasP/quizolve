@@ -67,7 +67,7 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/quiz/play/${userPlay.quiz_id}/${createSlug(userPlay.quiz.title)}`">{{
+                            <router-link :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">{{
                                 userPlay.quiz.title }}</router-link>
                         </td>
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>

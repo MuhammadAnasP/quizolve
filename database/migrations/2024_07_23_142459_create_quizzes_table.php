@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('quizzes', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('display_id')->unique();
             $table->foreignIdFor(User::class);
             $table->foreignIdFor(Category::class);
             $table->string('title');

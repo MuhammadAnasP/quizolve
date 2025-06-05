@@ -8,6 +8,7 @@ import TextareaField from '../../components/TextareaField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 import Loader from '../../components/Loader.vue';
+import RichTextEditor from '../../components/RichTextEditor.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -77,11 +78,13 @@ onMounted(async () => {
             <div class="lg:w-3/4 sm:pr-5">
                 <form @submit.prevent="doSaveBlog">
                     <InputField label="Title" v-model="blogData.title" :errors="errors.title" />
-                    <TextareaField label="Highlight content" v-model="blogData.highlighted_content" :errors="errors.highlighted_content" />
-                    <TextareaField label="Content" v-model="blogData.content" :errors="errors.content" />
+                    <TextareaField label="Highlight content" v-model="blogData.highlighted_content"
+                        :errors="errors.highlighted_content" />
+                    <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content" />
                     <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
                         <FileUpload v-if="blogId" type="blog" mode="edit" :id="blogId" :imageName="blogData.image" />
-                        <FileUpload v-else type="blog" mode="add" :imageName="blogData.image" @item-image="loadImageValue" />
+                        <FileUpload v-else type="blog" mode="add" :imageName="blogData.image"
+                            @item-image="loadImageValue" />
                     </div>
                     <div class="w-full">
                         <ButtonPrimary customClass="mt-2">

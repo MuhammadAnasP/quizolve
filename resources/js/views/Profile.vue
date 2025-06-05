@@ -96,7 +96,7 @@ onMounted(async () => {
                     <tbody class="p-3">
                         <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link :to="'/quiz/play/' + userQuiz.id + '/' + createSlug(userQuiz.title)">
+                                <router-link :to="'/quiz/play/' + userQuiz.display_id + '/' + createSlug(userQuiz.title)">
                                     {{ userQuiz.title }}
                                 </router-link>
                             </td>

@@ -302,7 +302,7 @@ class UserController extends Controller
 
         $data = [
             'user_details'   => $user_details,
-            'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
+            'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('display_id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
             'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('id', 'title', 'created_at')->latest()->take(10)->get(),
             'show_stats'     => $show_stats,
             'quiz_stats'     => [

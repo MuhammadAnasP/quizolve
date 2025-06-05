@@ -37,8 +37,8 @@ const playRandom = async () => {
     isRandomQuizLoading.value = true;
     try {
         const response = await axios.get('/quizzes/random');
-        if (response.status === 200 && response.data?.id) {
-            router.push('/quiz/play/' + response.data.id + '/' + response.data.title.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-'));
+        if (response.status === 200 && response.data?.display_id) {
+            router.push('/quiz/play/' + response.data.display_id + '/' + response.data.title.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-'));
         }
     } catch (error) {
         console.error('Random quiz loading failed: ', error);

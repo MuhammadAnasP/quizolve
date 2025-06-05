@@ -88,7 +88,7 @@ class QuizController extends Controller
 
             $random_quiz = Quiz::whereNotIn('id', function ($query) use ($user_id) {
                 $query->select('quiz_id')->from('answers')->where('user_id', $user_id);
-            })->where('status', 'published')->where('private', 0)->inRandomOrder()->select('id', 'title')->first();
+            })->where('status', 'published')->where('private', 0)->inRandomOrder()->select('display_id', 'title')->first();
 
             return response()->json($random_quiz);
         }
@@ -133,6 +133,7 @@ class QuizController extends Controller
             'points_drop_percentage' => 100,
             'featured'               => false,
             'private'                => false,
+            'plays'                  => 0,
             'status'                 => 'draft',
             'tags'                   => ''
         ];
@@ -330,9 +331,18 @@ class QuizController extends Controller
         ], 201);
     }
 
-    public function play_quiz($quiz_id)
+    public function play_quiz($display_id)
     {
-        $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])->where('status', 'published')->findOrFail($quiz_id);
+        $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])
+            ->where('display_id', $display_id)
+            ->where('status', 'published')
+            ->first();
+
+        if (!$quiz_details) {
+            return response()->json(['error' => 'Invalid quiz.'], 400);
+        }
+
+        $quiz_id = $quiz_details->id;
 
         $my_reaction = '';
         $like_cnt = $dislike_cnt = 0;

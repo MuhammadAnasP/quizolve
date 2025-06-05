@@ -9,6 +9,24 @@ class Quiz extends Model
 {
     use HasFactory;
 
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($quiz) {
+            $quiz->display_id = self::generateUniqueDisplayId();
+        });
+    }
+
+    private static function generateUniqueDisplayId()
+    {
+        do {
+            $display_id = rand(100000, 999999);
+        } while (self::where('display_id', $display_id)->exists());
+
+        return $display_id;
+    }
+
     public function question()
     {
         return $this->hasMany(Question::class);

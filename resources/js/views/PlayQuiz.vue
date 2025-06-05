@@ -15,7 +15,9 @@ import Star from '../components/icons/Star.vue';
 const authStore = useAuthStore();
 
 const route = useRoute();
-let quizId = Number(route.params.id);
+
+let displayId = Number(route.params.id);
+let quizId = 0;
 
 let currentComponent = markRaw('');
 
@@ -104,12 +106,15 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
 
 const getQuizData = async () => {
     try {
-        const response = await axios.get(`/quizzes/${quizId}/play/`);
+        const response = await axios.get(`/quizzes/${displayId}/play/`);
 
         data.value = response.data;
+
         quizDetails.value = response.data.quiz_details;
         reaction.value = response.data.reaction;
         ratingDetails.value = response.data.rating;
+
+        quizId = quizDetails.value.id;
         playsCount.value = quizDetails.value.plays;
 
         isLoading.value = false;
@@ -164,7 +169,7 @@ const getQuizData = async () => {
 }
 
 watch(() => route.params.id, (newQuizId) => {
-    quizId = newQuizId;
+    displayId = newQuizId;
     getQuizData();
 });
 

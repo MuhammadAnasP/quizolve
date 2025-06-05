@@ -27,7 +27,11 @@ const fetchQuizzes = async (page = 1) => {
     } catch (error) {
         console.error('Error fetching participated quizzes: ', error);
     }
-};
+}
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
 
 const formatDate = (date_val) => {
     const date = new Date(date_val);
@@ -62,7 +66,10 @@ watch(() => route.query.page, (newPage) => {
                 <tbody class="p-3">
                     <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
                         class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">{{ userQuiz.quiz.title }}</td>
+                        <td class="p-3">
+                            <router-link :to="`/quiz/play/${userQuiz.quiz.display_id}/${createSlug(userQuiz.quiz.title)}`">{{
+                                userQuiz.quiz.title }}</router-link>
+                        </td>
                         <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
                         <td class="p-3">Time</td>
                         <td class="p-3">Score</td>
