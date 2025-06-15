@@ -139,7 +139,7 @@ class QuizController extends Controller
         ];
 
         $quiz_data = array_merge($quiz_basic_data, $quiz_other_details);
-        $quiz_id = Quiz::create($quiz_data)->id;
+        $quiz_id = Quiz::create($quiz_data)->display_id;
         $this->do_update_user_grade('quiz_creation');
 
         return response()->json([
@@ -149,9 +149,9 @@ class QuizController extends Controller
         ], 201);
     }
 
-    public function edit($quiz_id)
+    public function edit($display_id)
     {
-        $quiz_details = Quiz::with(['question', 'subcategory'])->find($quiz_id);
+        $quiz_details = Quiz::with(['question', 'subcategory'])->where('display_id', $display_id)->firstOrFail();
         // if (! $quiz_details) {
         //     abort(404, 'Quiz not found');
         // }
@@ -164,15 +164,16 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
-    public function do_edit($quiz_id, Request $request)
+    public function do_edit($display_id, Request $request)
     {
-        if (empty($quiz_id)) {
+        if (empty($display_id)) {
             return;
         }
 
         $is_draft = isset($request['draft_quiz']);
 
-        $quiz = Quiz::findOrFail($quiz_id);
+        $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
+        $quiz_id = $quiz->id;
 
         if ($quiz->user_id !== Auth::user()->id) {
             return;
@@ -417,9 +418,9 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
-    public function do_submit_quiz_results($quiz_id, Request $request)
+    public function do_submit_quiz_results($display_id, Request $request)
     {
-        if (empty($quiz_id)) {
+        if (empty($display_id)) {
             return response()->json(['error' => 'Quiz Id should not be empty.'], 400);
         }
 
@@ -432,7 +433,8 @@ class QuizController extends Controller
             'difficulty_level' => 'required'
         ]);
 
-        $quiz = Quiz::findOrFail($quiz_id);
+        $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
+        $quiz_id = $quiz->id;
 
         $level_points_key = 'points_' . $answer_content['difficulty_level'];
         $level_points = $quiz->$level_points_key;
@@ -512,11 +514,14 @@ class QuizController extends Controller
         }
     }
 
-    public function get_quiz_stats($quiz_id, Request $request)
+    public function get_quiz_stats($display_id, Request $request)
     {
-        if (empty($quiz_id)) {
+        if (empty($display_id)) {
             return;
         }
+
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+        $quiz_id = $quiz->id;
 
         $data = [];
         $difficulty_level = $request['difficulty_level'];
@@ -701,11 +706,14 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
-    public function do_react_quiz($quiz_id, Request $request)
+    public function do_react_quiz($display_id, Request $request)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'React option is only available for logged in users'], 400);
         }
+
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+        $quiz_id = $quiz->id;
 
         $user_id = Auth::user()->id;
         $reaction_type = $request['reaction_type'];
@@ -749,11 +757,14 @@ class QuizController extends Controller
         ], 200);
     }
 
-    public function do_rate_quiz($quiz_id, Request $request)
+    public function do_rate_quiz($display_id, Request $request)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'Rating option is only available for logged in users'], 400);
         }
+
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+        $quiz_id = $quiz->id;
 
         $rating = $request['rating'];
         if (empty($quiz_id) || empty($rating)) {
@@ -786,24 +797,28 @@ class QuizController extends Controller
         ]);
     }
 
-    public function get_comments_count($quiz_id)
+    public function get_comments_count($display_id)
     {
-        $comments_count = Comment::where('quiz_id', $quiz_id)->count();
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+        $comments_count = Comment::where('quiz_id', $quiz->id)->count();
         return response()->json($comments_count);
     }
 
-    public function get_comments($quiz_id)
+    public function get_comments($display_id)
     {
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+
         $comments = Comment::with(['user.user_detail' => function ($query) {
             $query->select('user_id', 'image');
-        }])->select('id', 'content', 'created_at', 'user_id')
-            ->where('quiz_id', $quiz_id)
+        }])
+            ->select('id', 'content', 'created_at', 'user_id')
+            ->where('quiz_id', $quiz->id)
             ->orderBy('id', 'desc')
             ->get();
         return response()->json($comments);
     }
 
-    public function add_comment($quiz_id, Request $request)
+    public function add_comment($display_id, Request $request)
     {
         $request->validate([
             'comment' => 'required|string|max:300'
@@ -813,9 +828,11 @@ class QuizController extends Controller
             return response()->json(['error' => 'Comment option is only available for logged in users'], 400);
         }
 
+        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+
         $user_id = Auth::user()->id;
         $comment = Comment::create([
-            'quiz_id' => $quiz_id,
+            'quiz_id' => $quiz->id,
             'user_id' => $user_id,
             'content' => $request['comment']
         ]);

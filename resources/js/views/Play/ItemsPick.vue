@@ -169,7 +169,7 @@ const submitQuizResults = async () => {
     };
 
     try {
-        const response = await axios.post(`/quizzes/${props.quizDetails.id}/submit`, quizResults);
+        const response = await axios.post(`/quizzes/${props.quizDetails.display_id}/submit`, quizResults);
         if (response.status === 201) {
             emits('quiz-submitted');
             // User levelup modal and other updates here.
@@ -265,9 +265,9 @@ onMounted(async () => {
             class="text-green-600 font-semibold mb-2 demo-quiz-msg">
             <span class="font-bold">NOTE:</span> As this quiz was created by you, please be advised that the results will
             not be recorded.
-            <router-link :to="`/contributions/quiz/${quizDetails.id}`" class="hover:underline text-blue-700"
+            <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">VIEW</router-link> or
-            <router-link :to="`/quiz/edit/${quizDetails.id}`" class="hover:underline text-blue-700"
+            <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">EDIT</router-link>
         </p>
 

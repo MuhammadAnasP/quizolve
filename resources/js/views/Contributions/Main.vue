@@ -72,7 +72,7 @@ onMounted(async () => {
                 <StatCard label="likes" :value="quizStats.likes" />
                 <StatCard label="dislikes" :value="quizStats.dislikes" />
                 <StatCard label="comments" :value="quizStats.comments" />
-                <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                     :value="quizStats.avg_rating" />
             </div>
         </div>
@@ -94,7 +94,7 @@ onMounted(async () => {
                     <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.id}`">{{ userQuiz.title }}</router-link>
+                                :to="`/contributions/quiz/${userQuiz.display_id}`">{{ userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
                         </td>
@@ -104,10 +104,10 @@ onMounted(async () => {
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userQuiz.status" :to="`/contributions/quiz/${userQuiz.id}`">
+                            <router-link v-if="'published' === userQuiz.status" :to="`/contributions/quiz/${userQuiz.display_id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
-                            <router-link :to="`/quiz/edit/${userQuiz.id}`">
+                            <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
                                 <Pencil class="w-6 h-6" />
                             </router-link>
                         </td>

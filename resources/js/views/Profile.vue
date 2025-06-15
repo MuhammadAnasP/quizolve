@@ -73,7 +73,7 @@ onMounted(async () => {
                     <StatCard label="likes" :value="quizStats.likes" />
                     <StatCard label="dislikes" :value="quizStats.dislikes" />
                     <StatCard label="comments" :value="quizStats.comments" />
-                    <StatCard :label="'Out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                         :value="quizStats.avg_rating" />
                 </div>
             </div>

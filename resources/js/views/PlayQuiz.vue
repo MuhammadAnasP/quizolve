@@ -17,7 +17,6 @@ const authStore = useAuthStore();
 const route = useRoute();
 
 let displayId = Number(route.params.id);
-let quizId = 0;
 
 let currentComponent = markRaw('');
 
@@ -53,7 +52,7 @@ const doReact = async (reactionType) => {
         const reactionData = {
             reaction_type: reactionType
         };
-        const response = await axios.post(`/quizzes/${quizId}/react`, reactionData);
+        const response = await axios.post(`/quizzes/${quizDetails.value.display_id}/react`, reactionData);
         reaction.value = response.data;
     } else {
         showLoginModal.value = true;
@@ -65,7 +64,7 @@ const doRate = async (rating) => {
         const ratingData = {
             rating: rating
         };
-        const response = await axios.post(`/quizzes/${quizId}/rate`, ratingData);
+        const response = await axios.post(`/quizzes/${quizDetails.value.display_id}/rate`, ratingData);
         ratingDetails.value = response.data;
         remainingStars.value = Math.floor(ratingDetails.value.average_rating);
         if (remainingStars.value === ratingDetails.value.average_rating) {
@@ -88,7 +87,7 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
     }
     statsLoading.value = true;
     try {
-        const statsResponse = await axios.get(`/quizzes/${quizDetails.value.id}/stats`, {
+        const statsResponse = await axios.get(`/quizzes/${quizDetails.value.display_id}/stats`, {
             params: { difficulty_level: difficultyLevel }
         });
         statsData.value = statsResponse.data;
@@ -114,7 +113,6 @@ const getQuizData = async () => {
         reaction.value = response.data.reaction;
         ratingDetails.value = response.data.rating;
 
-        quizId = quizDetails.value.id;
         playsCount.value = quizDetails.value.plays;
 
         isLoading.value = false;
@@ -275,7 +273,7 @@ onMounted(() => {
                 <PercentageReport v-else :data="statsData" />
             </div>
             <div class="border-t-4 border-blue-800 mt-5">
-                <Comments module="quizzes" :id="quizDetails.id" />
+                <Comments module="quizzes" :id="quizDetails.display_id" />
             </div>
             <div class="border-t-4 border-blue-800 mt-5 hidden lg:block">
                 <div class="flex justify-between gap-5">

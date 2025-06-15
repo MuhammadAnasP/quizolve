@@ -397,7 +397,7 @@ class UserController extends Controller
             ->first();
 
         $data = [
-            'user_quizzes' => Auth::user()->quiz()->select('id', 'title', 'type', 'status')->latest()->take(10)->get(),
+            'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'status')->latest()->take(10)->get(),
             'user_blogs'   => Auth::user()->blog()->select('id', 'title', 'status')->latest()->take(10)->get(),
             'quiz_stats' => [
                 'quizzes'    => count($quiz_ids),
@@ -420,7 +420,7 @@ class UserController extends Controller
      */
     public function get_contributed_quiz_list()
     {
-        $data = Auth::user()->quiz()->select('id', 'title', 'type', 'status')->latest()->paginate(20);
+        $data = Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'status')->latest()->paginate(20);
         return response()->json($data);
     }
 
@@ -428,15 +428,17 @@ class UserController extends Controller
      * Retrieves the data of a specific contributed quiz of the logged in user.
      *
      * @since    1.0.0
-     * @param    int    $quiz_id                The ID of the quiz for which details are to be displayed.
+     * @param    int    $display_id             The display ID of the quiz for which details are to be displayed.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz data.
      */
-    public function get_contributed_quiz_details($quiz_id)
+    public function get_contributed_quiz_details($display_id)
     {
-        $quiz_details = Quiz::findOrFail($quiz_id);
+        $quiz_details = Quiz::where('display_id', $display_id)->firstOrFail();
         if ($quiz_details->user_id !== Auth::id()) {
             abort(404);
         }
+
+        $quiz_id = $quiz_details->id;
 
         $plays = Answer::where('quiz_id', $quiz_id)->count();
         $comments = Comment::where('quiz_id', $quiz_id)->count();
