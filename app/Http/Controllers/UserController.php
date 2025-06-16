@@ -286,7 +286,7 @@ class UserController extends Controller
 
         $quiz_ids = Quiz::where('user_id', $user_id)->where('status', 'published')->pluck('id');
 
-        $plays = Answer::whereIn('quiz_id', $quiz_ids)->count();
+        $plays = Quiz::where('user_id', $user_id)->where('status', 'published')->sum('plays');
         $comments = Comment::whereIn('quiz_id', $quiz_ids)->count();
 
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
@@ -382,7 +382,7 @@ class UserController extends Controller
     {
         $quiz_ids = Quiz::where('user_id', Auth::user()->id)->where('status', 'published')->pluck('id');
 
-        $plays = Answer::whereIn('quiz_id', $quiz_ids)->count();
+        $plays = Quiz::where('user_id', Auth::user()->id)->where('status', 'published')->sum('plays');
         $comments = Comment::whereIn('quiz_id', $quiz_ids)->count();
 
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
@@ -439,8 +439,6 @@ class UserController extends Controller
         }
 
         $quiz_id = $quiz_details->id;
-
-        $plays = Answer::where('quiz_id', $quiz_id)->count();
         $comments = Comment::where('quiz_id', $quiz_id)->count();
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
             ->where('quiz_id', $quiz_id)
@@ -456,7 +454,7 @@ class UserController extends Controller
         $data = [
             'quiz_details' => $quiz_details,
             'quiz_stats' => [
-                'plays'      => $plays,
+                'plays'      => $quiz_details->plays,
                 'likes'      => $likes,
                 'dislikes'   => $dislikes,
                 'comments'   => $comments,

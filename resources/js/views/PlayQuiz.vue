@@ -84,6 +84,8 @@ const averageRatingPercentage = (averageRating) => {
 const viewStats = async (difficultyLevel = '', scroll = true) => {
     if (difficultyLevel === '') {
         difficultyLevel = statsDifficultyLevel.value;
+    } else {
+        statsDifficultyLevel.value = difficultyLevel;
     }
     statsLoading.value = true;
     try {
@@ -263,10 +265,12 @@ onMounted(() => {
                     <select @change="viewStats('', false)" v-model="statsDifficultyLevel"
                         class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                         <option value="">All</option>
-                        <option value="easy">Easy</option>
-                        <option value="medium">Medium</option>
-                        <option value="hard">Hard</option>
-                        <option value="expert">Expert</option>
+                        <option v-if="quizDetails.easy" value="easy">Easy</option>
+                        <option v-if="quizDetails.medium" value="medium">Medium</option>
+                        <option v-if="quizDetails.hard" value="hard">Hard</option>
+                        <option v-if="quizDetails.expert && 'guess_and_type' !== quizDetails.type" value="expert">
+                            Expert
+                        </option>
                     </select>
                 </div>
                 <Loader v-if="statsLoading" />
@@ -284,7 +288,8 @@ onMounted(() => {
         <div class="lg:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex justify-between quiz-overall-rating-block">
                 <div class="flex space-x-1 items-center">
-                    <Star v-for="key in Math.floor(ratingDetails.average_rating)" :key="key" class="w-6 h-6 text-yellow-400" />
+                    <Star v-for="key in Math.floor(ratingDetails.average_rating)" :key="key"
+                        class="w-6 h-6 text-yellow-400" />
                     <svg v-if="averageRatingPercentage(ratingDetails.average_rating)" class="w-6" fill="none"
                         viewBox="0 0 25 25" stroke="none">
                         <defs>
