@@ -1,10 +1,19 @@
 <script setup>
+import { useAuthStore } from '../store/authStore';
+
 import Shuffle from './icons/Shuffle.vue';
 import Star from './icons/Star.vue';
 
 const props = defineProps({
     details: Object
 });
+
+const authStore = useAuthStore();
+
+const toggleFeatured = async (id) => {
+    const response = await axios.post(`/quizzes/${id}/toggle-featured`);
+    console.log(response);
+}
 
 const getFormattedTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
@@ -24,7 +33,13 @@ const createSlug = (text) => {
 </script>
 
 <template>
-    <div class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
+    <div class="relative bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
+        <div v-if="authStore.isLoggedIn && authStore.userData.is_admin" :class="[
+            'absolute right-0 top-0 w-6 h-6 text-white text-sm font-bold flex items-center justify-center rounded-sm',
+            details.featured ? 'bg-green-800' : 'bg-red-800'
+        ]" @click="toggleFeatured(details.display_id)">
+        </div>
+
         <router-link :to="'/quiz/play/' + details.display_id + '/' + createSlug(details.title)">
             <div class="p-4">
                 <h2 :class="['text-xl font-bold', details.answer_count ? 'text-blue-700' : '']">{{ details.title }}</h2>

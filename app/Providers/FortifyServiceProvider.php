@@ -38,7 +38,8 @@ class FortifyServiceProvider extends ServiceProvider
                         'two_factor' => false,
                         'user_id'    => $user->id,
                         'username'   => $user->username,
-                        'user_image' => $user_image
+                        'user_image' => $user_image,
+                        'is_admin'   => $user->admin
                     ])
                     : redirect()->intended(Fortify::redirects('login'));
             }

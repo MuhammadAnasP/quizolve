@@ -36,6 +36,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/quizzes/handpicked', [UserController::class, 'get_handpicked']);
 
+    Route::post('/quizzes/{id}/react', [QuizController::class, 'do_react_quiz']);
+    Route::post('/quizzes/{id}/rate', [QuizController::class, 'do_rate_quiz']);
+    Route::post('/quizzes/{id}/toggle-featured', [QuizController::class, 'do_toggle_featured_quiz']);
+
     Route::post('/quizzes/{id}/comments', [QuizController::class, 'add_comment']);
     Route::delete('/quizzes/{id}/comments/{comment_id}', [QuizController::class, 'delete_comment']);
 
@@ -57,9 +61,6 @@ Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 Route::get('/quizzes/{id}/play', [QuizController::class, 'play_quiz']);
 Route::post('/quizzes/{id}/submit', [QuizController::class, 'do_submit_quiz_results']);
 Route::get('/quizzes/{id}/stats', [QuizController::class, 'get_quiz_stats']);
-
-Route::post('/quizzes/{id}/react', [QuizController::class, 'do_react_quiz']);
-Route::post('/quizzes/{id}/rate', [QuizController::class, 'do_rate_quiz']);
 
 Route::get('/quizzes/{id}/comments/count', [QuizController::class, 'get_comments_count']);
 Route::get('/quizzes/{id}/comments', [QuizController::class, 'get_comments']);

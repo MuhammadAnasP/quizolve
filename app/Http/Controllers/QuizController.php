@@ -797,6 +797,16 @@ class QuizController extends Controller
         ]);
     }
 
+    public function do_toggle_featured_quiz($display_id)
+    {
+        $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
+        $quiz->featured = $quiz->featured == 0 ? 1 : 0;
+        $quiz->save();
+        return response()->json([
+            'message' => 'Quiz featured toggled successfully',
+        ]);
+    }
+
     public function get_comments_count($display_id)
     {
         $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
