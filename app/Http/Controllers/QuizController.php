@@ -699,9 +699,10 @@ class QuizController extends Controller
             }
         }
         if ($data) {
-            $collection = collect($data);
-            $sorted_collection = $collection->sortByDesc('percentage');
-            $data = $sorted_collection->all();
+            $data = collect($data)
+                ->sortByDesc(fn($item) => $item['percentage'])
+                ->values()
+                ->all();
         }
         return response()->json($data);
     }
