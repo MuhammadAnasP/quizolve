@@ -52,6 +52,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
 });
 
+Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);
+
 Route::get('/quizzes/search', [SearchController::class, 'get_result']);
 
 Route::get('/quizzes/latest', [QuizController::class, 'get_latest']);

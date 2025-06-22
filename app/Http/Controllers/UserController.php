@@ -23,6 +23,17 @@ use Illuminate\Support\Facades\Validator;
 class UserController extends Controller
 {
     /**
+     * Retrieves the authentication status of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the authentication status of the user.
+     */
+    public function do_check_auth_status()
+    {
+        return response()->json(['authenticated' => Auth::check()]);
+    }
+
+    /**
      * Retrieves the registration status of the logged in user.
      *
      * @since    1.0.0

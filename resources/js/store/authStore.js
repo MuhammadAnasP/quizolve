@@ -1,33 +1,52 @@
 import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import axios from 'axios';
 
-export const useAuthStore = defineStore('auth', () => {
-    const userData = ref(JSON.parse(localStorage.getItem('userData')) || null);
-
-    const setUserData = (data) => {
-        userData.value = data;
-        localStorage.setItem('userData', JSON.stringify(data));
-    }
-
-    const updateUserData = (key, value) => {
-        if (userData.value) {
-            userData.value[key] = value;
-            localStorage.setItem('userData', JSON.stringify(userData.value));
-        }
-    }
-
-    const clearUserData = () => {
-        userData.value = null;
-        localStorage.removeItem('userData');
-    }
-
-    const isLoggedIn = computed(() => !!userData.value);
-
-    return {
-        userData,
-        setUserData,
-        updateUserData,
-        clearUserData,
-        isLoggedIn
-    };
+export const useAuthStore = defineStore('auth', {
+    state: () => ({
+        userData: JSON.parse(localStorage.getItem('userData')) || null,
+        isCheckingSession: true,
+        isSessionChecked: false,
+    }),
+    persist: {
+        enabled: true,
+        strategies: [
+            {
+                storage: localStorage,
+                paths: ['userData'],
+            },
+        ],
+    },
+    actions: {
+        setUserData(data) {
+            this.userData = data;
+            localStorage.setItem('userData', JSON.stringify(data));
+        },
+        updateUserData(key, value) {
+            if (this.userData) {
+                this.userData[key] = value;
+                localStorage.setItem('userData', JSON.stringify(this.userData));
+            }
+        },
+        clearUserData() {
+            this.userData = null;
+            localStorage.removeItem('userData');
+        },
+        async checkSession() {
+            try {
+                const res = await axios.get('/check-auth');
+                if (!res.data.authenticated) {
+                    this.clearUserData();
+                }
+            } catch (error) {
+                console.error('Failed to check session', error);
+                this.clearUserData();
+            } finally {
+                this.isCheckingSession = false;
+                this.isSessionChecked = true;
+            }
+        },
+    },
+    getters: {
+        isLoggedIn: (state) => !!state.userData,
+    },
 });

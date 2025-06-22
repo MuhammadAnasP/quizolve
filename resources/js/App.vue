@@ -1,26 +1,36 @@
 <script setup>
+import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from './store/authStore';
-
+import Loader from './components/Loader.vue';
 import Layout from './layout/Layout.vue';
+import axios from 'axios';
 
 const router = useRouter();
 const authStore = useAuthStore();
 
 axios.interceptors.response.use(
     response => response,
-    (error) => {
+    error => {
         if (error.response && error.response.status === 401) {
             authStore.clearUserData();
         }
         return Promise.reject(error);
     }
-)
+);
 
-router.beforeEach((to, from, next) => {
+onMounted(async () => {
+    await authStore.checkSession();
+});
+
+router.beforeEach(async (to, from, next) => {
+    if (authStore.isCheckingSession) {
+        await authStore.checkSession();
+    }
+
     if (to.meta.requiresAuth && !authStore.isLoggedIn) {
         next('/login');
-    } else if (authStore.isLoggedIn && !authStore.userData.registration_completed) {
+    } else if (authStore.isLoggedIn && !authStore.userData?.registration_completed) {
         if (to.name !== 'user-setup') {
             next('/user-setup');
         } else {
@@ -35,5 +45,6 @@ router.beforeEach((to, from, next) => {
 </script>
 
 <template>
-    <Layout />
+    <Loader v-if="authStore.isCheckingSession" />
+    <Layout v-else />
 </template>
