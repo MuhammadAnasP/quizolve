@@ -104,6 +104,7 @@ const selectOption = (option) => {
     attended.value.push(currentIndex.value);
     if (attended.value.length === questionCount.value) {
         submitQuizResults();
+        return;
     }
     setTimeout(() => {
         nextQuestion();
@@ -150,7 +151,7 @@ const submitQuizResults = async () => {
         difficulty_level: difficultyLevel.value,
         user_score: userScore.value,
         total_score: questionCount.value,
-        user_time: Math.floor(timeRemaining.value / 1000),
+        user_time: props.quizDetails.time - Math.floor(timeRemaining.value / 1000),
         total_time: props.quizDetails.time,
         result: userResult.value
     };
@@ -164,7 +165,6 @@ const submitQuizResults = async () => {
     } catch (error) {
         console.error('quiz submission failed: ', error);
     }
-    clearInterval(timer);
 }
 
 onMounted(async () => {
@@ -176,6 +176,10 @@ onMounted(async () => {
     }
 
     questionCount.value = props.quizDetails.question.length;
+
+    props.quizDetails.question.forEach((question) => {
+        userResult.value[question.id] = 'false';
+    });
 });
 </script>
 

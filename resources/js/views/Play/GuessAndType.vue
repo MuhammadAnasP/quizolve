@@ -72,6 +72,11 @@ const checkMatchForSpecificRow = () => {
         setTimeout(() => {
             indicatorClass.value = 'bg-black';
         }, 250);
+
+        if (selectedRows.value.length === quizData.value.answers.length) {
+            submitQuizResults();
+            return;
+        }
         nextRow();
     }
 }
@@ -93,6 +98,11 @@ const checkMatchesForAllRows = () => {
         setTimeout(() => {
             indicatorClass.value = 'bg-black';
         }, 250);
+
+        if (selectedRows.value.length === quizData.value.answers.length) {
+            submitQuizResults();
+            return;
+        }
     }
 }
 
@@ -179,7 +189,7 @@ const submitQuizResults = async () => {
         difficulty_level: difficultyLevel.value,
         user_score: userScore.value,
         total_score: quizData.value.answers.length,
-        user_time: Math.floor(timeRemaining.value / 1000),
+        user_time: props.quizDetails.time - Math.floor(timeRemaining.value / 1000),
         total_time: props.quizDetails.time,
         result: result
     };
