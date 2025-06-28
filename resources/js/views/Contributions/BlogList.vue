@@ -24,12 +24,16 @@ const fetchBlogs = async (page = 1) => {
             params: { page }
         });
         contributedBlogs.value = response.data;
-        router.push({ path: '/contributions/blog', query: { page } });
-        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching contributed blogs: ', error);
+    } finally {
+        isLoading.value = false;
     }
 }
+
+const handlePageChange = (page) => {
+    router.push({ path: '/contributions/blog', query: { page } });
+};
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
@@ -71,7 +75,8 @@ watch(() => route.query.page, (newPage) => {
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userBlog.status" :to="`/blog/${userBlog.id}/` + createSlug(userBlog.title)">
+                            <router-link v-if="'published' === userBlog.status"
+                                :to="`/blog/${userBlog.id}/` + createSlug(userBlog.title)">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link :to="`/blog/edit/${userBlog.id}`">
@@ -86,6 +91,6 @@ watch(() => route.query.page, (newPage) => {
             </table>
         </div>
         <Pagination v-if="!isLoading" :currentPage="contributedBlogs.current_page" :lastPage="contributedBlogs.last_page"
-            @page-change="fetchBlogs" />
+            @page-change="handlePageChange" />
     </div>
 </template>

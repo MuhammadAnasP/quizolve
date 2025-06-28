@@ -1,7 +1,7 @@
 <script setup>
 const props = defineProps({
     label: String,
-    value: Number
+    value: [String, Number]
 });
 </script>
 

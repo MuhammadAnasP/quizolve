@@ -25,12 +25,16 @@ const fetchQuizzes = async (page = 1) => {
             params: { page }
         });
         featuredQuizzes.value = response.data;
-        router.push({ path: '/featured', query: { page } });
-        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching featured quizzes: ', error);
+    } finally {
+        isLoading.value = false;
     }
-}
+};
+
+const handlePageChange = (page) => {
+    router.push({ path: '/featured', query: { page } });
+};
 
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;
@@ -48,7 +52,8 @@ watch(() => route.query.page, (newPage) => {
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
             <Loader v-if="isLoading" />
             <div v-else>
-                <div v-if="featuredQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                <div v-if="featuredQuizzes.data.length"
+                    class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                     <div v-for="(featuredQuiz, quizId) in featuredQuizzes.data" :key="quizId">
                         <QuizCard :details="featuredQuiz" />
                     </div>
@@ -59,7 +64,7 @@ watch(() => route.query.page, (newPage) => {
             </div>
         </div>
         <Pagination v-if="!isLoading" :currentPage="featuredQuizzes.current_page" :lastPage="featuredQuizzes.last_page"
-            @page-change="fetchQuizzes" />
+            @page-change="handlePageChange" />
         <Legend />
     </div>
 </template>

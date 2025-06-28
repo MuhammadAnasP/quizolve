@@ -24,12 +24,16 @@ const fetchQuizzes = async (page = 1) => {
             params: { page }
         });
         contributedQuizzes.value = response.data;
-        router.push({ path: '/contributions/quiz', query: { page } });
-        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching contributed quizzes: ', error);
+    } finally {
+        isLoading.value = false;
     }
 }
+
+const handlePageChange = (page) => {
+    router.push({ path: '/contributions/quiz', query: { page } });
+};
 
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;
@@ -70,7 +74,8 @@ watch(() => route.query.page, (newPage) => {
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userQuiz.status" :to="`/contributions/quiz/${userQuiz.display_id}`">
+                            <router-link v-if="'published' === userQuiz.status"
+                                :to="`/contributions/quiz/${userQuiz.display_id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
@@ -85,6 +90,6 @@ watch(() => route.query.page, (newPage) => {
             </table>
         </div>
         <Pagination v-if="!isLoading" :currentPage="contributedQuizzes.current_page"
-            :lastPage="contributedQuizzes.last_page" @page-change="fetchQuizzes" />
+            :lastPage="contributedQuizzes.last_page" @page-change="handlePageChange" />
     </div>
 </template>

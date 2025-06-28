@@ -30,11 +30,15 @@ const fetchQuizzes = async (page = 1) => {
         });
         handpickedQuizzes.value = response.data.handpicked_quizzes;
         noSubCategotyMatch.value = response.data.no_subcategory_matches;
-        router.push({ path: '/handpicked', query: { page } });
-        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching handpicked quizzes: ', error);
+    } finally {
+        isLoading.value = false;
     }
+};
+
+const handlePageChange = (page) => {
+    router.push({ path: '/handpicked', query: { page } });
 };
 
 onMounted(() => {
@@ -67,7 +71,8 @@ watch(() => route.query.page, (newPage) => {
                     We could not find quizzes matching your subcategory preferences. You can set it from
                     <a href="/my-profile/edit/preferences" class="text-blue-700 hover:underline">here</a>.
                 </p>
-                <div v-if="handpickedQuizzes.data.length" class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                <div v-if="handpickedQuizzes.data.length"
+                    class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                     <div v-for="(handpickedQuiz, quizId) in handpickedQuizzes.data" :key="quizId">
                         <QuizCard :details="handpickedQuiz" />
                     </div>
@@ -78,7 +83,7 @@ watch(() => route.query.page, (newPage) => {
             </div>
         </div>
         <Pagination v-if="!isLoading" :currentPage="handpickedQuizzes.current_page" :lastPage="handpickedQuizzes.last_page"
-            @page-change="fetchQuizzes" />
+            @page-change="handlePageChange" />
         <Legend />
     </div>
 </template>

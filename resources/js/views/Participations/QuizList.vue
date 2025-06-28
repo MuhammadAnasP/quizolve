@@ -22,12 +22,16 @@ const fetchQuizzes = async (page = 1) => {
             params: { page }
         });
         participatedQuizzes.value = response.data;
-        router.push({ path: '/participations/quiz', query: { page } });
-        isLoading.value = false;
     } catch (error) {
         console.error('Error fetching participated quizzes: ', error);
+    } finally {
+        isLoading.value = false;
     }
 }
+
+const handlePageChange = (page) => {
+    router.push({ path: '/participations/quiz', query: { page } });
+};
 
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
@@ -67,8 +71,9 @@ watch(() => route.query.page, (newPage) => {
                     <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/quiz/play/${userQuiz.quiz.display_id}/${createSlug(userQuiz.quiz.title)}`">{{
-                                userQuiz.quiz.title }}</router-link>
+                            <router-link
+                                :to="`/quiz/play/${userQuiz.quiz.display_id}/${createSlug(userQuiz.quiz.title)}`">{{
+                                    userQuiz.quiz.title }}</router-link>
                         </td>
                         <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
                         <td class="p-3">Time</td>
@@ -82,6 +87,6 @@ watch(() => route.query.page, (newPage) => {
             </table>
         </div>
         <Pagination v-if="!isLoading" :currentPage="participatedQuizzes.current_page"
-            :lastPage="participatedQuizzes.last_page" @page-change="fetchQuizzes" />
+            :lastPage="participatedQuizzes.last_page" @page-change="handlePageChange" />
     </div>
 </template>
