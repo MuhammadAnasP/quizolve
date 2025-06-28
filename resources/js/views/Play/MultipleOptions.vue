@@ -25,6 +25,7 @@ const currentItem = ref({});
 const currentItemOptions = ref({});
 const currentSelectedValue = ref('');
 const userScore = ref(0);
+const userSelections = ref({});
 
 const showLoginModal = ref(false);
 
@@ -95,13 +96,20 @@ const timerStyle = computed(() => {
 
 const selectOption = (option) => {
     currentSelectedValue.value = option.value;
+    attended.value.push(currentIndex.value);
+    userSelections.value[currentIndex.value] = option.value;
+
     if (option.is_correct) {
         userScore.value++;
         userResult.value[currentItem.value.id] = 'true';
     } else {
         userResult.value[currentItem.value.id] = 'false';
+        if (difficultyLevel.value === 'hard' || difficultyLevel.value === 'expert') {
+            submitQuizResults();
+            return;
+        }
     }
-    attended.value.push(currentIndex.value);
+
     if (attended.value.length === questionCount.value) {
         submitQuizResults();
         return;
@@ -130,14 +138,30 @@ const nextQuestion = () => {
 }
 
 const previousQuestionResult = () => {
-
+    currentIndex.value = (currentIndex.value - 1 + questionCount.value) % questionCount.value;
+    setupQuestion();
 }
 
 const nextQuestionResult = () => {
-
+    currentIndex.value = (currentIndex.value + 1) % questionCount.value;
+    setupQuestion();
 }
 
-const setupQuestion = (type = 'question') => {
+const getOptionClass = (option) => {
+    const selected = userSelections.value[currentIndex.value];
+
+    if (!selected) {
+        return option.is_correct ? 'bg-red-500' : 'bg-gray-300';
+    }
+
+    if (option.value === selected) {
+        return option.is_correct ? 'bg-green-500' : 'bg-red-500';
+    }
+
+    return option.is_correct ? 'bg-green-500' : 'bg-gray-300';
+}
+
+const setupQuestion = () => {
     currentItem.value = props.quizDetails.question[currentIndex.value];
     currentItemOptions.value = JSON.parse(currentItem.value.content);
 }
@@ -250,13 +274,19 @@ onMounted(async () => {
                 </div>
                 <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
             </div>
-            <div>
+            <div v-if="quizStatus.onGoing">
                 <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                     @click="selectOption(currentItemOption)" :class="{
                         'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
                         'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
                         'bg-gray-300': !isSelected(currentItemOption)
                     }" class="my-3 p-5 cursor-pointer">
+                    {{ currentItemOption.label }}
+                </div>
+            </div>
+            <div v-else-if="quizStatus.concluded">
+                <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
+                    :class="getOptionClass(currentItemOption)" class="my-3 p-5">
                     {{ currentItemOption.label }}
                 </div>
             </div>

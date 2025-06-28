@@ -170,8 +170,8 @@ class UserController extends Controller
             $preference_data['preference'] = json_encode([
                 'default_difficulty_level' => isset($request['default_difficulty_level']) ? $request['default_difficulty_level'] : [],
                 'contribution_stats'       => isset($request['contribution_stats']) ? $request['contribution_stats'] : '',
-                'categories'               => isset($request['categories']) ? $request['categories'] : [],
-                'subcategories'            => isset($request['subcategories']) ? $request['subcategories'] : []
+                'categories'               => isset($request['user_categories']) ? $request['user_categories'] : [],
+                'subcategories'            => isset($request['user_subcategories']) ? $request['user_subcategories'] : []
             ]);
             if ($user_details->update($preference_data)) {
                 $is_updated = true;
