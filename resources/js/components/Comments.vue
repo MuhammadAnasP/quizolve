@@ -47,13 +47,14 @@ const addComment = () => {
 }
 
 const saveComment = async () => {
+    isLoading.value = true;
+    showAddCommentBlock.value = false;
     try {
         const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData);
         if (response.status === 201 && response.data.comment.id) {
             commentsCount.value++;
             commentSuccess.value = response.data.message;
             commentData.comment = '';
-            showAddCommentBlock.value = false;
             showComments();
             setTimeout(() => {
                 commentSuccess.value = null;
@@ -66,9 +67,11 @@ const saveComment = async () => {
             console.error('Commenting failed: ', error);
         }
     }
+    isLoading.value = false;
 }
 
 const deleteComment = async (commentId) => {
+    isLoading.value = true;
     try {
         const response = await axios.delete(`${props.module}/${props.id}/comments/${commentId}`);
         if (response.status === 200 && response.data.message) {
@@ -87,6 +90,7 @@ const deleteComment = async (commentId) => {
             console.error('Comment deletion failed: ', error);
         }
     }
+    isLoading.value = false;
 }
 
 onMounted(async () => {
