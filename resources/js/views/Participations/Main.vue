@@ -18,6 +18,21 @@ const formatDate = (date_val) => {
     return date.toLocaleString();
 }
 
+const getFormattedTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    seconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+const getParticipationData = (data, type = 'time') => {
+    const parsedData = JSON.parse(data);
+    if (type === 'score') {
+        return parsedData.user_score + '/' + parsedData.total_score;
+    } else {
+        return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
+    }
+}
+
 onMounted(async () => {
     try {
         const { data } = await axios.get('/participations');
@@ -67,16 +82,13 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">{{
-                                userPlay.quiz.title }}</router-link>
+                            <router-link
+                                :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">{{
+                                    userPlay.quiz.title }}</router-link>
                         </td>
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
-                        <td class="p-3">
-                            Time
-                        </td>
-                        <td class="p-3">
-                            Score
-                        </td>
+                        <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
+                        <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
                     </tr>
                     <tr v-if="!userPlays.length">

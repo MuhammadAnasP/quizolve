@@ -42,6 +42,21 @@ const formatDate = (date_val) => {
     return date.toLocaleString();
 }
 
+const getFormattedTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    seconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+const getParticipationData = (data, type = 'time') => {
+    const parsedData = JSON.parse(data);
+    if (type === 'score') {
+        return parsedData.user_score + '/' + parsedData.total_score;
+    } else {
+        return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
+    }
+}
+
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;
     fetchQuizzes(page);
@@ -76,8 +91,8 @@ watch(() => route.query.page, (newPage) => {
                                     userQuiz.quiz.title }}</router-link>
                         </td>
                         <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
-                        <td class="p-3">Time</td>
-                        <td class="p-3">Score</td>
+                        <td class="p-3">{{ getParticipationData(userQuiz.content) }}</td>
+                        <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
                         <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
                     </tr>
                     <tr v-if="!isLoading && !participatedQuizzes.data.length">
