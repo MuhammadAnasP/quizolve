@@ -28,7 +28,7 @@ class FortifyServiceProvider extends ServiceProvider
             {
                 $user = $request->user();
 
-                $user_image = '';
+                $user_image = '/images/avatars/thumbnails/user.png';
                 $user_details = UserDetail::where('user_id', $user->id)->select('image')->first();
                 if ($user_details) {
                     $user_image = $user_details->image;

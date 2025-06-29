@@ -30,20 +30,33 @@ router.beforeEach(async (to, from, next) => {
         await authStore.checkSession();
     }
 
-    if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-        next('/login');
-    } else if (authStore.isLoggedIn && !authStore.userData?.registration_completed) {
+    const isLoggedIn = authStore.isLoggedIn;
+    const isRegistered = authStore.userData?.registration_completed;
+
+    if (to.meta.requiresAuth && !isLoggedIn) {
+        return next('/login');
+    }
+
+    if (isLoggedIn && !isRegistered) {
         if (to.name !== 'user-setup') {
             messageStore.setMessage('Please complete your profile setup before accessing other pages.');
-            next('/user-setup');
-        } else {
-            next();
+            return next('/user-setup');
         }
-    } else if (authStore.isLoggedIn && (to.name === 'login' || to.name === 'register' || to.name === 'forgot-password')) {
-        next('/');
-    } else {
-        next();
+        return next();
     }
+
+    if (isLoggedIn && isRegistered) {
+        if (['login', 'register', 'forgot-password'].includes(to.name)) {
+            return next('/');
+        }
+
+        if (to.name === 'user-setup') {
+            messageStore.setMessage('You have already completed your profile setup.');
+            return next('/');
+        }
+    }
+
+    next();
 });
 </script>
 

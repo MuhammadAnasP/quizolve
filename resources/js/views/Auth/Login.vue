@@ -52,7 +52,7 @@ const doLogin = async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email or username" v-model="loginData.email"
+                                    <InputField label="Email" v-model="loginData.email"
                                         :errors="errors.email" />
                                     <InputField label="Password" type="password" v-model="loginData.password"
                                         :errors="errors.password" />

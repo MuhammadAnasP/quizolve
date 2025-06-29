@@ -64,12 +64,12 @@ class UserController extends Controller
         $form_data_extra = [
             'user_id'         => Auth::user()->id,
             'description'     => '',
-            'preference'      => '', // json_encode(['categories' => $request['categories']]),
+            'preference'      => json_encode(['categories' => $request['categories']]),
             'points'          => 0,
             'level'           => 1,
             'activity_points' => 1,
             'grade'           => 1,
-            'image'           => '/images/avatars/' . $request['gender'] . '.png',
+            'image'           => '/images/avatars/user.png',
             'status'          => 'Active'
         ];
 

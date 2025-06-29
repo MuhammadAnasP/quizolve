@@ -118,7 +118,7 @@ watch(
                     Create quiz
                 </router-link>
                 <div @click="toggleProfileMenu" class="relative inline-block text-left">
-                    <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image" alt="">
+                    <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image" alt="Profile picture">
                     <div v-if="showProfileMenu"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
@@ -147,7 +147,7 @@ watch(
             <div class="lg:hidden">
                 <button @click="toggleMobileMenu" class="text-white focus:outline-none">
                     <img v-if="authStore.isLoggedIn" width="60" class="rounded-full" :src="authStore.userData.user_image"
-                        alt="">
+                        alt="Profile picture">
                     <Hamburger v-else class="w-6 h-6" />
                 </button>
             </div>

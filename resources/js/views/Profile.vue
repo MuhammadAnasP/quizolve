@@ -48,7 +48,7 @@ onMounted(async () => {
     <div v-else>
         <div class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
             <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-                <img class="w-60 rounded-full mx-auto" src="" alt="Profile picture">
+                <img class="w-40 rounded-full mx-auto" :src="userDetails.user_detail.image" alt="Profile picture">
             </div>
             <div class="w-full lg:w-2/3 lg:pl-6">
                 <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
@@ -104,7 +104,7 @@ onMounted(async () => {
                             <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
                         </tr>
                         <tr v-if="!userQuizzes.length">
-                            <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any quizzes yet
+                            <td class="p-3 text-center" colspan="3">This user didn't created any quizzes yet
                             </td>
                         </tr>
                     </tbody>
@@ -134,7 +134,7 @@ onMounted(async () => {
                             <td class="p-3">{{ formatDate(userBlog.created_at) }}</td>
                         </tr>
                         <tr v-if="!userBlogs.length">
-                            <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any blogs yet</td>
+                            <td class="p-3 text-center" colspan="3">This user didn't created any blogs yet</td>
                         </tr>
                     </tbody>
                 </table>

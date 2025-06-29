@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive } from 'vue';
+import { ref, reactive, onMounted } from 'vue';
 import { getYears, getCountries } from '../utils/utils';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
@@ -8,6 +8,7 @@ import InputField from '../components/InputField.vue';
 import SelectField from '../components/SelectField.vue';
 import RadioField from '../components/RadioField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
+import Loader from '../components/Loader.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
 
 const router = useRouter();
@@ -17,13 +18,16 @@ const userDetails = reactive({
     gender: 'male',
     dob_year: '',
     city: '',
-    country: ''
+    country: '',
+    categories: []
 });
-const isLoading = ref(false);
+const categories = ref({});
+const isLoading = ref(true);
+const isButtonLoading = ref(false);
 const errors = ref({});
 
 const doSave = async () => {
-    isLoading.value = true;
+    isButtonLoading.value = true;
     try {
         const response = await axios.post('/user-setup', userDetails);
         if (response.status === 200) {
@@ -38,12 +42,23 @@ const doSave = async () => {
             console.error('User setup failed: ', error);
         }
     }
-    isLoading.value = false;
+    isButtonLoading.value = false;
 };
+
+onMounted(async () => {
+    try {
+        const categoryResponse = await axios.get('/categories');
+        categories.value = categoryResponse.data;
+    } catch (error) {
+        console.error('Error fetching categories: ', error);
+    }
+    isLoading.value = false;
+});
 </script>
 
 <template>
-    <section class="-m-5 lg:-m-6">
+    <Loader v-if="isLoading" />
+    <section v-else class="-m-5 lg:-m-6">
         <div class="relative flex overflow-hidden">
             <div class="container">
                 <div class="flex flex-wrap">
@@ -64,21 +79,20 @@ const doSave = async () => {
                                         :errors="errors.country" />
                                     <p class="my-2">Choose atleast one category</p>
                                     <div class="flex flex-wrap gap-4">
-                                        <!-- @if ($categories)
-                                            @foreach ($categories as $category)
-                                                <span>
-                                                    <input type="checkbox" class="hidden peer" name="categories[]" value="{{ $category->id }}" id="category_{{ $category->id }}" />
-                                                    <label for="category_{{ $category->id }}" class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">
-                                                        {{ $category->title }}
-                                                    </label>
-                                                </span>
-                                            @endforeach
-                                        @endif -->
+                                        <span v-for="(category, key) in categories" :key="key">
+                                            <input type="checkbox" class="hidden peer" name="categories[]"
+                                                v-model="userDetails.categories" :value="category.id"
+                                                :id="`category_${category.id}`" />
+                                            <label :for="`category_${category.id}`"
+                                                class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">
+                                                {{ category.title }}
+                                            </label>
+                                        </span>
                                     </div>
                                     <p class="mt-5">NOTE: You can always change these settings from my profile page
                                     </p>
                                     <ButtonPrimary customClass="mt-2">
-                                        <span v-if="!isLoading">Save</span>
+                                        <span v-if="!isButtonLoading">Save</span>
                                         <ButtonLoader v-else />
                                     </ButtonPrimary>
                                 </form>
