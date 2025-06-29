@@ -261,12 +261,12 @@ onMounted(async () => {
             <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3" label="Points drop percentage per attempts"
                 :options="{ 100: 100, 75: 75, 50: 50, 25: 25, 0: 0 }" v-model="quizData.points_drop_percentage" />
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <!-- <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz subcategories</h1>
             </div>
 
-            <!-- <div class="lg:p-2">
+            <div class="lg:p-2">
                 <x-form-field type="input_search" input_class="subcategory-search-input"
                     placeholder="Search subcategories" />
                 <div id="dropdownContent"

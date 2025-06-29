@@ -2,12 +2,14 @@
 import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
+import { useMessageStore } from '../store/messageStore';
 
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
 import Typewriter from '../components/TypeWriter.vue';
 import Lens from '../components/icons/Lens.vue';
 import Hamburger from '../components/icons/Hamburger.vue';
+import FlashMessage from '../components/FlashMessage.vue';
 import Instagram from '../components/icons/Instagram.vue';
 import Facebook from '../components/icons/Facebook.vue';
 import Linkedin from '../components/icons/Linkedin.vue';
@@ -15,6 +17,7 @@ import Linkedin from '../components/icons/Linkedin.vue';
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
+const messageStore = useMessageStore();
 const isHomePage = ref(route.path === '/');
 const showProfileMenu = ref(false);
 const showMobileMenu = ref(false);
@@ -56,6 +59,17 @@ watch(
     () => route.path,
     (newPath) => {
         isHomePage.value = newPath === '/';
+    }
+);
+
+watch(
+    () => messageStore.message,
+    (newMessage) => {
+        if (newMessage) {
+            setTimeout(() => {
+                messageStore.clearMessage();
+            }, 2000);
+        }
     }
 );
 </script>
@@ -179,6 +193,7 @@ watch(
         </h1>
     </div>
     <section class="p-5 lg:p-6">
+        <FlashMessage v-if="messageStore.message" type="warning" mode="popup" :content="messageStore.message" />
         <router-view />
     </section>
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
@@ -196,7 +211,9 @@ watch(
                 <div class="flex justify-center mt-4">
                     <hr class="border-t-2 border-gray-300 w-1/3" />
                 </div>
-                <p class="text-white text-xs mt-4 text-center">© 2024 Quizolv. All rights reserved.</p>
+                <p class="text-white text-xs mt-4 text-center">
+                    © {{ new Date().getFullYear() }} Quizolv. All rights reserved.
+                </p>
             </div>
             <div>
                 <div class="flex flex-col lg:flex-row lg:gap-5">

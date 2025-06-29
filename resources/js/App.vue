@@ -2,12 +2,14 @@
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from './store/authStore';
+import { useMessageStore } from './store/messageStore';
 import Loader from './components/Loader.vue';
 import Layout from './layout/Layout.vue';
 import axios from 'axios';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const messageStore = useMessageStore();
 
 axios.interceptors.response.use(
     response => response,
@@ -32,6 +34,7 @@ router.beforeEach(async (to, from, next) => {
         next('/login');
     } else if (authStore.isLoggedIn && !authStore.userData?.registration_completed) {
         if (to.name !== 'user-setup') {
+            messageStore.setMessage('Please complete your profile setup before accessing other pages.');
             next('/user-setup');
         } else {
             next();

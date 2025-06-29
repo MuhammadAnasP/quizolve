@@ -131,7 +131,7 @@ onMounted(async () => {
                                     {{ userBlog.title }}
                                 </router-link>
                             </td>
-                            <td class="p-3">{{ formatDate(userBlog.date_created) }}</td>
+                            <td class="p-3">{{ formatDate(userBlog.created_at) }}</td>
                         </tr>
                         <tr v-if="!userBlogs.length">
                             <td class="p-3 text-center text-red-500" colspan="3">This user didn't created any blogs yet</td>
