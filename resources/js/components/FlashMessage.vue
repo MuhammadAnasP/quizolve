@@ -6,6 +6,10 @@ const props = defineProps({
         default: 'regular',
         type: String
     },
+    type: {
+        default: 'warning',
+        type: String
+    },
     type: String,
     content: String,
 });

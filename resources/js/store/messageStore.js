@@ -2,7 +2,8 @@ import { defineStore } from 'pinia';
 
 export const useMessageStore = defineStore('message', {
     state: () => ({
-        message: ''
+        message: '',
+        type: ''
     }),
     actions: {
         setMessage(msg) {
@@ -10,6 +11,12 @@ export const useMessageStore = defineStore('message', {
         },
         clearMessage() {
             this.message = '';
+        },
+        setType(type) {
+            this.type = type;
+        },
+        clearType() {
+            this.type = '';
         }
     }
 });

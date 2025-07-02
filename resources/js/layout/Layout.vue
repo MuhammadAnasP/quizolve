@@ -52,6 +52,8 @@ const playRandom = async () => {
 const doLogout = () => {
     axios.post('/logout');
     authStore.clearUserData();
+    messageStore.setMessage('Logged out successfully');
+    messageStore.setType('success');
     router.push('/');
 }
 
@@ -68,6 +70,7 @@ watch(
         if (newMessage) {
             setTimeout(() => {
                 messageStore.clearMessage();
+                messageStore.clearType();
             }, 2000);
         }
     }
@@ -193,7 +196,7 @@ watch(
         </h1>
     </div>
     <section class="p-5 lg:p-6">
-        <FlashMessage v-if="messageStore.message" type="warning" mode="popup" :content="messageStore.message" />
+        <FlashMessage v-if="messageStore.message" :type="messageStore.type" mode="popup" :content="messageStore.message" />
         <router-view />
     </section>
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">

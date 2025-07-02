@@ -3,6 +3,7 @@ import { ref, reactive, onMounted } from 'vue';
 import { getYears, getCountries } from '../utils/utils';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
+import { useMessageStore } from '../store/messageStore';
 
 import InputField from '../components/InputField.vue';
 import SelectField from '../components/SelectField.vue';
@@ -13,6 +14,7 @@ import ButtonLoader from '../components/ButtonLoader.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const messageStore = useMessageStore();
 
 const userDetails = reactive({
     gender: 'male',
@@ -33,6 +35,8 @@ const doSave = async () => {
         if (response.status === 200) {
             authStore.updateUserData('registration_completed', true);
             authStore.updateUserData('user_image', response.data.image);
+            messageStore.setMessage('Registered successfully');
+            messageStore.setType('success');
             router.push('/');
         }
     } catch (error) {

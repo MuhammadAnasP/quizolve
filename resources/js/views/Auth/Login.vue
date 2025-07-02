@@ -2,6 +2,7 @@
 import { ref, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../store/authStore';
+import { useMessageStore } from '../../store/messageStore';
 
 import InputField from '../../components/InputField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
@@ -9,6 +10,7 @@ import ButtonLoader from '../../components/ButtonLoader.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const messageStore = useMessageStore();
 
 const loginData = reactive({
     email: '',
@@ -25,6 +27,8 @@ const doLogin = async () => {
             const statusResponse = await axios.get('/registration-status');
             response.data.registration_completed = statusResponse.data;
             authStore.setUserData(response.data);
+            messageStore.setMessage('Logged in successfully.');
+            messageStore.setType('success');
             router.push('/');
         }
     } catch (error) {

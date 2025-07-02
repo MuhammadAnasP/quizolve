@@ -40,6 +40,7 @@ router.beforeEach(async (to, from, next) => {
     if (isLoggedIn && !isRegistered) {
         if (to.name !== 'user-setup') {
             messageStore.setMessage('Please complete your profile setup before accessing other pages.');
+            messageStore.setType('warning');
             return next('/user-setup');
         }
         return next();
@@ -52,6 +53,7 @@ router.beforeEach(async (to, from, next) => {
 
         if (to.name === 'user-setup') {
             messageStore.setMessage('You have already completed your profile setup.');
+            messageStore.setType('warning');
             return next('/');
         }
     }
