@@ -9,6 +9,7 @@ import TextareaField from '../../components/TextareaField.vue';
 import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
 import SingleRadioField from '../../components/SingleRadioField.vue';
 import RichCheckbox from '../../components/RichCheckbox.vue';
+import InputSearchField from '../../components/InputSearchField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import Accordion from '../../components/Accordion.vue';
@@ -60,6 +61,8 @@ const quizData = reactive({
 const quizDetails = ref({});
 const gatAnswers = ref({});
 const categories = ref({});
+const selectedSubcategories = ref([]);
+const prefilledSubcategoryOptions = ref([]);
 const isLoading = ref(true);
 const isSaveButtonLoading = ref(false);
 const isDraftButtonLoading = ref(false);
@@ -111,6 +114,7 @@ const doUpdateQuiz = async (type = 'save') => {
         button = isDraftButtonLoading;
         quizData.draft_quiz = true;
     }
+    quizData.subcategories = selectedSubcategories.value;
     button.value = true;
     try {
         const response = await axios.post(`/quizzes/${quizId}/edit`, quizData);
@@ -147,6 +151,14 @@ onMounted(async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
         quizDetails.value = response.data.quiz_details;
+
+        const selected = quizDetails.value.subcategory.map(item => ({
+            id: item.id,
+            title: item.title
+        }));
+
+        selectedSubcategories.value = selected.map(item => item.id);
+        prefilledSubcategoryOptions.value = selected;
 
         const isNewQuiz = quizDetails.value.time.length === 0;
 
@@ -261,32 +273,16 @@ onMounted(async () => {
             <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3" label="Points drop percentage per attempts"
                 :options="{ 100: 100, 75: 75, 50: 50, 25: 25, 0: 0 }" v-model="quizData.points_drop_percentage" />
 
-            <!-- <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz subcategories</h1>
             </div>
 
             <div class="lg:p-2">
-                <x-form-field type="input_search" input_class="subcategory-search-input"
-                    placeholder="Search subcategories" />
-                <div id="dropdownContent"
-                    class="bg-white border border-gray-300 rounded-md w-full max-h-60 overflow-y-auto hidden">
-                </div>
-                <div class="selected-subcategories flex flex-wrap gap-4 mt-3">
-                    @if ($quiz_details->subcategory->isNotEmpty())
-                    @foreach ($quiz_details->subcategory as $quiz_subcategory)
-                    <span class="subcategory-item mb-3">
-                        <input type="checkbox" class="hidden peer subcategory-input" name="subcategories[]"
-                            value="{{ $quiz_subcategory->id }}" id="subcategory-input-{{ $quiz_subcategory->id }}"
-                            checked />
-                        <label for="subcategory-input-{{ $quiz_subcategory->id }}"
-                            class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">{{
-                            $quiz_subcategory->title }}</label>
-                    </span>
-                    @endforeach
-                    @endif
-                </div>
-            </div> -->
+                <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
+                    api-endpoint="/api/subcategories" placeholder="Search subcategories"
+                    inputClass="subcategory-search-input" />
+            </div>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">

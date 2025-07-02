@@ -203,7 +203,7 @@ class QuizController extends Controller
 
         $quiz->update($quiz_details);
 
-        if (! empty($request['subcategories'])) {
+        if ($request->has('subcategories')) {
             $quiz->subcategory()->sync($request['subcategories']);
         }
 

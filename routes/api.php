@@ -80,10 +80,18 @@ Route::get('/categories', function () {
 
 Route::get('/subcategories', function (Request $request) {
     $category_id = $request['category_id'] ? $request['category_id'] : '';
-    $keyword = $request['keyword'];
-    $subcategories = SubCategory::when($category_id, function ($query) use ($category_id) {
-        $query->where('category_id', $category_id);
-    })->where('title', 'LIKE', "%{$keyword}%")->get();
+    $search = $request['search'];
+    $subcategory_ids = $request['ids'];
+
+    if ($subcategory_ids) {
+        $subcategory_ids = explode(',', request('ids'));
+        $subcategories = SubCategory::whereIn('id', $subcategory_ids)->get();
+    } else {
+        $subcategories = SubCategory::when($category_id, function ($query) use ($category_id) {
+            $query->where('category_id', $category_id);
+        })->where('title', 'LIKE', "%{$search}%")->get();
+    }
+
     return response()->json($subcategories);
 });
 
