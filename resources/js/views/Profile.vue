@@ -55,7 +55,7 @@ onMounted(async () => {
                 <div v-if="userDetails.user_detail"
                     class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
                     <h1 class="text-lg font-bold">LEVEL {{ userDetails.user_detail.level }}</h1>
-                    <h1 class="text-lg font-semibold">{{ getGrade(userDetails.user_detail.grade) }}</h1>
+                    <!-- <h1 class="text-lg font-semibold">{{ getGrade(userDetails.user_detail.grade) }}</h1> -->
                 </div>
                 <p v-if="userDetails.user_detail" class="text-gray-600">
                     {{ userDetails.user_detail.description ? userDetails.user_detail.description : '---' }}

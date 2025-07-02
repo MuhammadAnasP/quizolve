@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('user_details', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class);
-            $table->string('description', 400);
+            $table->string('description', 400)->nullable();
             $table->string('gender', 10);
             $table->string('dob_year', 5);
             $table->string('city', 50);

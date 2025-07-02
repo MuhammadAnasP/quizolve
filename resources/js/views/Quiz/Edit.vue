@@ -190,7 +190,7 @@ onMounted(async () => {
         quizData.private = quizDetails.value.private ? true : false;
         quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
         quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
-        quizData.max_attempts = quizDetails.value.max_attempts;
+        quizData.max_attempts = -1 !== quizDetails.value.max_attempts ? quizDetails.value.max_attempts : '';
         quizData.points_drop_percentage = quizDetails.value.points_drop_percentage;
 
         quizData.tags = quizDetails.value.tags;
