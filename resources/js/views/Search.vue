@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { getQuizTypes, getTimes } from '../utils/utils';
 
 import InputField from '../components/InputField.vue';
+import InputSearchField from '../components/InputSearchField.vue';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import QuizCard from '../components/QuizCard.vue';
 import FlashMessage from '../components/FlashMessage.vue';
@@ -24,16 +25,45 @@ const categories = ref([]);
 
 const searchData = reactive({
     keyword: '',
-    subCategories: [],
     category: '',
+    subCategories: [],
     type: '',
     time: '',
     period: '',
     points: ''
 });
 
+const selectedSubcategories = ref([]);
+const selectedSubcategoryObjects = ref([]);
+const prefilledSubcategoryOptions = ref([]);
+
 const isLoading = ref(true);
-const isResultLoading = ref(false);
+const isResultLoading = ref(true);
+const isSubcategoryReady = ref(false);
+
+const fetchSubcategoriesByIds = async (ids = []) => {
+    if (!ids.length) return [];
+
+    try {
+        const response = await axios.get('/subcategories', {
+            params: { ids: ids.join(',') }
+        });
+
+        return response.data.map(sub => ({
+            id: String(sub.id),
+            title: sub.title
+        }));
+    } catch (error) {
+        console.error('Failed to fetch subcategory details:', error);
+        return ids.map(id => ({ id, title: `Subcategory ${id}` }));
+    }
+};
+
+const updateSelectedSubcategories = async (ids) => {
+    selectedSubcategories.value = ids;
+    selectedSubcategoryObjects.value = await fetchSubcategoriesByIds(ids);
+    prefilledSubcategoryOptions.value = [...selectedSubcategoryObjects.value];
+};
 
 const fetchQuizzes = async (page = 1) => {
     isResultLoading.value = true;
@@ -48,6 +78,10 @@ const fetchQuizzes = async (page = 1) => {
             points: searchData.points
         });
 
+        if (selectedSubcategories.value.length) {
+            params.set('subCategories', selectedSubcategories.value.join(','));
+        }
+
         const response = await axios.get(`/quizzes/search?${params.toString()}`);
         filteredQuizzes.value = response.data.search_results;
         totalCount.value = response.data.total_count;
@@ -58,25 +92,68 @@ const fetchQuizzes = async (page = 1) => {
     }
 };
 
-const applyFilters = () => {
-    router.push({
+const applyFilters = async () => {
+    searchData.subCategories = [...selectedSubcategories.value];
+
+    await router.push({
         path: '/search',
         query: {
             ...searchData,
+            subCategories: selectedSubcategories.value.join(','),
             page: 1
         }
     });
+    await fetchQuizzes(1);
 };
 
-const handlePageChange = (page) => {
-    router.push({
+const handlePageChange = async (page) => {
+    await router.push({
         path: '/search',
         query: {
-            ...searchData,
+            ...route.query,
             page
         }
     });
 };
+
+const updateSearchDataFromRoute = async () => {
+    const {
+        keyword,
+        category,
+        subCategories,
+        type,
+        time,
+        period,
+        points
+    } = route.query;
+
+    searchData.keyword = keyword || '';
+    searchData.category = category || '';
+    searchData.type = type || '';
+    searchData.time = time || '';
+    searchData.period = period || '';
+    searchData.points = points || '';
+
+    let subCatIds = [];
+    if (Array.isArray(subCategories)) {
+        subCatIds = subCategories;
+    } else if (typeof subCategories === 'string' && subCategories.length) {
+        subCatIds = subCategories.split(',');
+    }
+
+    isSubcategoryReady.value = false;
+    await updateSelectedSubcategories(subCatIds);
+    isSubcategoryReady.value = true;
+};
+
+watch(route, async () => {
+    await updateSearchDataFromRoute();
+    await fetchQuizzes(Number(route.query.page) || 1);
+});
+
+watch(selectedSubcategories, (newVal) => {
+    searchData.subCategories = [...newVal];
+}, { deep: true });
 
 onMounted(async () => {
     try {
@@ -88,33 +165,19 @@ onMounted(async () => {
         isLoading.value = false;
     }
 
-    updateSearchDataFromRoute();
-    fetchQuizzes(Number(route.query.page) || 1);
+    await updateSearchDataFromRoute();
+    await fetchQuizzes(Number(route.query.page) || 1);
 });
-
-watch(route, () => {
-    updateSearchDataFromRoute();
-    fetchQuizzes(Number(route.query.page) || 1);
-});
-
-const updateSearchDataFromRoute = () => {
-    const { keyword, category, type, time, period, points } = route.query;
-
-    searchData.keyword = keyword || '';
-    searchData.category = category || '';
-    searchData.type = type || '';
-    searchData.time = time || '';
-    searchData.period = period || '';
-    searchData.points = points || '';
-};
 </script>
 
 <template>
     <div class="mx-auto">
         <div class="mb-5">
-            <Loader v-if="isLoading" />
+            <Loader v-if="isLoading || !isSubcategoryReady" />
+
             <div v-else>
                 <h1 class="text-3xl mb-5">Quizzes</h1>
+
                 <div class="flex flex-col lg:flex-row gap-3 py-5 justify-end">
                     <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
                         placeholder="Search by keyword" />
@@ -122,20 +185,25 @@ const updateSearchDataFromRoute = () => {
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                         v-model="searchData.category">
                         <option value="">All categories</option>
-                        <option v-for="(category, key) in categories" :key="key" :value="category.id">{{ category.title }}
+                        <option v-for="(category, key) in categories" :key="key" :value="category.id">
+                            {{ category.title }}
                         </option>
                     </select>
 
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                         v-model="searchData.type">
                         <option value="">All types</option>
-                        <option v-for="(type, key) in getQuizTypes()" :key="key" :value="key">{{ type }}</option>
+                        <option v-for="(type, key) in getQuizTypes()" :key="key" :value="key">
+                            {{ type }}
+                        </option>
                     </select>
 
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                         v-model="searchData.time">
                         <option value="">All durations</option>
-                        <option v-for="(time, key) in getTimes()" :key="key" :value="key">{{ time }}</option>
+                        <option v-for="(time, key) in getTimes()" :key="key" :value="key">
+                            {{ time }}
+                        </option>
                     </select>
 
                     <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
@@ -157,7 +225,12 @@ const updateSearchDataFromRoute = () => {
                     <ButtonSecondary @click="applyFilters">FILTER</ButtonSecondary>
                 </div>
 
-                <hr class="mb-5 border-t-4 border-blue-800">
+                <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
+                    :selected-options="selectedSubcategoryObjects" api-endpoint="/api/subcategories"
+                    placeholder="Search subcategories" inputClass="subcategory-search-input"
+                    @update:selected-options="selectedSubcategoryObjects = $event" />
+
+                <hr class="mb-5 border-t-4 border-blue-800" />
 
                 <Loader v-if="isResultLoading" />
                 <div v-else>
@@ -165,12 +238,14 @@ const updateSearchDataFromRoute = () => {
                         <h1 class="text-lg text-green-600 font-semibold mb-4">
                             {{ totalCount }} {{ totalCount === 1 ? 'quiz' : 'quizzes' }} found
                         </h1>
+
                         <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                             <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
                                 <QuizCard :details="featuredQuiz" />
                             </div>
                         </div>
                     </div>
+
                     <div v-else>
                         <FlashMessage type="error" content="No quizzes found" />
                     </div>

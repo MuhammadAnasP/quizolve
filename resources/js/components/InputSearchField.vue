@@ -85,6 +85,7 @@ const toggleSelection = (id) => {
         : [...props.modelValue, id];
 
     emit('update:modelValue', updated);
+    search.value = '';
 };
 
 const isSelected = (id) => props.modelValue.includes(id);
@@ -133,16 +134,16 @@ watch(() => props.prefillOptions, (newOptions) => {
 
             <div v-show="dropdownVisible"
                 class="absolute z-10 bg-white border border-gray-300 rounded-md w-full max-h-60 overflow-y-auto mt-1">
-                <div v-if="loading" class="px-3 py-2 text-gray-400">Loading...</div>
+                <div v-if="loading" class="px-3 py-2 text-gray-600 text-sm">Loading...</div>
 
                 <div v-for="option in options" :key="option.id"
-                    class="px-3 py-2 cursor-pointer hover:bg-gray-100 flex items-center"
+                    class="px-3 py-2 cursor-pointer hover:bg-gray-100 flex items-center text-sm font-semibold"
                     @click="toggleSelection(option.id)">
                     <input type="checkbox" class="mr-2" :checked="isSelected(option.id)" @change.stop />
                     {{ option.title }}
                 </div>
 
-                <div v-if="!loading && options.length === 0" class="px-3 py-2 text-gray-400">No results found.</div>
+                <div v-if="!loading && options.length === 0" class="px-3 py-2 text-gray-600 text-sm">No results found.</div>
             </div>
         </div>
 
@@ -151,10 +152,9 @@ watch(() => props.prefillOptions, (newOptions) => {
         </p>
 
         <div class="selected-subcategories flex flex-wrap gap-4 mt-3">
-            <span v-for="id in modelValue" :key="id" class="subcategory-item mb-3 cursor-pointer"
-                @click="toggleSelection(id)">
+            <span v-for="id in modelValue" :key="id" class="subcategory-item" @click="toggleSelection(id)">
                 <input type="checkbox" class="hidden" :value="id" checked />
-                <label class="inline-block p-2 border-2 rounded-md bg-blue-100 peer-checked:border-blue-800">
+                <label class="inline-block p-2 border-2 rounded-md bg-blue-100 border-blue-800 cursor-pointer">
                     {{ getOptionById(id)?.title || `#${id}` }}
                 </label>
             </span>

@@ -4,6 +4,7 @@ import { getDifficultyLevels } from '../../utils/utils';
 
 import SelectField from '../../components/SelectField.vue';
 import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
+import InputSearchField from '../../components/InputSearchField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 
@@ -23,12 +24,24 @@ const preferencesData = reactive({
     settings_type: 'preferences'
 });
 
+const selectedSubcategories = ref([]);
+const prefilledSubcategoryOptions = ref([]);
+
+const selected = preferencesData.user_subcategories.map(item => ({
+    id: item.id,
+    title: item.title
+}));
+
+selectedSubcategories.value = selected.map(item => item.id);
+prefilledSubcategoryOptions.value = selected;
+
 const isLoading = ref(false);
 const errors = ref({});
 
 const doSavePreferencesDetails = async () => {
     isLoading.value = true;
     try {
+        preferencesData.user_subcategories = selectedSubcategories.value;
         const response = await axios.post('/settings', preferencesData);
         if (response.status === 201) {
             emits('settings-saved', 'success', 'User preferences saved successfully');
@@ -62,6 +75,10 @@ const doSavePreferencesDetails = async () => {
                 </label>
             </span>
         </div>
+
+        <h1 class="text-md font-semibold my-3">Subcategories</h1>
+        <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
+            api-endpoint="/api/subcategories" placeholder="Search subcategories" inputClass="subcategory-search-input" />
         <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else />

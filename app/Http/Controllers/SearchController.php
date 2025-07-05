@@ -79,11 +79,12 @@ class SearchController extends Controller
         }
 
         $subcategory_data = [];
-        if (isset($request['subcategories']) && ! empty($request['subcategories'])) {
-            $subcategory = $request['subcategories'];
-            $subcategory_data = SubCategory::whereIn('id', $subcategory)->select('id', 'title')->get();
-            $query->whereHas('subcategory', function ($query) use ($subcategory) {
-                $query->whereIn('subcategory_id', $subcategory);
+        if (isset($request['subCategories']) && ! empty($request['subCategories'])) {
+            $subcategory = $request['subCategories'];
+            $subcategoryList = explode(',', $subcategory);
+            $subcategory_data = SubCategory::whereIn('id', $subcategoryList)->select('id', 'title')->get();
+            $query->whereHas('subcategory', function ($query) use ($subcategoryList) {
+                $query->whereIn('subcategory_id', $subcategoryList);
             });
         }
 
