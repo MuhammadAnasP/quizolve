@@ -46,7 +46,7 @@ onMounted(async () => {
         isLoading.value = false;
         viewStats();
     } catch (error) {
-        console.error('Error fetching contributions data: ', error);
+        console.error('Error fetching contributions quiz data: ', error);
     }
 });
 </script>

@@ -7,6 +7,7 @@ use App\Models\Answer;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Comment;
+use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
@@ -505,7 +506,7 @@ class UserController extends Controller
             ->first();
 
         $data = [
-            'user_plays' => Answer::where('user_id', $user_id)->with(['quiz'])->select('level', 'content', 'created_at', 'quiz_id')->latest()->take(10)->get(),
+            'user_plays' => Answer::where('user_id', $user_id)->with(['quiz'])->select('id', 'level', 'content', 'created_at', 'quiz_id')->latest()->take(10)->get(),
             'quiz_stats' => [
                 'quizzes'    => $quizzes,
                 'plays'      => $plays,
@@ -527,7 +528,69 @@ class UserController extends Controller
      */
     public function get_participated_quiz_list()
     {
-        $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);
+        $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('id', 'level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);
         return response()->json($data);
+    }
+
+    /**
+     * Retrieves the participated quizzes details of the logged in user.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated quizzes details.
+     */
+    public function get_participated_quiz_details($id)
+    {
+        // Step 1: Fetch answer with its quiz
+        $answer = Answer::with('quiz')->findOrFail($id);
+
+        // Step 2: Decode the content JSON
+        $content = json_decode($answer->content, true);
+
+        if (!isset($content['result']) || !is_array($content['result'])) {
+            return response()->json(['error' => 'Invalid answer content format.'], 422);
+        }
+
+        // Step 3: Extract question IDs
+        $questionIds = array_keys($content['result']);
+
+        // Step 4: Fetch all related questions
+        $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
+
+        // Step 5: Merge question data with answer results
+        $questionResults = [];
+
+        foreach ($questionIds as $qid) {
+            $question = $questions->get($qid);
+            $isCorrect = $content['result'][$qid] === 'true';
+
+            if ($question) {
+                $questionResults[] = [
+                    'id' => $question->id,
+                    'title' => $question->title,
+                    'content' => json_decode($question->content, true), // Assuming it's stored as JSON
+                    'is_correct' => $isCorrect,
+                ];
+            }
+        }
+
+        // Step 6: Prepare full response
+        return response()->json([
+            'answer' => [
+                'id' => $answer->id,
+                'user_id' => $answer->user_id,
+                'quiz_id' => $answer->quiz_id,
+                'level' => $answer->level,
+                'points_credited' => $answer->points_credited,
+                'created_at' => $answer->created_at,
+                'content_summary' => [
+                    'user_score' => $content['user_score'] ?? null,
+                    'total_score' => $content['total_score'] ?? null,
+                    'user_time' => $content['user_time'] ?? null,
+                    'total_time' => $content['total_time'] ?? null,
+                ],
+            ],
+            'quiz' => $answer->quiz,
+            'questions' => $questionResults,
+        ]);
     }
 }

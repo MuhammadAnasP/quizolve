@@ -9,10 +9,6 @@ const quizStats = ref([]);
 const userPlays = ref([]);
 const isLoading = ref(true);
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
 const formatDate = (date_val) => {
     const date = new Date(date_val);
     return date.toLocaleString();
@@ -83,7 +79,7 @@ onMounted(async () => {
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link
-                                :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">{{
+                                :to="`/participations/quiz/${userPlay.id}`">{{
                                     userPlay.quiz.title }}</router-link>
                         </td>
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>

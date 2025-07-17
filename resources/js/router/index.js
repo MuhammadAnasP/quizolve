@@ -25,6 +25,7 @@ import ContributionsBlogList from '../views/Contributions/BlogList.vue';
 
 import Participations from '../views/Participations/Main.vue';
 import ParticipationsQuizList from '../views/Participations/QuizList.vue';
+import ParticipationsQuizDetails from '../views/Participations/QuizDetail.vue';
 
 import PrivacyPolicy from '../views/PrivacyPolicy.vue';
 import About from '../views/About.vue';
@@ -151,6 +152,12 @@ const routes = [
         name: 'participations-quiz-list',
         component: ParticipationsQuizList,
         props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/participations/quiz/:id',
+        name: 'participations-quiz-details',
+        component: ParticipationsQuizDetails,
         meta: { requiresAuth: true }
     },
     {
