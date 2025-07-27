@@ -52,6 +52,11 @@ class Quiz extends Model
         return $this->belongsToMany(SubCategory::class, 'quiz_subcategory', 'quiz_id', 'subcategory_id');
     }
 
+    public function userAttempt()
+    {
+        return $this->hasMany(UserQuizAttempt::class);
+    }
+
     public function reactions()
     {
         return $this->hasMany(Reaction::class);

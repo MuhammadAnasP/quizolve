@@ -352,9 +352,11 @@ class UserController extends Controller
         if ('subcategory' === $request['filter']) {
             $quizzes = Quiz::with(['category', 'answer'])->whereHas('subcategory', function ($query) use ($subcategories) {
                 $query->whereIn('subcategories.id', $subcategories);
-            })->where('status', 'published')->where('private', 0)->withCount(['answer as answer_count' => function ($query) {
-                $query->where('answers.user_id', Auth::user()->id);
-            }])->paginate(30);
+            })
+                ->where('status', 'published')->where('private', 0)
+                ->with(['userAttempt' => function ($q) {
+                    $q->where('user_id', Auth::id());
+                }])->paginate(30);
 
             if ($quizzes->isEmpty()) {
                 $no_subcategory_matches = true;
@@ -362,8 +364,8 @@ class UserController extends Controller
                     ->whereIn('category_id', $categories)
                     ->where('private', 0)
                     ->where('status', 'published')
-                    ->withCount(['answer as answer_count' => function ($query) {
-                        $query->where('answers.user_id', Auth::user()->id);
+                    ->with(['userAttempt' => function ($q) {
+                        $q->where('user_id', Auth::id());
                     }])->paginate(30);
             }
         } else {
@@ -371,8 +373,8 @@ class UserController extends Controller
                 ->whereIn('category_id', $categories)
                 ->where('private', 0)
                 ->where('status', 'published')
-                ->withCount(['answer as answer_count' => function ($query) {
-                    $query->where('answers.user_id', Auth::user()->id);
+                ->with(['userAttempt' => function ($q) {
+                    $q->where('user_id', Auth::id());
                 }])->paginate(30);
         }
 

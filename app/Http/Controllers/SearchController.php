@@ -21,14 +21,14 @@ class SearchController extends Controller
     {
         $search_results = [];
 
-        if (Auth::user()) {
-            $query = Quiz::with(['category', 'answer'])->where('private', 0)
-                ->where('status', 'published')
-                ->withCount(['answer as answer_count' => function ($query) {
-                    $query->where('answers.user_id', Auth::user()->id);
-                }]);
-        } else {
-            $query = Quiz::with(['category', 'answer'])->where('private', 0)->where('status', 'published');
+        $query = Quiz::with('category')
+            ->where('private', 0)
+            ->where('status', 'published');
+
+        if (Auth::check()) {
+            $query->with(['userAttempt' => function ($q) {
+                $q->where('user_id', Auth::id());
+            }]);
         }
 
         if (isset($request['keyword'])) {

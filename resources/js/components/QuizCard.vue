@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted } from 'vue';
 import { useAuthStore } from '../store/authStore';
 
 import Shuffle from './icons/Shuffle.vue';
@@ -9,6 +10,7 @@ const props = defineProps({
 });
 
 const authStore = useAuthStore();
+const userAttempts = ref(0);
 
 const toggleFeatured = async (id) => {
     const response = await axios.post(`/quizzes/${id}/toggle-featured`);
@@ -30,6 +32,10 @@ const truncateDescription = (description) => {
 const createSlug = (text) => {
     return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
+
+onMounted(() => {
+    userAttempts.value = props.details.user_attempt.length ? props.details.user_attempt[0].attempts : 0;
+});
 </script>
 
 <template>
@@ -42,13 +48,15 @@ const createSlug = (text) => {
 
         <router-link :to="'/quiz/play/' + details.display_id + '/' + createSlug(details.title)">
             <div class="p-4">
-                <h2 :class="['text-xl font-bold', details.answer_count ? 'text-blue-700' : '']">{{ details.title }}</h2>
+                <h2 :class="['text-xl font-bold', userAttempts ? 'text-blue-700' : '']">
+                    {{ details.title }}
+                </h2>
                 <div class="flex gap-3 mt-2">
-                    <p :class="['text-sm font-semibold', details.answer_count ? 'text-blue-700' : '']">
+                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
                         {{ details.category.title.toUpperCase() }}
                     </p>
                     <p class="text-sm font-semibold">|</p>
-                    <p :class="['text-sm font-semibold', details.answer_count ? 'text-blue-700' : '']">
+                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
                         {{ details.type.toUpperCase().replace(/_/g, ' ') }}
                     </p>
                 </div>
@@ -62,10 +70,10 @@ const createSlug = (text) => {
                     <div class="flex gap-1 items-center">
                         <Shuffle v-if="details.shuffle_question" class="text-blue-900" />
                         <Star v-if="details.points_eligibility && (
-                            !details.answer_count ||
+                            !userAttempts ||
                             (100 !== details.points_drop_percentage && (
-                                [75, 50].includes(details.points_drop_percentage) && details.answer_count < 2 ||
-                                (details.points_drop_percentage === 25 && details.answer_count < 3)
+                                [75, 50].includes(details.points_drop_percentage) && userAttempts < 2 ||
+                                (details.points_drop_percentage === 25 && userAttempts < 3)
                             ))
                         )" class="w-5 h-5 text-blue-900" />
                         <Star v-else class="w-5 h-5 text-gray-300" />
@@ -74,8 +82,9 @@ const createSlug = (text) => {
                         </div>
                     </div>
                 </div>
-                <p :class="['mt-2', details.answer_count ? 'text-blue-700' : '']">{{
-                    truncateDescription(details.description) }}</p>
+                <p :class="['mt-2', userAttempts ? 'text-blue-700' : '']">
+                    {{ truncateDescription(details.description) }}
+                </p>
             </div>
         </router-link>
     </div>

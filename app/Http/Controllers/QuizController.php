@@ -10,6 +10,7 @@ use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
 use App\Models\UserDetail;
+use App\Models\UserQuizAttempt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -24,14 +25,14 @@ class QuizController extends Controller
      */
     public function get_latest()
     {
-        if (Auth::user()) {
-            $query = Quiz::with(['category', 'answer'])->where('private', 0)
-                ->where('status', 'published')
-                ->withCount(['answer as answer_count' => function ($query) {
-                    $query->where('answers.user_id', Auth::user()->id);
-                }]);
-        } else {
-            $query = Quiz::with(['category'])->where('private', 0)->where('status', 'published');
+        $query = Quiz::with('category')
+            ->where('private', 0)
+            ->where('status', 'published');
+
+        if (Auth::check()) {
+            $query->with(['userAttempt' => function ($q) {
+                $q->where('user_id', Auth::id());
+            }]);
         }
 
         $latest_quizzes = $query->latest()->take(30)->get();
@@ -47,15 +48,15 @@ class QuizController extends Controller
      */
     public function get_featured()
     {
-        if (Auth::user()) {
-            $query = Quiz::with(['category', 'answer'])->where('private', 0)
-                ->where('status', 'published')
-                ->where('featured', 1)
-                ->withCount(['answer as answer_count' => function ($query) {
-                    $query->where('answers.user_id', Auth::user()->id);
-                }]);
-        } else {
-            $query = Quiz::with(['category'])->where('private', 0)->where('status', 'published')->where('featured', 1);
+        $query = Quiz::with('category')
+            ->where('private', 0)
+            ->where('status', 'published')
+            ->where('featured', 1);
+
+        if (Auth::check()) {
+            $query->with(['userAttempt' => function ($q) {
+                $q->where('user_id', Auth::id());
+            }]);
         }
 
         $featured_quizzes = $query->latest()->paginate(30);
@@ -493,6 +494,19 @@ class QuizController extends Controller
                             ]);
                     }
                 }
+
+                $attempt = UserQuizAttempt::firstOrNew([
+                    'user_id' => $user_id,
+                    'quiz_id' => $quiz_id,
+                ]);
+
+                if ($attempt->exists) {
+                    $attempt->increment('attempts');
+                } else {
+                    $attempt->attempts = 1;
+                    $attempt->save();
+                }
+
                 $this->do_update_user_grade('quiz_play');
             }
 
