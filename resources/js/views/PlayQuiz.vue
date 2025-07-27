@@ -140,6 +140,9 @@ const getQuizData = async () => {
             pointsEasy.value = quizDetails.value.points_easy;
             if (data.value.attempts_count) {
                 pointsEasy.value = pointsEasy.value - (pointsEasy.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+                if (pointsEasy.value < 0) {
+                    pointsEasy.value = 0;
+                }
             }
         }
 
@@ -147,6 +150,9 @@ const getQuizData = async () => {
             pointsMedium.value = quizDetails.value.points_medium;
             if (data.value.attempts_count) {
                 pointsMedium.value = pointsMedium.value - (pointsMedium.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+                if (pointsMedium.value < 0) {
+                    pointsMedium.value = 0;
+                }
             }
         }
 
@@ -154,6 +160,9 @@ const getQuizData = async () => {
             pointsHard.value = quizDetails.value.points_hard;
             if (data.value.attempts_count) {
                 pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+                if (pointsHard.value < 0) {
+                    pointsHard.value = 0;
+                }
             }
         }
 
@@ -161,6 +170,9 @@ const getQuizData = async () => {
             pointsExpert.value = quizDetails.value.points_expert;
             if (data.value.attempts_count) {
                 pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+                if (pointsExpert.value < 0) {
+                    pointsExpert.value = 0;
+                }
             }
         }
     } catch (error) {

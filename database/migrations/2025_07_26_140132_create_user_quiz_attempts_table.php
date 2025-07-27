@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignIdFor(User::class);
             $table->foreignIdFor(Quiz::class);
             $table->integer('attempts');
+            $table->integer('points_credited_attempts');
         });
     }
 

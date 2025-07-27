@@ -374,7 +374,7 @@ class QuizController extends Controller
             $self_rating = Rating::where('quiz_id', $quiz_id)->where('user_id', $user_id)->value('rating');
             $user_preference = UserDetail::where('user_id', $user_id)->value('preference');
 
-            $attempts_count = Answer::where('user_id', $user_id)->where('quiz_id', $quiz_id)->count();
+            $attempts_count = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->pluck('points_credited_attempts');
             if (-1 !== $quiz_details['max_attempts']) {
                 if ($attempts_count >= $quiz_details['max_attempts']) {
                     $max_attempted = true;
@@ -460,15 +460,12 @@ class QuizController extends Controller
             Quiz::where('id', $quiz_id)->increment('plays');
 
             if (Auth::user()) {
-                if ($quiz->points_eligibility && $answer_content['total_time'] <= $quiz->time) {
-                    $user_id = Auth::user()->id;
+                $user_id = Auth::user()->id;
 
-                    $attempts_count = Answer::where('user_id', $user_id)
-                        ->where('quiz_id', $quiz_id)
-                        ->where('points_credited', 1)
-                        ->count();
+                if ($quiz->points_eligibility) { //  && $answer_content['total_time'] <= $quiz->time
 
-                    $attempts_count--;
+                    $attempts_count = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->value('points_credited_attempts') ?? 0;
+
                     $level_points = $level_points - ($level_points * $quiz->points_drop_percentage * $attempts_count / 100);
 
                     if (0 < $level_points) {
@@ -493,18 +490,33 @@ class QuizController extends Controller
                                 'level'    => $user_level
                             ]);
                     }
-                }
 
-                $attempt = UserQuizAttempt::firstOrNew([
-                    'user_id' => $user_id,
-                    'quiz_id' => $quiz_id,
-                ]);
+                    $attempt = UserQuizAttempt::firstOrNew([
+                        'user_id' => $user_id,
+                        'quiz_id' => $quiz_id,
+                    ]);
 
-                if ($attempt->exists) {
-                    $attempt->increment('attempts');
+                    if ($attempt->exists) {
+                        $attempt->increment('attempts');
+                        $attempt->increment('points_credited_attempts');
+                    } else {
+                        $attempt->attempts = 1;
+                        $attempt->points_credited_attempts = 1;
+                        $attempt->save();
+                    }
                 } else {
-                    $attempt->attempts = 1;
-                    $attempt->save();
+                    $attempt = UserQuizAttempt::firstOrNew([
+                        'user_id' => $user_id,
+                        'quiz_id' => $quiz_id,
+                    ]);
+
+                    if ($attempt->exists) {
+                        $attempt->increment('attempts');
+                    } else {
+                        $attempt->attempts = 1;
+                        $attempt->points_credited_attempts = 0;
+                        $attempt->save();
+                    }
                 }
 
                 $this->do_update_user_grade('quiz_play');

@@ -34,7 +34,7 @@ const createSlug = (text) => {
 }
 
 onMounted(() => {
-    userAttempts.value = props.details.user_attempt.length ? props.details.user_attempt[0].attempts : 0;
+    userAttempts.value = props.details.user_attempt && props.details.user_attempt.length ? props.details.user_attempt[0].attempts : 0;
 });
 </script>
 
