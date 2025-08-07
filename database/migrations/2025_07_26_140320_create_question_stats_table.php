@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('question_stats', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Quiz::class);
+            $table->string('title', 800);
             $table->integer('total_attempts');
             $table->integer('correct_attempts');
             $table->timestamps();

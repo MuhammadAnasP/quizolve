@@ -11,6 +11,7 @@ const props = defineProps({
 
 const authStore = useAuthStore();
 const userAttempts = ref(0);
+const pointsCreditedUserAttempts = ref(0);
 
 const toggleFeatured = async (id) => {
     const response = await axios.post(`/quizzes/${id}/toggle-featured`);
@@ -35,6 +36,7 @@ const createSlug = (text) => {
 
 onMounted(() => {
     userAttempts.value = props.details.user_attempt && props.details.user_attempt.length ? props.details.user_attempt[0].attempts : 0;
+    pointsCreditedUserAttempts.value = props.details.user_attempt && props.details.user_attempt.length ? props.details.user_attempt[0].points_credited_attempts : 0;
 });
 </script>
 
@@ -70,10 +72,10 @@ onMounted(() => {
                     <div class="flex gap-1 items-center">
                         <Shuffle v-if="details.shuffle_question" class="text-blue-900" />
                         <Star v-if="details.points_eligibility && (
-                            !userAttempts ||
+                            !pointsCreditedUserAttempts ||
                             (100 !== details.points_drop_percentage && (
-                                [75, 50].includes(details.points_drop_percentage) && userAttempts < 2 ||
-                                (details.points_drop_percentage === 25 && userAttempts < 3)
+                                [75, 50].includes(details.points_drop_percentage) && pointsCreditedUserAttempts < 2 ||
+                                (details.points_drop_percentage === 25 && pointsCreditedUserAttempts < 3)
                             ))
                         )" class="w-5 h-5 text-blue-900" />
                         <Star v-else class="w-5 h-5 text-gray-300" />
