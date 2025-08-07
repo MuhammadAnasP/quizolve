@@ -542,40 +542,44 @@ class UserController extends Controller
      */
     public function get_participated_quiz_details($id)
     {
-        // Step 1: Fetch answer with its quiz
         $answer = Answer::with('quiz')->findOrFail($id);
 
-        // Step 2: Decode the content JSON
         $content = json_decode($answer->content, true);
 
         if (!isset($content['result']) || !is_array($content['result'])) {
             return response()->json(['error' => 'Invalid answer content format.'], 422);
         }
 
-        // Step 3: Extract question IDs
-        $questionIds = array_keys($content['result']);
-
-        // Step 4: Fetch all related questions
-        $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
-
-        // Step 5: Merge question data with answer results
         $questionResults = [];
+        switch ($answer->quiz->type) {
+            case 'multiple_options':
+                $questionIds = array_keys($content['result']);
+                $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
 
-        foreach ($questionIds as $qid) {
-            $question = $questions->get($qid);
-            $isCorrect = $content['result'][$qid] === 'true';
+                foreach ($questionIds as $qid) {
+                    $question = $questions->get($qid);
+                    $isCorrect = $content['result'][$qid] === 'true';
 
-            if ($question) {
-                $questionResults[] = [
-                    'id' => $question->id,
-                    'title' => $question->title,
-                    'content' => json_decode($question->content, true), // Assuming it's stored as JSON
-                    'is_correct' => $isCorrect,
-                ];
-            }
+                    if ($question) {
+                        $questionResults[] = [
+                            'id' => $question->id,
+                            'title' => $question->title,
+                            'content' => json_decode($question->content, true),
+                            'is_correct' => $isCorrect,
+                        ];
+                    }
+                }
+                break;
+            case 'guess_and_type':
+                $questionResults = $content['result'];
+                break;
+            case 'items_pick':
+                break;
+            default:
+                return response()->json(['error' => 'Invalid quiz.'], 422);
+                break;
         }
 
-        // Step 6: Prepare full response
         return response()->json([
             'answer' => [
                 'id' => $answer->id,

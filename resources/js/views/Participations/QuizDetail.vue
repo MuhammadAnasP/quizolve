@@ -29,8 +29,6 @@ onMounted(async () => {
         quizDetails.value = response.data.quiz;
         questionDetails.value = response.data.questions;
         answerDetails.value = response.data.answer;
-        console.log(quizDetails.value);
-        console.log(questionDetails.value);
     } catch (error) {
         console.error('Error fetching participations quiz data: ', error);
     }
@@ -75,23 +73,34 @@ onMounted(async () => {
                         answerDetails.content_summary.total_score }}</h1>
                 </div>
             </div>
-            <div v-if="'multiple_options' === quizDetails.type">
-                <div v-for="(questionDetail, key) in questionDetails" :key="key" class="p-3 bg-blue-50 mb-3">
-                    <label v-if="quizDetails.mc_rich_question" v-html="questionDetail.title" class="text-lg"></label>
-                    <label v-else class="text-lg font-bold">{{ key + 1 + '. ' + questionDetail.title }}</label>
-                    <div class="border-t-2 border-blue-800 pt-3 mt-3">
-                        <div v-for="(questionItem, itemKey) in questionDetail.content" :key="itemKey" :class="[
-                            'mb-2 flex gap-3',
-                            questionItem.is_correct && questionDetail.is_correct
-                                ? 'bg-green-500'
-                                : questionItem.is_correct
-                                    ? 'bg-red-500'
-                                    : ''
-                        ]">
-                            <svg viewBox="0 0 24 24" width="24" height="24">
-                                <polygon points="8,5 8,19 19,12" fill="black" />
-                            </svg>
-                            <p>{{ questionItem.label }}</p>
+            <div class="py-5 border-t-2 border-blue-100">
+                <div v-if="'multiple_options' === quizDetails.type">
+                    <div v-for="(questionDetail, key) in questionDetails" :key="key" class="p-3 bg-blue-50 mb-3">
+                        <label v-if="quizDetails.mc_rich_question" v-html="questionDetail.title" class="text-lg"></label>
+                        <label v-else class="text-lg font-bold">{{ key + 1 + '. ' + questionDetail.title }}</label>
+                        <div class="border-t-2 border-blue-800 pt-3 mt-3">
+                            <div v-for="(questionItem, itemKey) in questionDetail.content" :key="itemKey" :class="[
+                                'mb-2 flex gap-3',
+                                questionItem.is_correct && questionDetail.is_correct
+                                    ? 'bg-green-500'
+                                    : questionItem.is_correct
+                                        ? 'bg-red-500'
+                                        : ''
+                            ]">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <polygon points="8,5 8,19 19,12" fill="black" />
+                                </svg>
+                                <p>{{ questionItem.label }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div v-else-if="'guess_and_type' === quizDetails.type">
+                    <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                        <div v-for="(answer, question) in questionDetails" :key="question"
+                            class="p-4 bg-blue-50 border-2 font-semibold"
+                            :class="answer === 'true' ? 'text-green-500 border-green-500' : 'text-red-500 border-red-500'">
+                            {{ question }}
                         </div>
                     </div>
                 </div>
