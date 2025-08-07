@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Question;
 use App\Models\Quiz;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -15,10 +16,20 @@ return new class extends Migration
         Schema::create('question_stats', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Quiz::class);
+            $table->foreignIdFor(Question::class)->nullable();
             $table->string('title', 800);
             $table->integer('total_attempts');
             $table->integer('correct_attempts');
-            $table->timestamps();
+            $table->integer('total_attempts_easy');
+            $table->integer('correct_attempts_easy');
+            $table->integer('total_attempts_medium');
+            $table->integer('correct_attempts_medium');
+            $table->integer('total_attempts_hard');
+            $table->integer('correct_attempts_hard');
+            $table->integer('total_attempts_expert');
+            $table->integer('correct_attempts_expert');
+
+            $table->unique(['quiz_id', 'title']);
         });
     }
 

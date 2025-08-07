@@ -431,7 +431,7 @@ class QuizController extends Controller
             'user_time'        => 'required',
             'total_time'       => 'required',
             'result'           => 'required',
-            'difficulty_level' => 'required'
+            'difficulty_level' => 'required|in:easy,medium,hard,expert'
         ]);
 
         $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
@@ -513,15 +513,109 @@ class QuizController extends Controller
                 $this->do_update_user_grade('quiz_play');
             }
 
+            $difficulty_level = $request['difficulty_level'];
             $answer_data = [
                 'user_id'         => Auth::user() ? Auth::user()->id : 0,
                 'quiz_id'         => $quiz_id,
-                'level'           => $request['difficulty_level'],
+                'level'           => $difficulty_level,
                 'points_credited' => $points_credited,
                 'content'         => json_encode($answer_content)
             ];
 
             Answer::create($answer_data);
+
+            $result = $answer_content['result'];
+            if ($result) {
+                switch ($quiz->type) {
+
+                    case 'multiple_options':
+                        $question_titles = Question::whereIn('id', array_keys($result))
+                            ->pluck('title', 'id');
+
+                        foreach ($result as $question_id => $value) {
+                            $correctAttempt = $value === 'true' ? 1 : 0;
+                            $title = $question_titles[$question_id] ?? 'Untitled';
+
+                            $updated = DB::table('question_stats')
+                                ->where('quiz_id', $quiz_id)
+                                ->where('question_id', $question_id)
+                                ->update([
+                                    'title' => $title,
+                                    'total_attempts' => DB::raw('total_attempts + 1'),
+                                    'correct_attempts' => DB::raw("correct_attempts + $correctAttempt"),
+                                    "total_attempts_{$difficulty_level}" => DB::raw("total_attempts_{$difficulty_level} + 1"),
+                                    "correct_attempts_{$difficulty_level}" => DB::raw("correct_attempts_{$difficulty_level} + $correctAttempt"),
+                                ]);
+
+                            if (!$updated) {
+                                DB::table('question_stats')->insert([
+                                    'quiz_id' => $quiz_id,
+                                    'question_id' => $question_id,
+                                    'title' => $title,
+                                    'total_attempts' => 1,
+                                    'correct_attempts' => $correctAttempt,
+
+                                    'total_attempts_easy'     => $difficulty_level === 'easy' ? 1 : 0,
+                                    'correct_attempts_easy'   => $difficulty_level === 'easy' ? $correctAttempt : 0,
+
+                                    'total_attempts_medium'   => $difficulty_level === 'medium' ? 1 : 0,
+                                    'correct_attempts_medium' => $difficulty_level === 'medium' ? $correctAttempt : 0,
+
+                                    'total_attempts_hard'     => $difficulty_level === 'hard' ? 1 : 0,
+                                    'correct_attempts_hard'   => $difficulty_level === 'hard' ? $correctAttempt : 0,
+
+                                    'total_attempts_expert'   => $difficulty_level === 'expert' ? 1 : 0,
+                                    'correct_attempts_expert' => $difficulty_level === 'expert' ? $correctAttempt : 0,
+                                ]);
+                            }
+                        }
+                        break;
+
+                    case 'guess_and_type':
+                        foreach ($result as $title => $value) {
+                            $correctAttempt = $value === 'true' ? 1 : 0;
+
+                            $updated = DB::table('question_stats')
+                                ->where('quiz_id', $quiz_id)
+                                ->where('title', $title)
+                                ->update([
+                                    'total_attempts' => DB::raw('total_attempts + 1'),
+                                    'correct_attempts' => DB::raw("correct_attempts + $correctAttempt"),
+                                    "total_attempts_{$difficulty_level}" => DB::raw("total_attempts_{$difficulty_level} + 1"),
+                                    "correct_attempts_{$difficulty_level}" => DB::raw("correct_attempts_{$difficulty_level} + $correctAttempt"),
+                                ]);
+
+                            if (!$updated) {
+                                DB::table('question_stats')->insert([
+                                    'quiz_id' => $quiz_id,
+                                    'question_id' => NULL,
+                                    'title' => $title,
+                                    'total_attempts' => 1,
+                                    'correct_attempts' => $correctAttempt,
+
+                                    'total_attempts_easy'     => $difficulty_level === 'easy' ? 1 : 0,
+                                    'correct_attempts_easy'   => $difficulty_level === 'easy' ? $correctAttempt : 0,
+
+                                    'total_attempts_medium'   => $difficulty_level === 'medium' ? 1 : 0,
+                                    'correct_attempts_medium' => $difficulty_level === 'medium' ? $correctAttempt : 0,
+
+                                    'total_attempts_hard'     => $difficulty_level === 'hard' ? 1 : 0,
+                                    'correct_attempts_hard'   => $difficulty_level === 'hard' ? $correctAttempt : 0,
+
+                                    'total_attempts_expert'   => $difficulty_level === 'expert' ? 1 : 0,
+                                    'correct_attempts_expert' => $difficulty_level === 'expert' ? $correctAttempt : 0,
+                                ]);
+                            }
+                        }
+                        break;
+
+                    case 'items_pick':
+                        break;
+
+                    default:
+                        break;
+                }
+            }
 
             return response()->json([
                 'status'  => 'success',
