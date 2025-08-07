@@ -444,17 +444,8 @@ class QuizController extends Controller
 
         unset($answer_content['difficulty_level']);
 
-        $answer_data = [
-            'user_id'         => Auth::user() ? Auth::user()->id : 0,
-            'quiz_id'         => $quiz_id,
-            'level'           => $request['difficulty_level'],
-            'points_credited' => $quiz->points_eligibility,
-            'content'         => json_encode($answer_content)
-        ];
         try {
-            Answer::create($answer_data);
-
-            $user_points = $user_level = 0;
+            $user_points = $user_level = $points_credited = 0;
             $level_up = false;
 
             Quiz::where('id', $quiz_id)->increment('plays');
@@ -469,7 +460,7 @@ class QuizController extends Controller
                     $level_points = $level_points - ($level_points * $quiz->points_drop_percentage * $attempts_count / 100);
 
                     if (0 < $level_points) {
-                        $user_points = round($level_points * $user_score / $total_score, 2);
+                        $user_points = $points_credited = round($level_points * $user_score / $total_score, 2);
 
                         $user_data = UserDetail::select('points', 'level')
                             ->where('user_id', $user_id)
@@ -521,6 +512,16 @@ class QuizController extends Controller
 
                 $this->do_update_user_grade('quiz_play');
             }
+
+            $answer_data = [
+                'user_id'         => Auth::user() ? Auth::user()->id : 0,
+                'quiz_id'         => $quiz_id,
+                'level'           => $request['difficulty_level'],
+                'points_credited' => $points_credited,
+                'content'         => json_encode($answer_content)
+            ];
+
+            Answer::create($answer_data);
 
             return response()->json([
                 'status'  => 'success',

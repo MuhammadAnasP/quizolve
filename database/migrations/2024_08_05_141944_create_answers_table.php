@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignIdFor(Quiz::class);
             $table->string('level', 10);
             $table->text('content');
-            $table->boolean('points_credited');
+            $table->decimal('points_credited', 5, 2);
             $table->timestamps();
         });
     }

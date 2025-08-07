@@ -48,11 +48,15 @@ onMounted(async () => {
             </div>
             <div class="flex flex-wrap justify-between items-center py-5 border-t-4 border-blue-800">
                 <div class="flex flex-wrap gap-5 items-center">
-                    <p v-if="answerDetails.points_credited" class="text-sm font-semibold text-green-500">
-                        POINTS CREDITED
+                    <p v-if="Number(answerDetails.points_credited) !== 0"
+                        class="flex items-center justify-center text-green-500 text-center text-3xl font-bold">
+                        +{{ Number(answerDetails.points_credited) % 1 === 0
+                            ? Number(answerDetails.points_credited)
+                            : Number(answerDetails.points_credited).toFixed(2) }}
+                        <span class="ml-2 text-sm self-center">POINTS</span>
                     </p>
                     <p v-else class="text-sm font-semibold text-red-500">
-                        POINTS NOT CREDITED
+                        NO POINTS
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="text-sm font-semibold">
