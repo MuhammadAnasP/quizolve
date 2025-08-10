@@ -200,6 +200,7 @@ class QuizController extends Controller
             'points_drop_percentage' => ! empty($request['points_drop_percentage']) ? $request['points_drop_percentage'] : 0,
             'private'                => $request['private'] ? true : false,
             'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),
+            'configuration'          => $request['configuration'] ? json_encode($request['configuration']) : null,
             'tags'                   => ! empty($request['tags']) ? $request['tags'] : '',
         ];
 
@@ -291,39 +292,36 @@ class QuizController extends Controller
                 }
             } else if ('guess_and_type' === $quiz_type) {
                 $gat_request = $request['gat_data'];
-                $answer_data = [
-                    'answer_hint_title'            => isset($gat_request['answer_hint_title']) ? $gat_request['answer_hint_title'] : '',
-                    'is_answer_hint_visible'       => 1 === (int) $gat_request['is_answer_hint_visible'],
-                    'answer_title'                 => isset($gat_request['answer_title']) ? $gat_request['answer_title'] : '',
-                    'answer_extra_hint_title'      => isset($gat_request['answer_extra_hint_title']) ? $gat_request['answer_extra_hint_title'] : '',
-                    'is_answer_extra_hint_visible' => 1 === (int) $gat_request['is_answer_extra_hint_visible']
-                ];
-                if (! empty($gat_request['answers'])) {
-                    foreach ($gat_request['answers'] as $gat_answer) {
-                        $answer_data['answers'][] = [
-                            'hint'        => isset($gat_answer['hint']) ? $gat_answer['hint'] : '',
-                            'answer'      => $gat_answer['answer'],
-                            'extra_match' => isset($gat_answer['extra_match']) ? $gat_answer['extra_match'] : '',
-                            'extra_hint'  => isset($gat_answer['extra_hint']) ? $gat_answer['extra_hint'] : '',
-                        ];
+                if ($gat_request['questions']) {
+                    foreach ($gat_request['questions'] as $gat_question) {
+                        if (! empty($gat_question['id'])) {
+                            $updated_questions[] = $gat_question['id'];
+                            $question_obj = Question::find($gat_question['id']);
+                            if ($question_obj) {
+                                $question_data = [
+                                    'title'   => $gat_question['title'],
+                                    'content' => json_encode($gat_question['content'])
+                                ];
+                                $question_obj->update($question_data);
+                            }
+                        } else {
+                            $question_data = [
+                                'quiz_id' => $quiz_id,
+                                'title'   => $gat_question['title'],
+                                'content' => json_encode($gat_question['content'])
+                            ];
+                            Question::create($question_data);
+                        }
                     }
-                }
-                if (! empty($gat_request['question_id'])) {
-                    $question_obj = Question::find($gat_request['question_id']);
-                    if ($question_obj) {
-                        $question_data = [
-                            'title'   => null,
-                            'content' => json_encode($answer_data)
-                        ];
-                        $question_obj->update($question_data);
+                    $updated_questions = collect($updated_questions);
+                    $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
+                    if (!empty($deleted_questions)) {
+                        foreach ($deleted_questions as $deleted_question_id) {
+                            DB::table('questions')->where('id', $deleted_question_id)->delete();
+                        }
                     }
                 } else {
-                    $question_data = [
-                        'quiz_id' => $quiz_id,
-                        'title'   => null,
-                        'content' => json_encode($answer_data)
-                    ];
-                    Question::create($question_data);
+                    DB::table('questions')->where('quiz_id', $quiz_id)->delete();
                 }
             }
         }
@@ -589,7 +587,7 @@ class QuizController extends Controller
                             if (!$updated) {
                                 DB::table('question_stats')->insert([
                                     'quiz_id' => $quiz_id,
-                                    'question_id' => NULL,
+                                    'question_id' => null,
                                     'title' => $title,
                                     'total_attempts' => 1,
                                     'correct_attempts' => $correctAttempt,

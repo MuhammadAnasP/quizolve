@@ -40,6 +40,7 @@ return new class extends Migration
             $table->boolean('private');
             $table->integer('plays');
             $table->string('status', 10);
+            $table->text('configuration')->nullable();
             $table->string('tags', 400);
             $table->timestamps();
         });

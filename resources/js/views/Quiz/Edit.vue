@@ -41,14 +41,15 @@ const quizData = reactive({
     points_medium: '',
     points_hard: '',
     points_expert: '',
-    gat_data: {
-        is_answer_hint_visible: '',
+    configuration: {
+        is_answer_hint_visible: false,
         answer_hint_title: '',
         answer_title: '',
-        is_answer_extra_hint_visible: '',
+        is_answer_extra_hint_visible: false,
         answer_extra_hint_title: '',
-        question_id: '',
-        answers: []
+    },
+    gat_data: {
+        questions: []
     },
     mto_data: {
         questions: []
@@ -59,7 +60,6 @@ const quizData = reactive({
 });
 
 const quizDetails = ref({});
-const gatAnswers = ref({});
 const categories = ref({});
 const selectedSubcategories = ref([]);
 const prefilledSubcategoryOptions = ref([]);
@@ -70,11 +70,14 @@ const isDraftButtonLoading = ref(false);
 const errors = ref({});
 
 const addGatItem = () => {
-    quizData.gat_data.answers.push({
-        hint: '',
-        answer: '',
-        extra_match: '',
-        extra_hint: ''
+    quizData.gat_data.questions.push({
+        title: '',
+        content: {
+            hint: '',
+            answer: '',
+            extra_match: '',
+            extra_hint: ''
+        }
     });
 }
 
@@ -134,7 +137,7 @@ const doUpdateQuiz = async (type = 'save') => {
 const deleteItem = (key) => {
     switch (quizData.type) {
         case 'guess_and_type':
-            quizData.gat_data.answers.splice(key, 1);
+            quizData.gat_data.questions.splice(key, 1);
             break;
         case 'multiple_options':
             quizData.mto_data.questions.splice(key, 1);
@@ -163,16 +166,16 @@ onMounted(async () => {
         const isNewQuiz = quizDetails.value.time.length === 0;
 
         if ('guess_and_type' === quizDetails.value.type) {
-            gatAnswers.value = quizDetails.value.question.length ? JSON.parse(quizDetails.value.question[0].content) : {};
+            quizData.gat_data.questions = quizDetails.value.question.map((question) => {
+                return {
+                    id: question.id,
+                    title: question.title,
+                    content: JSON.parse(question.content)
+                };
+            });
 
-            quizData.gat_data.is_answer_hint_visible = gatAnswers.value.is_answer_hint_visible ? true : false;
-            quizData.gat_data.answer_hint_title = gatAnswers.value.answer_hint_title;
-            quizData.gat_data.answer_title = gatAnswers.value.answer_title;
-            quizData.gat_data.is_answer_extra_hint_visible = gatAnswers.value.is_answer_extra_hint_visible ? true : false;
-            quizData.gat_data.answer_extra_hint_title = gatAnswers.value.answer_extra_hint_title;
-            quizData.gat_data.question_id = quizDetails.value.question[0] ? quizDetails.value.question[0].id : '';
+            quizData.configuration = JSON.parse(quizDetails.value.configuration);
 
-            quizData.gat_data.answers = undefined !== gatAnswers.value.answers ? gatAnswers.value.answers : [];
         } else if ('multiple_options' === quizDetails.value.type) {
             quizData.mto_data.questions = quizDetails.value.question.map((question) => {
                 return {
@@ -440,17 +443,17 @@ onMounted(async () => {
 
                 <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-3 lg:grid-cols-3">
                     <div class="flex-col">
-                        <InputField label="Hint" v-model="quizData.gat_data.answer_hint_title" />
+                        <InputField label="Hint" v-model="quizData.configuration.answer_hint_title" />
                         <SingleCheckboxField label="Make the hints column visible"
-                            v-model="quizData.gat_data.is_answer_hint_visible" />
+                            v-model="quizData.configuration.is_answer_hint_visible" />
                     </div>
                     <div class="flex-col">
-                        <InputField label="Answer" v-model="quizData.gat_data.answer_title" />
+                        <InputField label="Answer" v-model="quizData.configuration.answer_title" />
                     </div>
                     <div class="flex-col">
-                        <InputField label="Extra hint" v-model="quizData.gat_data.answer_extra_hint_title" />
+                        <InputField label="Extra hint" v-model="quizData.configuration.answer_extra_hint_title" />
                         <SingleCheckboxField label="Make the extra hint column visible"
-                            v-model="quizData.gat_data.is_answer_extra_hint_visible" />
+                            v-model="quizData.configuration.is_answer_extra_hint_visible" />
                     </div>
                 </div>
 
@@ -460,17 +463,18 @@ onMounted(async () => {
                         <h1 class="text-xl font-bold">Answer details</h1>
                     </div>
 
-                    <Accordion v-for="(gatAnswer, key) in quizData.gat_data.answers" :key="key"
-                        :title="generateAccordionTitle(gatAnswer.answer, key)" :isOpen="'' === gatAnswer.answer"
-                        @delete-icon-clicked="deleteItem(key)">
+                    <Accordion v-for="(gatAnswer, key) in quizData.gat_data.questions" :key="key"
+                        :title="generateAccordionTitle(gatAnswer.content.answer, key)"
+                        :isOpen="'' === gatAnswer.content.answer" @delete-icon-clicked="deleteItem(key)">
                         <div class="lg:flex">
-                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Hint" v-model="gatAnswer.hint" />
+                            <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Hint"
+                                v-model="gatAnswer.content.hint" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Answer"
-                                v-model="gatAnswer.answer" />
+                                v-model="gatAnswer.content.answer" @input="gatAnswer.title = gatAnswer.content.answer" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra match"
-                                v-model="gatAnswer.extra_match" />
+                                v-model="gatAnswer.content.extra_match" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra hint"
-                                v-model="gatAnswer.extra_hint" />
+                                v-model="gatAnswer.content.extra_hint" />
                         </div>
                     </Accordion>
                     <ButtonSecondary @click="addGatItem" class="mt-3">+ADD</ButtonSecondary>
