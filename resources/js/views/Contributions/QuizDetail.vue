@@ -17,7 +17,6 @@ const isLoading = ref(true);
 const statsLoading = ref(false);
 const filterData = reactive({
     difficultyLevel: '',
-    userType: ''
 });
 
 const viewStats = async () => {
@@ -25,8 +24,7 @@ const viewStats = async () => {
     try {
         const statsResponse = await axios.get(`/quizzes/${quizId}/stats`, {
             params: {
-                difficulty_level: filterData.difficultyLevel,
-                user_type: filterData.userType
+                difficulty_level: filterData.difficultyLevel
             }
         });
         statsData.value = statsResponse.data;
@@ -68,7 +66,8 @@ onMounted(async () => {
                     <StatCard label="likes" :value="quizStats.likes" />
                     <StatCard label="dislikes" :value="quizStats.dislikes" />
                     <StatCard label="comments" :value="quizStats.comments" />
-                    <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    <StatCard
+                        :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                         :value="quizStats.avg_rating" />
                 </div>
             </div>
@@ -81,11 +80,6 @@ onMounted(async () => {
                 <option v-if="quizDetails.medium" value="medium">Medium</option>
                 <option v-if="quizDetails.hard" value="hard">Hard</option>
                 <option v-if="quizDetails.expert" value="expert">Expert</option>
-            </select>
-            <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer" v-model="filterData.userType">
-                <option value="">All users</option>
-                <option value="guests">Guests</option>
-                <option value="members">Members</option>
             </select>
             <ButtonSecondary @click="viewStats">FILTER</ButtonSecondary>
         </div>
