@@ -443,6 +443,13 @@ class QuizController extends Controller
 
         unset($answer_content['difficulty_level']);
 
+        if (Auth::user()->id === $quiz->user_id) {
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Quiz results submitted successfully.',
+            ], 201);
+        }
+
         try {
             $user_points = $user_level = $points_credited = 0;
             $level_up = false;

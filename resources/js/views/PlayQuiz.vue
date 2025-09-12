@@ -252,20 +252,22 @@ onMounted(() => {
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="text-md font-semibold text-blue-800 hover:underline">
-                        <router-link :to="'/profile/' + quizDetails.user.id + '/' + createSlug(quizDetails.user.username)">
+                        <router-link
+                            :to="'/profile/' + quizDetails.user.id + '/' + createSlug(quizDetails.user.username)">
                             {{ quizDetails.user.username }}
                         </router-link>
                     </p>
                 </div>
             </div>
             <component :is="currentComponent" :quizDetails="quizDetails" :userPreferences="data.user_preference"
-                :maxAttempted="data.max_attempted" @quiz-started="quizNotStarted = false" @quiz-submitted="playsCount++"
+                :maxAttempted="data.max_attempted" @quiz-started="quizNotStarted = false"
+                @quiz-submitted="authStore.isLoggedIn && authStore.userData.user_id !== quizDetails.user.id ? playsCount++ : playsCount"
                 @view-stats="viewStats">
             </component>
             <div v-if="quizNotStarted"
                 class="w-full w-full flex items-center justify-center bg-gray-200 shadow-lg border border-gray-300 h-200 p-8 quiz-play-placeholder">
-                <svg width="120" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                <svg width="120" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                     <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -312,7 +314,8 @@ onMounted(() => {
                                     style="stop-color: rgb(209 213 219); stop-opacity: 1" />
                             </linearGradient>
                         </defs>
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"
                             fill="url(#half-color)" />
                     </svg>
                     <Star v-for="key in (4 - remainingStars)" :key="key" class="w-6 h-6 text-gray-300" />

@@ -40,6 +40,7 @@ const showComments = async () => {
 
 const addComment = () => {
     if (authStore.isLoggedIn) {
+        errors.value = '';
         showAddCommentBlock.value = true;
     } else {
         showLoginModal.value = true;
@@ -48,7 +49,6 @@ const addComment = () => {
 
 const saveComment = async () => {
     isLoading.value = true;
-    showAddCommentBlock.value = false;
     try {
         const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData);
         if (response.status === 201 && response.data.comment.id) {
@@ -56,6 +56,7 @@ const saveComment = async () => {
             commentSuccess.value = response.data.message;
             commentData.comment = '';
             showComments();
+            showAddCommentBlock.value = false;
             setTimeout(() => {
                 commentSuccess.value = null;
             }, 2000);
@@ -106,9 +107,8 @@ onMounted(async () => {
 <template>
     <LoginModal v-model:display="showLoginModal" />
     <div class="flex gap-3 justify-content mt-5">
-        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ commentsCount }}</span> {{ 1 === commentsCount
-            ? 'Comment' :
-            'Comments' }}
+        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ commentsCount }}</span>
+            {{ 1 === commentsCount ? 'Comment' : 'Comments' }}
         </h1>
         <ButtonSecondary @click="showComments">SHOW</ButtonSecondary>
         <ButtonSecondary @click="addComment">ADD</ButtonSecondary>
@@ -124,7 +124,8 @@ onMounted(async () => {
     <div class="blog-comments mt-5">
         <Loader v-if="isLoading" :size="10" />
         <div v-else>
-            <div v-if="!comments.length && commentsLoaded" class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
+            <div v-if="!comments.length && commentsLoaded"
+                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
                 <p class="mt-2">No comments found</p>
             </div>
             <div v-else v-for="(comment, key) in comments" :key="key"
