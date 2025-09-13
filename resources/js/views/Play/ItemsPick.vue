@@ -277,7 +277,7 @@ onMounted(async () => {
 
         <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
             <div class="py-3">
-                <div v-if="quizDetails.mc_rich_question">
+                <div v-if="quizDetails.rich_question">
                     <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
                     <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
                 </div>

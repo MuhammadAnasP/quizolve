@@ -1,30 +1,35 @@
 <script setup>
 import { ref, onBeforeUnmount, watch } from 'vue';
+import axios from 'axios';
 import { Editor, EditorContent } from '@tiptap/vue-3';
 import StarterKit from '@tiptap/starter-kit';
 import TextStyle from '@tiptap/extension-text-style';
 import Color from '@tiptap/extension-color';
 import Underline from '@tiptap/extension-underline';
+import Image from '@tiptap/extension-image';
 
 const props = defineProps({
     modelValue: String,
     label: String,
     errors: Array,
+    imageUpload: {
+        type: Boolean,
+        default: true
+    }
 });
 
 const emit = defineEmits(['update:modelValue']);
+const imageInput = ref(null);
 
 const editor = ref(
     new Editor({
         content: props.modelValue || '',
         extensions: [
-            StarterKit.configure({
-                bulletList: false,
-                orderedList: false,
-            }),
+            StarterKit.configure({ bulletList: false, orderedList: false }),
             TextStyle,
             Color,
             Underline,
+            Image,
         ],
         onUpdate: ({ editor }) => {
             emit('update:modelValue', editor.getHTML());
@@ -45,7 +50,6 @@ onBeforeUnmount(() => {
     editor.value.destroy();
 });
 
-
 function rgbToHex(rgb) {
     const result = rgb.match(/\d+/g);
     if (!result) return '#000000';
@@ -61,10 +65,35 @@ function setColor(color) {
 
 function getColor() {
     const color = editor.value.getAttributes('textStyle').color || '#000000';
-    if (color.startsWith('rgb')) {
-        return rgbToHex(color);
+    return color.startsWith('rgb') ? rgbToHex(color) : color;
+}
+
+async function onImageSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+        const response = await axios.post('/rich-text-upload-image', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+
+        const imageUrl = response.data.url;
+        editor.value.chain().focus().setImage({ src: imageUrl }).run();
+    } catch (error) {
+        console.error('Image upload failed:', error);
     }
-    return color;
+}
+
+function buttonClass(active) {
+    return [
+        'px-2 py-1 border rounded text-sm transition',
+        active
+            ? 'bg-blue-500 text-white border-blue-500'
+            : 'bg-white text-black border-gray-300 hover:bg-gray-100',
+    ];
 }
 </script>
 
@@ -72,61 +101,34 @@ function getColor() {
     <div class="mb-2">
         <label class="block text-sm font-medium mb-1">{{ label }}</label>
 
-        <div class="border border-gray-300 p-2 mb-2">
+        <div class="border border-gray-500 p-2 mb-2 bg-white rounded-md">
             <div class="flex flex-wrap gap-2 mb-2 items-center">
 
-                <button type="button" :class="[
-                    'px-2 py-1 border rounded text-sm transition',
-                    editor.isActive('bold')
-                        ? 'bg-blue-500 text-white border-blue-500'
-                        : 'bg-white text-black border-gray-300 hover:bg-gray-100',
-                ]" @click="editor.chain().focus().toggleBold().run()" title="Bold">
-                    <b>B</b>
-                </button>
+                <button type="button" @click="editor.chain().focus().toggleBold().run()"
+                    :class="buttonClass(editor.isActive('bold'))" title="Bold"><b>B</b></button>
 
-                <button type="button" :class="[
-                    'px-2 py-1 border rounded text-sm transition',
-                    editor.isActive('italic')
-                        ? 'bg-blue-500 text-white border-blue-500'
-                        : 'bg-white text-black border-gray-300 hover:bg-gray-100',
-                ]" @click="editor.chain().focus().toggleItalic().run()" title="Italic">
-                    <i>I</i>
-                </button>
+                <button type="button" @click="editor.chain().focus().toggleItalic().run()"
+                    :class="buttonClass(editor.isActive('italic'))" title="Italic"><i>I</i></button>
 
-                <button type="button" :class="[
-                    'px-2 py-1 border rounded text-sm transition',
-                    editor.isActive('underline')
-                        ? 'bg-blue-500 text-white border-blue-500'
-                        : 'bg-white text-black border-gray-300 hover:bg-gray-100',
-                ]" @click="editor.chain().focus().toggleUnderline().run()" title="Underline">
-                    <u>U</u>
-                </button>
+                <button type="button" @click="editor.chain().focus().toggleUnderline().run()"
+                    :class="buttonClass(editor.isActive('underline'))" title="Underline"><u>U</u></button>
 
-                <button type="button" :class="[
-                    'px-2 py-1 border rounded text-sm transition',
-                    editor.isActive('code')
-                        ? 'bg-blue-500 text-white border-blue-500'
-                        : 'bg-white text-black border-gray-300 hover:bg-gray-100',
-                ]" @click="editor.chain().focus().toggleCode().run()" title="Code">
-                    &lt;/&gt;
-                </button>
+                <button type="button" @click="editor.chain().focus().toggleCode().run()"
+                    :class="buttonClass(editor.isActive('code'))" title="Code">&lt;/&gt;</button>
 
-                <button type="button"
-                    class="px-2 py-1 border rounded text-sm bg-white text-black border-gray-300 hover:bg-gray-100 transition"
-                    @click="editor.chain().focus().undo().run()" title="Undo">
-                    ⎌
-                </button>
+                <button type="button" @click="editor.chain().focus().undo().run()" class="editor-button">⎌</button>
 
-                <button type="button"
-                    class="px-2 py-1 border rounded text-sm bg-white text-black border-gray-300 hover:bg-gray-100 transition"
-                    @click="editor.chain().focus().redo().run()" title="Redo">
-                    ↻
-                </button>
+                <button type="button" @click="editor.chain().focus().redo().run()" class="editor-button">↻</button>
 
-                <label title="Text Color" class="flex items-center gap-1 ml-2">
+                <label class="flex items-center gap-1 ml-2">
                     <input type="color" @input="setColor($event.target.value)" :value="getColor()"
                         class="w-6 h-6 p-0 border border-gray-300 rounded cursor-pointer" />
                     <span class="text-xs select-none">Text</span>
+                </label>
+
+                <label v-if="props.imageUpload" class="flex items-center gap-1 ml-2" title="Upload Image">
+                    <input type="file" accept="image/*" class="hidden" @change="onImageSelected" ref="imageInput" />
+                    <button type="button" class="editor-button" @click="$refs.imageInput.click()">🖼️ Upload</button>
                 </label>
             </div>
 
@@ -144,3 +146,9 @@ function getColor() {
         </p>
     </div>
 </template>
+
+<style scoped>
+.editor-button {
+    @apply px-2 py-1 border rounded text-sm bg-white text-black border-gray-300 hover:bg-gray-100 transition;
+}
+</style>

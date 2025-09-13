@@ -1,7 +1,7 @@
 export function getQuizTypes(type = '') {
     const quizTypes = {
         'guess_and_type': 'Guess and type',
-        'items_pick': 'Items pick',
+        // 'items_pick': 'Items pick',
         'multiple_options': 'Multiple options'
     };
 

@@ -17,7 +17,7 @@ const quizData = reactive({
     category_id: '',
     type: '',
     options_count: '4',
-    mc_rich_question: ''
+    rich_question: ''
 });
 const categories = ref({});
 const quizTypes = getQuizTypes();
@@ -76,7 +76,7 @@ onMounted(async () => {
                         v-model="quizData.options_count" :options="optionsCount" :errors="errors.options_count" />
                     <SingleCheckboxField v-if="'multiple_options' === quizData.type || 'items_pick' === quizData.type"
                         label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
-                        v-model="quizData.mc_rich_question" />
+                        v-model="quizData.rich_question" />
                     <ButtonPrimary customClass="mt-2">
                         <span v-if="!isButtonLoading">Save</span>
                         <ButtonLoader v-else />
@@ -100,7 +100,7 @@ onMounted(async () => {
                         <dd>- Type the answers in the corresponding field</dd>
                     </dl>
                 </div>
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <!-- <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Items pick</p>
                         <a href="" class="text-blue-700 hover:underline" target="_blank">
@@ -112,7 +112,7 @@ onMounted(async () => {
                     <dl class="font-normal">
                         <dd>- Pick the answers from set of given items</dd>
                     </dl>
-                </div>
+                </div> -->
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>

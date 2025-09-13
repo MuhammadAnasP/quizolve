@@ -24,7 +24,7 @@ return new class extends Migration
             $table->tinyInteger('options_count');
             $table->tinyInteger('max_attempts');
             $table->string('time', 10);
-            $table->boolean('mc_rich_question');
+            $table->boolean('rich_question');
             $table->boolean('shuffle_question');
             $table->boolean('easy');
             $table->boolean('medium');

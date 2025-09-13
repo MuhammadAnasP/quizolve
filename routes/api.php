@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
+use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
@@ -51,6 +52,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/contributions/blogs', [BlogController::class, 'get_contributed_blog_list']);
     Route::post('/blogs/{id}/comments', [BlogController::class, 'add_comment']);
     Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
+
+    Route::post('/rich-text-upload-image', [ImageUploadController::class, 'upload']);
 });
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);

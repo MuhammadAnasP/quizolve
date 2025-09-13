@@ -80,7 +80,7 @@ onMounted(async () => {
                     <InputField label="Title" v-model="blogData.title" :errors="errors.title" />
                     <TextareaField label="Highlight content" v-model="blogData.highlighted_content"
                         :errors="errors.highlighted_content" />
-                    <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content" />
+                    <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content" :imageUpload="false" />
                     <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
                         <FileUpload v-if="blogId" type="blog" mode="edit" :id="blogId" :imageName="blogData.image" />
                         <FileUpload v-else type="blog" mode="add" :imageName="blogData.image"

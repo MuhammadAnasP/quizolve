@@ -15,6 +15,7 @@ import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import Accordion from '../../components/Accordion.vue';
 import Loader from '../../components/Loader.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
+import RichTextEditor from '../../components/RichTextEditor.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -369,7 +370,8 @@ onMounted(async () => {
                         :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title"
                         @delete-icon-clicked="deleteItem(key)">
                         <div>
-                            <TextareaField class="w-full" label="Question" v-model="mtoQuestion.title" />
+                            <RichTextEditor v-if="quizDetails.rich_question" v-model="mtoQuestion.title" />
+                            <TextareaField v-else class="w-full" label="Question" v-model="mtoQuestion.title" />
                             <div v-for="(mtoQuestionOption, optionKey) in mtoQuestion.content" class="flex"
                                 :key="optionKey">
                                 <InputField class="flex-1" :placeholder="'Answer ' + (optionKey + 1)"
@@ -380,7 +382,7 @@ onMounted(async () => {
                             </div>
                         </div>
                     </Accordion>
-                    <ButtonSecondary @click="addMtoItem" class="mt-3">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addMtoItem" class="m-2">+ADD</ButtonSecondary>
                 </div>
 
                 <div v-else>
@@ -394,7 +396,7 @@ onMounted(async () => {
                                 v-model="ipQuestion.content" />
                         </Accordion>
                     </div>
-                    <ButtonSecondary @click="addIpItem" class="mt-3">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addIpItem" class="m-2">+ADD</ButtonSecondary>
                 </div>
             </div>
 
@@ -477,7 +479,7 @@ onMounted(async () => {
                                 v-model="gatAnswer.content.extra_hint" />
                         </div>
                     </Accordion>
-                    <ButtonSecondary @click="addGatItem" class="mt-3">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addGatItem" class="m-2">+ADD</ButtonSecondary>
                 </div>
             </div>
 

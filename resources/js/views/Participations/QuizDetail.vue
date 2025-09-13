@@ -76,7 +76,7 @@ onMounted(async () => {
             <div class="py-5 border-t-2 border-blue-100">
                 <div v-if="'multiple_options' === quizDetails.type">
                     <div v-for="(questionDetail, key) in questionDetails" :key="key" class="p-3 bg-blue-50 mb-3">
-                        <label v-if="quizDetails.mc_rich_question" v-html="questionDetail.title" class="text-lg"></label>
+                        <label v-if="quizDetails.rich_question" v-html="questionDetail.title" class="text-lg"></label>
                         <label v-else class="text-lg font-bold">{{ key + 1 + '. ' + questionDetail.title }}</label>
                         <div class="border-t-2 border-blue-800 pt-3 mt-3">
                             <div v-for="(questionItem, itemKey) in questionDetail.content" :key="itemKey" :class="[

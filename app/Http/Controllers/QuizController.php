@@ -123,7 +123,7 @@ class QuizController extends Controller
             'description'            => '',
             'max_attempts'           => -1,
             'time'                   => '',
-            'mc_rich_question'       => $request['mc_rich_question'] ? true : false,
+            'rich_question'          => $request['rich_question'] ? true : false,
             'shuffle_question'       => false,
             'easy'                   => false,
             'medium'                 => false,
