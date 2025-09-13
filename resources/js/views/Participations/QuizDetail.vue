@@ -97,10 +97,10 @@ onMounted(async () => {
                 </div>
                 <div v-else-if="'guess_and_type' === quizDetails.type">
                     <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                        <div v-for="(answer, question) in questionDetails" :key="question"
+                        <div v-for="(questionDetail, key) in questionDetails" :key="key"
                             class="p-4 bg-blue-50 border-2 font-semibold"
-                            :class="answer === 'true' ? 'text-green-500 border-green-500' : 'text-red-500 border-red-500'">
-                            {{ question }}
+                            :class="questionDetail.is_correct ? 'text-green-500 border-green-500' : 'text-red-500 border-red-500'">
+                            {{ questionDetail.title }}
                         </div>
                     </div>
                 </div>

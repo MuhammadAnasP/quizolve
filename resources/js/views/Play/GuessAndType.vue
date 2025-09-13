@@ -17,7 +17,9 @@ const props = defineProps({
     maxAttempted: Boolean
 });
 
-const quizData = ref({});
+const quizData = ref([]);
+const quizConfiguration = ref({});
+const answerData = ref([]);
 const difficultyLevel = ref('');
 
 const stickyHeader = ref(null);
@@ -63,7 +65,7 @@ const handleInputChange = () => {
 const checkMatchForSpecificRow = () => {
     if (selectedRows.value.includes(currentRowIndex.value)) return;
 
-    const answer = quizData.value.answers[currentRowIndex.value];
+    const answer = quizData.value[currentRowIndex.value];
     if (isMatching(answer, currentRowIndex.value)) {
         selectedRows.value.push(currentRowIndex.value);
         userScore.value++;
@@ -73,7 +75,7 @@ const checkMatchForSpecificRow = () => {
             indicatorClass.value = 'bg-black';
         }, 250);
 
-        if (selectedRows.value.length === quizData.value.answers.length) {
+        if (selectedRows.value.length === quizData.value.length) {
             submitQuizResults();
             return;
         }
@@ -83,7 +85,7 @@ const checkMatchForSpecificRow = () => {
 
 const checkMatchesForAllRows = () => {
     let matchFound = false;
-    quizData.value.answers.forEach((answer, index) => {
+    quizData.value.forEach((answer, index) => {
         if (selectedRows.value.includes(index)) return;
 
         if (isMatching(answer, index)) {
@@ -99,29 +101,30 @@ const checkMatchesForAllRows = () => {
             indicatorClass.value = 'bg-black';
         }, 250);
 
-        if (selectedRows.value.length === quizData.value.answers.length) {
+        if (selectedRows.value.length === quizData.value.length) {
             submitQuizResults();
             return;
         }
     }
 }
 
-const isMatching = (answer, key) => {
+const isMatching = (question, key) => {
     const normalizedInput = userInput.value.toLowerCase().trim();
-    return (normalizedInput && (normalizedInput === answer.answer.toLowerCase().trim() ||
-        normalizedInput === answer.extra_match.toLowerCase().trim()));
+    let content = JSON.parse(question.content);
+    return (normalizedInput && (normalizedInput === content.answer.toLowerCase().trim() ||
+        (null !== content.extra_match && normalizedInput === content.extra_match.toLowerCase().trim())));
 }
 
 const nextRow = () => {
     do {
-        currentRowIndex.value = (currentRowIndex.value + 1) % quizData.value.answers.length;
+        currentRowIndex.value = (currentRowIndex.value + 1) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
     checkMatchForSpecificRow();
 }
 
 const previousRow = () => {
     do {
-        currentRowIndex.value = (currentRowIndex.value - 1 + quizData.value.answers.length) % quizData.value.answers.length;
+        currentRowIndex.value = (currentRowIndex.value - 1 + quizData.value.length) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
     checkMatchForSpecificRow();
 }
@@ -175,11 +178,11 @@ const submitQuizResults = async () => {
     quizStatus.concluded = true;
 
     const result = {};
-    quizData.value.answers.forEach((item, index) => {
+    quizData.value.forEach((item, index) => {
         if (selectedRows.value.includes(index)) {
-            result[item.answer] = 'true';
+            result[item.id] = 'true';
         } else {
-            result[item.answer] = 'false';
+            result[item.id] = 'false';
             remainingRows.value.push(index);
         }
     });
@@ -188,7 +191,7 @@ const submitQuizResults = async () => {
         quiz_id: props.quizDetails.id,
         difficulty_level: difficultyLevel.value,
         user_score: userScore.value,
-        total_score: quizData.value.answers.length,
+        total_score: quizData.value.length,
         user_time: props.quizDetails.time - Math.floor(timeRemaining.value / 1000),
         total_time: props.quizDetails.time,
         result: result
@@ -241,7 +244,11 @@ onBeforeUnmount(() => {
 });
 
 onMounted(async () => {
-    quizData.value = JSON.parse(props.quizDetails.question[0].content);
+    quizData.value = props.quizDetails.question;
+    quizData.value.forEach((question, index) => {
+        answerData.value[index] = JSON.parse(question.content);
+    });
+    quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
 
     difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
 
@@ -250,7 +257,7 @@ onMounted(async () => {
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
     if (props.quizDetails.shuffle_question) {
-        shuffleArray(quizData.value.answers);
+        shuffleArray(quizData.value);
     }
     if (stickyHeader.value) {
         stickyTop.value = stickyHeader.value.offsetTop;
@@ -267,7 +274,8 @@ onMounted(async () => {
             id="sticky-header" ref="stickyHeader"
             :class="['lg:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
             <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
-                <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                <select v-model="difficultyLevel"
+                    class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
                     <option v-if="quizDetails.medium" value="medium">Medium</option>
                     <option v-if="quizDetails.hard" value="hard">Hard</option>
@@ -302,7 +310,7 @@ onMounted(async () => {
                 <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
                 &nbsp;
                 <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
-                <h1 v-if="quizData.answers" class="text-3xl font-bold">{{ userScore + '/' + quizData.answers.length }}</h1>
+                <h1 v-if="quizData" class="text-3xl font-bold">{{ userScore + '/' + quizData.length }}</h1>
             </div>
         </div>
         <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
@@ -321,21 +329,26 @@ onMounted(async () => {
         <table v-if="!quizStatus.notStarted" class="w-full text-left text-md border border-black">
             <thead class="text-gray-700 bg-gray-200">
                 <tr class="border border-2">
-                    <th v-if="quizData.is_answer_hint_visible" class="p-3">{{ quizData.answer_hint_title }}</th>
-                    <th class="p-3">{{ quizData.answer_title }}</th>
-                    <th v-if="quizData.is_answer_extra_hint_visible" class="p-3">{{ quizData.answer_extra_hint_title }}</th>
+                    <th v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{
+                        quizConfiguration.answer_hint_title }}</th>
+                    <th class="p-3">{{ quizConfiguration.answer_title }}</th>
+                    <th v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{
+                        quizConfiguration.answer_extra_hint_title }}</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(answer, key) in quizData.answers" :key="key" class="border border-2">
-                    <td v-if="quizData.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
+                <tr v-for="(answer, key) in answerData" :key="key" class="border border-2">
+                    <td v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
                     <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'easy' ? 'bg-green-200' : '',
                         difficultyLevel === 'medium' ? 'cursor-pointer' : '']">
-                        <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">{{ answer.answer }}</span>
-                        <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">{{ answer.answer
-                        }}</span>
+                        <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">
+                            {{ answer.answer }}
+                        </span>
+                        <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">
+                            {{ answer.answer }}
+                        </span>
                     </td>
-                    <td v-if="quizData.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint }}</td>
+                    <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint }}</td>
                 </tr>
             </tbody>
         </table>

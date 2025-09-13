@@ -571,7 +571,20 @@ class UserController extends Controller
                 }
                 break;
             case 'guess_and_type':
-                $questionResults = $content['result'];
+                $questionIds = array_keys($content['result']);
+                $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
+
+                foreach ($questionIds as $qid) {
+                    $question = $questions->get($qid);
+                    $isCorrect = $content['result'][$qid] === 'true';
+
+                    if ($question) {
+                        $questionResults[] = [
+                            'title' => $question->title,
+                            'is_correct' => $isCorrect,
+                        ];
+                    }
+                }
                 break;
             case 'items_pick':
                 break;

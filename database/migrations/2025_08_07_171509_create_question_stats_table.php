@@ -18,16 +18,16 @@ return new class extends Migration
             $table->foreignIdFor(Quiz::class);
             $table->foreignIdFor(Question::class)->nullable();
             $table->string('title', 800);
-            $table->integer('total_attempts');
-            $table->integer('correct_attempts');
-            $table->integer('total_attempts_easy');
-            $table->integer('correct_attempts_easy');
-            $table->integer('total_attempts_medium');
-            $table->integer('correct_attempts_medium');
-            $table->integer('total_attempts_hard');
-            $table->integer('correct_attempts_hard');
-            $table->integer('total_attempts_expert');
-            $table->integer('correct_attempts_expert');
+            $table->integer('total_attempts')->default(0);
+            $table->integer('correct_attempts')->default(0);
+            $table->integer('total_attempts_easy')->default(0);
+            $table->integer('correct_attempts_easy')->default(0);
+            $table->integer('total_attempts_medium')->default(0);
+            $table->integer('correct_attempts_medium')->default(0);
+            $table->integer('total_attempts_hard')->default(0);
+            $table->integer('correct_attempts_hard')->default(0);
+            $table->integer('total_attempts_expert')->default(0);
+            $table->integer('correct_attempts_expert')->default(0);
 
             $table->unique(['quiz_id', 'title']);
         });

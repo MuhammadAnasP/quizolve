@@ -108,7 +108,7 @@ class QuizController extends Controller
         $quiz_basic_data = $request->validate([
             'title'         => 'required|string|max:255',
             'category_id'   => 'required',
-            'type'          => 'required|string',
+            'type'          => 'required|string|in:guess_and_type,multiple_options,items_pick',
             'options_count' => 'required_if:type,multiple_options'
         ], [
             'category_id.required'      => 'The category field is required',
@@ -116,6 +116,8 @@ class QuizController extends Controller
         ]);
 
         $quiz_type = $quiz_basic_data['type'];
+        $quiz_configuration = 'guess_and_type' === $quiz_type ? '{"is_answer_hint_visible":false,"answer_hint_title":null,"answer_title":null,"is_answer_extra_hint_visible":false,"answer_extra_hint_title":null}' : null;
+
         $quiz_other_details = [
             'user_id'                => Auth::user()->id,
             'description'            => '',
@@ -137,6 +139,7 @@ class QuizController extends Controller
             'private'                => false,
             'plays'                  => 0,
             'status'                 => 'draft',
+            'configuration'          => $quiz_configuration,
             'tags'                   => ''
         ];
 
@@ -324,6 +327,30 @@ class QuizController extends Controller
                     DB::table('questions')->where('quiz_id', $quiz_id)->delete();
                 }
             }
+
+            $questions = Question::where('quiz_id', $quiz_id)->select('id', 'title')->get();
+            $valid_question_ids = $questions->pluck('id')->toArray();
+
+            DB::table('question_stats')
+                ->where('quiz_id', $quiz_id)
+                ->whereNotIn('question_id', $valid_question_ids)
+                ->delete();
+
+            if (!empty($valid_question_ids)) {
+                foreach ($questions as $question_item) {
+                    DB::table('question_stats')->updateOrInsert(
+                        [
+                            'quiz_id' => $quiz_id,
+                            'question_id' => $question_item->id,
+                        ],
+                        [
+                            'quiz_id' => $quiz_id,
+                            'question_id' => $question_item->id,
+                            'title' => $question_item->title
+                        ]
+                    );
+                }
+            }
         }
 
         return response()->json([
@@ -443,7 +470,7 @@ class QuizController extends Controller
 
         unset($answer_content['difficulty_level']);
 
-        if (Auth::user()->id === $quiz->user_id) {
+        if (Auth::user() && Auth::user()->id === $quiz->user_id) {
             return response()->json([
                 'status'  => 'success',
                 'message' => 'Quiz results submitted successfully.',
@@ -535,6 +562,7 @@ class QuizController extends Controller
                 switch ($quiz->type) {
 
                     case 'multiple_options':
+                    case 'guess_and_type':
                         $question_titles = Question::whereIn('id', array_keys($result))
                             ->pluck('title', 'id');
 
@@ -557,44 +585,6 @@ class QuizController extends Controller
                                 DB::table('question_stats')->insert([
                                     'quiz_id' => $quiz_id,
                                     'question_id' => $question_id,
-                                    'title' => $title,
-                                    'total_attempts' => 1,
-                                    'correct_attempts' => $correctAttempt,
-
-                                    'total_attempts_easy'     => $difficulty_level === 'easy' ? 1 : 0,
-                                    'correct_attempts_easy'   => $difficulty_level === 'easy' ? $correctAttempt : 0,
-
-                                    'total_attempts_medium'   => $difficulty_level === 'medium' ? 1 : 0,
-                                    'correct_attempts_medium' => $difficulty_level === 'medium' ? $correctAttempt : 0,
-
-                                    'total_attempts_hard'     => $difficulty_level === 'hard' ? 1 : 0,
-                                    'correct_attempts_hard'   => $difficulty_level === 'hard' ? $correctAttempt : 0,
-
-                                    'total_attempts_expert'   => $difficulty_level === 'expert' ? 1 : 0,
-                                    'correct_attempts_expert' => $difficulty_level === 'expert' ? $correctAttempt : 0,
-                                ]);
-                            }
-                        }
-                        break;
-
-                    case 'guess_and_type':
-                        foreach ($result as $title => $value) {
-                            $correctAttempt = $value === 'true' ? 1 : 0;
-
-                            $updated = DB::table('question_stats')
-                                ->where('quiz_id', $quiz_id)
-                                ->where('title', $title)
-                                ->update([
-                                    'total_attempts' => DB::raw('total_attempts + 1'),
-                                    'correct_attempts' => DB::raw("correct_attempts + $correctAttempt"),
-                                    "total_attempts_{$difficulty_level}" => DB::raw("total_attempts_{$difficulty_level} + 1"),
-                                    "correct_attempts_{$difficulty_level}" => DB::raw("correct_attempts_{$difficulty_level} + $correctAttempt"),
-                                ]);
-
-                            if (!$updated) {
-                                DB::table('question_stats')->insert([
-                                    'quiz_id' => $quiz_id,
-                                    'question_id' => null,
                                     'title' => $title,
                                     'total_attempts' => 1,
                                     'correct_attempts' => $correctAttempt,
