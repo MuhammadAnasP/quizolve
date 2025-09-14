@@ -29,6 +29,7 @@ const quizData = reactive({
     options_count: 4,
     time: '',
     private: false,
+    hide_results: false,
     shuffle_question: false,
     points_eligibility: false,
     max_attempts: '',
@@ -67,6 +68,7 @@ const prefilledSubcategoryOptions = ref([]);
 const isLoading = ref(true);
 const isSaveButtonLoading = ref(false);
 const isDraftButtonLoading = ref(false);
+const linkCopied = ref(false);
 
 const errors = ref({});
 
@@ -151,6 +153,25 @@ const deleteItem = (key) => {
     }
 }
 
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+const getLink = () => {
+    return window.location.origin + '/quiz/play/' + quizDetails.value.display_id + '/' + createSlug(quizData.title);
+}
+
+const copyLink = async () => {
+    try {
+        await navigator.clipboard.writeText(getLink());
+        linkCopied.value = true;
+
+        setTimeout(() => linkCopied.value = false, 2000);
+    } catch (err) {
+        console.error('Failed to copy:', err);
+    }
+}
+
 onMounted(async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
@@ -204,6 +225,7 @@ onMounted(async () => {
         quizData.options_count = quizDetails.value.options_count;
 
         quizData.private = quizDetails.value.private ? true : false;
+        quizData.hide_results = quizDetails.value.hide_results ? true : false;
         quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
         quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
         quizData.max_attempts = -1 !== quizDetails.value.max_attempts ? quizDetails.value.max_attempts : '';
@@ -248,14 +270,14 @@ onMounted(async () => {
             </div>
 
             <div class="lg:flex">
-                <InputField class="flex-1 lg:flex-none lg:w-1/2 lg:p-2" label="Quiz title" v-model="quizData.title" />
+                <InputField class="flex-1 lg:flex-none lg:w-1/2 lg:p-2" label="Title" v-model="quizData.title" />
                 <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Category" v-model="quizData.category_id"
                     :options="categories" :errors="errors.category_id" />
-                <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Quiz time" v-model="quizData.time"
+                <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Time" v-model="quizData.time"
                     :options="getTimes()" :errors="errors.time" />
             </div>
 
-            <TextareaField class="flex-1 lg:flex-none lg:w-full lg:p-2" label="Quiz description (maximum 1000 characters)"
+            <TextareaField class="flex-1 lg:flex-none lg:w-full lg:p-2" label="Description (maximum 1000 characters)"
                 v-model="quizData.description" />
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
@@ -264,18 +286,41 @@ onMounted(async () => {
             </div>
 
             <div class="lg:pl-2">
+                <SingleCheckboxField label="Shuffle questions for each plays"
+                    extraLabel="The order of questions will be randomized each time a user starts the quiz."
+                    v-model="quizData.shuffle_question" />
+                <SingleCheckboxField label="Make this quiz eligble for points"
+                    extraLabel="Players will earn points for completing this quiz, based on their performance."
+                    v-model="quizData.points_eligibility" />
+            </div>
+
+            <div class="lg:flex ">
+                <InputField label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts)"
+                    class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" v-model="quizData.max_attempts" />
+
+                <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3"
+                    label="Points drop percentage per attempts (Set to 0% to award full points on all attempts)"
+                    :options="{ 100: '100%', 75: '75%', 50: '50%', 25: '25%', 0: '0%' }"
+                    v-model="quizData.points_drop_percentage" />
+            </div>
+
+            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <div class="mb-4 lg:pl-2">
+                <h1 class="text-xl font-bold">Private quiz settings</h1>
+            </div>
+
+            <div class="lg:pl-2">
                 <SingleCheckboxField label="Mark this as a private quiz"
                     extraLabel="A link will be provided to access private quizzes. You can share this link to the players/contestants."
                     v-model="quizData.private" />
-                <SingleCheckboxField label="Shuffle questions for each plays" v-model="quizData.shuffle_question" />
-                <SingleCheckboxField label="Make this quiz eligble for points" v-model="quizData.points_eligibility" />
+                <SingleCheckboxField label="Hide results after submission"
+                    extraLabel="Users will not see their score, correct answers, or any feedback after submitting the quiz."
+                    v-model="quizData.hide_results" />
+                <div class="my-3 mr-2 flex justify-between border-2 border-slate-300 p-5">
+                    <p class="text-blue-700 font-bold text-lg">{{ getLink() }}</p>
+                    <ButtonSecondary @click="copyLink">{{ linkCopied ? 'Copied!' : 'Copy URL' }}</ButtonSecondary>
+                </div>
             </div>
-
-            <InputField label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts)"
-                class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" v-model="quizData.max_attempts" />
-
-            <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3" label="Points drop percentage per attempts"
-                :options="{ 100: 100, 75: 75, 50: 50, 25: 25, 0: 0 }" v-model="quizData.points_drop_percentage" />
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
@@ -291,7 +336,7 @@ onMounted(async () => {
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz tags and keywords</h1>
-                <p class="font-semibold text-sm text-slate-700">Use "|" to separate items (maximum 400 characters).</p>
+                <p class="font-semibold text-sm text-slate-400">Use "|" to separate items (maximum 400 characters).</p>
             </div>
 
             <div class="lg:p-2">
@@ -301,9 +346,9 @@ onMounted(async () => {
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Difficulty levels</h1>
-                <p class="font-semibold text-sm text-slate-700">
+                <p class="font-semibold text-sm text-slate-400">
                     Click to select or unselect. Atleast one difficulty level required.</p>
-                <p class="font-semibold text-sm text-slate-700">We recommend to select them all.</p>
+                <p class="font-semibold text-sm text-slate-400">We recommend to select them all.</p>
             </div>
 
             <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
@@ -312,8 +357,10 @@ onMounted(async () => {
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
-                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span></dd>
-                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the quiz
+                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span>
+                                    </dd>
+                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the
+                                        quiz
                                     </dd>
                                 </dl>
                                 <p class="p-3 bg-blue-300"></p>
@@ -327,20 +374,24 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
                                     </dd>
-                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the quiz
+                                    <dd>- Wrong answers <span class="font-bold text-green-500">will not end</span> the
+                                        quiz
                                     </dd>
                                 </dl>
                                 <p class="p-3 bg-blue-500"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for medium level" v-model="quizData.points_medium" />
+                        <InputField type="number" label="Max points for medium level"
+                            v-model="quizData.points_medium" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
-                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span></dd>
-                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz</dd>
+                                    <dd>- Question skip option <span class="font-bold text-green-500">available</span>
+                                    </dd>
+                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz
+                                    </dd>
                                 </dl>
                                 <p class="p-3 bg-blue-700"></p>
                             </div>
@@ -353,12 +404,14 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
                                     </dd>
-                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz</dd>
+                                    <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz
+                                    </dd>
                                 </dl>
                                 <p class="p-3 bg-blue-900"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for expert level" v-model="quizData.points_expert" />
+                        <InputField type="number" label="Max points for expert level"
+                            v-model="quizData.points_expert" />
                     </div>
                 </div>
 
@@ -422,7 +475,8 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-500"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for medium level" v-model="quizData.points_medium" />
+                        <InputField type="number" label="Max points for medium level"
+                            v-model="quizData.points_medium" />
                     </div>
                     <div class="flex-col">
                         <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
@@ -444,7 +498,8 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-900"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for expert level" v-model="quizData.points_expert" />
+                        <InputField type="number" label="Max points for expert level"
+                            v-model="quizData.points_expert" />
                     </div>
                 </div>
 
@@ -482,7 +537,8 @@ onMounted(async () => {
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Hint"
                                 v-model="gatAnswer.content.hint" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Answer"
-                                v-model="gatAnswer.content.answer" @input="gatAnswer.title = gatAnswer.content.answer" />
+                                v-model="gatAnswer.content.answer"
+                                @input="gatAnswer.title = gatAnswer.content.answer" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra match"
                                 v-model="gatAnswer.content.extra_match" />
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Extra hint"

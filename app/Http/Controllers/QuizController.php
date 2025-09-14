@@ -137,6 +137,7 @@ class QuizController extends Controller
             'points_drop_percentage' => 100,
             'featured'               => false,
             'private'                => false,
+            'hide_results'           => false,
             'plays'                  => 0,
             'status'                 => 'draft',
             'configuration'          => $quiz_configuration,
@@ -202,8 +203,9 @@ class QuizController extends Controller
             'points_expert'          => ! empty($request['points_expert']) ? $request['points_expert'] : 0,
             'points_drop_percentage' => ! empty($request['points_drop_percentage']) ? $request['points_drop_percentage'] : 0,
             'private'                => $request['private'] ? true : false,
+            'hide_results'           => $request['hide_results'] ? true : false,
             'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),
-            'configuration'          => $request['configuration'] ? json_encode($request['configuration']) : null,
+            'configuration'          => $request['configuration'] && ! empty($quiz->type) && 'guess_and_type' === $quiz->type ? json_encode($request['configuration']) : null,
             'tags'                   => ! empty($request['tags']) ? $request['tags'] : '',
         ];
 
@@ -252,7 +254,7 @@ class QuizController extends Controller
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
-                    if (!empty($deleted_questions)) {
+                    if (! empty($deleted_questions)) {
                         foreach ($deleted_questions as $deleted_question_id) {
                             DB::table('questions')->where('id', $deleted_question_id)->delete();
                         }
@@ -285,7 +287,7 @@ class QuizController extends Controller
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
-                    if (!empty($deleted_questions)) {
+                    if (! empty($deleted_questions)) {
                         foreach ($deleted_questions as $deleted_question_id) {
                             DB::table('questions')->where('id', $deleted_question_id)->delete();
                         }
@@ -318,7 +320,7 @@ class QuizController extends Controller
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
-                    if (!empty($deleted_questions)) {
+                    if (! empty($deleted_questions)) {
                         foreach ($deleted_questions as $deleted_question_id) {
                             DB::table('questions')->where('id', $deleted_question_id)->delete();
                         }
@@ -336,7 +338,7 @@ class QuizController extends Controller
                 ->whereNotIn('question_id', $valid_question_ids)
                 ->delete();
 
-            if (!empty($valid_question_ids)) {
+            if (! empty($valid_question_ids)) {
                 foreach ($questions as $question_item) {
                     DB::table('question_stats')->updateOrInsert(
                         [
@@ -400,7 +402,10 @@ class QuizController extends Controller
             $self_rating = Rating::where('quiz_id', $quiz_id)->where('user_id', $user_id)->value('rating');
             $user_preference = UserDetail::where('user_id', $user_id)->value('preference');
 
-            $attempts_count = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->pluck('points_credited_attempts');
+            $attempt = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->select('points_credited_attempts')->first();
+            if ($attempt) {
+                $attempts_count = $attempt->points_credited_attempts;
+            }
             if (-1 !== $quiz_details['max_attempts']) {
                 if ($attempts_count >= $quiz_details['max_attempts']) {
                     $max_attempted = true;
