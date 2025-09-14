@@ -234,8 +234,9 @@ onMounted(() => {
                         <input type="hidden" id="quiz-user-rating" value="0">
                     </div>
                     <p class="text-lg text-gray-500 hidden lg:block">|</p>
-                    <p class="text-sm font-semibold hidden lg:block"><span class="quiz-plays-count">{{ playsCount
-                    }}</span> {{ 1 === playsCount ? 'PLAY' : 'PLAYS' }}</p>
+                    <p class="text-sm font-semibold hidden lg:block">
+                        <span class="quiz-plays-count">{{ playsCount }}</span> {{ 1 === playsCount ? 'PLAY' : 'PLAYS' }}
+                    </p>
                 </div>
                 <div v-if="quizDetails && quizDetails.category"
                     class="lg:flex flex-wrap gap-5 items-center hidden lg:block">
@@ -261,7 +262,7 @@ onMounted(() => {
             </div>
             <component :is="currentComponent" :quizDetails="quizDetails" :userPreferences="data.user_preference"
                 :maxAttempted="data.max_attempted" @quiz-started="quizNotStarted = false"
-                @quiz-submitted="authStore.isLoggedIn && authStore.userData.user_id !== quizDetails.user.id ? playsCount++ : playsCount"
+                @quiz-submitted="!authStore.isLoggedIn || (authStore.isLoggedIn && authStore.userData.user_id !== quizDetails.user.id) ? playsCount++ : playsCount"
                 @view-stats="viewStats">
             </component>
             <div v-if="quizNotStarted"
@@ -282,9 +283,7 @@ onMounted(() => {
                         <option v-if="quizDetails.easy" value="easy">Easy</option>
                         <option v-if="quizDetails.medium" value="medium">Medium</option>
                         <option v-if="quizDetails.hard" value="hard">Hard</option>
-                        <option v-if="quizDetails.expert && 'guess_and_type' !== quizDetails.type" value="expert">
-                            Expert
-                        </option>
+                        <option v-if="quizDetails.expert" value="expert">Expert</option>
                     </select>
                 </div>
                 <Loader v-if="statsLoading" />
@@ -458,6 +457,20 @@ onMounted(() => {
                             <dd>- Need to follow the order strictly</dd>
                             <dd v-if="pointsHard">- Maximum of
                                 <span class="font-bold">{{ pointsHard }}</span>
+                                points available
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div v-if="quizDetails.expert" class="mt-3 border-t-2 border-blue-300 py-2">
+                        <div class="flex flex-row justify-between">
+                            <p class="font-bold">Expert</p>
+                            <div class="bg-blue-700 p-3"></div>
+                        </div>
+                        <dl class="font-normal">
+                            <dd>- Need to enter correct answer</dd>
+                            <dd v-if="pointsExpert">- Maximum of
+                                <span class="font-bold">{{ pointsExpert }}</span>
                                 points available
                             </dd>
                         </dl>

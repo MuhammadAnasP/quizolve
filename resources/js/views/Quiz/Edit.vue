@@ -401,7 +401,7 @@ onMounted(async () => {
             </div>
 
             <div v-else-if="'guess_and_type' === quizData.type">
-                <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-3 lg:grid-cols-3">
+                <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-2 lg:grid-cols-4">
                     <div class="flex-col">
                         <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
                             <div class="flex justify-between">
@@ -435,8 +435,18 @@ onMounted(async () => {
                         </RichCheckbox>
                         <InputField type="number" label="Max points for hard level" v-model="quizData.points_hard" />
                     </div>
+                    <div class="flex-col">
+                        <RichCheckbox label="Expert" id="expert" v-model="quizData.expert">
+                            <div class="flex justify-between">
+                                <dl class="font-normal">
+                                    <dd>- Need to submit correct answer</dd>
+                                </dl>
+                                <p class="p-3 bg-blue-900"></p>
+                            </div>
+                        </RichCheckbox>
+                        <InputField type="number" label="Max points for expert level" v-model="quizData.points_expert" />
+                    </div>
                 </div>
-                <input type="hidden" name="expert" value="0">
 
                 <hr class="mb-6 mx-2 border-t-4 border-blue-800">
                 <div class="mb-4 lg:pl-2">

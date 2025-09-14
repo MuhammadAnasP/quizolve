@@ -57,7 +57,13 @@ const updateTime = (time) => {
 const handleInputChange = () => {
     if (difficultyLevel.value === 'easy') {
         checkMatchesForAllRows();
-    } else {
+    } else if (difficultyLevel.value !== 'expert') {
+        checkMatchForSpecificRow();
+    }
+}
+
+const handleEnterKey = () => {
+    if (difficultyLevel.value === 'expert' && userInput.value.length !== 0) {
         checkMatchForSpecificRow();
     }
 }
@@ -80,6 +86,9 @@ const checkMatchForSpecificRow = () => {
             return;
         }
         nextRow();
+    } else if (difficultyLevel.value === 'expert') {
+        submitQuizResults();
+        return;
     }
 }
 
@@ -119,14 +128,18 @@ const nextRow = () => {
     do {
         currentRowIndex.value = (currentRowIndex.value + 1) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
-    checkMatchForSpecificRow();
+    if (difficultyLevel.value !== 'expert') {
+        checkMatchForSpecificRow();
+    }
 }
 
 const previousRow = () => {
     do {
         currentRowIndex.value = (currentRowIndex.value - 1 + quizData.value.length) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
-    checkMatchForSpecificRow();
+    if (difficultyLevel.value !== 'expert') {
+        checkMatchForSpecificRow();
+    }
 }
 
 const quizTime = props.quizDetails.time * 1000;
@@ -253,7 +266,7 @@ onMounted(async () => {
     difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
 
     if (!props.quizDetails[difficultyLevel.value]) {
-        const levelList = ['easy', 'medium', 'hard'];
+        const levelList = ['easy', 'medium', 'hard', 'expert'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
     if (props.quizDetails.shuffle_question) {
@@ -279,6 +292,7 @@ onMounted(async () => {
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
                     <option v-if="quizDetails.medium" value="medium">Medium</option>
                     <option v-if="quizDetails.hard" value="hard">Hard</option>
+                    <option v-if="quizDetails.expert" value="expert">Expert</option>
                 </select>
                 <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
                     PLAY QUIZ
@@ -288,9 +302,12 @@ onMounted(async () => {
             <div v-if="quizStatus.onGoing" class="flex items-center gap-1">
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
                 <p :class="['py-4 px-2', indicatorClass]"></p>
-                <InputField @input="handleInputChange" v-model="userInput" placeholder="Type here..." divClass="mb-0"
-                    :inline="true" inputClass="border-2" />
+                <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput"
+                    placeholder="Type here..." divClass="mb-0" :inline="true" inputClass="border-2" />
                 <p :class="['py-4 px-2', indicatorClass]"></p>
+                <ButtonSecondary v-if="difficultyLevel === 'expert'" @click="checkMatchForSpecificRow">
+                    ENTER
+                </ButtonSecondary>
                 <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
             </div>
 

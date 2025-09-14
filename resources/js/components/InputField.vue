@@ -25,6 +25,8 @@ const props = defineProps({
     }
 });
 
+const emit = defineEmits(['enter', 'update:modelValue']);
+
 const isPasswordVisible = ref(false);
 const model = defineModel();
 </script>
@@ -35,7 +37,7 @@ const model = defineModel();
         <div :class="['relative', divClass]">
             <input :type="isPasswordVisible ? 'text' : type" v-model="model"
                 :class="['text-sm w-full rounded-md border border-solid border-gray-500 px-3 py-2.5 h-10 font-semibold text-gray-700 focus:border-blue-600 focus:outline-none pr-10', inputClass]"
-                :placeholder="placeholder" />
+                :placeholder="placeholder" @keydown.enter="$emit('enter')" />
             <button v-if="type === 'password'" type="button" @click="isPasswordVisible = !isPasswordVisible"
                 class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700">
                 <EyeSlash v-if="isPasswordVisible" />
