@@ -16,6 +16,10 @@ import Accordion from '../../components/Accordion.vue';
 import Loader from '../../components/Loader.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 import RichTextEditor from '../../components/RichTextEditor.vue';
+import Copy from '../../components/icons/Copy.vue';
+import Tick from '../../components/icons/Tick.vue';
+import Unlock from '../../components/icons/Unlock.vue';
+import Lock from '../../components/icons/Lock.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -30,6 +34,7 @@ const quizData = reactive({
     time: '',
     private: false,
     hide_results: false,
+    locked: false,
     shuffle_question: false,
     points_eligibility: false,
     max_attempts: '',
@@ -68,6 +73,7 @@ const prefilledSubcategoryOptions = ref([]);
 const isLoading = ref(true);
 const isSaveButtonLoading = ref(false);
 const isDraftButtonLoading = ref(false);
+const isLockButtonLoading = ref(false);
 const linkCopied = ref(false);
 
 const errors = ref({});
@@ -172,6 +178,21 @@ const copyLink = async () => {
     }
 }
 
+const lockOrUnlokQuiz = async (flag) => {
+    isLockButtonLoading.value = true;
+    try {
+        await axios.post(`/quizzes/${quizId}/lock-unlock`, { flag });
+        quizData.locked = flag;
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors;
+        } else {
+            console.error('Quiz lock unlock updation failed: ', error);
+        }
+    }
+    isLockButtonLoading.value = false;
+}
+
 onMounted(async () => {
     try {
         const response = await axios.get(`/quizzes/${quizId}/edit`);
@@ -226,6 +247,8 @@ onMounted(async () => {
 
         quizData.private = quizDetails.value.private ? true : false;
         quizData.hide_results = quizDetails.value.hide_results ? true : false;
+        quizData.locked = quizDetails.value.locked ? true : false;
+
         quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
         quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
         quizData.max_attempts = -1 !== quizDetails.value.max_attempts ? quizDetails.value.max_attempts : '';
@@ -316,9 +339,33 @@ onMounted(async () => {
                 <SingleCheckboxField label="Hide results after submission"
                     extraLabel="Users will not see their score, correct answers, or any feedback after submitting the quiz."
                     v-model="quizData.hide_results" />
-                <div class="my-3 mr-2 flex justify-between border-2 border-slate-300 p-5">
-                    <p class="text-blue-700 font-bold text-lg">{{ getLink() }}</p>
-                    <ButtonSecondary @click="copyLink">{{ linkCopied ? 'Copied!' : 'Copy URL' }}</ButtonSecondary>
+                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
+                    <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
+                    <Tick v-if="linkCopied" />
+                    <Copy v-else @click="copyLink" class="cursor-pointer" />
+                </div>
+                <div
+                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
+                    <div>
+                        <p v-if="quizData.locked"
+                            class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
+                            Status:
+                            <Lock /> Locked — <span class="text-red-500">Users cannot take this quiz.</span>
+                            <span class="hidden lg:block">Click "Unlock" to enable access</span>
+                        </p>
+                        <p v-else class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
+                            Status:
+                            <Unlock /> Unlocked — <span class="text-green-500">Users can take this quiz.</span>
+                            <span class="hidden lg:block">Click "Lock" to disable access</span>
+                        </p>
+                    </div>
+                    <div class="mt-4 lg:mt-0">
+                        <ButtonSecondary @click="lockOrUnlokQuiz(!quizData.locked)"
+                            :customClass="`text-${quizData.locked ? 'green' : 'red'}-500`">
+                            <span v-if="!isLockButtonLoading">{{ quizData.locked ? 'Unlock' : 'Lock' }} quiz?</span>
+                            <ButtonLoader size="5" v-else />
+                        </ButtonSecondary>
+                    </div>
                 </div>
             </div>
 

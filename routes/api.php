@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/quizzes/create', [QuizController::class, 'create']);
     Route::get('/quizzes/{id}/edit', [QuizController::class, 'edit']);
     Route::post('/quizzes/{id}/edit', [QuizController::class, 'do_edit']);
+    Route::post('/quizzes/{id}/lock-unlock', [QuizController::class, 'do_lock_or_unlock']);
 
     Route::get('/quizzes/random', [QuizController::class, 'random_quiz']);
 

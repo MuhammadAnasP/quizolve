@@ -138,6 +138,7 @@ class QuizController extends Controller
             'featured'               => false,
             'private'                => false,
             'hide_results'           => false,
+            'locked'                 => false,
             'plays'                  => 0,
             'status'                 => 'draft',
             'configuration'          => $quiz_configuration,
@@ -358,6 +359,25 @@ class QuizController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Quiz updated successfully.'
+        ], 201);
+    }
+
+    public function do_lock_or_unlock($display_id, Request $request)
+    {
+        $quiz = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])
+            ->where('display_id', $display_id)
+            ->select('id', 'user_id')
+            ->first();
+
+        if ($quiz->user_id !== Auth::user()->id) {
+            return;
+        }
+
+        $quiz->update(['locked' => $request['flag']]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Quiz lock unlock status successfully.'
         ], 201);
     }
 

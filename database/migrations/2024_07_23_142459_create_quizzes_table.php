@@ -39,6 +39,7 @@ return new class extends Migration
             $table->boolean('featured');
             $table->boolean('private');
             $table->boolean('hide_results');
+            $table->boolean('locked');
             $table->integer('plays');
             $table->string('status', 10);
             $table->text('configuration')->nullable();
