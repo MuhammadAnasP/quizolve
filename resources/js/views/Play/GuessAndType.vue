@@ -283,7 +283,9 @@ onMounted(async () => {
     <div class="border-t-2 border-blue-100">
         <LoginModal v-model:display="showLoginModal" />
         <SettingsModal v-model:display="showSettingsModal" :quizTime="quizDetails.time" @time-updated="updateTime" />
-        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
+        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
+            || (!quizDetails.private && !maxAttempted)
+            || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
             id="sticky-header" ref="stickyHeader"
             :class="['lg:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
             <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
@@ -339,9 +341,18 @@ onMounted(async () => {
             <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">EDIT</router-link>
         </p>
-        <p v-else-if="maxAttempted" class="text-orange-600 font-semibold mb-2">
-            <span class="font-bold">NOTE:</span>
-            You have reached the maximum number of attempts allowed for this quiz.
+        <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
+            class="text-red-500 font-semibold my-2 demo-quiz-msg">
+            <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ? quizConfiguration.locked_message
+                : 'This quiz is currently not available for participation.' }}
+        </p>
+        <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
+            <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this quiz.
+        </p>
+        <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
+            class="text-red-500 font-semibold my-2 demo-quiz-msg">
+            <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
+            <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
         </p>
         <table v-if="!quizStatus.notStarted" class="w-full text-left text-md border border-black">
             <thead class="text-gray-700 bg-gray-200">

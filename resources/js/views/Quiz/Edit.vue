@@ -49,6 +49,7 @@ const quizData = reactive({
     points_hard: '',
     points_expert: '',
     configuration: {
+        locked_message: 'This quiz is currently not available for participation.',
         is_answer_hint_visible: false,
         answer_hint_title: '',
         answer_title: '',
@@ -216,9 +217,6 @@ onMounted(async () => {
                     content: JSON.parse(question.content)
                 };
             });
-
-            quizData.configuration = JSON.parse(quizDetails.value.configuration);
-
         } else if ('multiple_options' === quizDetails.value.type) {
             quizData.mto_data.questions = quizDetails.value.question.map((question) => {
                 return {
@@ -265,6 +263,8 @@ onMounted(async () => {
         quizData.points_medium = quizDetails.value.points_medium;
         quizData.points_hard = quizDetails.value.points_hard;
         quizData.points_expert = quizDetails.value.points_expert;
+
+        quizData.configuration = JSON.parse(quizDetails.value.configuration);
 
         categories.value = response.data.categories.reduce((acc, item) => {
             acc[item.id] = item.title;
@@ -339,11 +339,7 @@ onMounted(async () => {
                 <SingleCheckboxField label="Hide results after submission"
                     extraLabel="Users will not see their score, correct answers, or any feedback after submitting the quiz."
                     v-model="quizData.hide_results" />
-                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
-                    <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
-                    <Tick v-if="linkCopied" />
-                    <Copy v-else @click="copyLink" class="cursor-pointer" />
-                </div>
+
                 <div
                     class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
                     <div>
@@ -366,6 +362,14 @@ onMounted(async () => {
                             <ButtonLoader size="5" v-else />
                         </ButtonSecondary>
                     </div>
+                </div>
+                <TextareaField class="lg:mr-2" label="Locked quiz message (Visible to participants)"
+                    v-model="quizData.configuration.locked_message" />
+
+                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
+                    <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
+                    <Tick v-if="linkCopied" />
+                    <Copy v-else @click="copyLink" class="cursor-pointer" />
                 </div>
             </div>
 

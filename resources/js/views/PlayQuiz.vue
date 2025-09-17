@@ -138,8 +138,8 @@ const getQuizData = async () => {
 
         if (quizDetails.value.points_eligibility && quizDetails.value.points_easy) {
             pointsEasy.value = quizDetails.value.points_easy;
-            if (data.value.attempts_count) {
-                pointsEasy.value = pointsEasy.value - (pointsEasy.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            if (data.value.pc_attempts_count) {
+                pointsEasy.value = pointsEasy.value - (pointsEasy.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
                 if (pointsEasy.value < 0) {
                     pointsEasy.value = 0;
                 }
@@ -148,8 +148,8 @@ const getQuizData = async () => {
 
         if (quizDetails.value.points_eligibility && quizDetails.value.points_medium) {
             pointsMedium.value = quizDetails.value.points_medium;
-            if (data.value.attempts_count) {
-                pointsMedium.value = pointsMedium.value - (pointsMedium.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            if (data.value.pc_attempts_count) {
+                pointsMedium.value = pointsMedium.value - (pointsMedium.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
                 if (pointsMedium.value < 0) {
                     pointsMedium.value = 0;
                 }
@@ -158,8 +158,8 @@ const getQuizData = async () => {
 
         if (quizDetails.value.points_eligibility && quizDetails.value.points_hard) {
             pointsHard.value = quizDetails.value.points_hard;
-            if (data.value.attempts_count) {
-                pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            if (data.value.pc_attempts_count) {
+                pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
                 if (pointsHard.value < 0) {
                     pointsHard.value = 0;
                 }
@@ -168,8 +168,8 @@ const getQuizData = async () => {
 
         if (quizDetails.value.points_eligibility && quizDetails.value.points_expert) {
             pointsExpert.value = quizDetails.value.points_expert;
-            if (data.value.attempts_count) {
-                pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.attempts_count / 100);
+            if (data.value.pc_attempts_count) {
+                pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
                 if (pointsExpert.value < 0) {
                     pointsExpert.value = 0;
                 }

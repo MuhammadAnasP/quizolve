@@ -116,7 +116,6 @@ class QuizController extends Controller
         ]);
 
         $quiz_type = $quiz_basic_data['type'];
-        $quiz_configuration = 'guess_and_type' === $quiz_type ? '{"is_answer_hint_visible":false,"answer_hint_title":null,"answer_title":null,"is_answer_extra_hint_visible":false,"answer_extra_hint_title":null}' : null;
 
         $quiz_other_details = [
             'user_id'                => Auth::user()->id,
@@ -141,7 +140,7 @@ class QuizController extends Controller
             'locked'                 => false,
             'plays'                  => 0,
             'status'                 => 'draft',
-            'configuration'          => $quiz_configuration,
+            'configuration'          => null,
             'tags'                   => ''
         ];
 
@@ -159,9 +158,6 @@ class QuizController extends Controller
     public function edit($display_id)
     {
         $quiz_details = Quiz::with(['question', 'subcategory'])->where('display_id', $display_id)->firstOrFail();
-        // if (! $quiz_details) {
-        //     abort(404, 'Quiz not found');
-        // }
 
         $data = [
             'categories'   => Category::all(),
@@ -206,7 +202,7 @@ class QuizController extends Controller
             'private'                => $request['private'] ? true : false,
             'hide_results'           => $request['hide_results'] ? true : false,
             'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),
-            'configuration'          => $request['configuration'] && ! empty($quiz->type) && 'guess_and_type' === $quiz->type ? json_encode($request['configuration']) : null,
+            'configuration'          => $request['configuration'] ? json_encode($request['configuration']) : null,
             'tags'                   => ! empty($request['tags']) ? $request['tags'] : '',
         ];
 
@@ -385,7 +381,7 @@ class QuizController extends Controller
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])
             ->where('display_id', $display_id)
-            ->where('status', 'published')
+            ->where('status', '<>', 'draft')
             ->first();
 
         if (!$quiz_details) {
@@ -414,7 +410,7 @@ class QuizController extends Controller
             'dislike_count' => $dislike_cnt
         ];
 
-        $self_rating = $attempts_count = 0;
+        $self_rating = $points_credited_attempts_count = $attempts_count = 0;
         $user_preference = '';
         $max_attempted = false;
         if (Auth::user()) {
@@ -422,18 +418,15 @@ class QuizController extends Controller
             $self_rating = Rating::where('quiz_id', $quiz_id)->where('user_id', $user_id)->value('rating');
             $user_preference = UserDetail::where('user_id', $user_id)->value('preference');
 
-            $attempt = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->select('points_credited_attempts')->first();
-            if ($attempt) {
-                $attempts_count = $attempt->points_credited_attempts;
+            $attempt_data = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->select('attempts', 'points_credited_attempts')->first();
+            if ($attempt_data) {
+                $attempts_count = $attempt_data->attempts;
+                $points_credited_attempts_count = $attempt_data->points_credited_attempts;
             }
             if (-1 !== $quiz_details['max_attempts']) {
                 if ($attempts_count >= $quiz_details['max_attempts']) {
                     $max_attempted = true;
                 }
-            }
-        } else {
-            if ($quiz_details['private']) {
-                abort(404);
             }
         }
 
@@ -458,7 +451,7 @@ class QuizController extends Controller
         $data = [
             'quiz_details'        => $quiz_details,
             'user_preference'     => $user_preference,
-            'attempts_count'      => $attempts_count,
+            'pc_attempts_count'   => $points_credited_attempts_count,
             'max_attempted'       => $max_attempted,
             'reaction'            => $reaction,
             'rating'              => $rating,

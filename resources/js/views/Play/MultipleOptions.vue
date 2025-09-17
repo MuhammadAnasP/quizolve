@@ -15,6 +15,7 @@ const props = defineProps({
     maxAttempted: Boolean
 });
 
+const quizConfiguration = ref({});
 const difficultyLevel = ref('');
 const questionCount = ref(0);
 
@@ -192,6 +193,8 @@ const submitQuizResults = async () => {
 }
 
 onMounted(async () => {
+    quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
+
     difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
 
     if (!props.quizDetails[difficultyLevel.value]) {
@@ -210,10 +213,13 @@ onMounted(async () => {
 <template>
     <div class="border-t-2 border-blue-100">
         <LoginModal v-model:display="showLoginModal" />
-        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
+        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
+            || (!quizDetails.private && !maxAttempted)
+            || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
             class="lg:flex items-center justify-between my-3">
             <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
-                <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                <select v-model="difficultyLevel"
+                    class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                     <option v-if="quizDetails.easy" value="easy">Easy</option>
                     <option v-if="quizDetails.medium" value="medium">Medium</option>
                     <option v-if="quizDetails.hard" value="hard">Hard</option>
@@ -225,9 +231,12 @@ onMounted(async () => {
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="previousQuestion">
-                    PREV</ButtonSecondary>
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="nextQuestion">NEXT
+                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
+                    @click="previousQuestion">
+                    PREV
+                </ButtonSecondary>
+                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="nextQuestion">
+                    NEXT
                 </ButtonSecondary>
             </div>
 
@@ -256,15 +265,25 @@ onMounted(async () => {
         </div>
         <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
             class="text-green-600 font-semibold mb-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span> As this quiz was created by you, please be advised that the results will
-            not be recorded.
+            <span class="font-bold">NOTE:</span>
+            As this quiz was created by you, please be advised that the results will not be recorded.
             <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">VIEW</router-link> or
             <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">EDIT</router-link>
         </p>
-        <p v-else-if="maxAttempted" class="text-orange-600 font-semibold mb-2 demo-quiz-msg">
+        <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
+            class="text-red-500 font-semibold my-2 demo-quiz-msg">
+            <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ? quizConfiguration.locked_message
+                : 'This quiz is currently not available for participation.' }}
+        </p>
+        <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
             <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this quiz.
+        </p>
+        <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
+            class="text-red-500 font-semibold my-2 demo-quiz-msg">
+            <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
+            <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
         </p>
         <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
             <div class="py-3">
