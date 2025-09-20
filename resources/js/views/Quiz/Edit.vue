@@ -264,7 +264,12 @@ onMounted(async () => {
         quizData.points_hard = quizDetails.value.points_hard;
         quizData.points_expert = quizDetails.value.points_expert;
 
-        quizData.configuration = JSON.parse(quizDetails.value.configuration);
+        if (quizDetails.value.configuration !== null) {
+            quizData.configuration = JSON.parse(quizDetails.value.configuration);
+            if (!quizData.configuration.locked_message) {
+                quizData.configuration.locked_message = 'This quiz is currently not available for participation.';
+            }
+        }
 
         categories.value = response.data.categories.reduce((acc, item) => {
             acc[item.id] = item.title;

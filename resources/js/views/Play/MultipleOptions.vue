@@ -5,6 +5,8 @@ import { useAuthStore } from '../../store/authStore';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import LoginModal from '../../components/LoginModal.vue';
 import Shuffle from '../../components/icons/Shuffle.vue';
+import Loader from '../../components/Loader.vue';
+import SubmissionModal from '../../components/SubmissionModal.vue';
 
 const emits = defineEmits();
 const authStore = useAuthStore();
@@ -27,6 +29,10 @@ const currentItemOptions = ref({});
 const currentSelectedValue = ref('');
 const userScore = ref(0);
 const userSelections = ref({});
+
+const submissionType = ref('completed_all');
+const isSubmissionLoading = ref(false);
+const showSubmissionModal = ref(false);
 
 const showLoginModal = ref(false);
 
@@ -76,7 +82,7 @@ const updateCountdown = () => {
     if (timeRemaining.value <= 0) {
         timeRemaining.value = 0;
         clearInterval(timer);
-        submitQuizResults();
+        submitQuizResults('timeout');
         return;
     }
 }
@@ -106,7 +112,7 @@ const selectOption = (option) => {
     } else {
         userResult.value[currentItem.value.id] = 'false';
         if (difficultyLevel.value === 'hard' || difficultyLevel.value === 'expert') {
-            submitQuizResults();
+            submitQuizResults('wrong_answer');
             return;
         }
     }
@@ -167,9 +173,11 @@ const setupQuestion = () => {
     currentItemOptions.value = JSON.parse(currentItem.value.content);
 }
 
-const submitQuizResults = async () => {
+const submitQuizResults = async (type = 'completed_all') => {
+    submissionType.value = type;
+
     quizStatus.onGoing = false;
-    quizStatus.concluded = true;
+    isSubmissionLoading.value = true;
 
     const quizResults = {
         quiz_id: props.quizDetails.id,
@@ -190,6 +198,10 @@ const submitQuizResults = async () => {
     } catch (error) {
         console.error('quiz submission failed: ', error);
     }
+
+    isSubmissionLoading.value = false;
+    quizStatus.concluded = true;
+    showSubmissionModal.value = true;
 }
 
 onMounted(async () => {
@@ -211,102 +223,121 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="border-t-2 border-blue-100">
-        <LoginModal v-model:display="showLoginModal" />
-        <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
-            || (!quizDetails.private && !maxAttempted)
-            || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
-            class="lg:flex items-center justify-between my-3">
-            <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
-                <select v-model="difficultyLevel"
-                    class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
-                    <option v-if="quizDetails.easy" value="easy">Easy</option>
-                    <option v-if="quizDetails.medium" value="medium">Medium</option>
-                    <option v-if="quizDetails.hard" value="hard">Hard</option>
-                    <option v-if="quizDetails.expert" value="expert">Expert</option>
-                </select>
-                <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
-                    PLAY QUIZ
-                </ButtonSecondary>
-            </div>
-
-            <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
-                    @click="previousQuestion">
-                    PREV
-                </ButtonSecondary>
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="nextQuestion">
-                    NEXT
-                </ButtonSecondary>
-            </div>
-
-            <div v-if="quizStatus.onGoing">
-                <ButtonSecondary @click="submitQuizResults" customClass="mt-5 lg:mt-0">GIVE UP</ButtonSecondary>
-            </div>
-
-            <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
-                <h1 class="text-2xl font-bold text-blue-800">Quiz completed</h1>
-                <div class="flex items-center gap-4">
-                    <ButtonSecondary @click="previousQuestionResult">PREV</ButtonSecondary>
-                    <ButtonSecondary @click="nextQuestionResult">NEXT</ButtonSecondary>
-                </div>
-                <ButtonSecondary @click="emits('view-stats', difficultyLevel)">VIEW STATS</ButtonSecondary>
-            </div>
-
-            <div class="flex gap-4 mt-5 lg:mt-0 items-center">
-                <h1 v-if="quizStatus.notStarted" @click="changeSettings"
-                    class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
-                &nbsp;
-                <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
-                &nbsp;
-                <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
-                <h1 class="text-3xl font-bold">{{ userScore + '/' + questionCount }}</h1>
-            </div>
+    <div class="relative">
+        <div v-if="isSubmissionLoading"
+            class="fixed inset-0 bg-white bg-opacity-80 flex items-center justify-center z-50">
+            <Loader />
         </div>
-        <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
-            class="text-green-600 font-semibold mb-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span>
-            As this quiz was created by you, please be advised that the results will not be recorded.
-            <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                target="_blank">VIEW</router-link> or
-            <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                target="_blank">EDIT</router-link>
-        </p>
-        <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
-            class="text-red-500 font-semibold my-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ? quizConfiguration.locked_message
-                : 'This quiz is currently not available for participation.' }}
-        </p>
-        <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this quiz.
-        </p>
-        <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
-            class="text-red-500 font-semibold my-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
-            <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
-        </p>
-        <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
-            <div class="py-3">
-                <div v-if="quizDetails.rich_question">
-                    <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
-                    <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
+        <div class="border-t-2 border-blue-100">
+            <LoginModal v-model:display="showLoginModal" />
+            <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
+                :hideResults="quizDetails.hide_results" quizType="multiple_options" />
+            <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
+                || (!quizDetails.private && !maxAttempted)
+                || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
+                class="lg:flex items-center justify-between my-3">
+                <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
+                    <select v-model="difficultyLevel"
+                        class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                        <option v-if="quizDetails.easy" value="easy">Easy</option>
+                        <option v-if="quizDetails.medium" value="medium">Medium</option>
+                        <option v-if="quizDetails.hard" value="hard">Hard</option>
+                        <option v-if="quizDetails.expert" value="expert">Expert</option>
+                    </select>
+                    <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
+                        PLAY QUIZ
+                    </ButtonSecondary>
                 </div>
-                <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
-            </div>
-            <div v-if="quizStatus.onGoing">
-                <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
-                    @click="selectOption(currentItemOption)" :class="{
-                        'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
-                        'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
-                        'bg-gray-300': !isSelected(currentItemOption)
-                    }" class="my-3 p-5 cursor-pointer">
-                    {{ currentItemOption.label }}
+
+                <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
+                    <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
+                        @click="previousQuestion">
+                        PREV
+                    </ButtonSecondary>
+                    <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
+                        @click="nextQuestion">
+                        NEXT
+                    </ButtonSecondary>
+                </div>
+
+                <div v-if="quizStatus.onGoing">
+                    <ButtonSecondary @click="submitQuizResults('give_up')" customClass="mt-5 lg:mt-0">GIVE UP
+                    </ButtonSecondary>
+                </div>
+
+                <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
+                    <h1 class="text-2xl font-bold text-blue-800">Quiz completed</h1>
+                    <div v-if="!quizDetails.hide_results" class="flex items-center gap-4">
+                        <ButtonSecondary @click="previousQuestionResult">PREV</ButtonSecondary>
+                        <ButtonSecondary @click="nextQuestionResult">NEXT</ButtonSecondary>
+                    </div>
+                    <ButtonSecondary v-if="!quizDetails.hide_results" @click="emits('view-stats', difficultyLevel)">
+                        VIEW STATS
+                    </ButtonSecondary>
+                </div>
+
+                <div class="flex gap-4 mt-5 lg:mt-0 items-center">
+                    <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                        class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
+                    &nbsp;
+                    <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
+                    &nbsp;
+                    <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
+                    <h1 class="text-3xl font-bold">{{ userScore + '/' + questionCount }}</h1>
                 </div>
             </div>
-            <div v-else-if="quizStatus.concluded">
-                <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
-                    :class="getOptionClass(currentItemOption)" class="my-3 p-5">
-                    {{ currentItemOption.label }}
+            <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
+                class="text-green-600 font-semibold mb-2 demo-quiz-msg">
+                <span class="font-bold">NOTE:</span>
+                As this quiz was created by you, please be advised that the results will not be recorded.
+                <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
+                    target="_blank">VIEW</router-link> or
+                <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
+                    target="_blank">EDIT</router-link>
+            </p>
+            <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
+                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+                <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ?
+                    quizConfiguration.locked_message
+                    : 'This quiz is currently not available for participation.' }}
+            </p>
+            <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
+                <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this
+                quiz.
+            </p>
+            <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
+                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+                <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
+                <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
+            </p>
+            <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
+                <div v-if="quizStatus.onGoing || !quizDetails.hide_results" class="py-3">
+                    <div v-if="quizDetails.rich_question">
+                        <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
+                        <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
+                    </div>
+                    <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
+                </div>
+                <div v-if="quizStatus.onGoing">
+                    <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
+                        @click="selectOption(currentItemOption)" :class="{
+                            'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
+                            'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
+                            'bg-gray-300': !isSelected(currentItemOption)
+                        }" class="my-3 p-5 cursor-pointer">
+                        {{ currentItemOption.label }}
+                    </div>
+                </div>
+                <div v-else-if="quizStatus.concluded">
+                    <p v-if="quizDetails.hide_results" class="font-semibold">
+                        Your answers has been submitted. Thank you for your participation.
+                    </p>
+                    <div v-else>
+                        <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
+                            :class="getOptionClass(currentItemOption)" class="my-3 p-5">
+                            {{ currentItemOption.label }}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
