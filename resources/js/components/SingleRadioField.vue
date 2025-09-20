@@ -20,8 +20,8 @@ const onChange = () => {
 <template>
     <div class="mb-3">
         <label class="cursor-pointer">
-            <input type="radio" v-model="model" :name="name" :value="value" @change="onChange" />
-            {{ label }}
+            <input type="radio" v-model="model" :name="name" :value="value" @change="onChange" />&nbsp;
+            <span v-html="label"></span>
         </label>
         <p v-if="extraLabel" class="pl-5 font-semibold text-sm text-slate-700">{{ extraLabel }}</p>
     </div>

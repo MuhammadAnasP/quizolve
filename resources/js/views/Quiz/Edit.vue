@@ -486,7 +486,8 @@ onMounted(async () => {
                                 <InputField class="flex-1" :placeholder="'Answer ' + (optionKey + 1)"
                                     v-model="mtoQuestionOption.label" />
                                 <SingleRadioField class="w-1/6 p-2" v-model="mtoQuestionOption.is_correct"
-                                    :name="'is_correct' + key" :value="true" label="Mark as correct option"
+                                    :name="'is_correct' + key" :value="true"
+                                    label="<span class='hidden lg:inline'>Mark as correct option</span>"
                                     @update:is_correct="updateMtoCorrectAnswer(mtoQuestion, optionKey)" />
                             </div>
                         </div>

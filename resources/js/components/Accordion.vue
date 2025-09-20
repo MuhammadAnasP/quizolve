@@ -29,7 +29,10 @@ const toggleAccordion = () => {
     <div class="accordion-item border-b border-gray-300 m-2">
         <div class="accordion-header cursor-pointer bg-white hover:bg-gray-200 flex items-center">
             <div class="accordion-controller flex-grow flex items-center justify-between p-4" @click="toggleAccordion">
-                <h2 class="text-xl font-semibold" v-html="title"></h2>
+                <div class="flex-1 min-w-0 overflow-x-auto">
+                    <h2 class="text-xl font-semibold break-all whitespace-pre-wrap" v-html="title">
+                    </h2>
+                </div>
                 <span class="accordion-expand-collapse-icon ml-4" v-html="isOpen ? upArrow : downArrow"></span>
             </div>
             <span v-if="deleteOption" @click="emits('delete-icon-clicked')"

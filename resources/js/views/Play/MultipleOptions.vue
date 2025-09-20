@@ -112,13 +112,17 @@ const selectOption = (option) => {
     } else {
         userResult.value[currentItem.value.id] = 'false';
         if (difficultyLevel.value === 'hard' || difficultyLevel.value === 'expert') {
-            submitQuizResults('wrong_answer');
+            setTimeout(() => {
+                submitQuizResults('wrong_answer');
+            }, 500);
             return;
         }
     }
 
     if (attended.value.length === questionCount.value) {
-        submitQuizResults();
+        setTimeout(() => {
+            submitQuizResults();
+        }, 500);
         return;
     }
     setTimeout(() => {
@@ -314,7 +318,9 @@ onMounted(async () => {
                 <div v-if="quizStatus.onGoing || !quizDetails.hide_results" class="py-3">
                     <div v-if="quizDetails.rich_question">
                         <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
-                        <h1 v-html="currentItem.title" class="text-2xl mb-3"></h1>
+                        <h1 v-html="currentItem.title"
+                            class="text-sm lg:text-xl mb-3 whitespace-pre-wrap break-words overflow-x-auto max-w-full">
+                        </h1>
                     </div>
                     <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
                 </div>

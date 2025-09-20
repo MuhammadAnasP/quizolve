@@ -43,8 +43,8 @@ watch(() => props.display, (newVal) => {
                 }}
             </p>
             <p v-if="!hideResults" class="font-semibold text-slate-500 mt-2">
-                You can check the results and stats
-                <span v-if="quizType !== 'guess_and_type'"> using the provided options</span>.
+                You can check the results and stats<span v-if="quizType !== 'guess_and_type'"> using the provided
+                    options</span>.
             </p>
             <button @click="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
                 <Close class="w-6 h-6" />

@@ -1,3 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+pre {
+    @apply whitespace-pre-wrap break-words overflow-x-auto;
+}
