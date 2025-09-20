@@ -21,6 +21,7 @@ const errors = ref({});
 
 const doLogin = async () => {
     isLoading.value = true;
+    await doLogout();
     try {
         const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
@@ -40,6 +41,17 @@ const doLogin = async () => {
     }
     isLoading.value = false;
 }
+
+const doLogout = async () => {
+    try {
+        const authCheck = await axios.get('/user', { withCredentials: true });
+
+        if (authCheck.status === 200) {
+            await axios.post('/logout', {}, { withCredentials: true });
+        }
+    } catch (_) { }
+    authStore.clearUserData();
+}
 </script>
 
 <template>
@@ -56,8 +68,7 @@ const doLogin = async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email" v-model="loginData.email"
-                                        :errors="errors.email" />
+                                    <InputField label="Email" v-model="loginData.email" :errors="errors.email" />
                                     <InputField label="Password" type="password" v-model="loginData.password"
                                         :errors="errors.password" />
                                     <div class="-mt-3">
@@ -74,7 +85,9 @@ const doLogin = async () => {
                             <div class="p-1 px-1 pt-0 text-center">
                                 <p class="mx-auto mb-6 text-sm">
                                     Don't have an account?
-                                    <router-link to="/register" class="font-semibold text-blue-700">Sign up</router-link>
+                                    <router-link to="/register" class="font-semibold text-blue-700">
+                                        Sign up
+                                    </router-link>
                                 </p>
                             </div>
                         </div>

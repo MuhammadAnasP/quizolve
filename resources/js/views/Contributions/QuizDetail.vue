@@ -7,12 +7,16 @@ import PercentageReport from './../Report/Percentage.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import Loader from '../../components/Loader.vue';
+import Eye from '../../components/icons/Eye.vue';
 
 const route = useRoute();
 const quizId = Number(route.params.id);
+
 const quizStats = ref([]);
 const quizDetails = ref([]);
+const userPlays = ref([]);
 const statsData = ref({});
+
 const isLoading = ref(true);
 const statsLoading = ref(false);
 const filterData = reactive({
@@ -34,13 +38,38 @@ const viewStats = async () => {
     }
 }
 
+const formatDate = (date_val) => {
+    const date = new Date(date_val);
+    return date.toLocaleString();
+}
+
+const getFormattedTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    seconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+const getParticipationData = (data, type = 'time') => {
+    const parsedData = JSON.parse(data);
+    if (type === 'score') {
+        return parsedData.user_score + '/' + parsedData.total_score;
+    } else {
+        return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
+    }
+}
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
 onMounted(async () => {
     try {
         const { data } = await axios.get(`/contributions/quizzes/${quizId}`);
-        const { quiz_stats, quiz_details } = data;
+        const { quiz_stats, quiz_details, user_plays } = data;
 
         quizStats.value = quiz_stats;
         quizDetails.value = quiz_details;
+        userPlays.value = user_plays;
         isLoading.value = false;
         viewStats();
     } catch (error) {
@@ -71,6 +100,43 @@ onMounted(async () => {
                         :value="quizStats.avg_rating" />
                 </div>
             </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-md border border-black my-5">
+                <thead class="text-gray-700 bg-gray-200">
+                    <tr>
+                        <th class="p-3">Name</th>
+                        <th class="p-3">Level</th>
+                        <th class="p-3">Time</th>
+                        <th class="p-3">Score</th>
+                        <th class="p-3" colspan="2">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="p-3">
+                    <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">
+                            <p v-if="'Guest' === userPlay.username">-</p>
+                            <router-link v-else
+                                :to="'/profile/' + userPlay.user_id + '/' + createSlug(userPlay.username)"
+                                class="text-blue-700 font-semibold hover:underline">
+                                {{ userPlay.username }}
+                            </router-link>
+                        </td>
+                        <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
+                        <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
+                        <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
+                        <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
+                        <td class="p-3 flex justify-end gap-3">
+                            <router-link :to="`/participations/quiz/${userPlay.id}`">
+                                <Eye class="w-6 h-6" />
+                            </router-link>
+                        </td>
+                    </tr>
+                    <tr v-if="!userPlays.length">
+                        <td class="p-3 text-center" colspan="5">This quiz hasn’t been played yet</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
         <div class="flex gap-3 py-5 justify-end">
             <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"

@@ -453,6 +453,21 @@ class UserController extends Controller
         }
 
         $quiz_id = $quiz_details->id;
+
+        $user_plays = Answer::where('quiz_id', $quiz_id)
+            ->leftJoin('users', 'answers.user_id', '=', 'users.id')
+            ->select(
+                'answers.id',
+                'answers.level',
+                'answers.content',
+                'answers.created_at',
+                'answers.user_id',
+                DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
+            )
+            ->latest()
+            ->take(10)
+            ->get();
+
         $comments = Comment::where('quiz_id', $quiz_id)->count();
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
             ->where('quiz_id', $quiz_id)
@@ -467,7 +482,8 @@ class UserController extends Controller
 
         $data = [
             'quiz_details' => $quiz_details,
-            'quiz_stats' => [
+            'user_plays'   => $user_plays,
+            'quiz_stats'   => [
                 'plays'      => $quiz_details->plays,
                 'likes'      => $likes,
                 'dislikes'   => $dislikes,

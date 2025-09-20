@@ -13,6 +13,7 @@ import FlashMessage from '../../components/FlashMessage.vue';
 const quizStats = ref([]);
 const userQuizzes = ref([]);
 const userBlogs = ref([]);
+
 const blogDeleteItem = ref({});
 const isLoading = ref(true);
 const showDeletionModal = ref(false);

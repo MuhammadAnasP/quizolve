@@ -9,6 +9,7 @@ import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import Loader from '../../components/Loader.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
+import Play from '../../components/icons/Play.vue';
 
 const router = useRouter();
 
@@ -91,9 +92,7 @@ onMounted(async () => {
                     <div class="flex justify-between">
                         <p class="font-bold">Guess and type</p>
                         <a href="" class="text-blue-700 hover:underline" target="_blank">
-                            <svg viewBox="0 0 24 24" width="24" height="24">
-                                <polygon points="8,5 8,19 19,12" fill="black" />
-                            </svg>
+                            <Play />
                         </a>
                     </div>
                     <dl class="font-normal">
@@ -117,9 +116,7 @@ onMounted(async () => {
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>
                         <a href="" class="text-blue-700 hover:underline" target="_blank">
-                            <svg viewBox="0 0 24 24" width="24" height="24">
-                                <polygon points="8,5 8,19 19,12" fill="black" />
-                            </svg>
+                            <Play />
                         </a>
                     </div>
                     <dl class="font-normal">

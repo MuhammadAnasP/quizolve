@@ -4,6 +4,8 @@ import { ref, onMounted } from 'vue';
 import StatCard from '../../components/StatCard.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import Loader from '../../components/Loader.vue';
+import Eye from '../../components/icons/Eye.vue';
+import Play from '../../components/icons/Play.vue';
 
 const quizStats = ref([]);
 const userPlays = ref([]);
@@ -27,6 +29,10 @@ const getParticipationData = (data, type = 'time') => {
     } else {
         return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
     }
+}
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 onMounted(async () => {
@@ -54,7 +60,8 @@ onMounted(async () => {
                 <StatCard label="likes" :value="quizStats.likes" />
                 <StatCard label="dislikes" :value="quizStats.dislikes" />
                 <StatCard label="comments" :value="quizStats.comments" />
-                <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                <StatCard
+                    :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                     :value="quizStats.avg_rating" />
             </div>
         </div>
@@ -72,20 +79,29 @@ onMounted(async () => {
                         <th class="p-3">Level</th>
                         <th class="p-3">Time</th>
                         <th class="p-3">Score</th>
-                        <th class="p-3">Date</th>
+                        <th class="p-3" colspan="2">Date</th>
                     </tr>
                 </thead>
                 <tbody class="p-3">
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link
-                                :to="`/participations/quiz/${userPlay.id}`">{{
-                                    userPlay.quiz.title }}</router-link>
+                            <router-link :to="`/participations/quiz/${userPlay.id}`">
+                                {{ userPlay.quiz.title }}
+                            </router-link>
                         </td>
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
                         <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
+                        <td class="p-3 flex justify-end gap-3">
+                            <router-link :to="`/participations/quiz/${userPlay.id}`">
+                                <Eye class="w-6 h-6" />
+                            </router-link>
+                            <router-link
+                                :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">
+                                <Play />
+                            </router-link>
+                        </td>
                     </tr>
                     <tr v-if="!userPlays.length">
                         <td class="p-3 text-center" colspan="5">You haven't played any quizzes yet</td>
