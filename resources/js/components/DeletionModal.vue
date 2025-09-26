@@ -13,7 +13,7 @@ const props = defineProps({
         default: false
     },
     type: String,
-    deletionItem: Object
+    item: Object
 });
 
 const displayModal = ref(props.display);
@@ -33,12 +33,17 @@ watch(() => props.display, (newVal) => {
         <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0">
             <div class="py-2">
                 <h1 class="font-bold text-xl">Delete {{ type }}</h1>
-                <p>Are you sure you want to delete the below {{ type }}?</p>
-                <p class="italic mt-3 text-red-500">"{{ deletionItem.title }}"</p>
+                <div v-if="item.title">
+                    <p>Are you sure you want to delete the below {{ type }}?</p>
+                    <p class="italic mt-3 text-red-500">"{{ item.title }}"</p>
+                </div>
+                <p v-else>Are you sure you want to delete the selected {{ type }}?</p>
             </div>
             <div class="flex gap-3 justify-end">
                 <ButtonSecondary customClass="mt-3" @click="closeModal">CANCEL</ButtonSecondary>
-                <ButtonPrimary customClass="mt-3 w-1/2" @click="emit('delete-item', deletionItem.id)">DELETE</ButtonPrimary>
+                <ButtonPrimary customClass="mt-3 w-1/2" @click="emit('delete-item', item.id, type)">
+                    DELETE
+                </ButtonPrimary>
             </div>
             <button @click="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
                 <Close class="w-6 h-6" />

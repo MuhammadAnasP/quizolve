@@ -40,6 +40,14 @@ import BasicTab from '../views/Settings/BasicTab.vue';
 import PreferencesTab from '../views/Settings/PreferencesTab.vue';
 import PasswordTab from '../views/Settings/PasswordTab.vue';
 
+import Dashboard from '../views/Dashboard/Main.vue';
+import DashboardQuizList from '../views/Dashboard/QuizList.vue';
+import DashboardQuizDetails from '../views/Dashboard/QuizDetail.vue';
+import DashboardFeaturedList from '../views/Dashboard/FeaturedList.vue';
+import DashboardUserList from '../views/Dashboard/UserList.vue';
+import DashboardContactList from '../views/Dashboard/ContactList.vue';
+import DashboardBlogList from '../views/Dashboard/BlogList.vue';
+
 const routes = [
     {
         path: '/',
@@ -230,6 +238,53 @@ const routes = [
                 component: PasswordTab
             }
         ]
+    },
+    {
+        path: '/dashboard',
+        name: 'dashboard',
+        component: Dashboard,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/quiz',
+        name: 'dashboard-quiz-list',
+        component: DashboardQuizList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/quiz/:id',
+        name: 'dashboard-quiz-details',
+        component: DashboardQuizDetails,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/featured',
+        name: 'dashboard-featured-list',
+        component: DashboardFeaturedList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/user',
+        name: 'dashboard-user-list',
+        component: DashboardUserList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/contact',
+        name: 'dashboard-contact-list',
+        component: DashboardContactList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/blog',
+        name: 'dashboard-blog-list',
+        component: DashboardBlogList,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
     },
 ];
 

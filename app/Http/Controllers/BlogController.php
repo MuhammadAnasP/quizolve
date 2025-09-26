@@ -76,7 +76,7 @@ class BlogController extends Controller
         return response()->json(['error' => 'You do not have permission to edit this blog.'], 403);
     }
 
-     /**
+    /**
      * Delete a blog.
      *
      * @since    1.0.0
@@ -190,10 +190,10 @@ class BlogController extends Controller
     }
 
     /**
-     * Load user contributions blog list page.
+     * Load user contributions blog list.
      *
      * @since    1.0.0
-     * @return   \Illuminate\View\View The contributions blog list view.
+     * @return   \Illuminate\Http\JsonResponse    JSON response containing the contributions blog list.
      */
     public function get_contributed_blog_list()
     {

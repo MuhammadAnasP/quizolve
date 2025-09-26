@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\ImageUploadController;
@@ -59,6 +60,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
 
     Route::post('/rich-text-upload-image', [ImageUploadController::class, 'upload']);
+
+    Route::get('/dashboard', [AdminController::class, 'dashboard']);
+    Route::get('/dashboard/quizzes', [AdminController::class, 'get_quiz_list']);
+    Route::get('/dashboard/quizzes/{id}', [AdminController::class, 'get_quiz_details']);
+    Route::get('/dashboard/featured', [AdminController::class, 'get_featured']);
+    Route::get('/dashboard/contacts', [AdminController::class, 'get_contacts']);
+    Route::get('/dashboard/blogs', [AdminController::class, 'get_blogs']);
 });
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);

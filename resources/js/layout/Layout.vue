@@ -121,16 +121,23 @@ watch(
                     Create quiz
                 </router-link>
                 <div @click="toggleProfileMenu" class="relative inline-block text-left">
-                    <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image" alt="Profile picture">
+                    <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image"
+                        alt="Profile picture">
                     <div v-if="showProfileMenu"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
+                        <router-link to="/dashboard" v-if="authStore.isLoggedIn && authStore.userData.is_admin"
+                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                            Dashboard
+                        </router-link>
                         <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
                             My profile
                         </router-link>
-                        <router-link to="/my-profile/edit/basic" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                        <router-link to="/my-profile/edit/basic"
+                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
                             Settings
                         </router-link>
-                        <button @click="doLogout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left">
+                        <button @click="doLogout"
+                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left">
                             Logout
                         </button>
                     </div>
@@ -149,8 +156,8 @@ watch(
             </div>
             <div class="lg:hidden">
                 <button @click="toggleMobileMenu" class="text-white focus:outline-none">
-                    <img v-if="authStore.isLoggedIn" width="60" class="rounded-full" :src="authStore.userData.user_image"
-                        alt="Profile picture">
+                    <img v-if="authStore.isLoggedIn" width="60" class="rounded-full"
+                        :src="authStore.userData.user_image" alt="Profile picture">
                     <Hamburger v-else class="w-6 h-6" />
                 </button>
             </div>
@@ -167,6 +174,8 @@ watch(
             <router-link to="/blog" class="block px-4 py-2 text-white">Blog</router-link>
             <div v-if="authStore.isLoggedIn">
                 <router-link to="/quiz/create" class="block px-4 py-2 text-white">Create quiz</router-link>
+                <router-link v-if="authStore.userData.is_admin" to="/dashboard"
+                    class="block px-4 py-2 text-white">Dashboard</router-link>
                 <router-link to="/my-profile" class="block px-4 py-2 text-white">My profile</router-link>
                 <router-link to="/my-profile/edit/basic" class="block px-4 py-2 text-white">Settings</router-link>
                 <button @click="doLogout" class="block px-4 py-2 text-white">
@@ -196,7 +205,8 @@ watch(
         </h1>
     </div>
     <section class="p-5 lg:p-6">
-        <FlashMessage v-if="messageStore.message" :type="messageStore.type" mode="popup" :content="messageStore.message" />
+        <FlashMessage v-if="messageStore.message" :type="messageStore.type" mode="popup"
+            :content="messageStore.message" />
         <router-view />
     </section>
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">

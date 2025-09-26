@@ -62,7 +62,7 @@ onMounted(async () => {
 
 <template>
     <FlashMessage v-if="deletionSuccess" type="success" mode="popup" :content="deletionSuccess" />
-    <DeletionModal v-model:display="showDeletionModal" type="blog" :deletionItem="blogDeleteItem" @delete-item="deleteBlog" />
+    <DeletionModal v-model:display="showDeletionModal" type="blog" :item="blogDeleteItem" @delete-item="deleteBlog" />
     <h1 class="text-3xl">Contributions</h1>
     <Loader v-if="isLoading" />
     <div v-else>
