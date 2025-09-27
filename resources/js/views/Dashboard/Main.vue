@@ -10,6 +10,7 @@ import Trash from '../../components/icons/Trash.vue';
 import DeletionModal from '../../components/DeletionModal.vue';
 import FlashMessage from '../../components/FlashMessage.vue';
 import Star from '../../components/icons/Star.vue';
+import Play from '../../components/icons/Play.vue';
 
 const quizStats = ref([]);
 const appQuizzes = ref([]);
@@ -42,10 +43,6 @@ const loadDashboardData = async () => {
     }
 }
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
 const setupDeletion = (type, item) => {
     showDeletionModal.value = true;
     deletionItem.value = item;
@@ -53,7 +50,19 @@ const setupDeletion = (type, item) => {
 }
 
 const deleteItem = async (id, type) => {
-    const response = await axios.delete(`${type}s/${id}`);
+    let endPoint = '';
+    switch (type) {
+        case 'blog':
+            endPoint = 'blogs';
+            break;
+        case 'contact':
+        case 'user':
+            endPoint = 'dashboard/' + type + 's';
+            break;
+        default:
+            endPoint = type + 's';
+    }
+    const response = await axios.delete(`${endPoint}/${id}`);
     if (response.status === 200 && response.data.message) {
         deletionSuccess.value = response.data.message;
         showDeletionModal.value = false;
@@ -63,17 +72,6 @@ const deleteItem = async (id, type) => {
             deletionSuccess.value = null;
         }, 2000);
     }
-}
-
-const getFormattedTime = (seconds) => {
-    const minutes = Math.floor(seconds / 60);
-    seconds = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-}
-
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
 }
 
 onMounted(async () => {
@@ -128,14 +126,14 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(appQuiz, key) in appQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'published' === appQuiz.status"
+                            <router-link v-if="'draft' !== appQuiz.status"
                                 :to="`/dashboard/quiz/${appQuiz.display_id}`">
                                 {{ appQuiz.title }}
                             </router-link>
                             <p v-else>{{ appQuiz.title }}</p>
                             <p v-if="appQuiz.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appQuiz.user.id + '/' + createSlug(appQuiz.user.username)">
+                                    :to="'/profile/' + appQuiz.user.id + '/' + $createSlug(appQuiz.user.username)">
                                     {{ appQuiz.user.username }}
                                 </router-link> ]
                             </p>
@@ -143,7 +141,7 @@ onMounted(async () => {
                         <td class="p-3">
                             <p class="text-sm text-gray-500 font-semibold">
                                 {{ appQuiz.type.toUpperCase().replace(/_/g, ' ') }}
-                                [ {{ getFormattedTime(appQuiz.time) }} ]
+                                [ {{ $formatTime(appQuiz.time) }} ]
                             </p>
                             <p v-if="appQuiz.private" class="text-sm text-red-500 font-semibold">
                                 PRIVATE
@@ -157,21 +155,24 @@ onMounted(async () => {
                             <p v-else>---</p>
                         </td>
                         <td class="p-3">
-                            {{ formatDate(appQuiz.created_at) }}
+                            {{ $formatDate(appQuiz.created_at) }}
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(appQuiz.status)">
                                 {{ appQuiz.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <router-link v-if="'published' === appQuiz.status"
+                                <router-link v-if="'draft' !== appQuiz.status"
                                     :to="`/dashboard/quiz/${appQuiz.display_id}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link :to="`/quiz/edit/${appQuiz.display_id}`">
                                     <Pencil class="w-6 h-6" />
+                                </router-link>
+                                <router-link :to="`/quiz/play/${appQuiz.display_id}/${$createSlug(appQuiz.title)}`">
+                                    <Play />
                                 </router-link>
                             </div>
                         </td>
@@ -208,7 +209,7 @@ onMounted(async () => {
                             <p v-else>{{ appFeatured.title }}</p>
                             <p v-if="appFeatured.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appFeatured.user.id + '/' + createSlug(appFeatured.user.username)">
+                                    :to="'/profile/' + appFeatured.user.id + '/' + $createSlug(appFeatured.user.username)">
                                     {{ appFeatured.user.username }}
                                 </router-link> ]
                             </p>
@@ -216,7 +217,7 @@ onMounted(async () => {
                         <td class="p-3">
                             <p class="text-sm text-gray-500 font-semibold">
                                 {{ appFeatured.type.toUpperCase().replace(/_/g, ' ') }}
-                                [ {{ getFormattedTime(appFeatured.time) }} ]
+                                [ {{ $formatTime(appFeatured.time) }} ]
                             </p>
                             <p v-if="appFeatured.private" class="text-sm text-red-500 font-semibold">
                                 PRIVATE
@@ -226,10 +227,10 @@ onMounted(async () => {
                             </p>
                         </td>
                         <td class="p-3">
-                            {{ formatDate(appFeatured.created_at) }}
+                            {{ $formatDate(appFeatured.created_at) }}
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(appFeatured.status)">
                                 {{ appFeatured.status.toUpperCase() }}
                             </p>
                         </td>
@@ -241,6 +242,10 @@ onMounted(async () => {
                                 </router-link>
                                 <router-link :to="`/quiz/edit/${appFeatured.display_id}`">
                                     <Pencil class="w-6 h-6" />
+                                </router-link>
+                                <router-link
+                                    :to="`/quiz/play/${appFeatured.display_id}/${$createSlug(appFeatured.title)}`">
+                                    <Play />
                                 </router-link>
                             </div>
                         </td>
@@ -273,7 +278,7 @@ onMounted(async () => {
                     <tr v-for="(appUser, key) in appUsers" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="appUser.user_detail"
-                                :to="'/profile/' + appUser.id + '/' + createSlug(appUser.username)">
+                                :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
                                 {{ appUser.username }}
                             </router-link>
                             <p v-else>{{ appUser.username }}</p>
@@ -285,24 +290,23 @@ onMounted(async () => {
                             ---
                         </td>
                         <td class="p-3">
-                            {{ formatDate(appUser.created_at) }}
+                            {{ $formatDate(appUser.created_at) }}
                         </td>
                         <td class="p-3">
-                            <p v-if="appUser.user_detail"
-                                class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p v-if="appUser.user_detail" :class="$getStatusClass(appUser.user_detail.status)">
                                 {{ appUser.user_detail.status.toUpperCase() }}
                             </p>
-                            <p v-else class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p v-else :class="$getStatusClass('pending')">
                                 PENDING
                             </p>
                         </td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="appUser.user_detail"
-                                    :to="'/profile/' + appUser.id + '/' + createSlug(appUser.username)">
+                                    :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/featured`">
+                                <router-link :to="`/dashboard/user/edit/${appUser.id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
                                 <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion('user', appUser)" />
@@ -335,29 +339,29 @@ onMounted(async () => {
                     <tr v-for="(appBlog, key) in appBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === appBlog.status"
-                                :to="`/blog/${appBlog.id}/${createSlug(appBlog.title)}`">
+                                :to="`/blog/${appBlog.id}/${$createSlug(appBlog.title)}`">
                                 {{ appBlog.title }}
                             </router-link>
                             <p v-else>{{ appBlog.title }}</p>
                             <p v-if="appBlog.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appBlog.user.id + '/' + createSlug(appBlog.user.username)">
+                                    :to="'/profile/' + appBlog.user.id + '/' + $createSlug(appBlog.user.username)">
                                     {{ appBlog.user.username }}
                                 </router-link> ]
                             </p>
                         </td>
                         <td class="p-3">
-                            {{ formatDate(appBlog.created_at) }}
+                            {{ $formatDate(appBlog.created_at) }}
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(appBlog.status)">
                                 {{ appBlog.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="'published' === appBlog.status"
-                                    :to="`/blog/${appBlog.id}/${createSlug(appBlog.title)}`">
+                                    :to="`/blog/${appBlog.id}/${$createSlug(appBlog.title)}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link :to="`/blog/edit/${appBlog.id}`">
@@ -395,7 +399,7 @@ onMounted(async () => {
                             {{ appContact.name }}
                             <p v-if="appContact.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appContact.user.id + '/' + createSlug(appContact.user.username)">
+                                    :to="'/profile/' + appContact.user.id + '/' + $createSlug(appContact.user.username)">
                                     {{ appContact.user.username }}
                                 </router-link> ]
                             </p>

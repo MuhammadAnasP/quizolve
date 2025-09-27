@@ -60,7 +60,7 @@ watch(() => route.query.page, (newPage) => {
                 <tbody class="p-3">
                     <tr v-for="(userQuiz, key) in contributedQuizzes.data" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'published' === userQuiz.status"
+                            <router-link v-if="'draft' !== userQuiz.status"
                                 :to="`/contributions/quiz/${userQuiz.display_id}`">{{
                                     userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
@@ -69,12 +69,12 @@ watch(() => route.query.page, (newPage) => {
                             </p>
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(userQuiz.status)">
                                 {{ userQuiz.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userQuiz.status"
+                            <router-link v-if="'draft' !== userQuiz.status"
                                 :to="`/contributions/quiz/${userQuiz.display_id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>

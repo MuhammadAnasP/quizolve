@@ -66,7 +66,7 @@ class BlogController extends Controller
 
         $blog = Blog::findOrFail($blog_id);
 
-        if ($blog->user_id === Auth::user()->id) {
+        if (Auth::user()->admin || $blog->user_id === Auth::user()->id) {
             $blog->update($form_data_validated);
             return response()->json([
                 'message' => 'Blog updated successfully'
@@ -81,7 +81,7 @@ class BlogController extends Controller
      *
      * @since    1.0.0
      * @param    int    $blog_id                The ID of the blog to be deleted.
-     * @return   \Illuminate\Http\JsonResponse  A JSON response with blog deletion status.
+     * @return   \Illuminate\Http\JsonResponse  JSON response with blog deletion status.
      */
     public function delete($blog_id)
     {
@@ -91,7 +91,7 @@ class BlogController extends Controller
 
         $blog = Blog::find($blog_id);
 
-        if ($blog && $blog->user_id === Auth::id()) {
+        if ($blog && (Auth::user()->admin || $blog->user_id === Auth::id())) {
             $blog->delete();
             return response()->json(['message' => 'Blog deleted successfully.'], 200);
         }

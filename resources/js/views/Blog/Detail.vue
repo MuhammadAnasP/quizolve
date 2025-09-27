@@ -16,15 +16,6 @@ const blog = ref([]);
 const sideList = ref([]);
 const isLoading = ref(true);
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 onMounted(async () => {
     try {
         const [blogResponse, sideListResponse] = await Promise.all([
@@ -47,10 +38,10 @@ onMounted(async () => {
             <h2 class="text-4xl font-semibold">{{ blog.title }}</h2>
             <div class="flex gap-5 my-5 items-center">
                 <div v-if="blog.user" class="flex gap-5 flex-1">
-                    <p>By <router-link :to="'/profile/' + blog.user.id + '/' + createSlug(blog.user.username)">{{
+                    <p>By <router-link :to="'/profile/' + blog.user.id + '/' + $createSlug(blog.user.username)">{{
                         blog.user.username }}</router-link>
                     </p>
-                    <p class="text-md text-gray-400">{{ formatDate(blog.created_at) }}</p>
+                    <p class="text-md text-gray-400">{{ $formatDate(blog.created_at) }}</p>
                 </div>
                 <router-link v-if="authStore.isLoggedIn && blog.user && blog.user.id === authStore.userData.user_id"
                     :to="'/blog/edit/' + blog.id">

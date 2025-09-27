@@ -1,3 +1,34 @@
+export function createSlug(text) {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+export function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    seconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+export function formatDate(date_val) {
+    const date = new Date(date_val);
+    return date.toLocaleString();
+}
+
+export function getStatusClass(status) {
+    const base = 'p-2 rounded-md text-center text-sm font-semibold border';
+
+    switch (status.toLowerCase()) {
+        case 'pending':
+            return `${base} text-yellow-600 bg-yellow-100 border-yellow-400`;
+        case 'draft':
+            return `${base} text-gray-600 bg-gray-100 border-gray-400`;
+        case 'published':
+        case 'active':
+            return `${base} text-green-700 bg-green-100 border-green-500`;
+        default:
+            return `${base} text-gray-800 bg-gray-200 border-gray-400`;
+    }
+}
+
 export function getQuizTypes(type = '') {
     const quizTypes = {
         'guess_and_type': 'Guess and type',

@@ -35,10 +35,6 @@ const handlePageChange = (page) => {
     router.push({ path: '/contributions/blog', query: { page } });
 };
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;
     fetchBlogs(page);
@@ -65,18 +61,18 @@ watch(() => route.query.page, (newPage) => {
                     <tr v-for="(userBlog, key) in contributedBlogs.data" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/` + createSlug(userBlog.title)">{{
+                                :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(userBlog.status)">
                                 {{ userBlog.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/` + createSlug(userBlog.title)">
+                                :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link :to="`/blog/edit/${userBlog.id}`">

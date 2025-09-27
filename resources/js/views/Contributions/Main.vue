@@ -33,10 +33,6 @@ const loadContributionData = async () => {
     }
 }
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
 const setupDeletion = (item) => {
     showDeletionModal.value = true;
     blogDeleteItem.value = item;
@@ -73,7 +69,8 @@ onMounted(async () => {
                 <StatCard label="likes" :value="quizStats.likes" />
                 <StatCard label="dislikes" :value="quizStats.dislikes" />
                 <StatCard label="comments" :value="quizStats.comments" />
-                <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                <StatCard
+                    :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                     :value="quizStats.avg_rating" />
             </div>
         </div>
@@ -94,18 +91,19 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'published' === userQuiz.status"
+                            <router-link v-if="'draft' !== userQuiz.status"
                                 :to="`/contributions/quiz/${userQuiz.display_id}`">{{ userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(userQuiz.status)">
                                 {{ userQuiz.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userQuiz.status" :to="`/contributions/quiz/${userQuiz.display_id}`">
+                            <router-link v-if="'draft' !== userQuiz.status"
+                                :to="`/contributions/quiz/${userQuiz.display_id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
@@ -137,18 +135,18 @@ onMounted(async () => {
                     <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/${createSlug(userBlog.title)}`">{{
+                                :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>
                         <td class="p-3">
-                            <p class="p-2 border border-gray-500 rounded-md text-center text-sm font-semibold">
+                            <p :class="$getStatusClass(userBlog.status)">
                                 {{ userBlog.status.toUpperCase() }}
                             </p>
                         </td>
                         <td class="p-3 flex justify-end gap-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/${createSlug(userBlog.title)}`">
+                                :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link :to="`/blog/edit/${userBlog.id}`">

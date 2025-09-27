@@ -42,9 +42,10 @@ import PasswordTab from '../views/Settings/PasswordTab.vue';
 
 import Dashboard from '../views/Dashboard/Main.vue';
 import DashboardQuizList from '../views/Dashboard/QuizList.vue';
-import DashboardQuizDetails from '../views/Dashboard/QuizDetail.vue';
 import DashboardFeaturedList from '../views/Dashboard/FeaturedList.vue';
 import DashboardUserList from '../views/Dashboard/UserList.vue';
+import DashboardUserDetails from '../views/Dashboard/UserDetail.vue';
+import DashboardUserEdit from '../views/Dashboard/UserEdit.vue';
 import DashboardContactList from '../views/Dashboard/ContactList.vue';
 import DashboardBlogList from '../views/Dashboard/BlogList.vue';
 
@@ -255,7 +256,7 @@ const routes = [
     {
         path: '/dashboard/quiz/:id',
         name: 'dashboard-quiz-details',
-        component: DashboardQuizDetails,
+        component: ContributionsQuizDetails,
         meta: { requiresAuth: true }
     },
     {
@@ -270,6 +271,18 @@ const routes = [
         name: 'dashboard-user-list',
         component: DashboardUserList,
         props: route => ({ page: parseInt(route.query.page) || 1 }),
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/user/:id',
+        name: 'dashboard-user-details',
+        component: DashboardUserDetails,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/dashboard/user/edit/:id',
+        name: 'dashboard-user-edit',
+        component: DashboardUserEdit,
         meta: { requiresAuth: true }
     },
     {

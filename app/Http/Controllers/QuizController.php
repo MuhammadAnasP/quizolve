@@ -178,7 +178,7 @@ class QuizController extends Controller
         $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
         $quiz_id = $quiz->id;
 
-        if ($quiz->user_id !== Auth::user()->id) {
+        if (!Auth::user()->admin && $quiz->user_id !== Auth::user()->id) {
             return;
         }
 
@@ -199,6 +199,7 @@ class QuizController extends Controller
             'points_hard'            => ! empty($request['points_hard']) ? $request['points_hard'] : 0,
             'points_expert'          => ! empty($request['points_expert']) ? $request['points_expert'] : 0,
             'points_drop_percentage' => ! empty($request['points_drop_percentage']) ? $request['points_drop_percentage'] : 0,
+            'featured'               => $request['featured'] ? true : false,
             'private'                => $request['private'] ? true : false,
             'hide_results'           => $request['hide_results'] ? true : false,
             'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),

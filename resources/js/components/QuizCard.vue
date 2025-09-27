@@ -18,20 +18,10 @@ const toggleFeatured = async (id) => {
     console.log(response);
 }
 
-const getFormattedTime = (seconds) => {
-    const minutes = Math.floor(seconds / 60);
-    seconds = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-}
-
 const truncateDescription = (description) => {
     return description.length > 50
         ? description.substring(0, 50) + '...'
         : description;
-}
-
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 onMounted(() => {
@@ -48,7 +38,7 @@ onMounted(() => {
         ]" @click="toggleFeatured(details.display_id)">
         </div>
 
-        <router-link :to="'/quiz/play/' + details.display_id + '/' + createSlug(details.title)">
+        <router-link :to="'/quiz/play/' + details.display_id + '/' + $createSlug(details.title)">
             <div class="p-4">
                 <h2 :class="['text-xl font-bold', userAttempts ? 'text-blue-700' : '']">
                     {{ details.title }}
@@ -80,7 +70,7 @@ onMounted(() => {
                         )" class="w-5 h-5 text-blue-900" />
                         <Star v-else class="w-5 h-5 text-gray-300" />
                         <div class="text-sm font-bold bg-blue-900 text-white px-2 py-1 tracking-wider">{{
-                            getFormattedTime(details.time) }}
+                            $formatTime(details.time) }}
                         </div>
                     </div>
                 </div>

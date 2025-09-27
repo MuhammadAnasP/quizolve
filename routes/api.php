@@ -60,13 +60,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/blogs/{id}/comments/{comment_id}', [BlogController::class, 'delete_comment']);
 
     Route::post('/rich-text-upload-image', [ImageUploadController::class, 'upload']);
+});
 
-    Route::get('/dashboard', [AdminController::class, 'dashboard']);
-    Route::get('/dashboard/quizzes', [AdminController::class, 'get_quiz_list']);
-    Route::get('/dashboard/quizzes/{id}', [AdminController::class, 'get_quiz_details']);
-    Route::get('/dashboard/featured', [AdminController::class, 'get_featured']);
-    Route::get('/dashboard/contacts', [AdminController::class, 'get_contacts']);
-    Route::get('/dashboard/blogs', [AdminController::class, 'get_blogs']);
+Route::middleware(['auth:sanctum', 'admin'])->prefix('dashboard')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard']);
+    Route::get('/quizzes', [AdminController::class, 'get_quiz_list']);
+    Route::get('/featured', [AdminController::class, 'get_featured']);
+
+    Route::get('/users', [AdminController::class, 'get_users']);
+    Route::get('/users/{id}/edit', [AdminController::class, 'edit_user']);
+    Route::post('/users/{id}/edit', [AdminController::class, 'do_edit_user']);
+    Route::delete('/users/{id}', [AdminController::class, 'delete_user']);
+
+    Route::get('/contacts', [AdminController::class, 'get_contacts']);
+    Route::delete('/contacts/{id}', [AdminController::class, 'delete_contact']);
+
+    Route::get('/blogs', [AdminController::class, 'get_blogs']);
 });
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);

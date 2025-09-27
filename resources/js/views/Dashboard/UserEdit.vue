@@ -1,0 +1,111 @@
+<script setup>
+import { ref, reactive, onMounted } from 'vue';
+import { getYears, getCountries } from '../../utils/utils';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '../../store/authStore';
+import { useMessageStore } from '../../store/messageStore';
+
+import InputField from '../../components/InputField.vue';
+import SelectField from '../../components/SelectField.vue';
+import RadioField from '../../components/RadioField.vue';
+import ButtonPrimary from '../../components/ButtonPrimary.vue';
+import Loader from '../../components/Loader.vue';
+import ButtonLoader from '../../components/ButtonLoader.vue';
+
+const router = useRouter();
+const authStore = useAuthStore();
+const messageStore = useMessageStore();
+
+const userDetails = reactive({
+    gender: 'male',
+    dob_year: '',
+    city: '',
+    country: '',
+    categories: []
+});
+const categories = ref({});
+const isLoading = ref(true);
+const isButtonLoading = ref(false);
+const errors = ref({});
+
+const doSave = async () => {
+    isButtonLoading.value = true;
+    try {
+        const response = await axios.post('/user-setup', userDetails);
+        if (response.status === 200) {
+            authStore.updateUserData('registration_completed', true);
+            authStore.updateUserData('user_image', response.data.image);
+            messageStore.setMessage('Registered successfully');
+            messageStore.setType('success');
+            router.push('/');
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 422) {
+            errors.value = error.response.data.errors;
+        } else {
+            console.error('User setup failed: ', error);
+        }
+    }
+    isButtonLoading.value = false;
+};
+
+onMounted(async () => {
+    try {
+        const categoryResponse = await axios.get('/categories');
+        categories.value = categoryResponse.data;
+    } catch (error) {
+        console.error('Error fetching categories: ', error);
+    }
+    isLoading.value = false;
+});
+</script>
+
+<template>
+    <Loader v-if="isLoading" />
+    <section v-else class="-m-5 lg:-m-6">
+        <div class="relative flex overflow-hidden">
+            <div class="container">
+                <div class="flex flex-wrap">
+                    <div
+                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
+                        <div class="relative min-w-0 my-10">
+                            <div class="p-1 pb-0">
+                                <h1 class="text-3xl mb-5">User details</h1>
+                            </div>
+                            <div class="flex-auto p-1">
+                                <form @submit.prevent="doSave">
+                                    <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }"
+                                        v-model="userDetails.gender" :errors="errors.gender" />
+                                    <SelectField label="Year of birth" :options="getYears()"
+                                        v-model="userDetails.dob_year" :errors="errors.dob_year" />
+                                    <InputField label="City" v-model="userDetails.city" :errors="errors.city" />
+                                    <SelectField label="Country" :options="getCountries()" v-model="userDetails.country"
+                                        :errors="errors.country" />
+                                    <p class="my-2">Choose atleast one category</p>
+                                    <div class="flex flex-wrap gap-4">
+                                        <span v-for="(category, key) in categories" :key="key">
+                                            <input type="checkbox" class="hidden peer" name="categories[]"
+                                                v-model="userDetails.categories" :value="category.id"
+                                                :id="`category_${category.id}`" />
+                                            <label :for="`category_${category.id}`"
+                                                class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">
+                                                {{ category.title }}
+                                            </label>
+                                        </span>
+                                    </div>
+                                    <p class="mt-5">NOTE: You can always change these settings from my profile page
+                                    </p>
+                                    <ButtonPrimary customClass="mt-2">
+                                        <span v-if="!isButtonLoading">Save</span>
+                                        <ButtonLoader v-else />
+                                    </ButtonPrimary>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

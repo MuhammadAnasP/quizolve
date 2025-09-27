@@ -17,15 +17,6 @@ const blogs = ref([]);
 const sideList = ref([]);
 const isLoading = ref(true);
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 onMounted(async () => {
     try {
         const [blogResponse, sideListResponse] = await Promise.all([
@@ -60,7 +51,7 @@ onMounted(async () => {
             <FlashMessage v-else-if="'updated' === status" type="success" content="Blog updated successfully!" />
             <FlashMessage v-if="!blogs.length" type="error" content="No blogs found" />
             <div v-else v-for="(blog, key) in blogs" :key="key">
-                <router-link :to="'/blog/' + blog.id + '/' + createSlug(blog.title)">
+                <router-link :to="'/blog/' + blog.id + '/' + $createSlug(blog.title)">
                     <div class="lg:flex gap-5 mb-5 shadow-lg">
                         <div class="lg:w-1/2">
                             <img class="w-full" :src="blog.image" alt="Blog image">
@@ -68,7 +59,7 @@ onMounted(async () => {
                         <div class="lg:w-1/2 p-3">
                             <h1 class="text-3xl">{{ blog.title }}</h1>
                             <p class="mt-1 text-gray-500 text-xs">By {{ blog.user.username + ' | ' +
-                                formatDate(blog.created_at) }}</p>
+                                $formatDate(blog.created_at) }}</p>
                             <p class="mt-3">{{ blog.highlighted_content }}</p>
                         </div>
                     </div>

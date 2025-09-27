@@ -17,15 +17,6 @@ const userQuizzes = ref([]);
 const userBlogs = ref([]);
 const isLoading = ref(true);
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 onMounted(async () => {
     try {
         const { data } = await axios.get(`/profile/${profileId}`);
@@ -96,12 +87,12 @@ onMounted(async () => {
                     <tbody class="p-3">
                         <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link :to="'/quiz/play/' + userQuiz.display_id + '/' + createSlug(userQuiz.title)">
+                                <router-link :to="'/quiz/play/' + userQuiz.display_id + '/' + $createSlug(userQuiz.title)">
                                     {{ userQuiz.title }}
                                 </router-link>
                             </td>
                             <td class="p-3">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</td>
-                            <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
+                            <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
                         </tr>
                         <tr v-if="!userQuizzes.length">
                             <td class="p-3 text-center" colspan="3">This user didn't created any quizzes yet
@@ -127,11 +118,11 @@ onMounted(async () => {
                     <tbody class="p-3">
                         <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link :to="'/blog/' + userBlog.id + '/' + createSlug(userBlog.title)">
+                                <router-link :to="'/blog/' + userBlog.id + '/' + $createSlug(userBlog.title)">
                                     {{ userBlog.title }}
                                 </router-link>
                             </td>
-                            <td class="p-3">{{ formatDate(userBlog.created_at) }}</td>
+                            <td class="p-3">{{ $formatDate(userBlog.created_at) }}</td>
                         </tr>
                         <tr v-if="!userBlogs.length">
                             <td class="p-3 text-center" colspan="3">This user didn't created any blogs yet</td>

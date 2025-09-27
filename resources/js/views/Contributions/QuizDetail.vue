@@ -38,11 +38,6 @@ const viewStats = async () => {
     }
 }
 
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 const getFormattedTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     seconds = seconds % 60;
@@ -56,10 +51,6 @@ const getParticipationData = (data, type = 'time') => {
     } else {
         return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
     }
-}
-
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 onMounted(async () => {
@@ -117,7 +108,7 @@ onMounted(async () => {
                         <td class="p-3">
                             <p v-if="'Guest' === userPlay.username">-</p>
                             <router-link v-else
-                                :to="'/profile/' + userPlay.user_id + '/' + createSlug(userPlay.username)"
+                                :to="'/profile/' + userPlay.user_id + '/' + $createSlug(userPlay.username)"
                                 class="text-blue-700 font-semibold hover:underline">
                                 {{ userPlay.username }}
                             </router-link>
@@ -125,7 +116,7 @@ onMounted(async () => {
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
                         <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
-                        <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
+                        <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">
                             <router-link :to="`/participations/quiz/${userPlay.id}`">
                                 <Eye class="w-6 h-6" />

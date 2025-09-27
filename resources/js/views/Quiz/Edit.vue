@@ -1,6 +1,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useAuthStore } from '../../store/authStore';
 import { getTimes } from '../../utils/utils';
 
 import InputField from '../../components/InputField.vue';
@@ -21,33 +22,35 @@ import Tick from '../../components/icons/Tick.vue';
 import Unlock from '../../components/icons/Unlock.vue';
 import Lock from '../../components/icons/Lock.vue';
 
+const authStore = useAuthStore();
+
 const router = useRouter();
 const route = useRoute();
 const quizId = Number(route.params.id);
 
 const quizData = reactive({
-    title: '',
     category_id: '',
-    type: '',
+    title: '',
     description: '',
+    type: '',
     options_count: 4,
-    time: '',
-    private: false,
-    hide_results: false,
-    locked: false,
-    shuffle_question: false,
-    points_eligibility: false,
     max_attempts: '',
-    points_drop_percentage: '',
-    tags: '',
+    time: '',
+    shuffle_question: false,
     easy: '',
     medium: '',
     hard: '',
     expert: '',
+    points_eligibility: false,
     points_easy: '',
     points_medium: '',
     points_hard: '',
     points_expert: '',
+    points_drop_percentage: '',
+    featured: false,
+    private: false,
+    hide_results: false,
+    locked: false,
     configuration: {
         locked_message: 'This quiz is currently not available for participation.',
         is_answer_hint_visible: false,
@@ -56,6 +59,7 @@ const quizData = reactive({
         is_answer_extra_hint_visible: false,
         answer_extra_hint_title: '',
     },
+    tags: '',
     gat_data: {
         questions: []
     },
@@ -132,7 +136,11 @@ const doUpdateQuiz = async (type = 'save') => {
     try {
         const response = await axios.post(`/quizzes/${quizId}/edit`, quizData);
         if (response.status === 201) {
-            router.push(`/contributions/quiz/${quizId}`);
+            if (authStore.userData.is_admin) {
+                router.push(`/dashboard`);
+            } else {
+                router.push(`/contributions/quiz/${quizId}`);
+            }
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
@@ -235,34 +243,33 @@ onMounted(async () => {
             });
         }
 
-        quizData.title = quizDetails.value.title;
         quizData.category_id = quizDetails.value.category_id;
-        quizData.type = quizDetails.value.type;
+        quizData.title = quizDetails.value.title;
         quizData.description = quizDetails.value.description;
-        quizData.time = quizDetails.value.time;
-
+        quizData.type = quizDetails.value.type;
         quizData.options_count = quizDetails.value.options_count;
-
-        quizData.private = quizDetails.value.private ? true : false;
-        quizData.hide_results = quizDetails.value.hide_results ? true : false;
-        quizData.locked = quizDetails.value.locked ? true : false;
-
-        quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
-        quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
         quizData.max_attempts = -1 !== quizDetails.value.max_attempts ? quizDetails.value.max_attempts : '';
-        quizData.points_drop_percentage = quizDetails.value.points_drop_percentage;
-
-        quizData.tags = quizDetails.value.tags;
+        quizData.time = quizDetails.value.time;
+        quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
 
         quizData.easy = quizDetails.value.easy || isNewQuiz ? true : false;
         quizData.medium = quizDetails.value.medium || isNewQuiz ? true : false;
         quizData.hard = quizDetails.value.hard || isNewQuiz ? true : false;
         quizData.expert = quizDetails.value.expert || isNewQuiz ? true : false;
 
+        quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
+
         quizData.points_easy = quizDetails.value.points_easy;
         quizData.points_medium = quizDetails.value.points_medium;
         quizData.points_hard = quizDetails.value.points_hard;
         quizData.points_expert = quizDetails.value.points_expert;
+
+        quizData.points_drop_percentage = quizDetails.value.points_drop_percentage;
+
+        quizData.featured = quizDetails.value.featured ? true : false;
+        quizData.private = quizDetails.value.private ? true : false;
+        quizData.hide_results = quizDetails.value.hide_results ? true : false;
+        quizData.locked = quizDetails.value.locked ? true : false;
 
         if (quizDetails.value.configuration !== null) {
             quizData.configuration = JSON.parse(quizDetails.value.configuration);
@@ -270,6 +277,8 @@ onMounted(async () => {
                 quizData.configuration.locked_message = 'This quiz is currently not available for participation.';
             }
         }
+
+        quizData.tags = quizDetails.value.tags;
 
         categories.value = response.data.categories.reduce((acc, item) => {
             acc[item.id] = item.title;
@@ -307,6 +316,11 @@ onMounted(async () => {
 
             <TextareaField class="flex-1 lg:flex-none lg:w-full lg:p-2" label="Description (maximum 1000 characters)"
                 v-model="quizData.description" />
+
+            <div v-if="authStore.userData.is_admin" class="lg:pl-2">
+                <SingleCheckboxField label="Make this quiz as featured"
+                    extraLabel="Quiz will be displayed in the featured list." v-model="quizData.featured" />
+            </div>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">

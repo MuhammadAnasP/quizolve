@@ -35,15 +35,6 @@ const handlePageChange = (page) => {
     router.push({ path: '/participations/quiz', query: { page } });
 };
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 const getFormattedTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     seconds = seconds % 60;
@@ -95,13 +86,13 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
                         <td class="p-3">{{ getParticipationData(userQuiz.content) }}</td>
                         <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
-                        <td class="p-3">{{ formatDate(userQuiz.created_at) }}</td>
+                        <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">
                             <router-link :to="`/participations/quiz/${userQuiz.id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link
-                                :to="`/quiz/play/${userQuiz.quiz.display_id}/${createSlug(userQuiz.quiz.title)}`">
+                                :to="`/quiz/play/${userQuiz.quiz.display_id}/${$createSlug(userQuiz.quiz.title)}`">
                                 <Play />
                             </router-link>
                         </td>

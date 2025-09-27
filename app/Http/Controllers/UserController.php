@@ -448,7 +448,7 @@ class UserController extends Controller
     public function get_contributed_quiz_details($display_id)
     {
         $quiz_details = Quiz::where('display_id', $display_id)->firstOrFail();
-        if ($quiz_details->user_id !== Auth::id()) {
+        if (!Auth::user()->admin && $quiz_details->user_id !== Auth::id()) {
             abort(404);
         }
 

@@ -11,11 +11,6 @@ const quizStats = ref([]);
 const userPlays = ref([]);
 const isLoading = ref(true);
 
-const formatDate = (date_val) => {
-    const date = new Date(date_val);
-    return date.toLocaleString();
-}
-
 const getFormattedTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     seconds = seconds % 60;
@@ -29,10 +24,6 @@ const getParticipationData = (data, type = 'time') => {
     } else {
         return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
     }
-}
-
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
 
 onMounted(async () => {
@@ -92,13 +83,13 @@ onMounted(async () => {
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
                         <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
-                        <td class="p-3">{{ formatDate(userPlay.created_at) }}</td>
+                        <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">
                             <router-link :to="`/participations/quiz/${userPlay.id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                             <router-link
-                                :to="`/quiz/play/${userPlay.quiz.display_id}/${createSlug(userPlay.quiz.title)}`">
+                                :to="`/quiz/play/${userPlay.quiz.display_id}/${$createSlug(userPlay.quiz.title)}`">
                                 <Play />
                             </router-link>
                         </td>

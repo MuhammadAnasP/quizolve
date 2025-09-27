@@ -43,10 +43,6 @@ const statsSection = ref(null);
 const isLoading = ref(true);
 const showLoginModal = ref(false);
 
-const createSlug = (text) => {
-    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
-}
-
 const doReact = async (reactionType) => {
     if (authStore.isLoggedIn) {
         const reactionData = {
@@ -254,7 +250,7 @@ onMounted(() => {
                     <p class="text-lg text-gray-500">|</p>
                     <p class="text-md font-semibold text-blue-800 hover:underline">
                         <router-link
-                            :to="'/profile/' + quizDetails.user.id + '/' + createSlug(quizDetails.user.username)">
+                            :to="'/profile/' + quizDetails.user.id + '/' + $createSlug(quizDetails.user.username)">
                             {{ quizDetails.user.username }}
                         </router-link>
                     </p>
@@ -328,7 +324,7 @@ onMounted(() => {
                     <p class="font-bold">Creator</p>
                     <dl class="font-normal">
                         <dd>- <router-link
-                                :to="'/profile/' + quizDetails.user.id + '/' + createSlug(quizDetails.user.username)">
+                                :to="'/profile/' + quizDetails.user.id + '/' + $createSlug(quizDetails.user.username)">
                                 {{ quizDetails.user.username }}
                             </router-link></dd>
                     </dl>

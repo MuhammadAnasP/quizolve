@@ -10,10 +10,7 @@ use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
 use App\Models\User;
-use App\Models\UserDetail;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
@@ -103,61 +100,10 @@ class AdminController extends Controller
      */
     public function get_quiz_list()
     {
-        $data = Quiz::select('id', 'display_id', 'title', 'type', 'status')->latest()->paginate(20);
-        return response()->json($data);
-    }
-
-    /**
-     * Retrieves the data of a specific quiz.
-     *
-     * @since    1.0.0
-     * @param    int    $display_id             The display ID of the quiz for which details are to be displayed.
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quiz data.
-     */
-    public function get_quiz_details($display_id)
-    {
-        $quiz_details = Quiz::where('display_id', $display_id)->firstOrFail();
-
-        $quiz_id = $quiz_details->id;
-
-        $user_plays = Answer::where('quiz_id', $quiz_id)
-            ->leftJoin('users', 'answers.user_id', '=', 'users.id')
-            ->select(
-                'answers.id',
-                'answers.level',
-                'answers.content',
-                'answers.created_at',
-                'answers.user_id',
-                DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
-            )
+        $data = Quiz::with('user:id,username')
+            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
             ->latest()
-            ->take(10)
-            ->get();
-
-        $comments = Comment::where('quiz_id', $quiz_id)->count();
-        $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
-            ->where('quiz_id', $quiz_id)
-            ->groupBy('reaction')
-            ->pluck('count', 'reaction');
-        $likes = $reaction_counts->get('like', 0);
-        $dislikes = $reaction_counts->get('dislike', 0);
-
-        $ratings = Rating::where('quiz_id', $quiz_id)
-            ->selectRaw('avg(rating) as rating, count(*) as rating_count')
-            ->first();
-
-        $data = [
-            'quiz_details' => $quiz_details,
-            'user_plays'   => $user_plays,
-            'quiz_stats'   => [
-                'plays'      => $quiz_details->plays,
-                'likes'      => $likes,
-                'dislikes'   => $dislikes,
-                'comments'   => $comments,
-                'avg_rating' => round($ratings->rating, 2),
-                'ratings'    => $ratings->rating_count
-            ]
-        ];
+            ->paginate(20);
         return response()->json($data);
     }
 
@@ -169,9 +115,49 @@ class AdminController extends Controller
      */
     public function get_featured()
     {
-        $data = Quiz::where('featured', 1)->select('id', 'display_id', 'title', 'type', 'status')->latest()->paginate(20);
+        $data = Quiz::with('user:id,username')
+            ->where('featured', 1)
+            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
+            ->latest()
+            ->paginate(20);
         return response()->json($data);
     }
+
+    /**
+     * Retrieves all the users added in the app.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     */
+    public function get_users()
+    {
+        $data = User::with('user_detail')->latest()->paginate(20);
+        return response()->json($data);
+    }
+
+    /**
+     * Retrieves all the users added in the app.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     */
+    public function edit_user() {}
+
+    /**
+     * Retrieves all the users added in the app.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     */
+    public function do_edit_user() {}
+
+    /**
+     * Retrieves all the users added in the app.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     */
+    public function delete_user() {}
 
     /**
      * Retrieves all the contacts enquiries.
@@ -186,6 +172,18 @@ class AdminController extends Controller
     }
 
     /**
+     * Delete a contact entry.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response with contact entry deletion status.
+     */
+    public function delete_contact($contact_id)
+    {
+        Contact::where('id', $contact_id)->delete();
+        return response()->json(['message' => 'Contact deleted successfully.'], 200);
+    }
+
+    /**
      * Retrieves all the blogs added in the app.
      *
      * @since    1.0.0
@@ -193,7 +191,10 @@ class AdminController extends Controller
      */
     public function get_blogs()
     {
-        $blogs = Blog::select('id', 'title', 'status')->latest()->paginate(20);
-        return response()->json($blogs);
+        $data = Blog::with('user:id,username')
+            ->select('id', 'title', 'status', 'created_at', 'user_id')
+            ->latest()
+            ->paginate(20);
+        return response()->json($data);
     }
 }
