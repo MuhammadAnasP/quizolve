@@ -36,7 +36,7 @@ watch(() => props.display, (newVal) => {
                     {
                         completed_all: '✅ You have completed all questions. Well done!',
                         give_up: '⚠️ You chose to end the quiz early by clicking "Give Up."',
-                        time_out: '⏰ Time is up! Your quiz was submitted automatically.',
+                        timeout: '⏰ Time is up! Your quiz was submitted automatically.',
                         wrong_answer: '❌ A wrong answer was ' + (quizType === 'guess_and_type' ? 'entered' : 'selected') +
                             ', ending the quiz as per difficulty level.'
                     }[submissionType]

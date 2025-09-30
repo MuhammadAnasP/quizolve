@@ -67,8 +67,8 @@ onMounted(async () => {
             <div class="container">
                 <div class="flex flex-wrap">
                     <div
-                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
-                        <div class="relative min-w-0 my-10">
+                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12">
+                        <div class="relative min-w-0 my-10 shadow-lg p-6 border border-gray-200">
                             <div class="p-1 pb-0">
                                 <h1 class="text-3xl mb-5">User details</h1>
                             </div>
@@ -76,8 +76,8 @@ onMounted(async () => {
                                 <form @submit.prevent="doSave">
                                     <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }"
                                         v-model="userDetails.gender" :errors="errors.gender" />
-                                    <SelectField label="Year of birth" :options="getYears()" v-model="userDetails.dob_year"
-                                        :errors="errors.dob_year" />
+                                    <SelectField label="Year of birth" :options="getYears()"
+                                        v-model="userDetails.dob_year" :errors="errors.dob_year" />
                                     <InputField label="City" v-model="userDetails.city" :errors="errors.city" />
                                     <SelectField label="Country" :options="getCountries()" v-model="userDetails.country"
                                         :errors="errors.country" />
@@ -103,7 +103,8 @@ onMounted(async () => {
                             </div>
                         </div>
                     </div>
-                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950"></div>
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
+                    </div>
                 </div>
             </div>
         </div>

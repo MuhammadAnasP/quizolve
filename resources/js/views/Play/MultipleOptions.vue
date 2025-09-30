@@ -286,8 +286,13 @@ onMounted(async () => {
                     &nbsp;
                     <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
                     &nbsp;
-                    <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
-                    <h1 class="text-3xl font-bold">{{ userScore + '/' + questionCount }}</h1>
+                    <h1 :style="timerStyle"
+                        :class="`text-3xl font-bold ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                        {{ formattedTime }}
+                    </h1>
+                    <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold">
+                        {{ userScore + '/' + questionCount }}
+                    </h1>
                 </div>
             </div>
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
@@ -327,9 +332,10 @@ onMounted(async () => {
                 <div v-if="quizStatus.onGoing">
                     <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                         @click="selectOption(currentItemOption)" :class="{
-                            'bg-green-500': isSelected(currentItemOption) && currentItemOption.is_correct,
-                            'bg-red-500': isSelected(currentItemOption) && !currentItemOption.is_correct,
-                            'bg-gray-300': !isSelected(currentItemOption)
+                            'bg-gray-300': !isSelected(currentItemOption),
+                            'bg-blue-300': quizDetails.hide_results && isSelected(currentItemOption),
+                            'bg-green-500': !quizDetails.hide_results && isSelected(currentItemOption) && currentItemOption.is_correct,
+                            'bg-red-500': !quizDetails.hide_results && isSelected(currentItemOption) && !currentItemOption.is_correct
                         }" class="my-3 p-5 cursor-pointer">
                         {{ currentItemOption.label }}
                     </div>

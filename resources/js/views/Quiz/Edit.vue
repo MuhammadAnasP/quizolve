@@ -336,15 +336,21 @@ onMounted(async () => {
                     v-model="quizData.points_eligibility" />
             </div>
 
-            <div class="lg:flex ">
+            <div class="lg:flex">
                 <InputField label="Quiz maximum attempts per user (Leave this field blank for unlimited attempts)"
                     class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" v-model="quizData.max_attempts" />
+
+                <p class="mb-3 text-sm font-semibold text-slate-400 lg:hidden">NOTE: For private quizzes, set
+                    "Quiz maximum attempts per user" to 1 to allow only a single attempt per user.</p>
 
                 <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2 mb-3"
                     label="Points drop percentage per attempts (Set to 0% to award full points on all attempts)"
                     :options="{ 100: '100%', 75: '75%', 50: '50%', 25: '25%', 0: '0%' }"
                     v-model="quizData.points_drop_percentage" />
             </div>
+
+            <p class="px-2 mb-3 text-sm font-semibold text-slate-400 hidden lg:block">NOTE: For private quizzes, set
+                "Quiz maximum attempts per user" to 1 to allow only a single attempt per user.</p>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
@@ -355,8 +361,8 @@ onMounted(async () => {
                 <SingleCheckboxField label="Mark this as a private quiz"
                     extraLabel="A link will be provided to access private quizzes. You can share this link to the players/contestants."
                     v-model="quizData.private" />
-                <SingleCheckboxField label="Hide results after submission"
-                    extraLabel="Users will not see their score, correct answers, or any feedback after submitting the quiz."
+                <SingleCheckboxField label="Hide all quiz results and feedback"
+                    extraLabel="Hides scores and correct answers during and after the quiz. Results are shown only after official publishing. Recommended to discourage answer sharing."
                     v-model="quizData.hide_results" />
 
                 <div

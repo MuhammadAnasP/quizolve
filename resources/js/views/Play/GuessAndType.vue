@@ -351,8 +351,13 @@ onMounted(async () => {
                     &nbsp;
                     <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
                     &nbsp;
-                    <h1 :style="timerStyle" class="text-3xl font-bold min-w-[100px]">{{ formattedTime }}</h1>
-                    <h1 v-if="quizData" class="text-3xl font-bold">{{ userScore + '/' + quizData.length }}</h1>
+                    <h1 :style="timerStyle"
+                        :class="`text-3xl font-bold ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                        {{ formattedTime }}
+                    </h1>
+                    <h1 v-if="quizData && !quizDetails.hide_results" class="text-3xl font-bold">
+                        {{ userScore + '/' + quizData.length }}
+                    </h1>
                 </div>
             </div>
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"

@@ -45,15 +45,16 @@ const doRegister = async () => {
             <div class="container">
                 <div class="flex flex-wrap">
                     <div
-                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12 bg-white">
-                        <div class="relative min-w-0 mt-10">
+                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12">
+                        <div class="relative min-w-0 my-10 shadow-lg p-6 border border-gray-200">
                             <div class="p-1 pb-0">
                                 <h1 class="text-xl font-bold">Register</h1>
                                 <p>Enter your basic details to signup</p>
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doRegister">
-                                    <InputField label="Username" v-model="userData.username" @keydown.space.prevent :errors="errors.username" />
+                                    <InputField label="Username" v-model="userData.username" @keydown.space.prevent
+                                        :errors="errors.username" />
                                     <InputField label="Email" type="email" v-model="userData.email"
                                         :errors="errors.email" />
                                     <InputField label="Password" type="password" v-model="userData.password"
@@ -66,8 +67,8 @@ const doRegister = async () => {
                                     </ButtonPrimary>
                                 </form>
                             </div>
-                            <div class="p-1 px-1 pt-0 text-center">
-                                <p class="mx-auto mb-6 text-sm">
+                            <div class="text-center">
+                                <p class="mx-auto text-sm">
                                     Already have an account?
                                     <router-link to="/login" class="font-semibold text-blue-700">Login</router-link>
                                 </p>
@@ -75,10 +76,6 @@ const doRegister = async () => {
                         </div>
                     </div>
                     <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
-                        <!-- <div class="absolute w-3/5 h-full -mr-32 lg:block">
-                            <div class="absolute inset-x-0 h-full"
-                                style="background-image: url({{ asset('/images/admin/curved14.jpg') }})"></div>
-                        </div> -->
                     </div>
                 </div>
             </div>
