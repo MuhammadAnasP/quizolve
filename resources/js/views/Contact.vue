@@ -5,16 +5,20 @@ import InputField from '../components/InputField.vue';
 import TextareaField from '../components/TextareaField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import FlashMessage from '../components/FlashMessage.vue';
+import ButtonLoader from '../components/ButtonLoader.vue';
 
 const formData = reactive({
     name: '',
     email: '',
     message: ''
 });
+
+const isButtonLoading = ref(false);
 const isSubmitted = ref(false);
 const errors = ref({});
 
 const doContact = async () => {
+    isButtonLoading.value = true;
     try {
         const response = await axios.post('/contact', formData);
         if (response.status === 200) {
@@ -23,6 +27,11 @@ const doContact = async () => {
             formData.email = '';
             formData.message = '';
             errors.value = [];
+
+            isSubmitted.value = true;
+            setTimeout(() => {
+                isSubmitted.value = false;
+            }, 2000);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
@@ -31,25 +40,40 @@ const doContact = async () => {
             console.error('Contact form submission failed: ', error);
         }
     }
+    isButtonLoading.value = false;
 }
 </script>
 
 <template>
-    <section class="lg:flex">
-        <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
-            <FlashMessage v-if="isSubmitted" type="success" content="Form submitted successfully!" />
-            <h1 class="text-3xl">Contact us</h1>
-            <div class="mt-5">
-                <form @submit.prevent="doContact">
-                    <InputField label="Name" v-model="formData.name" :errors="errors.name" />
-                    <InputField type="email" label="Email" v-model="formData.email" :errors="errors.email" />
-                    <TextareaField label="Message" v-model="formData.message" :errors="errors.message" />
-                    <ButtonPrimary>SUBMIT</ButtonPrimary>
-                </form>
+    <section class="-m-5 lg:-m-6">
+        <FlashMessage v-if="isSubmitted" type="success" mode="popup" content="Contact form submitted successfully" />
+        <div class="relative flex overflow-hidden">
+            <div class="container">
+                <div class="flex flex-wrap">
+                    <div
+                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12">
+                        <div class="relative min-w-0 my-10 shadow-lg p-6 border border-gray-200">
+                            <div class="p-1 pb-0">
+                                <h1 class="font-bold text-xl">Contact us</h1>
+                                <p>Fill out the form below to get in touch with us</p>
+                            </div>
+                            <div class="flex-auto p-1">
+                                <form @submit.prevent="doContact">
+                                    <InputField label="Name" v-model="formData.name" :errors="errors.name" />
+                                    <InputField label="Email" v-model="formData.email" :errors="errors.email" />
+                                    <TextareaField label="Message" v-model="formData.message" :errors="errors.email" />
+                                    <ButtonPrimary customClass="mt-2">
+                                        <span v-if="!isButtonLoading">Submit</span>
+                                        <ButtonLoader v-else />
+                                    </ButtonPrimary>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="lg:w-1/4">
-            <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
         </div>
     </section>
 </template>

@@ -41,7 +41,15 @@ const playRandom = async () => {
     try {
         const response = await axios.get('/quizzes/random');
         if (response.status === 200 && response.data?.display_id) {
-            router.push('/quiz/play/' + response.data.display_id + '/' + response.data.title.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-'));
+            const slug = response.data.title
+                .toString()
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-');
+
+            router.push(`/quiz/play/${response.data.display_id}/${slug}?t=${Date.now()}`);
         }
     } catch (error) {
         console.error('Random quiz loading failed: ', error);
@@ -207,7 +215,7 @@ watch(
     <section class="p-5 lg:p-6">
         <FlashMessage v-if="messageStore.message" :type="messageStore.type" mode="popup"
             :content="messageStore.message" />
-        <router-view />
+        <router-view :key="$route.fullPath" />
     </section>
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
         <div class="flex flex-row justify-between items-start">

@@ -19,9 +19,9 @@ const appBlogs = ref({
     last_page: 1
 });
 
+const isLoading = ref(true);
 const deletionItem = ref({});
 const deletionItemType = ref();
-const isLoading = ref(true);
 const showDeletionModal = ref(false);
 const deletionSuccess = ref('');
 

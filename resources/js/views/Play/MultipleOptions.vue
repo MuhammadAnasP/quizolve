@@ -290,6 +290,10 @@ onMounted(async () => {
                     <ButtonSecondary v-if="!quizDetails.hide_results" @click="emits('view-stats', difficultyLevel)">
                         VIEW STATS
                     </ButtonSecondary>
+                    <router-link
+                        :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}?t=${Date.now()}`">
+                        <ButtonSecondary>RETAKE QUIZ</ButtonSecondary>
+                    </router-link>
                 </div>
 
                 <div class="flex gap-4 mt-5 lg:mt-0 items-center">
