@@ -622,6 +622,7 @@ class UserController extends Controller
                     'total_score' => $content['total_score'] ?? null,
                     'user_time' => $content['user_time'] ?? null,
                     'total_time' => $content['total_time'] ?? null,
+                    'time_increased' => $content['time_increased']
                 ],
             ],
             'quiz' => $answer->quiz,

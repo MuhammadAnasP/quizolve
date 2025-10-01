@@ -479,6 +479,8 @@ class QuizController extends Controller
             'difficulty_level' => 'required|in:easy,medium,hard,expert'
         ]);
 
+        $answer_content['time_increased'] = $is_time_increased = $request['time_increased'];
+
         $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
         $quiz_id = $quiz->id;
 
@@ -505,13 +507,13 @@ class QuizController extends Controller
             if (Auth::user()) {
                 $user_id = Auth::user()->id;
 
-                if ($quiz->points_eligibility) { //  && $answer_content['total_time'] <= $quiz->time
+                if ($quiz->points_eligibility) {
 
                     $attempts_count = UserQuizAttempt::where('user_id', $user_id)->where('quiz_id', $quiz_id)->value('points_credited_attempts') ?? 0;
 
                     $level_points = $level_points - ($level_points * $quiz->points_drop_percentage * $attempts_count / 100);
 
-                    if (0 < $level_points) {
+                    if (0 < $level_points && !$is_time_increased) {
                         $user_points = $points_credited = round($level_points * $user_score / $total_score, 2);
 
                         $user_data = UserDetail::select('points', 'level')

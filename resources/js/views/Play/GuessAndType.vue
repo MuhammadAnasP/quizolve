@@ -23,6 +23,8 @@ const quizData = ref([]);
 const quizConfiguration = ref({});
 const answerData = ref([]);
 const difficultyLevel = ref('');
+const quizTotalTime = ref(props.quizDetails.time);
+const isTimeIncreased = ref(false);
 
 const stickyHeader = ref(null);
 const isSticky = ref(false);
@@ -57,7 +59,10 @@ const changeSettings = () => {
 }
 
 const updateTime = (time) => {
-    props.quizDetails.time = time;
+    quizTotalTime.value = time;
+    timeRemaining.value = time * 1000;
+
+    isTimeIncreased.value = Number(quizTotalTime.value) > Number(props.quizDetails.time);
 }
 
 const handleInputChange = () => {
@@ -148,14 +153,13 @@ const previousRow = () => {
     }
 }
 
-const quizTime = props.quizDetails.time * 1000;
 let timer = null;
 let endTime = ref(0);
 
-const timeRemaining = ref(quizTime);
+const timeRemaining = ref(quizTotalTime.value * 1000);
 
 const startCountDown = () => {
-    endTime.value = new Date().getTime() + quizTime;
+    endTime.value = new Date().getTime() + (quizTotalTime.value * 1000);
     timeRemaining.value = endTime.value - new Date().getTime();
     timer = setInterval(updateCountdown, 100);
 }
@@ -213,8 +217,9 @@ const submitQuizResults = async (type = 'completed_all') => {
         difficulty_level: difficultyLevel.value,
         user_score: userScore.value,
         total_score: quizData.value.length,
-        user_time: props.quizDetails.time - Math.floor(timeRemaining.value / 1000),
-        total_time: props.quizDetails.time,
+        user_time: quizTotalTime.value - Math.floor(timeRemaining.value / 1000),
+        total_time: quizTotalTime.value,
+        time_increased: isTimeIncreased.value,
         result: result
     };
 
@@ -243,7 +248,7 @@ const timerStyle = computed(() => {
     const minutes = Math.floor(timeRemaining.value / (1000 * 60));
     const seconds = Math.floor((timeRemaining.value % (1000 * 60)) / 1000);
     return {
-        color: (minutes === 0 && seconds < 10) ? 'red' : 'black'
+        color: (minutes === 0 && seconds < 10) ? 'red' : (isTimeIncreased.value ? 'orange' : 'black')
     };
 });
 
@@ -301,8 +306,7 @@ onMounted(async () => {
             <LoginModal v-model:display="showLoginModal" />
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
                 :hideResults="quizDetails.hide_results" quizType="guess_and_type" />
-            <SettingsModal v-model:display="showSettingsModal" :quizTime="quizDetails.time"
-                @time-updated="updateTime" />
+            <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
                 || (!quizDetails.private && !maxAttempted)
                 || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
@@ -427,7 +431,7 @@ onMounted(async () => {
     padding: 20px;
     width: 73%;
     background-color: white;
-    z-index: 50;
+    z-index: 40;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 

@@ -7,6 +7,7 @@ import LoginModal from '../../components/LoginModal.vue';
 import Shuffle from '../../components/icons/Shuffle.vue';
 import Loader from '../../components/Loader.vue';
 import SubmissionModal from '../../components/SubmissionModal.vue';
+import SettingsModal from '../../components/SettingsModal.vue';
 
 const emits = defineEmits();
 const authStore = useAuthStore();
@@ -20,6 +21,8 @@ const props = defineProps({
 const quizConfiguration = ref({});
 const difficultyLevel = ref('');
 const questionCount = ref(0);
+const quizTotalTime = ref(props.quizDetails.time);
+const isTimeIncreased = ref(false);
 
 const attended = ref([]);
 const userResult = ref({});
@@ -35,6 +38,7 @@ const isSubmissionLoading = ref(false);
 const showSubmissionModal = ref(false);
 
 const showLoginModal = ref(false);
+const showSettingsModal = ref(false);
 
 const quizStatus = reactive({
     notStarted: true,
@@ -44,10 +48,17 @@ const quizStatus = reactive({
 
 const changeSettings = () => {
     if (authStore.isLoggedIn) {
-        // Change settings
+        showSettingsModal.value = true;
     } else {
         showLoginModal.value = true;
     }
+}
+
+const updateTime = (time) => {
+    quizTotalTime.value = time;
+    timeRemaining.value = time * 1000;
+
+    isTimeIncreased.value = Number(quizTotalTime.value) > Number(props.quizDetails.time);
 }
 
 const startQuiz = () => {
@@ -58,14 +69,13 @@ const startQuiz = () => {
     setupQuestion();
 }
 
-const quizTime = props.quizDetails.time * 1000;
 let timer = null;
 let endTime = ref(0);
 
-const timeRemaining = ref(quizTime);
+const timeRemaining = ref(quizTotalTime.value * 1000);
 
 const startCountDown = () => {
-    endTime.value = new Date().getTime() + quizTime;
+    endTime.value = new Date().getTime() + (quizTotalTime.value * 1000);
     timeRemaining.value = endTime.value - new Date().getTime();
     timer = setInterval(updateCountdown, 100);
 }
@@ -97,7 +107,7 @@ const timerStyle = computed(() => {
     const minutes = Math.floor(timeRemaining.value / (1000 * 60));
     const seconds = Math.floor((timeRemaining.value % (1000 * 60)) / 1000);
     return {
-        color: (minutes === 0 && seconds < 10) ? 'red' : 'black'
+        color: (minutes === 0 && seconds < 10) ? 'red' : (isTimeIncreased.value ? 'orange' : 'black')
     };
 });
 
@@ -188,8 +198,9 @@ const submitQuizResults = async (type = 'completed_all') => {
         difficulty_level: difficultyLevel.value,
         user_score: userScore.value,
         total_score: questionCount.value,
-        user_time: props.quizDetails.time - Math.floor(timeRemaining.value / 1000),
-        total_time: props.quizDetails.time,
+        user_time: quizTotalTime.value - Math.floor(timeRemaining.value / 1000),
+        total_time: quizTotalTime.value,
+        time_increased: isTimeIncreased.value,
         result: userResult.value
     };
 
@@ -236,6 +247,7 @@ onMounted(async () => {
             <LoginModal v-model:display="showLoginModal" />
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
                 :hideResults="quizDetails.hide_results" quizType="multiple_options" />
+            <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
                 || (!quizDetails.private && !maxAttempted)
                 || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"

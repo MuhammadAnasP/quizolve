@@ -29,7 +29,7 @@ watch(() => props.display, (newVal) => {
 </script>
 
 <template>
-    <div v-if="displayModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center w-full">
+    <div v-if="displayModal" class="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center w-full">
         <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0">
             <div class="py-2">
                 <h1 class="font-bold text-xl">Delete {{ type }}</h1>

@@ -22,7 +22,7 @@ const getParticipationData = (data, type = 'time') => {
     if (type === 'score') {
         return parsedData.user_score + '/' + parsedData.total_score;
     } else {
-        return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
+        return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' + getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
     }
 }
 
@@ -81,7 +81,7 @@ onMounted(async () => {
                             </router-link>
                         </td>
                         <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
-                        <td class="p-3">{{ getParticipationData(userPlay.content) }}</td>
+                        <td class="p-3 font-bold" v-html="getParticipationData(userPlay.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">

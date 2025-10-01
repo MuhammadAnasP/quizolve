@@ -2,6 +2,7 @@
 import { ref, reactive, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
+import { useMessageStore } from '../store/messageStore';
 
 import InputField from './InputField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
@@ -10,6 +11,8 @@ import ButtonLoader from '../components/ButtonLoader.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const messageStore = useMessageStore();
+
 const emit = defineEmits();
 
 const props = defineProps({
@@ -29,13 +32,17 @@ const errors = ref({});
 
 const doLogin = async () => {
     isLoading.value = true;
+    await doLogout();
     try {
         const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
             const statusResponse = await axios.get('/registration-status');
             response.data.registration_completed = statusResponse.data;
             authStore.setUserData(response.data);
-            router.push('/');
+            messageStore.setMessage('Logged in successfully.');
+            messageStore.setType('success');
+            router.replace(router.currentRoute.value.fullPath);
+            displayModal.value = false;
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
@@ -45,6 +52,17 @@ const doLogin = async () => {
         }
     }
     isLoading.value = false;
+}
+
+const doLogout = async () => {
+    try {
+        const authCheck = await axios.get('/user', { withCredentials: true });
+
+        if (authCheck.status === 200) {
+            await axios.post('/logout', {}, { withCredentials: true });
+        }
+    } catch (_) { }
+    authStore.clearUserData();
 }
 
 const closeModal = () => {
@@ -58,7 +76,7 @@ watch(() => props.display, (newVal) => {
 </script>
 
 <template>
-    <div v-if="displayModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center w-full">
+    <div v-if="displayModal" class="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center w-full">
         <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0">
             <div class="py-2">
                 <h1 class="font-bold text-xl">Welcome back</h1>

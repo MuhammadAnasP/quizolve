@@ -46,7 +46,7 @@ const getParticipationData = (data, type = 'time') => {
     if (type === 'score') {
         return parsedData.user_score + '/' + parsedData.total_score;
     } else {
-        return getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time);
+        return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' + getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
     }
 }
 
@@ -84,7 +84,7 @@ watch(() => route.query.page, (newPage) => {
                             </router-link>
                         </td>
                         <td class="p-3">{{ userQuiz.level.toUpperCase() }}</td>
-                        <td class="p-3">{{ getParticipationData(userQuiz.content) }}</td>
+                        <td class="p-3 font-bold" v-html="getParticipationData(userQuiz.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">

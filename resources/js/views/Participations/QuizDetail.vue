@@ -55,9 +55,11 @@ onMounted(async () => {
                     </p>
                 </div>
                 <div class="lg:flex flex-wrap gap-5 items-center hidden lg:block">
-                    <h1 class="text-3xl font-bold min-w-[100px]">{{
-                        $formatTime(answerDetails.content_summary.user_time) + '/' +
-                        $formatTime(answerDetails.content_summary.total_time) }}</h1>
+                    <h1
+                        :class="`text-3xl font-bold min-w-[100px] ${answerDetails.content_summary.time_increased ? 'text-orange-500' : 'text-black'}`">
+                        {{
+                            $formatTime(answerDetails.content_summary.user_time) + '/' +
+                            $formatTime(answerDetails.content_summary.total_time) }}</h1>
                     <h1 class="text-3xl font-bold">{{ answerDetails.content_summary.user_score + '/' +
                         answerDetails.content_summary.total_score }}</h1>
                 </div>
@@ -101,8 +103,9 @@ onMounted(async () => {
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Time</p>
                     <dl class="font-normal">
-                        <dd>- {{ $formatTime(answerDetails.content_summary.user_time) + '/' +
-                            $formatTime(answerDetails.content_summary.total_time) }}</dd>
+                        <dd :class="answerDetails.content_summary.time_increased ? 'text-orange-500' : 'text-black'">-
+                            {{ $formatTime(answerDetails.content_summary.user_time) + '/' +
+                                $formatTime(answerDetails.content_summary.total_time) }}</dd>
                     </dl>
                     <p class="font-bold">Score</p>
                     <dl class="font-normal">
