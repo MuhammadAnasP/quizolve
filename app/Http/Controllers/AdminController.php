@@ -80,7 +80,7 @@ class AdminController extends Controller
                 ->get(),
 
             'blogs' => Blog::with('user:id,username')
-                ->select('id', 'title', 'status', 'created_at', 'user_id')
+                ->select('display_id', 'title', 'status', 'created_at', 'user_id')
                 ->latest()
                 ->take(10)
                 ->get(),
@@ -233,7 +233,7 @@ class AdminController extends Controller
     public function get_blogs()
     {
         $data = Blog::with('user:id,username')
-            ->select('id', 'title', 'status', 'created_at', 'user_id')
+            ->select('display_id', 'title', 'status', 'created_at', 'user_id')
             ->latest()
             ->paginate(20);
         return response()->json($data);

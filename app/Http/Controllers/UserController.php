@@ -412,7 +412,7 @@ class UserController extends Controller
 
         $data = [
             'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'status')->latest()->take(10)->get(),
-            'user_blogs'   => Auth::user()->blog()->select('id', 'title', 'status')->latest()->take(10)->get(),
+            'user_blogs'   => Auth::user()->blog()->select('display_id', 'title', 'status')->latest()->take(10)->get(),
             'quiz_stats' => [
                 'quizzes'    => count($quiz_ids),
                 'plays'      => $plays,

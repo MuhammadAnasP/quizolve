@@ -40,7 +40,7 @@ const handlePageChange = (page) => {
     router.push({ path: '/dashboard/contact', query: { page } });
 };
 
-const setupDeletion = (type, item) => {
+const setupDeletion = (item) => {
     showDeletionModal.value = true;
     deletionItem.value = item;
 }
@@ -99,7 +99,7 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3">{{ appContact.message }}</td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion('contact', appContact)" />
+                                <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(appContact)" />
                             </div>
                         </td>
                     </tr>

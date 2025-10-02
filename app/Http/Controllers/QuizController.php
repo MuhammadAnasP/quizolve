@@ -852,7 +852,7 @@ class QuizController extends Controller
 
         $comment = Comment::find($comment_id);
 
-        if ($comment && $comment->user_id === Auth::id()) {
+        if ($comment && ($comment->user_id === Auth::id() || Auth::user()->admin)) {
             $comment->delete();
             return response()->json([
                 'message' => 'Comment deleted successfully',

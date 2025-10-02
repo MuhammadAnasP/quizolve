@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('blogs', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('display_id')->unique();
             $table->foreignIdFor(User::class);
             $table->string('title');
             $table->string('highlighted_content', 800);

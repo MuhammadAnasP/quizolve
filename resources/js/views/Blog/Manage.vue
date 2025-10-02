@@ -12,7 +12,7 @@ import RichTextEditor from '../../components/RichTextEditor.vue';
 
 const router = useRouter();
 const route = useRoute();
-const blogId = Number(route.params.id) ?? 0;
+const displayId = Number(route.params.id) ?? 0;
 
 const blogData = reactive({
     title: '',
@@ -29,15 +29,15 @@ const doSaveBlog = async () => {
     isButtonLoading.value = true;
     try {
         let response = {};
-        if (blogId) {
-            response = await axios.post(`/blogs/${blogId}/edit`, blogData);
+        if (displayId) {
+            response = await axios.post(`/blogs/${displayId}/edit`, blogData);
         } else {
             response = await axios.post('/blogs/create', blogData);
         }
         if (response.status === 201) {
             router.push({
                 path: '/blog',
-                query: { status: blogId ? 'updated' : 'created' }
+                query: { status: displayId ? 'updated' : 'created' }
             });
         }
     } catch (error) {
@@ -56,8 +56,8 @@ const loadImageValue = (image) => {
 
 onMounted(async () => {
     try {
-        if (blogId) {
-            const response = await axios.get(`/blogs/${blogId}`);
+        if (displayId) {
+            const response = await axios.get(`/blogs/${displayId}`);
             blogData.title = response.data.title;
             blogData.highlighted_content = response.data.highlighted_content;
             blogData.content = response.data.content;
@@ -73,7 +73,7 @@ onMounted(async () => {
 <template>
     <Loader v-if="isLoading" />
     <div v-else class="mx-auto">
-        <h1 class="text-3xl mb-3">{{ blogId ? 'Edit' : 'Create' }} blog</h1>
+        <h1 class="text-3xl mb-3">{{ displayId ? 'Edit' : 'Create' }} blog</h1>
         <section class="lg:flex">
             <div class="lg:w-3/4 sm:pr-5">
                 <form @submit.prevent="doSaveBlog">
@@ -82,7 +82,7 @@ onMounted(async () => {
                         :errors="errors.highlighted_content" />
                     <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content" :imageUpload="false" />
                     <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-                        <FileUpload v-if="blogId" type="blog" mode="edit" :id="blogId" :imageName="blogData.image" />
+                        <FileUpload v-if="displayId" type="blog" mode="edit" :id="displayId" :imageName="blogData.image" />
                         <FileUpload v-else type="blog" mode="add" :imageName="blogData.image"
                             @item-image="loadImageValue" />
                     </div>

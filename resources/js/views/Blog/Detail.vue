@@ -11,7 +11,7 @@ import Loader from '../../components/Loader.vue';
 const route = useRoute();
 const authStore = useAuthStore();
 
-const blogId = Number(route.params.id);
+const displayId = Number(route.params.id);
 const blog = ref([]);
 const sideList = ref([]);
 const isLoading = ref(true);
@@ -19,7 +19,7 @@ const isLoading = ref(true);
 onMounted(async () => {
     try {
         const [blogResponse, sideListResponse] = await Promise.all([
-            axios.get(`/blogs/${blogId}`),
+            axios.get(`/blogs/${displayId}`),
             axios.get('/quizzes/quick')
         ]);
         blog.value = blogResponse.data;
@@ -44,7 +44,7 @@ onMounted(async () => {
                     <p class="text-md text-gray-400">{{ $formatDate(blog.created_at) }}</p>
                 </div>
                 <router-link v-if="authStore.isLoggedIn && blog.user && blog.user.id === authStore.userData.user_id"
-                    :to="'/blog/edit/' + blog.id">
+                    :to="'/blog/edit/' + blog.display_id">
                     <ButtonPrimary>Edit</ButtonPrimary>
                 </router-link>
             </div>
@@ -54,7 +54,7 @@ onMounted(async () => {
             </div>
             <p class="py-3 border-t-4 border-blue-800" v-html="blog.content"></p>
             <div class="border-t-4 border-blue-800 mt-5">
-                <Comments module="blogs" :id="blog.id" />
+                <Comments module="blogs" :id="blog.display_id" />
             </div>
         </div>
         <div class="lg:w-1/4">

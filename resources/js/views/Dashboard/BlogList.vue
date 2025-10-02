@@ -92,7 +92,7 @@ watch(() => route.query.page, (newPage) => {
                     <tr v-for="(appBlog, key) in appBlogs.data" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === appBlog.status"
-                                :to="`/blog/${appBlog.id}/${$createSlug(appBlog.title)}`">
+                                :to="`/blog/${appBlog.display_id}/${$createSlug(appBlog.title)}`">
                                 {{ appBlog.title }}
                             </router-link>
                             <p v-else>{{ appBlog.title }}</p>
@@ -114,10 +114,10 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="'published' === appBlog.status"
-                                    :to="`/blog/${appBlog.id}/${$createSlug(appBlog.title)}`">
+                                    :to="`/blog/${appBlog.display_id}/${$createSlug(appBlog.title)}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/blog/edit/${appBlog.id}`">
+                                <router-link :to="`/blog/edit/${appBlog.display_id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
                                 <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion('blog', appBlog)" />

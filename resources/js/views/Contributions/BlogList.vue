@@ -6,6 +6,9 @@ import Pagination from '../../components/Pagination.vue';
 import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
 import Pencil from '../../components/icons/Pencil.vue';
+import Trash from '../../components/icons/Trash.vue';
+import FlashMessage from '../../components/FlashMessage.vue';
+import DeletionModal from '../../components/DeletionModal.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -15,7 +18,11 @@ const contributedBlogs = ref({
     current_page: 1,
     last_page: 1
 });
+
 const isLoading = ref(true);
+const deletionItem = ref({});
+const showDeletionModal = ref(false);
+const deletionSuccess = ref('');
 
 const fetchBlogs = async (page = 1) => {
     isLoading.value = true;
@@ -35,6 +42,24 @@ const handlePageChange = (page) => {
     router.push({ path: '/contributions/blog', query: { page } });
 };
 
+const setupDeletion = (item) => {
+    showDeletionModal.value = true;
+    deletionItem.value = item;
+}
+
+const deleteItem = async (id, type) => {
+    const response = await axios.delete(`${type}s/${id}`);
+    if (response.status === 200 && response.data.message) {
+        deletionSuccess.value = response.data.message;
+        showDeletionModal.value = false;
+        isLoading.value = true;
+        fetchBlogs();
+        setTimeout(() => {
+            deletionSuccess.value = null;
+        }, 2000);
+    }
+}
+
 onMounted(() => {
     const page = parseInt(route.query.page) || 1;
     fetchBlogs(page);
@@ -48,6 +73,9 @@ watch(() => route.query.page, (newPage) => {
 <template>
     <div class="mx-auto">
         <div class="mb-5">
+            <FlashMessage v-if="deletionSuccess" type="success" mode="popup" :content="deletionSuccess" />
+            <DeletionModal v-model:display="showDeletionModal" type="blog" :item="deletionItem"
+                @delete-item="deleteItem" />
             <h1 class="text-3xl mb-5">Contributed blogs</h1>
             <Loader v-if="isLoading" />
             <table v-else class="w-full text-left text-md border border-black my-5">
@@ -62,7 +90,7 @@ watch(() => route.query.page, (newPage) => {
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">{{
+                                :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>
@@ -74,12 +102,13 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="'published' === userBlog.status"
-                                    :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">
+                                    :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/blog/edit/${userBlog.id}`">
+                                <router-link :to="`/blog/edit/${userBlog.display_id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
+                                <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
                             </div>
                         </td>
                     </tr>

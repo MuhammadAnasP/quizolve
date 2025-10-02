@@ -47,11 +47,11 @@ class BlogController extends Controller
      * Update a blog.
      *
      * @since    1.0.0
-     * @param    int                        $blog_id    The ID of the blog to be updated.
-     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
-     * @return   \Illuminate\Http\JsonResponse          JSON response indicating success or failure.
+     * @param    int                        $display_id     The display ID of the blog to be updated.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response indicating success or failure.
      */
-    public function edit($blog_id, Request $request)
+    public function edit($display_id, Request $request)
     {
         if (! Auth::check()) {
             return response()->json(['error' => 'You must be logged in to edit a blog.'], 400);
@@ -64,7 +64,7 @@ class BlogController extends Controller
             // 'image'               => 'required|string'
         ]);
 
-        $blog = Blog::findOrFail($blog_id);
+        $blog = Blog::where('display_id', $display_id)->first();
 
         if (Auth::user()->admin || $blog->user_id === Auth::user()->id) {
             $blog->update($form_data_validated);
@@ -80,16 +80,16 @@ class BlogController extends Controller
      * Delete a blog.
      *
      * @since    1.0.0
-     * @param    int    $blog_id                The ID of the blog to be deleted.
+     * @param    int    $display_id             The display ID of the blog to be deleted.
      * @return   \Illuminate\Http\JsonResponse  JSON response with blog deletion status.
      */
-    public function delete($blog_id)
+    public function delete($display_id)
     {
         if (! Auth::user()) {
             return response()->json(['error' => 'You must be logged in to delete a blog.'], 400);
         }
 
-        $blog = Blog::find($blog_id);
+        $blog = Blog::where('display_id', $display_id)->first();
 
         if ($blog && (Auth::user()->admin || $blog->user_id === Auth::id())) {
             $blog->delete();
@@ -119,10 +119,10 @@ class BlogController extends Controller
 
             $image->storeAs('images/blog', $image_name, 'public');
 
-            $blog_id = $request->input('id') ?? 0;
+            $display_id = $request->input('id') ?? 0;
 
-            if ($blog_id) {
-                $blog = Blog::find($blog_id);
+            if ($display_id) {
+                $blog = Blog::where('display_id', $display_id)->first();
                 $blog->image = '/storage/images/blog/' . $image_name;
                 $blog->save();
             }
@@ -177,14 +177,14 @@ class BlogController extends Controller
      * Retrieves the details of a specific blog post to be displayed on the blog details page.
      *
      * @since    1.0.0
-     * @param    int    $blog_id                  The ID of the blog to retrieve.
-     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog details.
+     * @param    int    $display_id                 The display ID of the blog to retrieve.
+     * @return   \Illuminate\Http\JsonResponse      JSON response containing the blog details.
      */
-    public function get_blog_details($blog_id)
+    public function get_blog_details($display_id)
     {
         $blog = Blog::with(['user' => function ($query) {
             $query->select('id', 'username');
-        }])->findOrFail($blog_id);
+        }])->where('display_id', $display_id)->first();
 
         return response()->json($blog);
     }
@@ -197,7 +197,7 @@ class BlogController extends Controller
      */
     public function get_contributed_blog_list()
     {
-        $blogs = Auth::user()->blog()->select('id', 'title', 'status')->latest()->paginate(20);
+        $blogs = Auth::user()->blog()->select('display_id', 'title', 'status')->latest()->paginate(20);
         return response()->json($blogs);
     }
 
@@ -205,12 +205,13 @@ class BlogController extends Controller
      * Retrieves the total number of comments associated with a specific blog post.
      *
      * @since    1.0.0
-     * @param    int    $blog_id                  The ID of the blog for which the comment count needs to be retrieved.
-     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog comments count.
+     * @param    int    $display_id             The display ID of the blog for which the comment count needs to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the blog comments count.
      */
-    public function get_comments_count($blog_id)
+    public function get_comments_count($display_id)
     {
-        $comments_count = BlogComment::where('blog_id', $blog_id)->count();
+        $blog = Blog::where('display_id', $display_id)->select('id')->firstOrFail();
+        $comments_count = BlogComment::where('blog_id', $blog->id)->count();
         return response()->json($comments_count);
     }
 
@@ -218,15 +219,16 @@ class BlogController extends Controller
      * Retrieves all comments associated with a specific blog post.
      *
      * @since    1.0.0
-     * @param    int    $blog_id                  The ID of the blog for which comments are to be retrieved.
-     * @return   \Illuminate\Http\JsonResponse    JSON response containing the blog comments.
+     * @param    int    $display_id             The display ID of the blog for which comments are to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the blog comments.
      */
-    public function get_comments($blog_id)
+    public function get_comments($display_id)
     {
+        $blog = Blog::where('display_id', $display_id)->select('id')->firstOrFail();
         $comments = BlogComment::with(['user.user_detail' => function ($query) {
             $query->select('user_id', 'image');
         }])->select('id', 'content', 'created_at', 'user_id')
-            ->where('blog_id', $blog_id)
+            ->where('blog_id', $blog->id)
             ->orderBy('id', 'desc')
             ->get();
         return response()->json($comments);
@@ -236,11 +238,11 @@ class BlogController extends Controller
      * Adds a new comment to a specific blog post.
      *
      * @since    1.0.0
-     * @param    int                         $blog_id    The ID of the blog for which comments are to be added.
-     * @param    \Illuminate\Http\Request    $request    The request object containing user input.
-     * @return   \Illuminate\Http\JsonResponse           JSON response indicating success or failure.
+     * @param    int                         $display_id    The display ID of the blog for which comments are to be added.
+     * @param    \Illuminate\Http\Request    $request       The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response indicating success or failure.
      */
-    public function add_comment($blog_id, Request $request)
+    public function add_comment($display_id, Request $request)
     {
         $request->validate([
             'comment' => 'required|string|max:300'
@@ -250,8 +252,10 @@ class BlogController extends Controller
             return response()->json(['error' => 'You must be logged in to add a comment.'], 400);
         }
 
+        $blog = Blog::where('display_id', $display_id)->select('id')->firstOrFail();
+
         $comment = BlogComment::create([
-            'blog_id' => $blog_id,
+            'blog_id' => $blog->id,
             'user_id' => Auth::id(),
             'content' => $request['comment']
         ]);
@@ -278,7 +282,7 @@ class BlogController extends Controller
 
         $comment = BlogComment::find($comment_id);
 
-        if ($comment && $comment->user_id === Auth::id()) {
+        if ($comment && ($comment->user_id === Auth::id() || Auth::user()->admin)) {
             $comment->delete();
             return response()->json([
                 'message' => 'Comment deleted successfully',

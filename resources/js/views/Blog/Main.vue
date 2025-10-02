@@ -51,7 +51,7 @@ onMounted(async () => {
             <FlashMessage v-else-if="'updated' === status" type="success" content="Blog updated successfully!" />
             <FlashMessage v-if="!blogs.length" type="error" content="No blogs found" />
             <div v-else v-for="(blog, key) in blogs" :key="key">
-                <router-link :to="'/blog/' + blog.id + '/' + $createSlug(blog.title)">
+                <router-link :to="'/blog/' + blog.display_id + '/' + $createSlug(blog.title)">
                     <div class="lg:flex gap-5 mb-5 shadow-lg">
                         <div class="lg:w-1/2">
                             <img class="w-full" :src="blog.image" alt="Blog image">

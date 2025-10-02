@@ -23,6 +23,21 @@ const closeModal = () => {
     emit('update:display', false);
 }
 
+const getDeleteId = (item, type) => {
+    var deleteId = 0;
+    switch (type) {
+        case 'quiz':
+        case 'blog':
+        case 'user':
+            deleteId = item.display_id;
+            break;
+        default:
+            deleteId = item.id;
+            break;
+    }
+    return deleteId;
+}
+
 watch(() => props.display, (newVal) => {
     displayModal.value = newVal;
 });
@@ -41,7 +56,7 @@ watch(() => props.display, (newVal) => {
             </div>
             <div class="flex gap-3 justify-end">
                 <ButtonSecondary customClass="mt-3" @click="closeModal">CANCEL</ButtonSecondary>
-                <ButtonPrimary customClass="mt-3 w-1/2" @click="emit('delete-item', item.id, type)">
+                <ButtonPrimary customClass="mt-3 w-1/2" @click="emit('delete-item', getDeleteId(item, type), type)">
                     DELETE
                 </ButtonPrimary>
             </div>

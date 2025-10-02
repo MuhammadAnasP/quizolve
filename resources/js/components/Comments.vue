@@ -141,7 +141,8 @@ onMounted(async () => {
                         <p class="mt-2">{{ comment.content }}</p>
                     </div>
                     <div>
-                        <span v-if="authStore.isLoggedIn && authStore.userData.user_id === comment.user_id"
+                        <span
+                            v-if="authStore.isLoggedIn && (authStore.userData.user_id === comment.user_id || authStore.userData.is_admin)"
                             class="delete-icon cursor-pointer" title="Delete" @click="deleteComment(comment.id)">
                             <Trash class="w-5 fill-red-600" />
                         </span>

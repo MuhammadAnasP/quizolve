@@ -137,7 +137,7 @@ onMounted(async () => {
                     <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">{{
+                                :to="`/blog/${userBlog.display_id}/${$createSlug(userBlog.title)}`">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>
@@ -149,10 +149,10 @@ onMounted(async () => {
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="'published' === userBlog.status"
-                                    :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">
+                                    :to="`/blog/${userBlog.display_id}/${$createSlug(userBlog.title)}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/blog/edit/${userBlog.id}`">
+                                <router-link :to="`/blog/edit/${userBlog.display_id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
                                 <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
