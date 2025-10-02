@@ -276,17 +276,19 @@ class UserController extends Controller
      * Retrieves the profile details of a user.
      *
      * @since    1.0.0
-     * @param    int    $user_id                The ID of the user for which the profie details are to be viewed.
+     * @param    int    $display_id             The display ID of the user for which the profie details are to be viewed.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the profile details.
      */
-    public function profile($user_id)
+    public function profile($display_id)
     {
-        $user_details = User::select('id', 'username')
+        $user_details = User::select('id', 'display_id', 'username')
             ->with(['user_detail' => function ($query) {
                 $query->select('user_id', 'preference', 'level', 'grade', 'image', 'description');
             }])
-            ->where('id', $user_id)
+            ->where('display_id', $display_id)
             ->firstOrFail();
+
+        $user_id = $user_details->id;
 
         $show_stats = false;
         if (! empty($user_details->user_detail->preference)) {
@@ -315,7 +317,7 @@ class UserController extends Controller
         $data = [
             'user_details'   => $user_details,
             'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('display_id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
-            'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('id', 'title', 'created_at')->latest()->take(10)->get(),
+            'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('display_id', 'title', 'created_at')->latest()->take(10)->get(),
             'show_stats'     => $show_stats,
             'quiz_stats'     => [
                 'quizzes'    => count($quiz_ids),

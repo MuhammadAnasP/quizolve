@@ -30,7 +30,8 @@ const searchData = reactive({
     type: '',
     time: '',
     period: '',
-    points: ''
+    points: '',
+    user: ''
 });
 
 const selectedSubcategories = ref([]);
@@ -75,7 +76,8 @@ const fetchQuizzes = async (page = 1) => {
             type: searchData.type,
             time: searchData.time,
             period: searchData.period,
-            points: searchData.points
+            points: searchData.points,
+            user: searchData.user
         });
 
         if (selectedSubcategories.value.length) {
@@ -124,7 +126,8 @@ const updateSearchDataFromRoute = async () => {
         type,
         time,
         period,
-        points
+        points,
+        user
     } = route.query;
 
     searchData.keyword = keyword || '';
@@ -133,6 +136,7 @@ const updateSearchDataFromRoute = async () => {
     searchData.time = time || '';
     searchData.period = period || '';
     searchData.points = points || '';
+    searchData.user = user || '';
 
     let subCatIds = [];
     if (Array.isArray(subCategories)) {

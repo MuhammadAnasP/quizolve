@@ -74,7 +74,7 @@ watch(() => route.query.page, (newPage) => {
                             <p v-else>{{ appQuiz.title }}</p>
                             <p v-if="appQuiz.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appQuiz.user.id + '/' + $createSlug(appQuiz.user.username)">
+                                    :to="'/profile/' + appQuiz.user.display_id + '/' + $createSlug(appQuiz.user.username)">
                                     {{ appQuiz.user.username }}
                                 </router-link> ]
                             </p>

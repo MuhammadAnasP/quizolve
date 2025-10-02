@@ -12,6 +12,24 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($user) {
+            $user->display_id = self::generateUniqueDisplayId();
+        });
+    }
+
+    private static function generateUniqueDisplayId()
+    {
+        do {
+            $display_id = rand(100000, 999999);
+        } while (self::where('display_id', $display_id)->exists());
+
+        return $display_id;
+    }
+
     public function user_detail()
     {
         return $this->hasOne(UserDetail::class);

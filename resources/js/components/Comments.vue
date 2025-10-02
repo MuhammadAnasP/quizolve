@@ -134,7 +134,7 @@ onMounted(async () => {
                     <img width="40" :src="comment.user.user_detail.image" alt="comment_user_image" class="rounded-full">
                     <div class="flex-1">
                         <h1 class="text-md font-semibold mb-1">
-                            <router-link :to="`/profile/${comment.user_id}/${comment.user.username}`">{{
+                            <router-link :to="`/profile/${comment.user.display_id}/${comment.user.username}`">{{
                                 comment.user.username }}</router-link>
                         </h1>
                         <p class="text-xs text-gray-400">{{ getTimeElapsedString(comment.created_at) }}</p>

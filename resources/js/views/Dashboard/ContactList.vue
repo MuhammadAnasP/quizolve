@@ -90,7 +90,7 @@ watch(() => route.query.page, (newPage) => {
                             {{ appContact.name }}
                             <p v-if="appContact.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appContact.user.id + '/' + $createSlug(appContact.user.username)">
+                                    :to="'/profile/' + appContact.user.display_id + '/' + $createSlug(appContact.user.username)">
                                     {{ appContact.user.username }}
                                 </router-link> ]
                             </p>

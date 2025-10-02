@@ -61,13 +61,13 @@ class AdminController extends Controller
         $stats['ratings']    = $ratings?->count ?? 0;
 
         $data = [
-            'quizzes' => Quiz::with('user:id,username')
+            'quizzes' => Quiz::with('user:id,display_id,username')
                 ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
                 ->latest()
                 ->take(10)
                 ->get(),
 
-            'featured' => Quiz::with('user:id,username')
+            'featured' => Quiz::with('user:id,display_id,username')
                 ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'private', 'created_at', 'user_id')
                 ->where('featured', 1)
                 ->latest()
@@ -79,7 +79,7 @@ class AdminController extends Controller
                 ->take(10)
                 ->get(),
 
-            'blogs' => Blog::with('user:id,username')
+            'blogs' => Blog::with('user:id,display_id,username')
                 ->select('display_id', 'title', 'status', 'created_at', 'user_id')
                 ->latest()
                 ->take(10)
@@ -104,7 +104,7 @@ class AdminController extends Controller
      */
     public function get_quiz_list()
     {
-        $data = Quiz::with('user:id,username')
+        $data = Quiz::with('user:id,display_id,username')
             ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
             ->latest()
             ->paginate(20);
@@ -119,7 +119,7 @@ class AdminController extends Controller
      */
     public function get_featured()
     {
-        $data = Quiz::with('user:id,username')
+        $data = Quiz::with('user:id,display_id,username')
             ->where('featured', 1)
             ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
             ->latest()
@@ -143,12 +143,12 @@ class AdminController extends Controller
      * Retrieves a specific user details to display in the user edit page.
      *
      * @since    1.0.0
-     * @param    int    $user_id                The ID of the user for which the details are to be viewed.
+     * @param    int    $display_id             Thev display ID of the user for which the details are to be viewed.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the user details.
      */
-    public function edit_user($user_id)
+    public function edit_user($display_id)
     {
-        $data = User::with('user_detail')->find($user_id);
+        $data = User::with('user_detail')->where('display_id', $display_id)->first();
         return response()->json($data);
     }
 
@@ -156,13 +156,15 @@ class AdminController extends Controller
      * Update the details of a specific user.
      *
      * @since    1.0.0
-     * @param    int                        $user_id    The ID of the user to be updated.
-     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
-     * @return   \Illuminate\Http\JsonResponse          JSON response containing the updation status.
+     * @param    int                        $display_id     The display ID of the user to be updated.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the updation status.
      */
-    public function do_edit_user($user_id, Request $request)
+    public function do_edit_user($display_id, Request $request)
     {
-        UserDetail::where('user_id', $user_id)
+        $user = User::where('display_id', $display_id)->first();
+
+        UserDetail::where('user_id', $user->id)
             ->update([
                 'description' => $request['description'],
                 'gender' => $request['gender'],
@@ -172,7 +174,7 @@ class AdminController extends Controller
                 'image' => $request['image'],
             ]);
 
-        User::where('id', $user_id)->update(['username' => $request['username']]);
+        $user->update(['username' => $request['username']]);
 
         return response()->json(['message' => 'User updated successfully.'], 200);
     }
@@ -181,11 +183,14 @@ class AdminController extends Controller
      * Delete a user.
      *
      * @since    1.0.0
-     * @param    int    $user_id                The ID of the user to be deleted.
+     * @param    int    $display_id             The display ID of the user to be deleted.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the deletion status.
      */
-    public function delete_user($user_id)
+    public function delete_user($display_id)
     {
+        $user = User::where('display_id', $display_id)->first();
+        $user_id = $user->id;
+
         Contact::where('user_id', $user_id)->update(['user_id' => 0]);
         Answer::where('user_id', $user_id)->update(['user_id' => 0]);
         Blog::where('user_id', $user_id)->update(['user_id' => 1]);
@@ -194,7 +199,7 @@ class AdminController extends Controller
         Comment::where('user_id', $user_id)->delete();
         UserQuizAttempt::where('user_id', $user_id)->delete();
         UserDetail::where('user_id', $user_id)->delete();
-        User::where('id', $user_id)->delete();
+        $user->delete();
 
         return response()->json(['message' => 'User deleted successfully.'], 200);
     }
@@ -232,7 +237,7 @@ class AdminController extends Controller
      */
     public function get_blogs()
     {
-        $data = Blog::with('user:id,username')
+        $data = Blog::with('user:id,display_id,username')
             ->select('display_id', 'title', 'status', 'created_at', 'user_id')
             ->latest()
             ->paginate(20);

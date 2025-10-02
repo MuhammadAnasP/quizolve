@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Quiz;
 use App\Models\SubCategory;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -88,8 +89,9 @@ class SearchController extends Controller
             });
         }
 
-        if (isset($request['user'])) {
-            $query->where('user_id', $request['user']);
+        if (isset($request['user']) && ! empty($request['user'])) {
+            $user = User::where('display_id', $request['user'])->select('id')->first();
+            $query->where('user_id', $user->id);
         }
 
         $total_count  = $query->count();

@@ -15,7 +15,7 @@ const route = useRoute();
 const router = useRouter();
 const messageStore = useMessageStore();
 
-const userId = Number(route.params.id);
+const displayId = Number(route.params.id);
 
 const userDetails = reactive({
     username: '',
@@ -34,7 +34,7 @@ const errors = ref({});
 const doSave = async () => {
     isButtonLoading.value = true;
     try {
-        const response = await axios.post(`dashboard/users/${userId}/edit`, userDetails);
+        const response = await axios.post(`dashboard/users/${displayId}/edit`, userDetails);
         if (response.status === 200) {
             messageStore.setMessage('User details updated successfully');
             messageStore.setType('success');
@@ -52,7 +52,7 @@ const doSave = async () => {
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`dashboard/users/${userId}/edit`);
+        const response = await axios.get(`dashboard/users/${displayId}/edit`);
         const user = response.data;
 
         userDetails.username = user.username;

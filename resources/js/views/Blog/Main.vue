@@ -19,10 +19,14 @@ const isLoading = ref(true);
 
 onMounted(async () => {
     try {
+        const userId = route.query.user;
+        const blogUrl = userId ? `/blogs?user=${userId}` : '/blogs';
+
         const [blogResponse, sideListResponse] = await Promise.all([
-            axios.get('/blogs'),
+            axios.get(blogUrl),
             axios.get('/quizzes/quick')
         ]);
+
         blogs.value = blogResponse.data.data;
         sideList.value = sideListResponse.data;
         status.value = route.query.status;

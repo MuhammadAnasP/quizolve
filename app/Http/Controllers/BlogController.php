@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\BlogComment;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -167,7 +168,8 @@ class BlogController extends Controller
         }]);
 
         if (isset($request['user'])) {
-            $query->where('user_id', $request['user']);
+            $user = User::where('display_id', $request['user'])->select('id')->first();
+            $query->where('user_id', $user->id);
         }
         $blogs = $query->latest()->paginate(10);
         return response()->json($blogs);
@@ -183,7 +185,7 @@ class BlogController extends Controller
     public function get_blog_details($display_id)
     {
         $blog = Blog::with(['user' => function ($query) {
-            $query->select('id', 'username');
+            $query->select('id', 'display_id', 'username');
         }])->where('display_id', $display_id)->first();
 
         return response()->json($blog);

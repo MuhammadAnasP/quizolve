@@ -10,7 +10,7 @@ import Loader from '../components/Loader.vue';
 const route = useRoute();
 const authStore = useAuthStore();
 
-const profileId = Number(route.params.id);
+const displayId = Number(route.params.id);
 const userDetails = ref([]);
 const showStats = ref(false);
 const quizStats = ref([]);
@@ -20,7 +20,7 @@ const isLoading = ref(true);
 
 onMounted(async () => {
     try {
-        const { data } = await axios.get(`/profile/${profileId}`);
+        const { data } = await axios.get(`/profile/${displayId}`);
         const { user_details, show_stats, quiz_stats, user_quizzes, user_blogs } = data;
 
         userDetails.value = user_details;
@@ -72,7 +72,7 @@ onMounted(async () => {
 
             <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
                 <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
-                <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.id">
+                <router-link v-if="userQuizzes.length" :to="'/search?user=' + userDetails.display_id">
                     <ButtonPrimary>View all</ButtonPrimary>
                 </router-link>
             </div>
@@ -105,7 +105,7 @@ onMounted(async () => {
             </div>
             <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
                 <h1 class="text-2xl font-semibold flex-1">Blogs</h1>
-                <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.id">
+                <router-link v-if="userBlogs.length" :to="'/blog?user=' + userDetails.display_id">
                     <ButtonPrimary>View all</ButtonPrimary>
                 </router-link>
             </div>
@@ -120,7 +120,7 @@ onMounted(async () => {
                     <tbody class="p-3">
                         <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link :to="'/blog/' + userBlog.id + '/' + $createSlug(userBlog.title)">
+                                <router-link :to="'/blog/' + userBlog.display_id + '/' + $createSlug(userBlog.title)">
                                     {{ userBlog.title }}
                                 </router-link>
                             </td>

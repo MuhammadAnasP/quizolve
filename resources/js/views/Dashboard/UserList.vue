@@ -98,7 +98,7 @@ watch(() => route.query.page, (newPage) => {
                         </td>
                         <td class="p-3">
                             <router-link v-if="appUser.user_detail"
-                                :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
+                                :to="'/profile/' + appUser.display_id + '/' + $createSlug(appUser.username)">
                                 {{ appUser.username }}
                             </router-link>
                             <p v-else>{{ appUser.username }}</p>
@@ -139,10 +139,10 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="appUser.user_detail"
-                                    :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
+                                    :to="'/profile/' + appUser.display_id + '/' + $createSlug(appUser.username)">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/dashboard/user/edit/${appUser.id}`">
+                                <router-link :to="`/dashboard/user/edit/${appUser.display_id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
                                 <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion('user', appUser)" />

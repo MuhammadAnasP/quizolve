@@ -133,7 +133,7 @@ onMounted(async () => {
                             <p v-else>{{ appQuiz.title }}</p>
                             <p v-if="appQuiz.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appQuiz.user.id + '/' + $createSlug(appQuiz.user.username)">
+                                    :to="'/profile/' + appQuiz.user.display_id + '/' + $createSlug(appQuiz.user.username)">
                                     {{ appQuiz.user.username }}
                                 </router-link> ]
                             </p>
@@ -209,7 +209,7 @@ onMounted(async () => {
                             <p v-else>{{ appFeatured.title }}</p>
                             <p v-if="appFeatured.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appFeatured.user.id + '/' + $createSlug(appFeatured.user.username)">
+                                    :to="'/profile/' + appFeatured.user.display_id + '/' + $createSlug(appFeatured.user.username)">
                                     {{ appFeatured.user.username }}
                                 </router-link> ]
                             </p>
@@ -284,7 +284,7 @@ onMounted(async () => {
                         </td>
                         <td class="p-3">
                             <router-link v-if="appUser.user_detail"
-                                :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
+                                :to="'/profile/' + appUser.display_id + '/' + $createSlug(appUser.username)">
                                 {{ appUser.username }}
                             </router-link>
                             <p v-else>{{ appUser.username }}</p>
@@ -325,10 +325,10 @@ onMounted(async () => {
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
                                 <router-link v-if="appUser.user_detail"
-                                    :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
+                                    :to="'/profile/' + appUser.display_id + '/' + $createSlug(appUser.username)">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
-                                <router-link :to="`/dashboard/user/edit/${appUser.id}`">
+                                <router-link :to="`/dashboard/user/edit/${appUser.display_id}`">
                                     <Pencil class="w-6 h-6" />
                                 </router-link>
                                 <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion('user', appUser)" />
@@ -367,7 +367,7 @@ onMounted(async () => {
                             <p v-else>{{ appBlog.title }}</p>
                             <p v-if="appBlog.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appBlog.user.id + '/' + $createSlug(appBlog.user.username)">
+                                    :to="'/profile/' + appBlog.user.display_id + '/' + $createSlug(appBlog.user.username)">
                                     {{ appBlog.user.username }}
                                 </router-link> ]
                             </p>
@@ -421,7 +421,7 @@ onMounted(async () => {
                             {{ appContact.name }}
                             <p v-if="appContact.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
-                                    :to="'/profile/' + appContact.user.id + '/' + $createSlug(appContact.user.username)">
+                                    :to="'/profile/' + appContact.user.display_id + '/' + $createSlug(appContact.user.username)">
                                     {{ appContact.user.username }}
                                 </router-link> ]
                             </p>
