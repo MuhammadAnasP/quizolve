@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Answer;
 use App\Models\Blog;
+use App\Models\BlogComment;
 use App\Models\Comment;
 use App\Models\Contact;
 use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
 use App\Models\User;
+use App\Models\UserDetail;
+use App\Models\UserQuizAttempt;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -136,28 +140,64 @@ class AdminController extends Controller
     }
 
     /**
-     * Retrieves all the users added in the app.
+     * Retrieves a specific user details to display in the user edit page.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     * @param    int    $user_id                The ID of the user for which the details are to be viewed.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the user details.
      */
-    public function edit_user() {}
+    public function edit_user($user_id)
+    {
+        $data = User::with('user_detail')->find($user_id);
+        return response()->json($data);
+    }
 
     /**
-     * Retrieves all the users added in the app.
+     * Update the details of a specific user.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     * @param    int                        $user_id    The ID of the user to be updated.
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the updation status.
      */
-    public function do_edit_user() {}
+    public function do_edit_user($user_id, Request $request)
+    {
+        UserDetail::where('user_id', $user_id)
+            ->update([
+                'description' => $request['description'],
+                'gender' => $request['gender'],
+                'dob_year' => $request['dob_year'],
+                'city' => $request['city'],
+                'country' => $request['country'],
+                'image' => $request['image'],
+            ]);
+
+        User::where('id', $user_id)->update(['username' => $request['username']]);
+
+        return response()->json(['message' => 'User updated successfully.'], 200);
+    }
 
     /**
-     * Retrieves all the users added in the app.
+     * Delete a user.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the users list.
+     * @param    int    $user_id                The ID of the user to be deleted.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the deletion status.
      */
-    public function delete_user() {}
+    public function delete_user($user_id)
+    {
+        Contact::where('user_id', $user_id)->update(['user_id' => 0]);
+        Answer::where('user_id', $user_id)->update(['user_id' => 0]);
+        Blog::where('user_id', $user_id)->update(['user_id' => 1]);
+
+        BlogComment::where('user_id', $user_id)->delete();
+        Comment::where('user_id', $user_id)->delete();
+        UserQuizAttempt::where('user_id', $user_id)->delete();
+        UserDetail::where('user_id', $user_id)->delete();
+        User::where('id', $user_id)->delete();
+
+        return response()->json(['message' => 'User deleted successfully.'], 200);
+    }
 
     /**
      * Retrieves all the contacts enquiries.
@@ -175,6 +215,7 @@ class AdminController extends Controller
      * Delete a contact entry.
      *
      * @since    1.0.0
+     * @param    int    $contact_id             The ID of the contact entry to be updated.
      * @return   \Illuminate\Http\JsonResponse  JSON response with contact entry deletion status.
      */
     public function delete_contact($contact_id)

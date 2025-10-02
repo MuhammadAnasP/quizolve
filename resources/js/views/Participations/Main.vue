@@ -84,14 +84,16 @@ onMounted(async () => {
                         <td class="p-3 font-bold" v-html="getParticipationData(userPlay.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link :to="`/participations/quiz/${userPlay.id}`">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link
-                                :to="`/quiz/play/${userPlay.quiz.display_id}/${$createSlug(userPlay.quiz.title)}`">
-                                <Play />
-                            </router-link>
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link :to="`/participations/quiz/${userPlay.id}`">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link
+                                    :to="`/quiz/play/${userPlay.quiz.display_id}/${$createSlug(userPlay.quiz.title)}`">
+                                    <Play />
+                                </router-link>
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!userPlays.length">

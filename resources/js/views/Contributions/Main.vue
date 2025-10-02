@@ -101,14 +101,16 @@ onMounted(async () => {
                                 {{ userQuiz.status.toUpperCase() }}
                             </p>
                         </td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'draft' !== userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.display_id}`">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
-                                <Pencil class="w-6 h-6" />
-                            </router-link>
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link v-if="'draft' !== userQuiz.status"
+                                    :to="`/contributions/quiz/${userQuiz.display_id}`">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
+                                    <Pencil class="w-6 h-6" />
+                                </router-link>
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!userQuizzes.length">
@@ -144,15 +146,17 @@ onMounted(async () => {
                                 {{ userBlog.status.toUpperCase() }}
                             </p>
                         </td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link :to="`/blog/edit/${userBlog.id}`">
-                                <Pencil class="w-6 h-6" />
-                            </router-link>
-                            <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link v-if="'published' === userBlog.status"
+                                    :to="`/blog/${userBlog.id}/${$createSlug(userBlog.title)}`">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link :to="`/blog/edit/${userBlog.id}`">
+                                    <Pencil class="w-6 h-6" />
+                                </router-link>
+                                <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!userBlogs.length">

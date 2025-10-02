@@ -1,13 +1,14 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { getGrade } from '../utils/utils';
+import { useAuthStore } from '../store/authStore';
 
 import StatCard from '../components/StatCard.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import Loader from '../components/Loader.vue';
 
 const route = useRoute();
+const authStore = useAuthStore();
 
 const profileId = Number(route.params.id);
 const userDetails = ref([]);
@@ -23,7 +24,7 @@ onMounted(async () => {
         const { user_details, show_stats, quiz_stats, user_quizzes, user_blogs } = data;
 
         userDetails.value = user_details;
-        showStats.value = show_stats;
+        showStats.value = show_stats || (authStore.isLoggedIn && authStore.userData.is_admin);
         quizStats.value = quiz_stats;
         userQuizzes.value = user_quizzes;
         userBlogs.value = user_blogs;
@@ -46,7 +47,6 @@ onMounted(async () => {
                 <div v-if="userDetails.user_detail"
                     class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
                     <h1 class="text-lg font-bold">LEVEL {{ userDetails.user_detail.level }}</h1>
-                    <!-- <h1 class="text-lg font-semibold">{{ getGrade(userDetails.user_detail.grade) }}</h1> -->
                 </div>
                 <p v-if="userDetails.user_detail" class="text-gray-600">
                     {{ userDetails.user_detail.description ? userDetails.user_detail.description : '---' }}
@@ -64,7 +64,8 @@ onMounted(async () => {
                     <StatCard label="likes" :value="quizStats.likes" />
                     <StatCard label="dislikes" :value="quizStats.dislikes" />
                     <StatCard label="comments" :value="quizStats.comments" />
-                    <StatCard :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    <StatCard
+                        :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                         :value="quizStats.avg_rating" />
                 </div>
             </div>
@@ -87,7 +88,8 @@ onMounted(async () => {
                     <tbody class="p-3">
                         <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link :to="'/quiz/play/' + userQuiz.display_id + '/' + $createSlug(userQuiz.title)">
+                                <router-link
+                                    :to="'/quiz/play/' + userQuiz.display_id + '/' + $createSlug(userQuiz.title)">
                                     {{ userQuiz.title }}
                                 </router-link>
                             </td>

@@ -267,6 +267,7 @@ onMounted(async () => {
             <table class="w-full text-left text-md border border-black my-5">
                 <thead class="text-gray-700 bg-gray-200">
                     <tr>
+                        <th class="p-3">Image</th>
                         <th class="p-3">Username</th>
                         <th class="p-3">Details</th>
                         <th class="p-3">Points</th>
@@ -277,6 +278,11 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(appUser, key) in appUsers" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
+                            <img v-if="appUser.user_detail" width="40" :src="appUser.user_detail.image" alt="user_image"
+                                class="rounded-full">
+                            <p v-else>---</p>
+                        </td>
+                        <td class="p-3">
                             <router-link v-if="appUser.user_detail"
                                 :to="'/profile/' + appUser.id + '/' + $createSlug(appUser.username)">
                                 {{ appUser.username }}
@@ -284,10 +290,26 @@ onMounted(async () => {
                             <p v-else>{{ appUser.username }}</p>
                         </td>
                         <td class="p-3">
-                            ---
+                            <div v-if="appUser.user_detail" class="text-sm">
+                                <p>
+                                    {{ 'male' === appUser.user_detail.gender ? 'M' : 'F' }}
+                                    {{ appUser.user_detail.dob_year }}
+                                </p>
+                                <p>
+                                    {{ appUser.user_detail.city }},
+                                    {{ appUser.user_detail.country }}
+                                </p>
+                            </div>
+                            <p v-else>---</p>
                         </td>
                         <td class="p-3">
-                            ---
+                            <div v-if="appUser.user_detail" class="text-sm">
+                                <label>P : <strong>{{ appUser.user_detail.points }}</strong></label><br />
+                                <label>L : <strong>{{ appUser.user_detail.level }}</strong></label><br />
+                                <label>A : <strong>{{ appUser.user_detail.activity_points }}</strong></label><br />
+                                <label>G : <strong>{{ appUser.user_detail.grade }}</strong></label>
+                            </div>
+                            <p v-else>---</p>
                         </td>
                         <td class="p-3">
                             {{ $formatDate(appUser.created_at) }}

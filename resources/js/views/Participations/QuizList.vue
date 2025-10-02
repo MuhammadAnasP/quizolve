@@ -87,14 +87,16 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3 font-bold" v-html="getParticipationData(userQuiz.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link :to="`/participations/quiz/${userQuiz.id}`">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link
-                                :to="`/quiz/play/${userQuiz.quiz.display_id}/${$createSlug(userQuiz.quiz.title)}`">
-                                <Play />
-                            </router-link>
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link :to="`/participations/quiz/${userQuiz.id}`">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link
+                                    :to="`/quiz/play/${userQuiz.quiz.display_id}/${$createSlug(userQuiz.quiz.title)}`">
+                                    <Play />
+                                </router-link>
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!isLoading && !participatedQuizzes.data.length">

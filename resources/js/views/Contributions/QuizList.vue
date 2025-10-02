@@ -58,7 +58,8 @@ watch(() => route.query.page, (newPage) => {
                     </tr>
                 </thead>
                 <tbody class="p-3">
-                    <tr v-for="(userQuiz, key) in contributedQuizzes.data" :key="key" class="odd:bg-white even:bg-gray-100">
+                    <tr v-for="(userQuiz, key) in contributedQuizzes.data" :key="key"
+                        class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'draft' !== userQuiz.status"
                                 :to="`/contributions/quiz/${userQuiz.display_id}`">{{
@@ -73,14 +74,16 @@ watch(() => route.query.page, (newPage) => {
                                 {{ userQuiz.status.toUpperCase() }}
                             </p>
                         </td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'draft' !== userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.display_id}`">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
-                                <Pencil class="w-6 h-6" />
-                            </router-link>
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link v-if="'draft' !== userQuiz.status"
+                                    :to="`/contributions/quiz/${userQuiz.display_id}`">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link :to="`/quiz/edit/${userQuiz.display_id}`">
+                                    <Pencil class="w-6 h-6" />
+                                </router-link>
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!isLoading && !contributedQuizzes.data.length">

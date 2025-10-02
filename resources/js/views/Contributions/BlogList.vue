@@ -58,7 +58,8 @@ watch(() => route.query.page, (newPage) => {
                     </tr>
                 </thead>
                 <tbody class="p-3">
-                    <tr v-for="(userBlog, key) in contributedBlogs.data" :key="key" class="odd:bg-white even:bg-gray-100">
+                    <tr v-for="(userBlog, key) in contributedBlogs.data" :key="key"
+                        class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
                                 :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">{{
@@ -70,14 +71,16 @@ watch(() => route.query.page, (newPage) => {
                                 {{ userBlog.status.toUpperCase() }}
                             </p>
                         </td>
-                        <td class="p-3 flex justify-end gap-3">
-                            <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">
-                                <Eye class="w-6 h-6" />
-                            </router-link>
-                            <router-link :to="`/blog/edit/${userBlog.id}`">
-                                <Pencil class="w-6 h-6" />
-                            </router-link>
+                        <td class="p-3 align-middle">
+                            <div class="flex justify-end items-center gap-3">
+                                <router-link v-if="'published' === userBlog.status"
+                                    :to="`/blog/${userBlog.id}/` + $createSlug(userBlog.title)">
+                                    <Eye class="w-6 h-6" />
+                                </router-link>
+                                <router-link :to="`/blog/edit/${userBlog.id}`">
+                                    <Pencil class="w-6 h-6" />
+                                </router-link>
+                            </div>
                         </td>
                     </tr>
                     <tr v-if="!isLoading && !contributedBlogs.data.length">
@@ -86,7 +89,7 @@ watch(() => route.query.page, (newPage) => {
                 </tbody>
             </table>
         </div>
-        <Pagination v-if="!isLoading" :currentPage="contributedBlogs.current_page" :lastPage="contributedBlogs.last_page"
-            @page-change="handlePageChange" />
+        <Pagination v-if="!isLoading" :currentPage="contributedBlogs.current_page"
+            :lastPage="contributedBlogs.last_page" @page-change="handlePageChange" />
     </div>
 </template>
