@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
 import { useMessageStore } from '../store/messageStore';
@@ -23,6 +23,12 @@ const showProfileMenu = ref(false);
 const showMobileMenu = ref(false);
 const searchKeyword = ref('');
 const isRandomQuizLoading = ref(false);
+
+// Refs to DOM elements for outside click detection
+const profileMenuRef = ref(null);
+const profileMenuButtonRef = ref(null);
+const mobileMenuRef = ref(null);
+const mobileMenuToggleButtonRef = ref(null);
 
 const toggleProfileMenu = () => {
     showProfileMenu.value = !showProfileMenu.value;
@@ -83,6 +89,55 @@ watch(
         }
     }
 );
+
+// Handler to detect clicks outside menus
+const handleClickOutside = (event) => {
+    const clickedElement = event.target;
+
+    // Detect screen width to distinguish mobile vs desktop
+    const isMobile = window.innerWidth < 1024; // Tailwind lg breakpoint is 1024px
+
+    if (!isMobile) {
+        // Desktop: Close profile menu if clicking outside profile menu and profile button
+        if (
+            showProfileMenu.value &&
+            profileMenuRef.value &&
+            profileMenuButtonRef.value &&
+            !profileMenuRef.value.contains(clickedElement) &&
+            !profileMenuButtonRef.value.contains(clickedElement)
+        ) {
+            showProfileMenu.value = false;
+        }
+    } else {
+        // Mobile: Close mobile menu if clicking outside mobile menu, or on a menu item, or toggle button
+        if (showMobileMenu.value) {
+            // If click is outside mobile menu and toggle button, close menu
+            const clickedInsideMobileMenu = mobileMenuRef.value && mobileMenuRef.value.contains(clickedElement);
+            const clickedOnToggleButton = mobileMenuToggleButtonRef.value && mobileMenuToggleButtonRef.value.contains(clickedElement);
+
+            // Also close if clicked on any router-link or button inside mobile menu
+            const clickedOnMenuItem = mobileMenuRef.value && mobileMenuRef.value.querySelectorAll('a, button');
+            let clickedMenuItem = false;
+            clickedOnMenuItem.forEach(el => {
+                if (el.contains(clickedElement) || el === clickedElement) {
+                    clickedMenuItem = true;
+                }
+            });
+
+            if (!clickedInsideMobileMenu && !clickedOnToggleButton || clickedMenuItem) {
+                showMobileMenu.value = false;
+            }
+        }
+    }
+}
+
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
 </script>
 
 <template>
@@ -128,10 +183,10 @@ watch(
                     active-class="text-cyan-300 font-semibold">
                     Create quiz
                 </router-link>
-                <div @click="toggleProfileMenu" class="relative inline-block text-left">
+                <div ref="profileMenuButtonRef" @click="toggleProfileMenu" class="relative inline-block text-left">
                     <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image"
                         alt="Profile picture">
-                    <div v-if="showProfileMenu"
+                    <div v-if="showProfileMenu" ref="profileMenuRef"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/dashboard" v-if="authStore.isLoggedIn && authStore.userData.is_admin"
                             class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
@@ -163,39 +218,50 @@ watch(
                     active-class="text-cyan-300 font-semibold">Login</router-link>
             </div>
             <div class="lg:hidden">
-                <button @click="toggleMobileMenu" class="text-white focus:outline-none">
+                <button ref="mobileMenuToggleButtonRef" @click="toggleMobileMenu" class="text-white focus:outline-none">
                     <img v-if="authStore.isLoggedIn" width="60" class="rounded-full"
                         :src="authStore.userData.user_image" alt="Profile picture">
                     <Hamburger v-else class="w-6 h-6" />
                 </button>
             </div>
         </div>
-        <div @click="toggleMobileMenu" v-if="showMobileMenu" class="hidden-menu lg:hidden">
-            <router-link to="/featured" class="block px-4 py-2 text-white">Featured quizzes</router-link>
+        <div v-if="showMobileMenu" ref="mobileMenuRef" class="hidden-menu lg:hidden bg-blue-900 p-4 rounded-md mt-2">
+            <router-link @click.native="showMobileMenu = false" to="/featured"
+                class="block px-4 py-2 text-white">Featured quizzes</router-link>
             <div v-if="authStore.isLoggedIn">
-                <router-link to="/handpicked?filter=subcategory" class="block px-4 py-2 text-white">
+                <router-link @click.native="showMobileMenu = false" to="/handpicked?filter=subcategory"
+                    class="block px-4 py-2 text-white">
                     Handpicked quizzes
                 </router-link>
-                <router-link to="/contributions" class="block px-4 py-2 text-white">Contributions</router-link>
-                <router-link to="/participations" class="block px-4 py-2 text-white">Participations</router-link>
+                <router-link @click.native="showMobileMenu = false" to="/contributions"
+                    class="block px-4 py-2 text-white">Contributions</router-link>
+                <router-link @click.native="showMobileMenu = false" to="/participations"
+                    class="block px-4 py-2 text-white">Participations</router-link>
             </div>
-            <router-link to="/blog" class="block px-4 py-2 text-white">Blog</router-link>
+            <router-link @click.native="showMobileMenu = false" to="/blog"
+                class="block px-4 py-2 text-white">Blog</router-link>
             <div v-if="authStore.isLoggedIn">
-                <router-link to="/quiz/create" class="block px-4 py-2 text-white">Create quiz</router-link>
-                <router-link v-if="authStore.userData.is_admin" to="/dashboard"
+                <router-link @click.native="showMobileMenu = false" to="/quiz/create"
+                    class="block px-4 py-2 text-white">Create quiz</router-link>
+                <router-link v-if="authStore.userData.is_admin" @click.native="showMobileMenu = false" to="/dashboard"
                     class="block px-4 py-2 text-white">Dashboard</router-link>
-                <router-link to="/my-profile" class="block px-4 py-2 text-white">My profile</router-link>
-                <router-link to="/my-profile/edit/basic" class="block px-4 py-2 text-white">Settings</router-link>
-                <button @click="doLogout" class="block px-4 py-2 text-white">
+                <router-link @click.native="showMobileMenu = false" to="/my-profile"
+                    class="block px-4 py-2 text-white">My profile</router-link>
+                <router-link @click.native="showMobileMenu = false" to="/my-profile/edit/basic"
+                    class="block px-4 py-2 text-white">Settings</router-link>
+                <button @click="doLogout; showMobileMenu = false" class="block px-4 py-2 text-white">
                     Logout
                 </button>
             </div>
             <div v-else>
-                <router-link to="/register" class="block px-4 py-2 text-white">Register</router-link>
-                <router-link to="/login" class="block px-4 py-2 text-white">Login</router-link>
+                <router-link @click.native="showMobileMenu = false" to="/register"
+                    class="block px-4 py-2 text-white">Register</router-link>
+                <router-link @click.native="showMobileMenu = false" to="/login"
+                    class="block px-4 py-2 text-white">Login</router-link>
             </div>
         </div>
     </nav>
+
     <div v-if="authStore.isLoggedIn"
         class="flex justify-between items-center w-full p-5 lg:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
         <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
@@ -204,6 +270,7 @@ watch(
             <ButtonLoader v-else />
         </ButtonSecondary>
     </div>
+
     <div v-if="isHomePage" class="w-full p-5 lg:p-6 bg-black font-mono">
         <h1 class="lg:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
         <h1 class="lg:text-xl text-white">Your brain's best workout!</h1>
@@ -212,11 +279,13 @@ watch(
             <Typewriter />
         </h1>
     </div>
+
     <section class="p-5 lg:p-6">
         <FlashMessage v-if="messageStore.message" :type="messageStore.type" mode="popup"
             :content="messageStore.message" />
         <router-view :key="$route.fullPath" />
     </section>
+
     <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
         <div class="flex flex-row justify-between items-start">
             <div>
