@@ -464,6 +464,7 @@ class UserController extends Controller
                 'answers.content',
                 'answers.created_at',
                 'answers.user_id',
+                'users.display_id',
                 DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
             )
             ->latest()
@@ -495,6 +496,127 @@ class UserController extends Controller
             ]
         ];
         return response()->json($data);
+    }
+
+    /**
+     * Retrieves the plays list of a specific contributed quiz list.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz play list.
+     */
+    public function get_contributed_quiz_play_list($display_id)
+    {
+        $quiz_details = Quiz::where('display_id', $display_id)->select('id', 'user_id', 'title')->firstOrFail();
+        if (!Auth::user()->admin && $quiz_details->user_id !== Auth::id()) {
+            abort(404);
+        }
+
+        $user_plays = Answer::where('quiz_id', $quiz_details->id)
+            ->leftJoin('users', 'answers.user_id', '=', 'users.id')
+            ->select(
+                'answers.id',
+                'answers.level',
+                'answers.content',
+                'answers.created_at',
+                'answers.user_id',
+                'users.display_id',
+                DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
+            )
+            ->latest()
+            ->paginate();
+
+        $data = [
+            'quiz_details' => $quiz_details,
+            'user_plays' => $user_plays
+        ];
+
+        return response()->json($data);
+    }
+
+    /**
+     * Retrieves the play details of a specific contributed quiz.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz play details.
+     */
+    public function get_contributed_quiz_play_details($id)
+    {
+        $answer = Answer::with('quiz')->findOrFail($id);
+
+        $content = json_decode($answer->content, true);
+
+        $user = null;
+        if (!empty($answer->user_id)) {
+            $user = User::where('id', $answer->user_id)->select('display_id', 'username')->first();
+        }
+
+        if (!isset($content['result']) || !is_array($content['result'])) {
+            return response()->json(['error' => 'Invalid answer content format.'], 422);
+        }
+
+        $questionResults = [];
+        switch ($answer->quiz->type) {
+            case 'multiple_options':
+                $questionIds = array_keys($content['result']);
+                $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
+
+                foreach ($questionIds as $qid) {
+                    $question = $questions->get($qid);
+                    $isCorrect = $content['result'][$qid] === 'true';
+
+                    if ($question) {
+                        $questionResults[] = [
+                            'id' => $question->id,
+                            'title' => $question->title,
+                            'content' => json_decode($question->content, true),
+                            'is_correct' => $isCorrect,
+                        ];
+                    }
+                }
+                break;
+            case 'guess_and_type':
+                $questionIds = array_keys($content['result']);
+                $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
+
+                foreach ($questionIds as $qid) {
+                    $question = $questions->get($qid);
+                    $isCorrect = $content['result'][$qid] === 'true';
+
+                    if ($question) {
+                        $questionResults[] = [
+                            'title' => $question->title,
+                            'is_correct' => $isCorrect,
+                        ];
+                    }
+                }
+                break;
+            case 'items_pick':
+                break;
+            default:
+                return response()->json(['error' => 'Invalid quiz.'], 422);
+                break;
+        }
+
+        return response()->json([
+            'answer' => [
+                'id' => $answer->id,
+                'user_id' => $answer->user_id,
+                'quiz_id' => $answer->quiz_id,
+                'level' => $answer->level,
+                'points_credited' => $answer->points_credited,
+                'created_at' => $answer->created_at,
+                'content_summary' => [
+                    'user_score' => $content['user_score'] ?? null,
+                    'total_score' => $content['total_score'] ?? null,
+                    'user_time' => $content['user_time'] ?? null,
+                    'total_time' => $content['total_time'] ?? null,
+                    'time_increased' => $content['time_increased']
+                ],
+            ],
+            'quiz' => $answer->quiz,
+            'questions' => $questionResults,
+            'user' => $user
+        ]);
     }
 
     /**

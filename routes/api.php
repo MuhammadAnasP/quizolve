@@ -37,6 +37,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/contributions', [UserController::class, 'contributions']);
     Route::get('/contributions/quizzes', [UserController::class, 'get_contributed_quiz_list']);
     Route::get('/contributions/quizzes/{id}', [UserController::class, 'get_contributed_quiz_details']);
+    Route::get('/contributions/quizzes/{id}/plays', [UserController::class, 'get_contributed_quiz_play_list']);
+    Route::get('/contributions/quizzes/plays/{id}', [UserController::class, 'get_contributed_quiz_play_details']);
 
     Route::get('/participations', [UserController::class, 'participations']);
     Route::get('/participations/quizzes', [UserController::class, 'get_participated_quiz_list']);

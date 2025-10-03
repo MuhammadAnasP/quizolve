@@ -21,6 +21,8 @@ import EditQuiz from '../views/Quiz/Edit.vue';
 import Contributions from '../views/Contributions/Main.vue';
 import ContributionsQuizList from '../views/Contributions/QuizList.vue';
 import ContributionsQuizDetails from '../views/Contributions/QuizDetail.vue';
+import ContributionsQuizPlayList from '../views/Contributions/PlayList.vue';
+import ContributionsQuizPlayDetails from '../views/Contributions/PlayDetail.vue';
 import ContributionsBlogList from '../views/Contributions/BlogList.vue';
 
 import Participations from '../views/Participations/Main.vue';
@@ -138,16 +140,28 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
+        path: '/contributions/quiz/:id',
+        name: 'contributions-quiz-details',
+        component: ContributionsQuizDetails,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/contributions/quiz/:id/plays',
+        name: 'contributions-quiz-play-list',
+        component: ContributionsQuizPlayList,
+        meta: { requiresAuth: true }
+    },
+    {
+        path: '/contributions/quiz/plays/:id',
+        name: 'contributions-quiz-play-details',
+        component: ContributionsQuizPlayDetails,
+        meta: { requiresAuth: true }
+    },
+    {
         path: '/contributions/blog',
         name: 'contributions-blog-list',
         component: ContributionsBlogList,
         props: route => ({ page: parseInt(route.query.page) || 1 }),
-        meta: { requiresAuth: true }
-    },
-    {
-        path: '/contributions/quiz/:id',
-        name: 'contributions-quiz-details',
-        component: ContributionsQuizDetails,
         meta: { requiresAuth: true }
     },
     {

@@ -10,7 +10,7 @@ import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
 
 const route = useRoute();
-const quizId = Number(route.params.id);
+const displayId = Number(route.params.id);
 
 const quizStats = ref([]);
 const quizDetails = ref([]);
@@ -26,7 +26,7 @@ const filterData = reactive({
 const viewStats = async () => {
     statsLoading.value = true;
     try {
-        const statsResponse = await axios.get(`/quizzes/${quizId}/stats`, {
+        const statsResponse = await axios.get(`/quizzes/${displayId}/stats`, {
             params: {
                 difficulty_level: filterData.difficultyLevel
             }
@@ -55,7 +55,7 @@ const getParticipationData = (data, type = 'time') => {
 
 onMounted(async () => {
     try {
-        const { data } = await axios.get(`/contributions/quizzes/${quizId}`);
+        const { data } = await axios.get(`/contributions/quizzes/${displayId}`);
         const { quiz_stats, quiz_details, user_plays } = data;
 
         quizStats.value = quiz_stats;
@@ -75,7 +75,7 @@ onMounted(async () => {
         <div>
             <div class="flex gap-2 items-center">
                 <h1 class="text-3xl flex-1">{{ quizDetails.title }}</h1>
-                <router-link :to="`/quiz/edit/${quizId}`">
+                <router-link :to="`/quiz/edit/${displayId}`">
                     <ButtonPrimary>Edit</ButtonPrimary>
                 </router-link>
             </div>
@@ -91,6 +91,12 @@ onMounted(async () => {
                         :value="quizStats.avg_rating" />
                 </div>
             </div>
+        </div>
+        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+            <h1 class="text-2xl font-semibold flex-1">Participations</h1>
+            <router-link v-if="userPlays.length" :to="`/contributions/quiz/${displayId}/plays`">
+                <ButtonPrimary>View all</ButtonPrimary>
+            </router-link>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-md border border-black my-5">
@@ -108,7 +114,7 @@ onMounted(async () => {
                         <td class="p-3">
                             <p v-if="'Guest' === userPlay.username">-</p>
                             <router-link v-else
-                                :to="'/profile/' + userPlay.user_id + '/' + $createSlug(userPlay.username)"
+                                :to="'/profile/' + userPlay.display_id + '/' + $createSlug(userPlay.username)"
                                 class="text-blue-700 font-semibold hover:underline">
                                 {{ userPlay.username }}
                             </router-link>
@@ -118,7 +124,7 @@ onMounted(async () => {
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
                         <td class="p-3 flex justify-end gap-3">
-                            <router-link :to="`/participations/quiz/${userPlay.id}`">
+                            <router-link :to="`/contributions/quiz/plays/${userPlay.id}`">
                                 <Eye class="w-6 h-6" />
                             </router-link>
                         </td>
@@ -130,6 +136,7 @@ onMounted(async () => {
             </table>
         </div>
         <div class="flex gap-3 py-5 justify-end">
+            <h1 class="text-2xl font-semibold flex-1">Stats</h1>
             <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                 v-model="filterData.difficultyLevel">
                 <option value="">All levels</option>
