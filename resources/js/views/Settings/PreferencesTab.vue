@@ -19,6 +19,7 @@ const props = defineProps({
 const preferencesData = reactive({
     default_difficulty_level: props.preferences.default_difficulty_level,
     contribution_stats: props.preferences.contribution_stats,
+    participation_stats: props.preferences.participation_stats,
     user_categories: props.preferences.user_categories,
     user_subcategories: props.preferences.user_subcategories,
     settings_type: 'preferences'
@@ -63,7 +64,12 @@ const doSavePreferencesDetails = async () => {
     <form @submit.prevent="doSavePreferencesDetails">
         <SelectField label="Default difficulty level" :options="getDifficultyLevels()"
             v-model="preferencesData.default_difficulty_level" :errors="errors.default_difficulty_level" />
-        <SingleCheckboxField label="Show contribution stats in profile page" v-model="preferencesData.contribution_stats" />
+        <SingleCheckboxField label="Show contribution stats in profile page"
+            extra-label="Stats for your contribution in the app: quizzes, plays, likes, dislikes, comments, and ratings."
+            v-model="preferencesData.contribution_stats" />
+        <SingleCheckboxField label="Show participation stats in profile page"
+            extra-label="Stats for your participation in the app: plays, points, activity points, reactions, comments, and ratings."
+            v-model="preferencesData.participation_stats" />
         <h1 class="text-md font-semibold my-3">Categories</h1>
         <div class="flex flex-wrap gap-4">
             <span v-for="(category, key) in categories" :key="key">
@@ -78,7 +84,8 @@ const doSavePreferencesDetails = async () => {
 
         <h1 class="text-md font-semibold my-3">Subcategories</h1>
         <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
-            api-endpoint="/api/subcategories" placeholder="Search subcategories" inputClass="subcategory-search-input" />
+            api-endpoint="/api/subcategories" placeholder="Search subcategories"
+            inputClass="subcategory-search-input" />
         <ButtonPrimary customClass="mt-2">
             <span v-if="!isLoading">Save</span>
             <ButtonLoader v-else />

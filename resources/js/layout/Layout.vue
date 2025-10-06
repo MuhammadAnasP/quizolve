@@ -160,8 +160,8 @@ onBeforeUnmount(() => {
             </div>
             <div class="relative w-full lg:w-1/3">
                 <form @submit.prevent="doSearch">
-                    <input type="text" value="" v-model="searchKeyword"
-                        class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    <input type="text" v-model="searchKeyword"
+                        class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:font-semibold"
                         placeholder="Search quizzes...">
                     <button type="submit" class="absolute right-0 top-0 mt-2 mr-4">
                         <Lens class="h-6 w-6 text-gray-500" />

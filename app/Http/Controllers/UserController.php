@@ -14,6 +14,7 @@ use App\Models\Reaction;
 use App\Models\SubCategory;
 use App\Models\User;
 use App\Models\UserDetail;
+use App\Models\UserQuizAttempt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -62,10 +63,16 @@ class UserController extends Controller
             'country'    => 'required|string'
         ]);
 
+        $preference = json_encode([
+            'categories' => $request['categories'],
+            'contribution_stats' => true,
+            'participation_stats' => true
+        ]);
+
         $form_data_extra = [
             'user_id'         => Auth::user()->id,
             'description'     => '',
-            'preference'      => json_encode(['categories' => $request['categories']]),
+            'preference'      => $preference,
             'points'          => 0,
             'level'           => 1,
             'activity_points' => 1,
@@ -114,6 +121,7 @@ class UserController extends Controller
 
         $default_difficulty_level = isset($preference->default_difficulty_level) ? $preference->default_difficulty_level : '';
         $contribution_stats = isset($preference->contribution_stats) ? $preference->contribution_stats : '';
+        $participation_stats = isset($preference->participation_stats) ? $preference->participation_stats : '';
         $user_categories = isset($preference->categories) ? $preference->categories : [];
         $subcategory_ids = isset($preference->subcategories) ? $preference->subcategories : [];
 
@@ -126,6 +134,7 @@ class UserController extends Controller
             'preferences'    => [
                 'default_difficulty_level' => $default_difficulty_level,
                 'contribution_stats'       => $contribution_stats,
+                'participation_stats'      => $participation_stats,
                 'user_categories'          => $user_categories,
                 'user_subcategories'       => $user_subcategories
             ],
@@ -171,6 +180,7 @@ class UserController extends Controller
             $preference_data['preference'] = json_encode([
                 'default_difficulty_level' => isset($request['default_difficulty_level']) ? $request['default_difficulty_level'] : [],
                 'contribution_stats'       => isset($request['contribution_stats']) ? $request['contribution_stats'] : '',
+                'participation_stats'      => isset($request['participation_stats']) ? $request['participation_stats'] : '',
                 'categories'               => isset($request['user_categories']) ? $request['user_categories'] : [],
                 'subcategories'            => isset($request['user_subcategories']) ? $request['user_subcategories'] : []
             ]);
@@ -283,19 +293,20 @@ class UserController extends Controller
     {
         $user_details = User::select('id', 'display_id', 'username')
             ->with(['user_detail' => function ($query) {
-                $query->select('user_id', 'preference', 'level', 'grade', 'image', 'description');
+                $query->select('user_id', 'preference', 'points', 'level', 'activity_points', 'image', 'description');
             }])
             ->where('display_id', $display_id)
             ->firstOrFail();
 
         $user_id = $user_details->id;
 
-        $show_stats = false;
+        $show_contributions = $show_participations = false;
         if (! empty($user_details->user_detail->preference)) {
             $user_preference = $user_details->user_detail->preference;
             $user_preference = html_entity_decode($user_preference);
             $user_preference = json_decode($user_preference);
-            $show_stats      = isset($user_preference->contribution_stats) ? $user_preference->contribution_stats : false;
+            $show_contributions = isset($user_preference->contribution_stats) ? ($user_preference->contribution_stats || Auth::user()->admin) : false;
+            $show_participations = isset($user_preference->participation_stats) ? ($user_preference->participation_stats || Auth::user()->admin) : false;
         }
 
         $quiz_ids = Quiz::where('user_id', $user_id)->where('status', 'published')->pluck('id');
@@ -314,12 +325,18 @@ class UserController extends Controller
             ->selectRaw('avg(rating) as rating, count(*) as rating_count')
             ->first();
 
+        $participations_plays = UserQuizAttempt::where('user_id', $user_id)->sum('attempts');
+        $participations_reactions = Reaction::where('user_id', $user_id)->count('id');
+        $participations_comments = Comment::where('user_id', $user_id)->count('id');
+        $participations_ratings = Rating::where('user_id', $user_id)->count('id');
+
         $data = [
             'user_details'   => $user_details,
             'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('display_id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
             'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('display_id', 'title', 'created_at')->latest()->take(10)->get(),
-            'show_stats'     => $show_stats,
-            'quiz_stats'     => [
+            'show_contributions'  => $show_contributions,
+            'show_participations' => $show_participations,
+            'contributions_stats' => [
                 'quizzes'    => count($quiz_ids),
                 'plays'      => $plays,
                 'likes'      => $likes,
@@ -327,6 +344,14 @@ class UserController extends Controller
                 'comments'   => $comments,
                 'avg_rating' => round($ratings->rating, 2),
                 'ratings'    => $ratings->rating_count
+            ],
+            'participations_stats' => [
+                'plays'      => $participations_plays,
+                'points'     => $user_details->user_detail->points,
+                'act_points' => $user_details->user_detail->activity_points,
+                'reactions'  => $participations_reactions,
+                'comments'   => $participations_comments,
+                'ratings'    => $participations_ratings,
             ]
         ];
         return response()->json($data);
@@ -632,11 +657,13 @@ class UserController extends Controller
     public function participations()
     {
         $user_id = Auth::id();
-        $quizzes = Answer::where('user_id', $user_id)
-            ->distinct('quiz_id')
+
+        $quizzes = UserQuizAttempt::where('user_id', $user_id)
+            ->select('quiz_id')
+            ->distinct()
             ->count();
 
-        $plays = Answer::where('user_id', $user_id)->count();
+        $plays = UserQuizAttempt::where('user_id', $user_id)->sum('attempts');
 
         $comments = Comment::where('user_id', $user_id)->count();
 

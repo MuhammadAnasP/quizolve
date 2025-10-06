@@ -1,19 +1,19 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { useAuthStore } from '../store/authStore';
 
 import StatCard from '../components/StatCard.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import Loader from '../components/Loader.vue';
 
 const route = useRoute();
-const authStore = useAuthStore();
 
 const displayId = Number(route.params.id);
 const userDetails = ref([]);
-const showStats = ref(false);
-const quizStats = ref([]);
+const showContributionsStats = ref(false);
+const showParticipationsStats = ref(false);
+const contributionsStats = ref([]);
+const participationsStats = ref([]);
 const userQuizzes = ref([]);
 const userBlogs = ref([]);
 const isLoading = ref(true);
@@ -21,11 +21,13 @@ const isLoading = ref(true);
 onMounted(async () => {
     try {
         const { data } = await axios.get(`/profile/${displayId}`);
-        const { user_details, show_stats, quiz_stats, user_quizzes, user_blogs } = data;
+        const { user_details, show_contributions, show_participations, contributions_stats, participations_stats, user_quizzes, user_blogs } = data;
 
         userDetails.value = user_details;
-        showStats.value = show_stats || (authStore.isLoggedIn && authStore.userData.is_admin);
-        quizStats.value = quiz_stats;
+        showContributionsStats.value = show_contributions;
+        showParticipationsStats.value = show_participations;
+        contributionsStats.value = contributions_stats;
+        participationsStats.value = participations_stats;
         userQuizzes.value = user_quizzes;
         userBlogs.value = user_blogs;
         isLoading.value = false;
@@ -38,11 +40,12 @@ onMounted(async () => {
 <template>
     <Loader v-if="isLoading" />
     <div v-else>
-        <div class="bg-white rounded-lg shadow-lg flex flex-col lg:flex-row p-3">
-            <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-                <img class="w-40 rounded-full mx-auto" :src="userDetails.user_detail.image" alt="Profile picture">
+        <div class="bg-white shadow-md flex flex-col lg:flex-row p-3 border border-gray-200">
+            <div class="w-full lg:w-1/4 mb-6 lg:mb-0">
+                <img class="w-40 rounded-full mx-auto border-4 border-blue-800" :src="userDetails.user_detail.image"
+                    alt="Profile picture">
             </div>
-            <div class="w-full lg:w-2/3 lg:pl-6">
+            <div class="w-full lg:w-3/4 lg:pl-6">
                 <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
                 <div v-if="userDetails.user_detail"
                     class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
@@ -54,19 +57,37 @@ onMounted(async () => {
             </div>
         </div>
         <div class="mt-5">
-            <div class="flex gap-2 items-center my-5">
-                <h1 class="text-3xl flex-1">Contributions</h1>
+            <div v-if="showContributionsStats">
+                <div class="flex gap-2 items-center my-5 border-t-4 border-blue-800 pt-5">
+                    <h1 class="text-2xl font-semibold flex-1">Contributions</h1>
+                </div>
+                <div class="mb-5">
+                    <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
+                        <StatCard label="quizzes" :value="contributionsStats.quizzes" />
+                        <StatCard label="plays" :value="contributionsStats.plays" />
+                        <StatCard label="likes" :value="contributionsStats.likes" />
+                        <StatCard label="dislikes" :value="contributionsStats.dislikes" />
+                        <StatCard label="comments" :value="contributionsStats.comments" />
+                        <StatCard
+                            :label="'stars out of ' + contributionsStats.ratings + (1 === contributionsStats.ratings ? ' rating' : ' ratings')"
+                            :value="contributionsStats.avg_rating" />
+                    </div>
+                </div>
             </div>
-            <div v-if="showStats" class="mb-5">
-                <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
-                    <StatCard label="quizzes" :value="quizStats.quizzes" />
-                    <StatCard label="plays" :value="quizStats.plays" />
-                    <StatCard label="likes" :value="quizStats.likes" />
-                    <StatCard label="dislikes" :value="quizStats.dislikes" />
-                    <StatCard label="comments" :value="quizStats.comments" />
-                    <StatCard
-                        :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
-                        :value="quizStats.avg_rating" />
+
+            <div v-if="showParticipationsStats">
+                <div class="flex gap-2 items-center my-5 border-t-4 border-blue-800 pt-5">
+                    <h1 class="text-2xl font-semibold flex-1">Participations</h1>
+                </div>
+                <div class="mb-5">
+                    <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
+                        <StatCard label="plays" :value="participationsStats.plays" />
+                        <StatCard label="points" :value="participationsStats.points" />
+                        <StatCard label="activity points" :value="participationsStats.act_points" />
+                        <StatCard label="reactions" :value="participationsStats.reactions" />
+                        <StatCard label="comments" :value="participationsStats.comments" />
+                        <StatCard label="ratings" :value="participationsStats.ratings" />
+                    </div>
                 </div>
             </div>
 

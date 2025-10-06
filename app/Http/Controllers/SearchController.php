@@ -21,6 +21,7 @@ class SearchController extends Controller
     public function get_result(Request $request)
     {
         $search_results = [];
+        $filter_user = null;
 
         $query = Quiz::with('category')
             ->where('private', 0)
@@ -90,8 +91,9 @@ class SearchController extends Controller
         }
 
         if (isset($request['user']) && ! empty($request['user'])) {
-            $user = User::where('display_id', $request['user'])->select('id')->first();
+            $user = User::where('display_id', $request['user'])->select('id', 'display_id', 'username')->first();
             $query->where('user_id', $user->id);
+            $filter_user = $user;
         }
 
         $total_count  = $query->count();
@@ -100,7 +102,8 @@ class SearchController extends Controller
         $data = [
             'subcategory_data'  => $subcategory_data,
             'search_results'    => $search_results,
-            'total_count'       => $total_count
+            'total_count'       => $total_count,
+            'filter_user'       => $filter_user
         ];
         return response()->json($data);
     }

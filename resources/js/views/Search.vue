@@ -22,6 +22,7 @@ const filteredQuizzes = ref({
 });
 const totalCount = ref(0);
 const categories = ref([]);
+const filterUser = ref({});
 
 const searchData = reactive({
     keyword: '',
@@ -87,6 +88,7 @@ const fetchQuizzes = async (page = 1) => {
         const response = await axios.get(`/quizzes/search?${params.toString()}`);
         filteredQuizzes.value = response.data.search_results;
         totalCount.value = response.data.total_count;
+        filterUser.value = response.data.filter_user;
     } catch (error) {
         console.error('Error fetching quizzes:', error);
     } finally {
@@ -150,6 +152,22 @@ const updateSearchDataFromRoute = async () => {
     isSubcategoryReady.value = true;
 };
 
+const removeUserFilter = async () => {
+    searchData.user = '';
+    const newQuery = { ...route.query };
+    delete newQuery.user;
+
+    await router.push({
+        path: '/search',
+        query: {
+            ...newQuery,
+            page: 1
+        }
+    });
+    await fetchQuizzes(1);
+}
+
+
 watch(route, async () => {
     await updateSearchDataFromRoute();
     await fetchQuizzes(Number(route.query.page) || 1);
@@ -180,8 +198,17 @@ onMounted(async () => {
             <Loader v-if="isLoading || !isSubcategoryReady" />
 
             <div v-else>
-                <h1 class="text-3xl mb-5">Quizzes</h1>
-
+                <h1 class="text-3xl">Quizzes</h1>
+                <p v-if="filterUser && !isResultLoading" class="my-2 text-green-600 font-semibold">
+                    Displaying the quizzes created by
+                    <router-link :to="'/profile/' + filterUser.display_id + '/' + $createSlug(filterUser.username)"
+                        class="text-blue-700 font-semibold hover:underline">
+                        {{ filterUser.username }}
+                    </router-link>.
+                    To remove the user filter,
+                    <span class="font-bold hover:underline cursor-pointer text-red-500" @click="removeUserFilter">click
+                        here</span>.
+                </p>
                 <div class="flex flex-col lg:flex-row gap-3 py-5 justify-end">
                     <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
                         placeholder="Search by keyword" />
