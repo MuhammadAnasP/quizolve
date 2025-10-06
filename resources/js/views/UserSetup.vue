@@ -23,12 +23,41 @@ const userDetails = reactive({
     country: '',
     categories: []
 });
-const categories = ref({});
+
+const categories = ref([]);
 const isLoading = ref(true);
 const isButtonLoading = ref(false);
 const errors = ref({});
 
+const validateForm = () => {
+    errors.value = {};
+
+    if (!userDetails.gender) {
+        errors.value.gender = ['Gender is required.'];
+    }
+
+    if (!userDetails.dob_year) {
+        errors.value.dob_year = ['Year of birth is required.'];
+    }
+
+    if (!userDetails.city) {
+        errors.value.city = ['City is required.'];
+    }
+
+    if (!userDetails.country) {
+        errors.value.country = ['Country is required.'];
+    }
+
+    if (!userDetails.categories || userDetails.categories.length === 0) {
+        errors.value.categories = ['Select at least one category.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doSave = async () => {
+    if (!validateForm()) return;
+
     isButtonLoading.value = true;
     try {
         const response = await axios.post('/user-setup', userDetails);
@@ -74,14 +103,18 @@ onMounted(async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doSave">
-                                    <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }"
+                                    <RadioField label="Gender" :options="{ male: 'Male', female: 'Female' }"
                                         v-model="userDetails.gender" :errors="errors.gender" />
+
                                     <SelectField label="Year of birth" :options="getYears()"
                                         v-model="userDetails.dob_year" :errors="errors.dob_year" />
+
                                     <InputField label="City" v-model="userDetails.city" :errors="errors.city" />
+
                                     <SelectField label="Country" :options="getCountries()" v-model="userDetails.country"
                                         :errors="errors.country" />
-                                    <p class="my-2">Choose atleast one category</p>
+
+                                    <p class="my-2 font-semibold">Choose at least one category</p>
                                     <div class="flex flex-wrap gap-4">
                                         <span v-for="(category, key) in categories" :key="key">
                                             <input type="checkbox" class="hidden peer" name="categories[]"
@@ -93,9 +126,15 @@ onMounted(async () => {
                                             </label>
                                         </span>
                                     </div>
-                                    <p class="mt-5">NOTE: You can always change these settings from my profile page
+                                    <p v-if="errors.categories" class="text-red-500 font-bold text-sm mt-1">
+                                        {{ errors.categories[0] }}
                                     </p>
-                                    <ButtonPrimary customClass="mt-2">
+
+                                    <p class="mt-5 text-sm font-semibold text-gray-600">
+                                        NOTE: You can always change these settings from the profile page.
+                                    </p>
+
+                                    <ButtonPrimary customClass="mt-4">
                                         <span v-if="!isButtonLoading">Save</span>
                                         <ButtonLoader v-else />
                                     </ButtonPrimary>
@@ -103,8 +142,7 @@ onMounted(async () => {
                             </div>
                         </div>
                     </div>
-                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
-                    </div>
+                    <div class="hidden lg:block w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950"></div>
                 </div>
             </div>
         </div>

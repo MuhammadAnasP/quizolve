@@ -16,17 +16,39 @@ const loginData = reactive({
     email: '',
     password: ''
 });
+
 const isLoading = ref(false);
 const errors = ref({});
 
+const validateForm = () => {
+    errors.value = {};
+
+    if (!loginData.email.trim()) {
+        errors.value.email = ['Email is required.'];
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginData.email)) {
+        errors.value.email = ['Enter a valid email address.'];
+    }
+
+    if (!loginData.password.trim()) {
+        errors.value.password = ['Password is required.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doLogin = async () => {
+    if (!validateForm()) return;
+
     isLoading.value = true;
     await doLogout();
+
     try {
         const response = await axios.post('/login', loginData);
+
         if (response.status === 200 && response.data?.user_id) {
             const statusResponse = await axios.get('/registration-status');
             response.data.registration_completed = statusResponse.data;
+
             authStore.setUserData(response.data);
             messageStore.setMessage('Logged in successfully.');
             messageStore.setType('success');
@@ -38,20 +60,20 @@ const doLogin = async () => {
         } else {
             console.error('Login failed: ', error);
         }
+    } finally {
+        isLoading.value = false;
     }
-    isLoading.value = false;
-}
+};
 
 const doLogout = async () => {
     try {
         const authCheck = await axios.get('/user', { withCredentials: true });
-
         if (authCheck.status === 200) {
             await axios.post('/logout', {}, { withCredentials: true });
         }
     } catch (_) { }
     authStore.clearUserData();
-}
+};
 </script>
 
 <template>
@@ -68,9 +90,10 @@ const doLogout = async () => {
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doLogin">
-                                    <InputField label="Email" v-model="loginData.email" :errors="errors.email" />
+                                    <InputField label="Email" v-model="loginData.email" :errors="errors.email"
+                                        @blur="validateForm" />
                                     <InputField label="Password" type="password" v-model="loginData.password"
-                                        :errors="errors.password" />
+                                        :errors="errors.password" @blur="validateForm" />
                                     <div class="-mt-3">
                                         <router-link to="/forgot-password" class="font-semibold text-blue-700 text-sm">
                                             Forgot password?

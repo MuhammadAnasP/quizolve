@@ -19,10 +19,43 @@ const userData = reactive({
 const isLoading = ref(false);
 const errors = ref({});
 
+const validateEmail = (email) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+};
+
+const validateForm = () => {
+    errors.value = {};
+
+    if (!userData.username) {
+        errors.value.username = ['Username is required.'];
+    }
+
+    if (!userData.email) {
+        errors.value.email = ['Email is required.'];
+    } else if (!validateEmail(userData.email)) {
+        errors.value.email = ['Enter a valid email address.'];
+    }
+
+    if (!userData.password) {
+        errors.value.password = ['Password is required.'];
+    } else if (userData.password.length < 8) {
+        errors.value.password = ['Password must be at least 8 characters.'];
+    }
+
+    if (userData.password !== userData.password_confirmation) {
+        errors.value.password_confirmation = ['Passwords do not match.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doRegister = async () => {
+    if (!validateForm()) return;
+
     isLoading.value = true;
     try {
-        const response = await axios.post('/register', userData)
+        const response = await axios.post('/register', userData);
         if (response.status === 200 && response.data?.user_id) {
             response.data.registration_completed = false;
             authStore.setUserData(response.data);
@@ -49,18 +82,19 @@ const doRegister = async () => {
                         <div class="relative min-w-0 my-10 shadow-lg p-6 border border-gray-200">
                             <div class="p-1 pb-0">
                                 <h1 class="text-xl font-bold">Register</h1>
-                                <p>Enter your basic details to signup</p>
+                                <p>Enter your basic details to sign up</p>
                             </div>
                             <div class="flex-auto p-1">
                                 <form @submit.prevent="doRegister">
-                                    <InputField label="Username" v-model="userData.username" @keydown.space.prevent
-                                        :errors="errors.username" />
-                                    <InputField label="Email" type="email" v-model="userData.email"
+                                    <InputField label="Username" v-model="userData.username" @blur="validateForm"
+                                        @keydown.space.prevent :errors="errors.username" />
+                                    <InputField label="Email" v-model="userData.email" @blur="validateForm"
                                         :errors="errors.email" />
                                     <InputField label="Password" type="password" v-model="userData.password"
-                                        :errors="errors.password" />
-                                    <InputField label="Confirm password" type="password"
-                                        v-model="userData.password_confirmation" />
+                                        @blur="validateForm" :errors="errors.password" />
+                                    <InputField label="Confirm Password" type="password"
+                                        v-model="userData.password_confirmation" @blur="validateForm"
+                                        :errors="errors.password_confirmation" />
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isLoading">Sign up</span>
                                         <ButtonLoader v-else />
@@ -75,8 +109,7 @@ const doRegister = async () => {
                             </div>
                         </div>
                     </div>
-                    <div class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950">
-                    </div>
+                    <div class="hidden lg:block w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-blue-950"></div>
                 </div>
             </div>
         </div>

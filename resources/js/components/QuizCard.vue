@@ -60,7 +60,7 @@ onMounted(() => {
                         </svg>
                     </div>
                 </div>
-                <div class="flex justify-between mt-2 border-y border-blue-900">
+                <div class="flex justify-between mt-2 border-y-2 border-blue-900">
                     <div class="flex gap-1 items-center">
                         <div v-if="details.easy" class="bg-blue-300 p-2"></div>
                         <div v-if="details.medium" class="bg-blue-500 p-2"></div>

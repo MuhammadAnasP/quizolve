@@ -18,8 +18,9 @@ const quizData = reactive({
     category_id: '',
     type: '',
     options_count: '4',
-    rich_question: ''
+    rich_question: false,
 });
+
 const categories = ref({});
 const quizTypes = getQuizTypes();
 const optionsCount = ref({});
@@ -27,7 +28,31 @@ const isLoading = ref(true);
 const isButtonLoading = ref(false);
 const errors = ref({});
 
+const validateForm = () => {
+    errors.value = {};
+
+    if (!quizData.title.trim()) {
+        errors.value.title = ['Title is required.'];
+    }
+
+    if (!quizData.category_id) {
+        errors.value.category_id = ['Category is required.'];
+    }
+
+    if (!quizData.type) {
+        errors.value.type = ['Quiz type is required.'];
+    }
+
+    if (quizData.type === 'multiple_options' && !quizData.options_count) {
+        errors.value.options_count = ['Options count is required for multiple options type.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doCreateQuiz = async () => {
+    if (!validateForm()) return;
+
     isButtonLoading.value = true;
     try {
         const response = await axios.post('/quizzes/create', quizData);
@@ -43,7 +68,7 @@ const doCreateQuiz = async () => {
         }
     }
     isButtonLoading.value = false;
-}
+};
 
 onMounted(async () => {
     try {
@@ -70,14 +95,19 @@ onMounted(async () => {
             <div class="mt-5">
                 <form @submit.prevent="doCreateQuiz">
                     <InputField label="Title" v-model="quizData.title" :errors="errors.title" />
+
                     <SelectField label="Category" v-model="quizData.category_id" :options="categories"
                         :errors="errors.category_id" />
+
                     <SelectField label="Type" v-model="quizData.type" :options="quizTypes" :errors="errors.type" />
-                    <SelectField v-if="'multiple_options' === quizData.type" label="Options count"
+
+                    <SelectField v-if="quizData.type === 'multiple_options'" label="Options count"
                         v-model="quizData.options_count" :options="optionsCount" :errors="errors.options_count" />
-                    <SingleCheckboxField v-if="'multiple_options' === quizData.type || 'items_pick' === quizData.type"
+
+                    <SingleCheckboxField v-if="['multiple_options', 'items_pick'].includes(quizData.type)"
                         label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
                         v-model="quizData.rich_question" />
+
                     <ButtonPrimary customClass="mt-2">
                         <span v-if="!isButtonLoading">Save</span>
                         <ButtonLoader v-else />
@@ -85,13 +115,15 @@ onMounted(async () => {
                 </form>
             </div>
         </div>
+
         <div class="lg:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
                 <h1 class="text-xl font-semibold">Quiz types</h1>
+
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Guess and type</p>
-                        <a href="" class="text-blue-700 hover:underline" target="_blank">
+                        <a href="#" class="text-blue-700 hover:underline" target="_blank">
                             <Play />
                         </a>
                     </div>
@@ -99,32 +131,19 @@ onMounted(async () => {
                         <dd>- Type the answers in the corresponding field</dd>
                     </dl>
                 </div>
-                <!-- <div class="mt-3 border-t-2 border-blue-300 py-2">
-                    <div class="flex justify-between">
-                        <p class="font-bold">Items pick</p>
-                        <a href="" class="text-blue-700 hover:underline" target="_blank">
-                            <svg viewBox="0 0 24 24" width="24" height="24">
-                                <polygon points="8,5 8,19 19,12" fill="black" />
-                            </svg>
-                        </a>
-                    </div>
-                    <dl class="font-normal">
-                        <dd>- Pick the answers from set of given items</dd>
-                    </dl>
-                </div> -->
+
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>
-                        <a href="" class="text-blue-700 hover:underline" target="_blank">
+                        <a href="#" class="text-blue-700 hover:underline" target="_blank">
                             <Play />
                         </a>
                     </div>
                     <dl class="font-normal">
-                        <dd>- Find the answer from given mulitple options</dd>
+                        <dd>- Find the answer from given multiple options</dd>
                     </dl>
                 </div>
             </div>
-            <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
         </div>
     </section>
 </template>
