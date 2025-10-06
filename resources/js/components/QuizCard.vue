@@ -43,16 +43,24 @@ onMounted(() => {
                 <h2 :class="['text-xl font-bold', userAttempts ? 'text-blue-700' : '']">
                     {{ details.title }}
                 </h2>
-                <div class="flex gap-3 mt-2">
-                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
-                        {{ details.category.title.toUpperCase() }}
-                    </p>
-                    <p class="text-sm font-semibold">|</p>
-                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
-                        {{ details.type.toUpperCase().replace(/_/g, ' ') }}
-                    </p>
-                </div>
                 <div class="flex justify-between mt-2">
+                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
+                        {{ details.category ? details.category.title.toUpperCase() : '---' }}
+                    </p>
+                    <div class="text-sm font-bold border-2 border-blue-900 px-2 py-1 tracking-wider">
+                        <svg v-if="'guess_and_type' === details.type" class="w-4 h-4" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-width="2"
+                                d="M3 11h18M3 15h18m-9-4v8m-8 0h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z" />
+                        </svg>
+                        <svg v-if="'multiple_options' === details.type" class="w-4 h-4" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-2 border-y-2 border-blue-900">
                     <div class="flex gap-1 items-center">
                         <div v-if="details.easy" class="bg-blue-300 p-2"></div>
                         <div v-if="details.medium" class="bg-blue-500 p-2"></div>
@@ -74,7 +82,7 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <p :class="['mt-2', userAttempts ? 'text-blue-700' : '']">
+                <p :class="['mt-2 text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
                     {{ truncateDescription(details.description) }}
                 </p>
             </div>

@@ -238,7 +238,7 @@ onMounted(() => {
                     class="lg:flex flex-wrap gap-5 items-center hidden lg:block">
                     <p class="text-sm font-semibold">
                         <router-link :to="'/search?category=' + quizDetails.category_id">
-                            {{ quizDetails.category.title.toUpperCase() }}
+                            {{ quizDetails.category ? quizDetails.category.title.toUpperCase() : '---' }}
                         </router-link>
                     </p>
                     <p class="text-lg text-gray-500">|</p>
@@ -332,7 +332,7 @@ onMounted(() => {
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Category</p>
                     <dl class="font-normal">
-                        <dd>- {{ quizDetails.category.title }}</dd>
+                        <dd>- {{ quizDetails.category ? quizDetails.category.title : '---' }}</dd>
                     </dl>
                 </div>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
@@ -351,7 +351,8 @@ onMounted(() => {
                 class="bg-blue-50 border border-blue-300 p-3 mt-5 flex flex-wrap gap-3">
                 <div v-for="(quizSubcategory, key) in quizDetails.subcategory">
                     {{ (0 !== key ? '|' : '') }}
-                    <router-link :to="'/search?subcategories[]=' + quizSubcategory.id" class="hover:underline">
+                    <router-link v-if="quizSubcategory.title" :to="'/search?subCategories=' + quizSubcategory.id"
+                        class="hover:underline">
                         {{ quizSubcategory.title }}
                     </router-link>
                 </div>
