@@ -38,8 +38,11 @@ onMounted(async () => {
             <h2 class="text-4xl font-semibold">{{ blog.title }}</h2>
             <div class="flex gap-5 my-5 items-center">
                 <div v-if="blog.user" class="flex gap-5 flex-1">
-                    <p>By <router-link :to="'/profile/' + blog.user.display_id + '/' + $createSlug(blog.user.username)">{{
-                        blog.user.username }}</router-link>
+                    <p>By
+                        <router-link :to="'/profile/' + blog.user.display_id + '/' + $createSlug(blog.user.username)"
+                            class="font-semibold text-blue-700 hover:underline">
+                            {{ blog.user.username }}
+                        </router-link>
                     </p>
                     <p class="text-md text-gray-400">{{ $formatDate(blog.created_at) }}</p>
                 </div>

@@ -441,13 +441,34 @@ class QuizController extends Controller
             'rating_count'   => $rating_data->rating_count ?? 0
         ];
 
-        $subcategory_quizzes = [];
+        $subcategory_quizzes = collect();
+        $subcategory_ids = [];
+
         if ($quiz_details->subcategory->isNotEmpty()) {
-            $subcategories = $quiz_details->subcategory->pluck('id')->toArray();
-            $subcategory_quizzes = Quiz::whereHas('subcategory', function ($query) use ($subcategories) {
-                $query->whereIn('subcategories.id', $subcategories);
-            })->where('id', '!=', $quiz_id)->where('status', 'published')->where('private', 0)->inRandomOrder()->take(10)->get();
+            $subcategory_ids = $quiz_details->subcategory->pluck('id')->toArray();
+
+            $subcategory_quizzes = Quiz::whereHas('subcategory', function ($query) use ($subcategory_ids) {
+                $query->whereIn('subcategories.id', $subcategory_ids);
+            })
+                ->where('id', '!=', $quiz_id)
+                ->where('status', 'published')
+                ->where('private', 0)
+                ->inRandomOrder()
+                ->take(10)
+                ->get();
         }
+
+        $excluded_ids = $subcategory_quizzes->pluck('id')->toArray();
+        $excluded_ids[] = $quiz_id;
+
+        $category_quizzes = Quiz::where('id', '!=', $quiz_id)
+            ->where('private', 0)
+            ->where('status', 'published')
+            ->where('category_id', $quiz_details['category_id'])
+            ->whereNotIn('id', $excluded_ids)
+            ->inRandomOrder()
+            ->take(10)
+            ->get();
 
         $data = [
             'quiz_details'        => $quiz_details,
@@ -456,10 +477,8 @@ class QuizController extends Controller
             'max_attempted'       => $max_attempted,
             'reaction'            => $reaction,
             'rating'              => $rating,
-            // 'latest_quizzes'      => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->latest()->take(10)->get(),
-            // 'featured_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('featured', 1)->inRandomOrder()->take(10)->get(),
-            // 'category_quizzes'    => Quiz::where('id', '!=', $quiz_id)->where('private', 0)->where('status', 'published')->where('category_id', $quiz_details['category_id'])->inRandomOrder()->take(10)->get(),
-            // 'subcategory_quizzes' => $subcategory_quizzes
+            'subcategory_quizzes' => $subcategory_quizzes,
+            'category_quizzes'    => $category_quizzes,
         ];
         return response()->json($data);
     }

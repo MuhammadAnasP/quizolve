@@ -69,7 +69,7 @@ onMounted(async () => {
                         <StatCard label="dislikes" :value="contributionsStats.dislikes" />
                         <StatCard label="comments" :value="contributionsStats.comments" />
                         <StatCard
-                            :label="'stars out of ' + contributionsStats.ratings + (1 === contributionsStats.ratings ? ' rating' : ' ratings')"
+                            :label="'stars out of ' + $formatNumber(contributionsStats.ratings) + (1 === contributionsStats.ratings ? ' rating' : ' ratings')"
                             :value="contributionsStats.avg_rating" />
                     </div>
                 </div>
@@ -82,7 +82,7 @@ onMounted(async () => {
                 <div class="mb-5">
                     <div class="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-6">
                         <StatCard label="plays" :value="participationsStats.plays" />
-                        <StatCard label="points" :value="participationsStats.points" />
+                        <StatCard label="points (approx.)" :value="Math.round(participationsStats.points)" />
                         <StatCard label="activity points" :value="participationsStats.act_points" />
                         <StatCard label="reactions" :value="participationsStats.reactions" />
                         <StatCard label="comments" :value="participationsStats.comments" />

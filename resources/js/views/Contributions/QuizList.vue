@@ -62,7 +62,8 @@ watch(() => route.query.page, (newPage) => {
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'draft' !== userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.display_id}`">{{
+                                :to="`/contributions/quiz/${userQuiz.display_id}`"
+                                class="font-semibold hover:underline">{{
                                     userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">

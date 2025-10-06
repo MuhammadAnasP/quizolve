@@ -87,7 +87,7 @@ onMounted(async () => {
                     <StatCard label="dislikes" :value="quizStats.dislikes" />
                     <StatCard label="comments" :value="quizStats.comments" />
                     <StatCard
-                        :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                        :label="'stars out of ' + $formatNumber(quizStats.ratings) + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                         :value="quizStats.avg_rating" />
                 </div>
             </div>

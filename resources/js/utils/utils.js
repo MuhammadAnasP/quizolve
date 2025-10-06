@@ -29,6 +29,23 @@ export function getStatusClass(status) {
     }
 }
 
+export function formatNumber(num) {
+    if (num === null || num === undefined) return '';
+    if (num < 1000) return num.toString();
+
+    const units = ['K', 'M', 'B', 'T'];
+    let unitIndex = -1;
+    let scaledNum = num;
+
+    while (scaledNum >= 1000 && unitIndex < units.length - 1) {
+        scaledNum /= 1000;
+        unitIndex++;
+    }
+
+    return scaledNum.toFixed(1).replace(/\.0$/, '') + units[unitIndex];
+}
+
+
 export function getQuizTypes(type = '') {
     const quizTypes = {
         'guess_and_type': 'Guess and type',

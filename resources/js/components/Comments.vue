@@ -107,7 +107,7 @@ onMounted(async () => {
 <template>
     <LoginModal v-model:display="showLoginModal" />
     <div class="flex gap-3 justify-content mt-5">
-        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ commentsCount }}</span>
+        <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ $formatNumber(commentsCount) }}</span>
             {{ 1 === commentsCount ? 'Comment' : 'Comments' }}
         </h1>
         <ButtonSecondary @click="showComments">SHOW</ButtonSecondary>
@@ -134,8 +134,10 @@ onMounted(async () => {
                     <img width="40" :src="comment.user.user_detail.image" alt="comment_user_image" class="rounded-full">
                     <div class="flex-1">
                         <h1 class="text-md font-semibold mb-1">
-                            <router-link :to="`/profile/${comment.user.display_id}/${comment.user.username}`">{{
-                                comment.user.username }}</router-link>
+                            <router-link :to="`/profile/${comment.user.display_id}/${comment.user.username}`"
+                                class="hover:underline">
+                                {{ comment.user.username }}
+                            </router-link>
                         </h1>
                         <p class="text-xs text-gray-400">{{ getTimeElapsedString(comment.created_at) }}</p>
                         <p class="mt-2">{{ comment.content }}</p>

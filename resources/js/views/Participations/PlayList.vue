@@ -79,7 +79,7 @@ watch(() => route.query.page, (newPage) => {
                     <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/participations/plays/${userQuiz.id}`">
+                            <router-link :to="`/participations/plays/${userQuiz.id}`" class="font-semibold hover:underline">
                                 {{ userQuiz.quiz.title }}
                             </router-link>
                         </td>

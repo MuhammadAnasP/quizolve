@@ -90,7 +90,8 @@ watch(() => route.query.page, (newPage) => {
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)">{{
+                                :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)"
+                                class="font-semibold hover:underline">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>

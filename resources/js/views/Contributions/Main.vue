@@ -70,7 +70,7 @@ onMounted(async () => {
                 <StatCard label="dislikes" :value="quizStats.dislikes" />
                 <StatCard label="comments" :value="quizStats.comments" />
                 <StatCard
-                    :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    :label="'stars out of ' + $formatNumber(quizStats.ratings) + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                     :value="quizStats.avg_rating" />
             </div>
         </div>
@@ -92,7 +92,8 @@ onMounted(async () => {
                     <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'draft' !== userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.display_id}`">{{ userQuiz.title }}</router-link>
+                                :to="`/contributions/quiz/${userQuiz.display_id}`"
+                                class="font-semibold hover:underline">{{ userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
                         </td>
@@ -137,7 +138,8 @@ onMounted(async () => {
                     <tr v-for="(userBlog, key) in userBlogs" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
                             <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.display_id}/${$createSlug(userBlog.title)}`">{{
+                                :to="`/blog/${userBlog.display_id}/${$createSlug(userBlog.title)}`"
+                                class="font-semibold hover:underline">{{
                                     userBlog.title }}</router-link>
                             <p v-else>{{ userBlog.title }}</p>
                         </td>

@@ -52,7 +52,7 @@ onMounted(async () => {
                 <StatCard label="dislikes" :value="quizStats.dislikes" />
                 <StatCard label="comments" :value="quizStats.comments" />
                 <StatCard
-                    :label="'stars out of ' + quizStats.ratings + (1 === quizStats.ratings ? ' rating' : ' ratings')"
+                    :label="'stars out of ' + $formatNumber(quizStats.ratings) + (1 === quizStats.ratings ? ' rating' : ' ratings')"
                     :value="quizStats.avg_rating" />
             </div>
         </div>
@@ -76,7 +76,8 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/participations/plays/${userPlay.id}`">
+                            <router-link :to="`/participations/plays/${userPlay.id}`"
+                                class="font-semibold hover:underline">
                                 {{ userPlay.quiz.title }}
                             </router-link>
                         </td>

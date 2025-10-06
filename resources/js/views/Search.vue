@@ -267,7 +267,7 @@ onMounted(async () => {
                 <div v-else>
                     <div v-if="filteredQuizzes.data.length">
                         <h1 class="text-lg text-green-600 font-semibold mb-4">
-                            {{ totalCount }} {{ totalCount === 1 ? 'quiz' : 'quizzes' }} found
+                            {{ $formatNumber(totalCount) }} {{ totalCount === 1 ? 'quiz' : 'quizzes' }} found
                         </h1>
 
                         <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
