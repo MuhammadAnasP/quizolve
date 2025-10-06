@@ -543,6 +543,10 @@ class UserController extends Controller
     {
         $answer = Answer::with('quiz')->findOrFail($id);
 
+        if (!Auth::user()->admin && $answer->quiz->user_id !== Auth::id()) {
+            abort(404);
+        }
+
         $content = json_decode($answer->content, true);
 
         $user = null;
@@ -663,24 +667,24 @@ class UserController extends Controller
     }
 
     /**
-     * Retrieves the participated quizzes list of the logged in user.
+     * Retrieves the participated plays list of the logged in user.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated quizzes list.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated plays list.
      */
-    public function get_participated_quiz_list()
+    public function get_participated_play_list()
     {
         $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('id', 'level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);
         return response()->json($data);
     }
 
     /**
-     * Retrieves the participated quizzes details of the logged in user.
+     * Retrieves the participated plays details of the logged in user.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated quizzes details.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the participated plays details.
      */
-    public function get_participated_quiz_details($id)
+    public function get_participated_play_details($id)
     {
         $answer = Answer::with('quiz')->findOrFail($id);
 

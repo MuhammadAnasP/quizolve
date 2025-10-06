@@ -58,7 +58,7 @@ onMounted(async () => {
         </div>
         <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
             <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
-            <router-link v-if="userPlays.length" to="/participations/quiz">
+            <router-link v-if="userPlays.length" to="/participations/plays">
                 <ButtonPrimary>View all</ButtonPrimary>
             </router-link>
         </div>
@@ -76,7 +76,7 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userPlay, key) in userPlays" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/participations/quiz/${userPlay.id}`">
+                            <router-link :to="`/participations/plays/${userPlay.id}`">
                                 {{ userPlay.quiz.title }}
                             </router-link>
                         </td>
@@ -86,7 +86,7 @@ onMounted(async () => {
                         <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <router-link :to="`/participations/quiz/${userPlay.id}`">
+                                <router-link :to="`/participations/plays/${userPlay.id}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link

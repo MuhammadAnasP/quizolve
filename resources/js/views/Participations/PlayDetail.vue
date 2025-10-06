@@ -14,12 +14,12 @@ const isLoading = ref(true);
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`/participations/quizzes/${answerId}`);
+        const response = await axios.get(`/participations/plays/${answerId}`);
         quizDetails.value = response.data.quiz;
         questionDetails.value = response.data.questions;
         answerDetails.value = response.data.answer;
     } catch (error) {
-        console.error('Error fetching participations quiz data: ', error);
+        console.error('Error fetching participations play data: ', error);
     }
     isLoading.value = false;
 });

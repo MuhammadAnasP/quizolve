@@ -26,8 +26,8 @@ import ContributionsQuizPlayDetails from '../views/Contributions/PlayDetail.vue'
 import ContributionsBlogList from '../views/Contributions/BlogList.vue';
 
 import Participations from '../views/Participations/Main.vue';
-import ParticipationsQuizList from '../views/Participations/QuizList.vue';
-import ParticipationsQuizDetails from '../views/Participations/QuizDetail.vue';
+import ParticipationsPlayList from '../views/Participations/PlayList.vue';
+import ParticipationsPlayDetails from '../views/Participations/PlayDetail.vue';
 
 import PrivacyPolicy from '../views/PrivacyPolicy.vue';
 import About from '../views/About.vue';
@@ -50,6 +50,8 @@ import DashboardUserDetails from '../views/Dashboard/UserDetail.vue';
 import DashboardUserEdit from '../views/Dashboard/UserEdit.vue';
 import DashboardContactList from '../views/Dashboard/ContactList.vue';
 import DashboardBlogList from '../views/Dashboard/BlogList.vue';
+
+import NotFound from '../views/NotFound.vue';
 
 const routes = [
     {
@@ -171,16 +173,16 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
-        path: '/participations/quiz',
-        name: 'participations-quiz-list',
-        component: ParticipationsQuizList,
+        path: '/participations/plays',
+        name: 'participations-play-list',
+        component: ParticipationsPlayList,
         props: route => ({ page: parseInt(route.query.page) || 1 }),
         meta: { requiresAuth: true }
     },
     {
-        path: '/participations/quiz/:id',
-        name: 'participations-quiz-details',
-        component: ParticipationsQuizDetails,
+        path: '/participations/plays/:id',
+        name: 'participations-play-details',
+        component: ParticipationsPlayDetails,
         meta: { requiresAuth: true }
     },
     {
@@ -312,6 +314,11 @@ const routes = [
         component: DashboardBlogList,
         props: route => ({ page: parseInt(route.query.page) || 1 }),
         meta: { requiresAuth: true }
+    },
+    {
+        path: '/not-found',
+        name: 'NotFound',
+        component: NotFound,
     },
 ];
 

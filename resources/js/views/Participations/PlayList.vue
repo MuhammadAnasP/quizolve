@@ -20,19 +20,19 @@ const isLoading = ref(true);
 const fetchQuizzes = async (page = 1) => {
     isLoading.value = true;
     try {
-        const response = await axios.get('/participations/quizzes', {
+        const response = await axios.get('/participations/plays', {
             params: { page }
         });
         participatedQuizzes.value = response.data;
     } catch (error) {
-        console.error('Error fetching participated quizzes: ', error);
+        console.error('Error fetching participated plays: ', error);
     } finally {
         isLoading.value = false;
     }
 }
 
 const handlePageChange = (page) => {
-    router.push({ path: '/participations/quiz', query: { page } });
+    router.push({ path: '/participations/plays', query: { page } });
 };
 
 const getFormattedTime = (seconds) => {
@@ -79,7 +79,7 @@ watch(() => route.query.page, (newPage) => {
                     <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
                         class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link :to="`/participations/quiz/${userQuiz.id}`">
+                            <router-link :to="`/participations/plays/${userQuiz.id}`">
                                 {{ userQuiz.quiz.title }}
                             </router-link>
                         </td>
@@ -89,7 +89,7 @@ watch(() => route.query.page, (newPage) => {
                         <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <router-link :to="`/participations/quiz/${userQuiz.id}`">
+                                <router-link :to="`/participations/plays/${userQuiz.id}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link

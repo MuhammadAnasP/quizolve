@@ -34,12 +34,15 @@ onMounted(async () => {
         <div class="lg:w-3/4 border-black mb-5 sm:pr-5">
             <h2 class="text-4xl font-semibold">{{ quizDetails.title }}</h2>
             <div class="mt-2 mb-5">
-                <router-link v-if="userDetails"
-                    :to="'/profile/' + userDetails.display_id + '/' + $createSlug(userDetails.username)"
-                    class="text-blue-700 font-semibold hover:underline">
-                    {{ userDetails.username }}
-                </router-link>
-                <p v-else>Guest</p>
+                <p>
+                    Submitted by -
+                    <router-link v-if="userDetails"
+                        :to="'/profile/' + userDetails.display_id + '/' + $createSlug(userDetails.username)"
+                        class="text-blue-700 font-semibold hover:underline">
+                        {{ userDetails.username }}
+                    </router-link>
+                    <span v-else>Guest</span>
+                </p>
             </div>
             <div class="flex flex-wrap justify-between items-center py-5 border-t-4 border-blue-800">
                 <div class="flex flex-wrap gap-5 items-center">
