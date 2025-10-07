@@ -222,7 +222,8 @@ onMounted(() => {
                                 d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z">
                             </path>
                         </svg>
-                        &nbsp;<span class="quiz-dislike-count font-bold">{{ $formatNumber(reaction.dislike_count) }}</span>
+                        &nbsp;<span class="quiz-dislike-count font-bold">{{ $formatNumber(reaction.dislike_count)
+                            }}</span>
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <div class="quiz-rating-block">
@@ -239,7 +240,7 @@ onMounted(() => {
                     <p class="text-lg text-gray-500 hidden lg:block">|</p>
                     <p class="text-sm font-semibold hidden lg:block">
                         <span class="quiz-plays-count">{{ $formatNumber(playsCount) }}</span> {{ 1 === playsCount ?
-                        'PLAY' : 'PLAYS' }}
+                            'PLAY' : 'PLAYS' }}
                     </p>
                 </div>
                 <div v-if="quizDetails && quizDetails.category"
@@ -270,7 +271,7 @@ onMounted(() => {
                 @view-stats="viewStats">
             </component>
             <div v-if="quizNotStarted"
-                class="w-full w-full flex items-center justify-center bg-gray-200 shadow-lg border border-gray-300 h-200 p-8 quiz-play-placeholder">
+                class="w-full flex items-center justify-center bg-gray-200 shadow-lg border border-gray-300 h-[250px] p-8">
                 <svg width="120" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>

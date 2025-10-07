@@ -1,5 +1,7 @@
 <script setup>
 import { useAuthStore } from '../store/authStore';
+import GuessAndType from './icons/GuessAndType.vue';
+import MultipleChoice from './icons/MultipleChoice.vue';
 
 import Shuffle from './icons/Shuffle.vue';
 import Star from './icons/Star.vue';
@@ -37,6 +39,14 @@ const authStore = useAuthStore();
         <div v-if="authStore.isLoggedIn" class="flex items-center">
             <Star class="w-5 h-5 text-gray-300" />
             <p>Points already earned/lost</p>
+        </div>
+        <div class="flex items-center">
+            <GuessAndType class="w-5 h-5 mr-1" />
+            <p>Guess and type</p>
+        </div>
+        <div class="flex items-center">
+            <MultipleChoice class="w-5 h-5 mr-1" />
+            <p>Multiple choice</p>
         </div>
     </div>
 </template>
