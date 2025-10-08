@@ -1,32 +1,29 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import { getTopics, getInformativeTexts } from '../utils/utils';
 
-const topics = [
-    'Cricket',
-    'Football',
-    'Programming',
-    'Cars',
-    'Technology',
-    'Countries',
-    'Languages',
-    'Chemistry',
-    'Physics',
-    'Biology',
-    'History',
-    'Brands',
-];
+const props = defineProps({
+    mode: {
+        type: String,
+        default: 'topics',
+    },
+});
+
+const topics = getTopics();
+const informativeTexts = getInformativeTexts();
 
 const currentTopic = ref('');
-let currentTopicIndex = Math.floor(Math.random() * topics.length);
 
-function typeTopic(topic) {
+function typeTopic(topic, shouldDelete = true) {
     let index = 0;
+    currentTopic.value = '';
+
     function type() {
         if (index < topic.length) {
             currentTopic.value += topic.charAt(index);
             index++;
-            setTimeout(type, 100);
-        } else {
+            setTimeout(type, 40);
+        } else if (shouldDelete) {
             setTimeout(() => deleteTopic(topic), 1000);
         }
     }
@@ -40,20 +37,30 @@ function deleteTopic(topic) {
         if (index > 0) {
             currentTopic.value = topic.slice(0, index - 1);
             index--;
-            setTimeout(del, 50);
+            setTimeout(del, 30);
         } else {
-            currentTopicIndex = Math.floor(Math.random() * topics.length);
-            setTimeout(() => typeTopic(topics[currentTopicIndex]), 500);
+            const nextIndex = Math.floor(Math.random() * topics.length);
+            setTimeout(() => typeTopic(topics[nextIndex]), 500);
         }
     }
     del();
 }
 
 onMounted(() => {
-    typeTopic(topics[currentTopicIndex]);
+    if (props.mode === 'informative') {
+        const randomIndex = Math.floor(Math.random() * informativeTexts.length);
+        typeTopic(informativeTexts[randomIndex], false);
+    } else {
+        const randomIndex = Math.floor(Math.random() * topics.length);
+        typeTopic(topics[randomIndex]);
+    }
 });
 </script>
 
 <template>
-    <span class="text-blue-500 font-semibold" id="typewriter">{{ currentTopic }}</span>
+    <span :class="mode === 'informative'
+        ? 'text-white text-sm lg:text-base leading-relaxed block w-full text-left font-mono'
+        : 'text-blue-500 font-semibold'">
+        {{ currentTopic }}
+    </span>
 </template>

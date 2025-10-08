@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <nav class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
+    <nav class="bg-gradient-to-b from-blue-950 to-black p-5 lg:p-6">
         <div class="flex justify-between items-center gap-3">
             <div class="text-white text-lg font-bold">
                 <router-link to="/">
@@ -286,7 +286,7 @@ onBeforeUnmount(() => {
         <router-view :key="$route.fullPath" />
     </section>
 
-    <footer class="bg-gradient-to-b from-blue-900 to-black p-5 lg:p-6">
+    <footer class="bg-gradient-to-b from-black to-blue-950 p-5 lg:p-6">
         <div class="flex flex-row justify-between items-start">
             <div>
                 <router-link to="/">
