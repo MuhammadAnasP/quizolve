@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, onBeforeUnmount, onMounted } from 'vue';
+import { ref, reactive, computed, nextTick, onBeforeUnmount, onMounted } from 'vue';
 import { useAuthStore } from '../../store/authStore';
 
 import InputField from '../../components/InputField.vue';
@@ -36,6 +36,8 @@ const remainingRows = ref([]);
 const currentRowIndex = ref(0);
 const userScore = ref(0);
 const indicatorClass = ref('bg-black');
+
+const answerRef = ref(null);
 
 const submissionType = ref('completed_all');
 const isSubmissionLoading = ref(false);
@@ -186,6 +188,10 @@ const startQuiz = () => {
     quizStatus.onGoing = true;
     emits('quiz-started');
     startCountDown();
+
+    nextTick(() => {
+        answerRef.value?.focus?.();
+    });
 }
 
 const selectRow = (index) => {
@@ -328,7 +334,7 @@ onMounted(async () => {
                 <div v-if="quizStatus.onGoing" class="flex items-center gap-1">
                     <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
                     <p :class="['py-4 px-2', indicatorClass]"></p>
-                    <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput"
+                    <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput" ref="answerRef"
                         placeholder="Type here..." divClass="mb-0" :inline="true" inputClass="border-2" />
                     <p :class="['py-4 px-2', indicatorClass]"></p>
                     <ButtonSecondary v-if="difficultyLevel === 'expert'" @click="checkMatchForSpecificRow">

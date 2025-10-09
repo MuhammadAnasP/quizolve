@@ -83,6 +83,10 @@ const linkCopied = ref(false);
 
 const errors = ref({});
 
+const titleRef = ref(null);
+const categoryRef = ref(null);
+const timeRef = ref(null);
+
 const addGatItem = () => {
     quizData.gat_data.questions.push({
         title: '',
@@ -125,7 +129,39 @@ const updateMtoCorrectAnswer = (mtoQuestion, selectedIndex) => {
     });
 }
 
+const validateForm = () => {
+    errors.value = {};
+
+    let firstInvalidField = null;
+
+    if (!quizData.title || !quizData.title.trim()) {
+        errors.value.title = ['Title is required.'];
+        if (!firstInvalidField) firstInvalidField = titleRef;
+    }
+
+    if (!quizData.category_id) {
+        errors.value.category_id = ['Category is required.'];
+        if (!firstInvalidField) firstInvalidField = categoryRef;
+    }
+
+    if (!quizData.time) {
+        errors.value.time = ['Time is required.'];
+        if (!firstInvalidField) firstInvalidField = timeRef;
+    }
+
+    if (firstInvalidField?.value?.focus) {
+        const el = firstInvalidField.value;
+
+        el.$el?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => el.focus(), 200);
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doUpdateQuiz = async (type = 'save') => {
+    if (!validateForm()) return;
+
     let button = isSaveButtonLoading;
     if ('draft' === type) {
         button = isDraftButtonLoading;
@@ -307,11 +343,12 @@ onMounted(async () => {
             </div>
 
             <div class="lg:flex">
-                <InputField class="flex-1 lg:flex-none lg:w-1/2 lg:p-2" label="Title" v-model="quizData.title" />
+                <InputField class="flex-1 lg:flex-none lg:w-1/2 lg:p-2" label="Title" v-model="quizData.title"
+                    ref="titleRef" :errors="errors.title" />
                 <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Category" v-model="quizData.category_id"
-                    :options="categories" :errors="errors.category_id" />
+                    ref="categoryRef" :options="categories" :errors="errors.category_id" />
                 <SelectField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Time" v-model="quizData.time"
-                    :options="getTimes()" :errors="errors.time" />
+                    ref="timeRef" :options="getTimes()" :errors="errors.time" />
             </div>
 
             <TextareaField class="flex-1 lg:flex-none lg:w-full lg:p-2" label="Description (maximum 1000 characters)"
@@ -365,7 +402,27 @@ onMounted(async () => {
                     extraLabel="Hides scores and correct answers during and after the quiz. Results are shown only after official publishing. Recommended to discourage answer sharing."
                     v-model="quizData.hide_results" />
 
-                <div
+                <div v-if="'draft' === quizDetails.status"
+                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
+                    <div>
+                        <p v-if="quizData.locked"
+                            class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
+                            Status:
+                            <Lock /> Locked —
+                            <span class="text-red-500">
+                                Publish the quiz to manage this option.
+                            </span>
+                        </p>
+                        <p v-else class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
+                            Status:
+                            <Unlock /> Unlocked —
+                            <span class="text-red-500">
+                                Publish the quiz to manage this option.
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div v-else
                     class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
                     <div>
                         <p v-if="quizData.locked"
@@ -633,7 +690,9 @@ onMounted(async () => {
                 </ButtonSecondary>
                 <div class="lg:w-1/4 w-2/3">
                     <ButtonPrimary @click="doUpdateQuiz()" customClass="w-full">
-                        <span v-if="!isSaveButtonLoading">Save changes</span>
+                        <span v-if="!isSaveButtonLoading">
+                            {{ 'draft' === quizDetails.status ? 'Publish' : 'Save changes' }}
+                        </span>
                         <ButtonLoader v-else />
                     </ButtonPrimary>
                 </div>

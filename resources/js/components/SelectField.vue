@@ -1,4 +1,6 @@
 <script setup>
+import { ref } from 'vue'
+
 const props = defineProps({
     label: String,
     divClass: String,
@@ -9,6 +11,13 @@ const props = defineProps({
         default: []
     }
 });
+
+const selectRef = ref(null);
+
+defineExpose({
+    focus: () => selectRef.value?.focus()
+});
+
 const model = defineModel();
 </script>
 
@@ -16,7 +25,7 @@ const model = defineModel();
     <div :class="['mb-3', divClass]">
         <label class="mb-2 font-semibold text-sm text-slate-700">{{ label }}</label>
         <select :class="['rounded-md border border-solid border-gray-500 p-2 w-full cursor-pointer h-10', inputClass]"
-            v-model="model">
+            v-model="model" ref="selectRef">
             <option value="">Select</option>
             <option v-for="(option, id) in options" :key="id" :value="id">{{ option }}</option>
         </select>

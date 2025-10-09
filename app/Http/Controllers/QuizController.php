@@ -16,6 +16,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+require_once app_path('Helpers/helpers.php');
+
 class QuizController extends Controller
 {
     /**
@@ -129,10 +131,10 @@ class QuizController extends Controller
             'hard'                   => false,
             'expert'                 => false,
             'points_eligibility'     => false,
-            'points_easy'            => $this->get_quiz_points($quiz_type, 'easy'),
-            'points_medium'          => $this->get_quiz_points($quiz_type, 'medium'),
-            'points_hard'            => $this->get_quiz_points($quiz_type, 'hard'),
-            'points_expert'          => $this->get_quiz_points($quiz_type, 'expert'),
+            'points_easy'            => get_quiz_points('easy'),
+            'points_medium'          => get_quiz_points('medium'),
+            'points_hard'            => get_quiz_points('hard'),
+            'points_expert'          => get_quiz_points('expert'),
             'points_drop_percentage' => 100,
             'featured'               => false,
             'private'                => false,
@@ -146,7 +148,7 @@ class QuizController extends Controller
 
         $quiz_data = array_merge($quiz_basic_data, $quiz_other_details);
         $quiz_id = Quiz::create($quiz_data)->display_id;
-        $this->do_update_user_grade('quiz_creation');
+        do_update_user_grade('quiz_creation');
 
         return response()->json([
             'status'  => 'success',
@@ -202,7 +204,7 @@ class QuizController extends Controller
             'featured'               => $request['featured'] ? true : false,
             'private'                => $request['private'] ? true : false,
             'hide_results'           => $request['hide_results'] ? true : false,
-            'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'pending'),
+            'status'                 => $is_draft ? 'draft' : (Auth::user()->admin ? 'published' : 'published'),
             'configuration'          => $request['configuration'] ? json_encode($request['configuration']) : null,
             'tags'                   => ! empty($request['tags']) ? $request['tags'] : '',
         ];
@@ -543,7 +545,7 @@ class QuizController extends Controller
 
                         $user_points += $current_points;
 
-                        if ($this->get_points_by_level($user_level + 1) <= $user_points) {
+                        if (get_points_by_level($user_level + 1) <= $user_points) {
                             $user_level++;
                             $level_up = true;
                         }
@@ -583,7 +585,7 @@ class QuizController extends Controller
                     }
                 }
 
-                $this->do_update_user_grade('quiz_play');
+                do_update_user_grade('quiz_play');
             }
 
             $difficulty_level = $request['difficulty_level'];
@@ -752,7 +754,7 @@ class QuizController extends Controller
                 'quiz_id'  => $quiz_id,
                 'reaction' => $reaction_type
             ]);
-            $this->do_update_user_grade('quiz_reaction');
+            do_update_user_grade('quiz_reaction');
         }
 
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
@@ -792,7 +794,7 @@ class QuizController extends Controller
             ]
         );
 
-        $this->do_update_user_grade('quiz_rating');
+        do_update_user_grade('quiz_rating');
 
         $rating_data = Rating::where('quiz_id', $quiz_id)
             ->selectRaw('avg(rating) as average_rating, count(*) as rating_count')
@@ -810,12 +812,14 @@ class QuizController extends Controller
 
     public function do_toggle_featured_quiz($display_id)
     {
-        $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
-        $quiz->featured = $quiz->featured == 0 ? 1 : 0;
-        $quiz->save();
-        return response()->json([
-            'message' => 'Quiz featured toggled successfully',
-        ]);
+        if (Auth::user()->admin) {
+            $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
+            $quiz->featured = $quiz->featured == 0 ? 1 : 0;
+            $quiz->save();
+            return response()->json([
+                'message' => 'Quiz featured toggled successfully',
+            ]);
+        }
     }
 
     public function get_comments_count($display_id)
@@ -857,6 +861,9 @@ class QuizController extends Controller
             'user_id' => $user_id,
             'content' => $request['comment']
         ]);
+
+        do_update_user_grade('quiz_comment');
+
         return response()->json([
             'message' => 'Comment added successfully',
             'comment' => $comment
@@ -879,115 +886,5 @@ class QuizController extends Controller
         }
 
         return response()->json(['error' => 'You do not have permission to delete this comment.']);
-    }
-
-    function get_quiz_points($type, $level)
-    {
-        $guess_and_type = [
-            'easy'   => '6',
-            'medium' => '8',
-            'hard'   => '10'
-        ];
-        $multiple_options_or_items_pick = [
-            'easy'   => '6',
-            'medium' => '7',
-            'hard'   => '9',
-            'expert' => '10'
-        ];
-
-        $points = [];
-        if ('guess_and_type' === $type) {
-            $points = $guess_and_type;
-        } elseif ('multiple_options' === $type || 'items_pick' === $type) {
-            $points = $multiple_options_or_items_pick;
-        }
-
-        if (array_key_exists($level, $points)) {
-            return $points[$level];
-        }
-        return 0;
-    }
-
-    public function do_update_user_grade($action)
-    {
-        switch ($action) {
-            case 'quiz_play':
-                $act_points = 2;
-                break;
-            case 'quiz_reaction':
-                $act_points = 1;
-                break;
-            case 'quiz_rating':
-                $act_points = 3;
-                break;
-            case 'quiz_comment':
-                $act_points = 2;
-                break;
-            case 'quiz_creation':
-                $act_points = 5;
-                break;
-            case 'blog_creation':
-                $act_points = 5;
-                break;
-            case 'blog_comment':
-                $act_points = 2;
-                break;
-            default:
-                break;
-        }
-        $user_id = Auth::user()->id;
-        $user_data = UserDetail::select('activity_points', 'grade')
-            ->where('user_id', $user_id)
-            ->first();
-
-        $activity_points = $user_data->activity_points;
-        $user_grade = $user_data->grade;
-
-        $activity_points += $act_points;
-        if (GeneralController::get_activity_points_by_grade($user_grade + 1) <= $activity_points) {
-            $user_grade++;
-        }
-        UserDetail::where('user_id', $user_id)
-            ->update([
-                'activity_points' => $activity_points,
-                'grade'           => $user_grade
-            ]);
-    }
-
-    public function get_points_by_level($level)
-    {
-        $level_points = [
-            1  => 0,
-            2  => 5,
-            3  => 15,
-            4  => 25,
-            5  => 35,
-            6  => 45,
-            7  => 55,
-            8  => 70,
-            9  => 85,
-            10 => 100,
-            11 => 115,
-            12 => 130,
-            13 => 145,
-            14 => 160,
-            15 => 180,
-            16 => 200,
-            17 => 225,
-            18 => 250,
-            19 => 275,
-            20 => 300,
-            21 => 350,
-            22 => 400,
-            23 => 450,
-            24 => 500,
-            25 => 550,
-            26 => 600,
-            27 => 700,
-            28 => 800,
-            29 => 900,
-            30 => 1000
-        ];
-        return $level_points[$level];
     }
 }
