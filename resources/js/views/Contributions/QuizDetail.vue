@@ -140,10 +140,10 @@ onMounted(async () => {
             <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                 v-model="filterData.difficultyLevel">
                 <option value="">All levels</option>
-                <option v-if="quizDetails.easy" value="easy">Easy</option>
-                <option v-if="quizDetails.medium" value="medium">Medium</option>
-                <option v-if="quizDetails.hard" value="hard">Hard</option>
-                <option v-if="quizDetails.expert" value="expert">Expert</option>
+                <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
             </select>
             <ButtonSecondary @click="viewStats">FILTER</ButtonSecondary>
         </div>

@@ -68,15 +68,15 @@ const updateTime = (time) => {
 }
 
 const handleInputChange = () => {
-    if (difficultyLevel.value === 'easy') {
+    if (difficultyLevel.value === 'level_one') {
         checkMatchesForAllRows();
-    } else if (difficultyLevel.value !== 'expert') {
+    } else if (difficultyLevel.value !== 'level_four') {
         checkMatchForSpecificRow();
     }
 }
 
 const handleEnterKey = () => {
-    if (difficultyLevel.value === 'expert' && userInput.value.length !== 0) {
+    if (difficultyLevel.value === 'level_four' && userInput.value.length !== 0) {
         checkMatchForSpecificRow();
     }
 }
@@ -99,7 +99,7 @@ const checkMatchForSpecificRow = () => {
             return;
         }
         nextRow();
-    } else if (difficultyLevel.value === 'expert') {
+    } else if (difficultyLevel.value === 'level_four') {
         submitQuizResults('wrong_answer');
         return;
     }
@@ -141,7 +141,7 @@ const nextRow = () => {
     do {
         currentRowIndex.value = (currentRowIndex.value + 1) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
-    if (difficultyLevel.value !== 'expert') {
+    if (difficultyLevel.value !== 'level_four') {
         checkMatchForSpecificRow();
     }
 }
@@ -150,7 +150,7 @@ const previousRow = () => {
     do {
         currentRowIndex.value = (currentRowIndex.value - 1 + quizData.value.length) % quizData.value.length;
     } while (selectedRows.value.includes(currentRowIndex.value));
-    if (difficultyLevel.value !== 'expert') {
+    if (difficultyLevel.value !== 'level_four') {
         checkMatchForSpecificRow();
     }
 }
@@ -195,7 +195,7 @@ const startQuiz = () => {
 }
 
 const selectRow = (index) => {
-    if (difficultyLevel.value === 'medium') {
+    if (difficultyLevel.value === 'level_two') {
         if (!selectedRows.value.includes(index)) {
             currentRowIndex.value = index;
         }
@@ -286,10 +286,10 @@ onMounted(async () => {
     });
     quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
 
-    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'level_one';
 
     if (!props.quizDetails[difficultyLevel.value]) {
-        const levelList = ['easy', 'medium', 'hard', 'expert'];
+        const levelList = ['level_one', 'level_two', 'level_three', 'level_four'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
     if (props.quizDetails.shuffle_question) {
@@ -321,10 +321,10 @@ onMounted(async () => {
                 <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
                     <select v-model="difficultyLevel"
                         class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
-                        <option v-if="quizDetails.easy" value="easy">Easy</option>
-                        <option v-if="quizDetails.medium" value="medium">Medium</option>
-                        <option v-if="quizDetails.hard" value="hard">Hard</option>
-                        <option v-if="quizDetails.expert" value="expert">Expert</option>
+                        <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                        <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                        <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                        <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
                     <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
                         PLAY QUIZ
@@ -332,15 +332,15 @@ onMounted(async () => {
                 </div>
 
                 <div v-if="quizStatus.onGoing" class="flex items-center gap-1">
-                    <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="previousRow">PREV</ButtonSecondary>
+                    <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="previousRow">PREV</ButtonSecondary>
                     <p :class="['py-4 px-2', indicatorClass]"></p>
                     <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput" ref="answerRef"
                         placeholder="Type here..." divClass="mb-0" :inline="true" inputClass="border-2" />
                     <p :class="['py-4 px-2', indicatorClass]"></p>
-                    <ButtonSecondary v-if="difficultyLevel === 'expert'" @click="checkMatchForSpecificRow">
+                    <ButtonSecondary v-if="difficultyLevel === 'level_four'" @click="checkMatchForSpecificRow">
                         ENTER
                     </ButtonSecondary>
-                    <ButtonSecondary v-if="difficultyLevel === 'medium'" @click="nextRow">NEXT</ButtonSecondary>
+                    <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="nextRow">NEXT</ButtonSecondary>
                 </div>
 
                 <div v-if="quizStatus.onGoing" class="flex gap-4">
@@ -411,8 +411,8 @@ onMounted(async () => {
                 <tbody v-if="quizStatus.onGoing || !quizDetails.hide_results">
                     <tr v-for="(answer, key) in answerData" :key="key" class="border border-2">
                         <td v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
-                        <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'easy' ? 'bg-green-200' : '',
-                            difficultyLevel === 'medium' ? 'cursor-pointer' : '']">
+                        <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'level_one' ? 'bg-green-200' : '',
+                            difficultyLevel === 'level_two' ? 'cursor-pointer' : '']">
                             <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">
                                 {{ answer.answer }}
                             </span>

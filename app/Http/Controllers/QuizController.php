@@ -126,15 +126,15 @@ class QuizController extends Controller
             'time'                   => '',
             'rich_question'          => $request['rich_question'] ? true : false,
             'shuffle_question'       => false,
-            'easy'                   => false,
-            'medium'                 => false,
-            'hard'                   => false,
-            'expert'                 => false,
+            'level_one'              => false,
+            'level_two'              => false,
+            'level_three'            => false,
+            'level_four'             => false,
             'points_eligibility'     => false,
-            'points_easy'            => get_quiz_points('easy'),
-            'points_medium'          => get_quiz_points('medium'),
-            'points_hard'            => get_quiz_points('hard'),
-            'points_expert'          => get_quiz_points('expert'),
+            'points_level_one'       => get_quiz_level_points('one'),
+            'points_level_two'       => get_quiz_level_points('two'),
+            'points_level_three'     => get_quiz_level_points('three'),
+            'points_level_four'      => get_quiz_level_points('four'),
             'points_drop_percentage' => 100,
             'featured'               => false,
             'private'                => false,
@@ -191,15 +191,15 @@ class QuizController extends Controller
             'max_attempts'           => ! empty($request['max_attempts']) ? $request['max_attempts'] : -1,
             'time'                   => ! empty($request['time']) ? $request['time'] : '',
             'shuffle_question'       => $request['shuffle_question'] ? true : false,
-            'easy'                   => $request['easy'] ? true : false,
-            'medium'                 => $request['medium'] ? true : false,
-            'hard'                   => $request['hard'] ? true : false,
-            'expert'                 => $request['expert'] ? true : false,
+            'level_one'              => $request['level_one'] ? true : false,
+            'level_two'              => $request['level_two'] ? true : false,
+            'level_three'            => $request['level_three'] ? true : false,
+            'level_four'             => $request['level_four'] ? true : false,
             'points_eligibility'     => $request['points_eligibility'] ? true : false,
-            'points_easy'            => ! empty($request['points_easy']) ? $request['points_easy'] : 0,
-            'points_medium'          => ! empty($request['points_medium']) ? $request['points_medium'] : 0,
-            'points_hard'            => ! empty($request['points_hard']) ? $request['points_hard'] : 0,
-            'points_expert'          => ! empty($request['points_expert']) ? $request['points_expert'] : 0,
+            'points_level_one'       => ! empty($request['points_level_one']) ? $request['points_level_one'] : 0,
+            'points_level_two'       => ! empty($request['points_level_two']) ? $request['points_level_two'] : 0,
+            'points_level_three'     => ! empty($request['points_level_three']) ? $request['points_level_three'] : 0,
+            'points_level_four'      => ! empty($request['points_level_four']) ? $request['points_level_four'] : 0,
             'points_drop_percentage' => ! empty($request['points_drop_percentage']) ? $request['points_drop_percentage'] : 0,
             'featured'               => $request['featured'] ? true : false,
             'private'                => $request['private'] ? true : false,
@@ -497,7 +497,7 @@ class QuizController extends Controller
             'user_time'        => 'required',
             'total_time'       => 'required',
             'result'           => 'required',
-            'difficulty_level' => 'required|in:easy,medium,hard,expert'
+            'difficulty_level' => 'required|in:level_one,level_two,level_three,level_four'
         ]);
 
         $answer_content['time_increased'] = $is_time_increased = $request['time_increased'];
@@ -631,17 +631,17 @@ class QuizController extends Controller
                                     'total_attempts' => 1,
                                     'correct_attempts' => $correctAttempt,
 
-                                    'total_attempts_easy'     => $difficulty_level === 'easy' ? 1 : 0,
-                                    'correct_attempts_easy'   => $difficulty_level === 'easy' ? $correctAttempt : 0,
+                                    'total_attempts_level_one'     => $difficulty_level === 'level_one' ? 1 : 0,
+                                    'correct_attempts_level_one'   => $difficulty_level === 'level_one' ? $correctAttempt : 0,
 
-                                    'total_attempts_medium'   => $difficulty_level === 'medium' ? 1 : 0,
-                                    'correct_attempts_medium' => $difficulty_level === 'medium' ? $correctAttempt : 0,
+                                    'total_attempts_level_two'     => $difficulty_level === 'level_two' ? 1 : 0,
+                                    'correct_attempts_level_two'   => $difficulty_level === 'level_two' ? $correctAttempt : 0,
 
-                                    'total_attempts_hard'     => $difficulty_level === 'hard' ? 1 : 0,
-                                    'correct_attempts_hard'   => $difficulty_level === 'hard' ? $correctAttempt : 0,
+                                    'total_attempts_level_three'   => $difficulty_level === 'level_three' ? 1 : 0,
+                                    'correct_attempts_level_three' => $difficulty_level === 'level_three' ? $correctAttempt : 0,
 
-                                    'total_attempts_expert'   => $difficulty_level === 'expert' ? 1 : 0,
-                                    'correct_attempts_expert' => $difficulty_level === 'expert' ? $correctAttempt : 0,
+                                    'total_attempts_level_four'    => $difficulty_level === 'level_four' ? 1 : 0,
+                                    'correct_attempts_level_four'  => $difficulty_level === 'level_four' ? $correctAttempt : 0,
                                 ]);
                             }
                         }

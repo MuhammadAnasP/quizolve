@@ -3,13 +3,13 @@
 use App\Models\UserDetail;
 use Illuminate\Support\Facades\Auth;
 
-function get_quiz_points($level)
+function get_quiz_level_points($level)
 {
     $points = [
-        'easy'   => '6',
-        'medium' => '7',
-        'hard'   => '9',
-        'expert' => '10'
+        'one'   => '6',
+        'two'   => '7',
+        'three' => '9',
+        'four'  => '10'
     ];
 
     if (array_key_exists($level, $points)) {

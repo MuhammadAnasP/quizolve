@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(User::class);
             $table->foreignIdFor(Quiz::class);
-            $table->string('level', 10);
+            $table->string('level', 12);
             $table->text('content');
             $table->decimal('points_credited', 5, 2);
             $table->timestamps();

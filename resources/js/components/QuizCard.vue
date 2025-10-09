@@ -56,10 +56,10 @@ onMounted(() => {
                 </div>
                 <div class="flex justify-between mt-2 border-y-2 border-blue-900">
                     <div class="flex gap-1 items-center">
-                        <div v-if="details.easy" class="bg-blue-300 p-2"></div>
-                        <div v-if="details.medium" class="bg-blue-500 p-2"></div>
-                        <div v-if="details.hard" class="bg-blue-700 p-2"></div>
-                        <div v-if="details.expert" class="bg-blue-900 p-2"></div>
+                        <div v-if="details.level_one" class="bg-blue-300 p-2"></div>
+                        <div v-if="details.level_two" class="bg-blue-500 p-2"></div>
+                        <div v-if="details.level_three" class="bg-blue-700 p-2"></div>
+                        <div v-if="details.level_four" class="bg-blue-900 p-2"></div>
                     </div>
                     <div class="flex gap-1 items-center">
                         <Shuffle v-if="details.shuffle_question" class="text-blue-900" />

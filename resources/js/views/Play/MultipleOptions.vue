@@ -121,7 +121,7 @@ const selectOption = (option) => {
         userResult.value[currentItem.value.id] = 'true';
     } else {
         userResult.value[currentItem.value.id] = 'false';
-        if (difficultyLevel.value === 'hard' || difficultyLevel.value === 'expert') {
+        if (difficultyLevel.value === 'level_three' || difficultyLevel.value === 'level_four') {
             setTimeout(() => {
                 submitQuizResults('wrong_answer');
             }, 500);
@@ -222,10 +222,10 @@ const submitQuizResults = async (type = 'completed_all') => {
 onMounted(async () => {
     quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
 
-    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'level_one';
 
     if (!props.quizDetails[difficultyLevel.value]) {
-        const levelList = ['easy', 'medium', 'hard'];
+        const levelList = ['level_one', 'level_two', 'level_three', 'level_four'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
 
@@ -255,10 +255,10 @@ onMounted(async () => {
                 <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
                     <select v-model="difficultyLevel"
                         class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
-                        <option v-if="quizDetails.easy" value="easy">Easy</option>
-                        <option v-if="quizDetails.medium" value="medium">Medium</option>
-                        <option v-if="quizDetails.hard" value="hard">Hard</option>
-                        <option v-if="quizDetails.expert" value="expert">Expert</option>
+                        <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                        <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                        <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                        <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
                     <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
                         PLAY QUIZ
@@ -266,11 +266,11 @@ onMounted(async () => {
                 </div>
 
                 <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                    <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
+                    <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
                         @click="previousQuestion">
                         PREV
                     </ButtonSecondary>
-                    <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'"
+                    <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
                         @click="nextQuestion">
                         NEXT
                     </ButtonSecondary>

@@ -181,10 +181,10 @@ const submitQuizResults = async () => {
 }
 
 onMounted(async () => {
-    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'easy';
+    difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'level_one';
 
     if (!props.quizDetails[difficultyLevel.value]) {
-        const levelList = ['easy', 'medium', 'hard'];
+        const levelList = ['level_one', 'level_two', 'level_three', 'level_four'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
 
@@ -215,11 +215,12 @@ onMounted(async () => {
         <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id) || !maxAttempted"
             class="lg:flex items-center justify-between my-3">
             <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
-                <select v-model="difficultyLevel" class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
-                    <option v-if="quizDetails.easy" value="easy">Easy</option>
-                    <option v-if="quizDetails.medium" value="medium">Medium</option>
-                    <option v-if="quizDetails.hard" value="hard">Hard</option>
-                    <option v-if="quizDetails.expert" value="expert">Expert</option>
+                <select v-model="difficultyLevel"
+                    class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                    <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                    <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                    <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                    <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                 </select>
                 <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
                     PLAY QUIZ
@@ -227,9 +228,11 @@ onMounted(async () => {
             </div>
 
             <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="previousQuestion">
+                <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
+                    @click="previousQuestion">
                     PREV</ButtonSecondary>
-                <ButtonSecondary v-if="difficultyLevel === 'easy' || difficultyLevel === 'hard'" @click="nextQuestion">NEXT
+                <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
+                    @click="nextQuestion">NEXT
                 </ButtonSecondary>
             </div>
 
@@ -263,7 +266,8 @@ onMounted(async () => {
 
         <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
             class="text-green-600 font-semibold mb-2 demo-quiz-msg">
-            <span class="font-bold">NOTE:</span> As this quiz was created by you, please be advised that the results will
+            <span class="font-bold">NOTE:</span> As this quiz was created by you, please be advised that the results
+            will
             not be recorded.
             <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                 target="_blank">VIEW</router-link> or

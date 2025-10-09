@@ -62,10 +62,10 @@ export function getQuizTypes(type = '') {
 
 export function getDifficultyLevels() {
     return {
-        'easy': 'Easy',
-        'medium': 'Medium',
-        'hard': 'Hard',
-        'expert': 'Expert'
+        'level_one': 'Level 1',
+        'level_two': 'Level 2',
+        'level_three': 'Level 3',
+        'level_four': 'Level 4'
     };
 }
 

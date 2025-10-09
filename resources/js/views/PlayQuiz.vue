@@ -30,10 +30,10 @@ const ratingDetails = ref([]);
 const remainingStars = ref(1);
 const playsCount = ref(0);
 
-const pointsEasy = ref(0);
-const pointsMedium = ref(0);
-const pointsHard = ref(0);
-const pointsExpert = ref(0);
+const pointsLevelOne = ref(0);
+const pointsLevelTwo = ref(0);
+const pointsLevelThree = ref(0);
+const pointsLevelFour = ref(0);
 
 const statsData = ref({});
 const showStats = ref(false);
@@ -136,42 +136,42 @@ const getQuizData = async () => {
                 break;
         }
 
-        if (quizDetails.value.points_eligibility && quizDetails.value.points_easy) {
-            pointsEasy.value = quizDetails.value.points_easy;
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_level_one) {
+            pointsLevelOne.value = quizDetails.value.points_level_one;
             if (data.value.pc_attempts_count) {
-                pointsEasy.value = pointsEasy.value - (pointsEasy.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
-                if (pointsEasy.value < 0) {
-                    pointsEasy.value = 0;
+                pointsLevelOne.value = pointsLevelOne.value - (pointsLevelOne.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
+                if (pointsLevelOne.value < 0) {
+                    pointsLevelOne.value = 0;
                 }
             }
         }
 
-        if (quizDetails.value.points_eligibility && quizDetails.value.points_medium) {
-            pointsMedium.value = quizDetails.value.points_medium;
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_level_two) {
+            pointsLevelTwo.value = quizDetails.value.points_level_two;
             if (data.value.pc_attempts_count) {
-                pointsMedium.value = pointsMedium.value - (pointsMedium.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
-                if (pointsMedium.value < 0) {
-                    pointsMedium.value = 0;
+                pointsLevelTwo.value = pointsLevelTwo.value - (pointsLevelTwo.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
+                if (pointsLevelTwo.value < 0) {
+                    pointsLevelTwo.value = 0;
                 }
             }
         }
 
-        if (quizDetails.value.points_eligibility && quizDetails.value.points_hard) {
-            pointsHard.value = quizDetails.value.points_hard;
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_level_three) {
+            pointsLevelThree.value = quizDetails.value.points_level_three;
             if (data.value.pc_attempts_count) {
-                pointsHard.value = pointsHard.value - (pointsHard.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
-                if (pointsHard.value < 0) {
-                    pointsHard.value = 0;
+                pointsLevelThree.value = pointsLevelThree.value - (pointsLevelThree.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
+                if (pointsLevelThree.value < 0) {
+                    pointsLevelThree.value = 0;
                 }
             }
         }
 
-        if (quizDetails.value.points_eligibility && quizDetails.value.points_expert) {
-            pointsExpert.value = quizDetails.value.points_expert;
+        if (quizDetails.value.points_eligibility && quizDetails.value.points_level_four) {
+            pointsLevelFour.value = quizDetails.value.points_level_four;
             if (data.value.pc_attempts_count) {
-                pointsExpert.value = pointsExpert.value - (pointsExpert.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
-                if (pointsExpert.value < 0) {
-                    pointsExpert.value = 0;
+                pointsLevelFour.value = pointsLevelFour.value - (pointsLevelFour.value * quizDetails.value.points_drop_percentage * data.value.pc_attempts_count / 100);
+                if (pointsLevelFour.value < 0) {
+                    pointsLevelFour.value = 0;
                 }
             }
         }
@@ -285,10 +285,10 @@ onMounted(() => {
                     <select @change="viewStats('', false)" v-model="statsDifficultyLevel"
                         class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
                         <option value="">All</option>
-                        <option v-if="quizDetails.easy" value="easy">Easy</option>
-                        <option v-if="quizDetails.medium" value="medium">Medium</option>
-                        <option v-if="quizDetails.hard" value="hard">Hard</option>
-                        <option v-if="quizDetails.expert" value="expert">Expert</option>
+                        <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                        <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                        <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                        <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
                 </div>
                 <Loader v-if="statsLoading" />
@@ -379,114 +379,114 @@ onMounted(() => {
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
                 <h1 class="text-xl font-semibold">Difficulty levels</h1>
                 <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
-                    <div v-if="quizDetails.easy" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Easy</p>
+                            <p class="font-bold">Level 1</p>
                             <div class="bg-blue-300 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
-                            <dd v-if="pointsEasy">- Maximum of
-                                <span class="font-bold">{{ pointsEasy }}</span>
+                            <dd v-if="pointsLevelOne">- Maximum of
+                                <span class="font-bold">{{ pointsLevelOne }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Medium</p>
+                            <p class="font-bold">Level 2</p>
                             <div class="bg-blue-500 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will not end the quiz</dd>
-                            <dd v-if="pointsMedium">- Maximum of
-                                <span class="font-bold">{{ pointsMedium }}</span>
+                            <dd v-if="pointsLevelTwo">- Maximum of
+                                <span class="font-bold">{{ pointsLevelTwo }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.hard" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Hard</p>
+                            <p class="font-bold">Level 3</p>
                             <div class="bg-blue-700 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Question skip option available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
-                            <dd v-if="pointsHard">- Maximum of
-                                <span class="font-bold">{{ pointsHard }}</span>
+                            <dd v-if="pointsLevelThree">- Maximum of
+                                <span class="font-bold">{{ pointsLevelThree }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.expert" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Expert</p>
+                            <p class="font-bold">Level 4</p>
                             <div class="bg-blue-900 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Question skip option not available</dd>
                             <dd>- Wrong answers will instantly end the quiz</dd>
-                            <dd v-if="pointsExpert">- Maximum of
-                                <span class="font-bold">{{ pointsExpert }}</span>
+                            <dd v-if="pointsLevelFour">- Maximum of
+                                <span class="font-bold">{{ pointsLevelFour }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
                 </div>
                 <div v-if="'guess_and_type' === quizDetails.type">
-                    <div v-if="quizDetails.easy" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Easy</p>
+                            <p class="font-bold">Level 1</p>
                             <div class="bg-blue-300 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Wild guess option</dd>
-                            <dd v-if="pointsEasy">- Maximum of
-                                <span class="font-bold">{{ pointsEasy }}</span>
+                            <dd v-if="pointsLevelOne">- Maximum of
+                                <span class="font-bold">{{ pointsLevelOne }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.medium" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Medium</p>
+                            <p class="font-bold">Level 2</p>
                             <div class="bg-blue-500 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Hint skip option available</dd>
-                            <dd v-if="pointsMedium">- Maximum of
-                                <span class="font-bold">{{ pointsMedium }}</span>
+                            <dd v-if="pointsLevelTwo">- Maximum of
+                                <span class="font-bold">{{ pointsLevelTwo }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
 
-                    <div v-if="quizDetails.hard" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Hard</p>
+                            <p class="font-bold">Level 3</p>
                             <div class="bg-blue-700 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Need to follow the order strictly</dd>
-                            <dd v-if="pointsHard">- Maximum of
-                                <span class="font-bold">{{ pointsHard }}</span>
+                            <dd v-if="pointsLevelThree">- Maximum of
+                                <span class="font-bold">{{ pointsLevelThree }}</span>
                                 points available
                             </dd>
                         </dl>
                     </div>
 
-                    <div v-if="quizDetails.expert" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-300 py-2">
                         <div class="flex flex-row justify-between">
-                            <p class="font-bold">Expert</p>
+                            <p class="font-bold">Level 4</p>
                             <div class="bg-blue-700 p-3"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Need to enter correct answer</dd>
-                            <dd v-if="pointsExpert">- Maximum of
-                                <span class="font-bold">{{ pointsExpert }}</span>
+                            <dd v-if="pointsLevelFour">- Maximum of
+                                <span class="font-bold">{{ pointsLevelFour }}</span>
                                 points available
                             </dd>
                         </dl>

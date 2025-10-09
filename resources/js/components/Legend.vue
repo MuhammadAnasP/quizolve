@@ -27,19 +27,19 @@ const showLegend = ref(false)
         <div v-show="showLegend" class="mt-4 space-y-2">
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-300 p-2"></div>
-                <p>Easy</p>
+                <p>Level 1</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-500 p-2"></div>
-                <p>Medium</p>
+                <p>Level 2</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-700 p-2"></div>
-                <p>Hard</p>
+                <p>Level 3</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-900 p-2"></div>
-                <p>Expert</p>
+                <p>Level 4</p>
             </div>
             <div class="flex gap-1 items-center">
                 <Shuffle class="text-blue-900" />
@@ -68,19 +68,19 @@ const showLegend = ref(false)
         <div class="flex gap-5 flex-wrap">
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-300 p-2"></div>
-                <p>Easy</p>
+                <p>Level 1</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-500 p-2"></div>
-                <p>Medium</p>
+                <p>Level 2</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-700 p-2"></div>
-                <p>Hard</p>
+                <p>Level 3</p>
             </div>
             <div class="flex gap-1 items-center">
                 <div class="bg-blue-900 p-2"></div>
-                <p>Expert</p>
+                <p>Level 4</p>
             </div>
         </div>
 

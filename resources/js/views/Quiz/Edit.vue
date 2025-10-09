@@ -37,15 +37,15 @@ const quizData = reactive({
     max_attempts: '',
     time: '',
     shuffle_question: false,
-    easy: '',
-    medium: '',
-    hard: '',
-    expert: '',
+    level_one: '',
+    level_two: '',
+    level_three: '',
+    level_four: '',
     points_eligibility: false,
-    points_easy: '',
-    points_medium: '',
-    points_hard: '',
-    points_expert: '',
+    points_level_one: '',
+    points_level_two: '',
+    points_level_three: '',
+    points_level_four: '',
     points_drop_percentage: '',
     featured: false,
     private: false,
@@ -288,17 +288,17 @@ onMounted(async () => {
         quizData.time = quizDetails.value.time;
         quizData.shuffle_question = quizDetails.value.shuffle_question ? true : false;
 
-        quizData.easy = quizDetails.value.easy || isNewQuiz ? true : false;
-        quizData.medium = quizDetails.value.medium || isNewQuiz ? true : false;
-        quizData.hard = quizDetails.value.hard || isNewQuiz ? true : false;
-        quizData.expert = quizDetails.value.expert || isNewQuiz ? true : false;
+        quizData.level_one = quizDetails.value.level_one || isNewQuiz ? true : false;
+        quizData.level_two = quizDetails.value.level_two || isNewQuiz ? true : false;
+        quizData.level_three = quizDetails.value.level_three || isNewQuiz ? true : false;
+        quizData.level_four = quizDetails.value.level_four || isNewQuiz ? true : false;
 
         quizData.points_eligibility = quizDetails.value.points_eligibility ? true : false;
 
-        quizData.points_easy = quizDetails.value.points_easy;
-        quizData.points_medium = quizDetails.value.points_medium;
-        quizData.points_hard = quizDetails.value.points_hard;
-        quizData.points_expert = quizDetails.value.points_expert;
+        quizData.points_level_one = quizDetails.value.points_level_one;
+        quizData.points_level_two = quizDetails.value.points_level_two;
+        quizData.points_level_three = quizDetails.value.points_level_three;
+        quizData.points_level_four = quizDetails.value.points_level_four;
 
         quizData.points_drop_percentage = quizDetails.value.points_drop_percentage;
 
@@ -487,7 +487,7 @@ onMounted(async () => {
             <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
                 <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-2 lg:grid-cols-4">
                     <div class="flex-col">
-                        <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
+                        <RichCheckbox label="Level 1" id="level_one" v-model="quizData.level_one">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-green-500">available</span>
@@ -499,10 +499,10 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-300"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for easy level" v-model="quizData.points_easy" />
+                        <InputField type="number" label="Max points for level 1" v-model="quizData.points_level_one" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Medium" id="medium" v-model="quizData.medium">
+                        <RichCheckbox label="Level 2" id="level_two" v-model="quizData.level_two">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
@@ -514,11 +514,10 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-500"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for medium level"
-                            v-model="quizData.points_medium" />
+                        <InputField type="number" label="Max points for level 2" v-model="quizData.points_level_two" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
+                        <RichCheckbox label="Level 3" id="level_three" v-model="quizData.level_three">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-green-500">available</span>
@@ -529,10 +528,11 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-700"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for hard level" v-model="quizData.points_hard" />
+                        <InputField type="number" label="Max points for level 3"
+                            v-model="quizData.points_level_three" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Expert" id="expert" v-model="quizData.expert">
+                        <RichCheckbox label="Level 4" id="level_four" v-model="quizData.level_four">
                             <div class="flex justify-between items-center">
                                 <dl class="font-normal">
                                     <dd>- Question skip option <span class="font-bold text-red-500">not available</span>
@@ -543,8 +543,7 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-900"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for expert level"
-                            v-model="quizData.points_expert" />
+                        <InputField type="number" label="Max points for level 4" v-model="quizData.points_level_four" />
                     </div>
                 </div>
 
@@ -590,7 +589,7 @@ onMounted(async () => {
             <div v-else-if="'guess_and_type' === quizData.type">
                 <div class="lg:p-2 grid gap-4 sm:grid-cols-1 lg:grid-cols-2 lg:grid-cols-4">
                     <div class="flex-col">
-                        <RichCheckbox label="Easy" id="easy" v-model="quizData.easy">
+                        <RichCheckbox label="Level 1" id="level_one" v-model="quizData.level_one">
                             <div class="flex justify-between">
                                 <dl class="font-normal">
                                     <dd>- Wild guess option</dd>
@@ -598,10 +597,10 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-300"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for easy level" v-model="quizData.points_easy" />
+                        <InputField type="number" label="Max points for level 1" v-model="quizData.points_level_one" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Medium" id="medium" v-model="quizData.medium">
+                        <RichCheckbox label="Level 2" id="level_two" v-model="quizData.level_two">
                             <div class="flex justify-between">
                                 <dl class="font-normal">
                                     <dd>- Hint skip option available</dd>
@@ -609,11 +608,10 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-500"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for medium level"
-                            v-model="quizData.points_medium" />
+                        <InputField type="number" label="Max points for level 2" v-model="quizData.points_level_two" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Hard" id="hard" v-model="quizData.hard">
+                        <RichCheckbox label="Level 3" id="level_three" v-model="quizData.level_three">
                             <div class="flex justify-between">
                                 <dl class="font-normal">
                                     <dd>- Need to follow the order strictly</dd>
@@ -621,10 +619,11 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-700"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for hard level" v-model="quizData.points_hard" />
+                        <InputField type="number" label="Max points for level 3"
+                            v-model="quizData.points_level_three" />
                     </div>
                     <div class="flex-col">
-                        <RichCheckbox label="Expert" id="expert" v-model="quizData.expert">
+                        <RichCheckbox label="Level 4" id="level_four" v-model="quizData.level_four">
                             <div class="flex justify-between">
                                 <dl class="font-normal">
                                     <dd>- Need to submit correct answer</dd>
@@ -632,8 +631,7 @@ onMounted(async () => {
                                 <p class="p-3 bg-blue-900"></p>
                             </div>
                         </RichCheckbox>
-                        <InputField type="number" label="Max points for expert level"
-                            v-model="quizData.points_expert" />
+                        <InputField type="number" label="Max points for level 4" v-model="quizData.points_level_four" />
                     </div>
                 </div>
 
