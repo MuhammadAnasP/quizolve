@@ -74,7 +74,7 @@ onMounted(async () => {
                     :value="quizStats.avg_rating" />
             </div>
         </div>
-        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
+        <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-4">
             <h1 class="text-2xl font-semibold flex-1">Quizzes</h1>
             <router-link v-if="userQuizzes.length" to="/contributions/quiz">
                 <ButtonPrimary>View all</ButtonPrimary>

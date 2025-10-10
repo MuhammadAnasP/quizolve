@@ -258,13 +258,26 @@ const timerStyle = computed(() => {
     };
 });
 
-const shuffleArray = (array) => {
-    if (array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
+const shuffleArraysInSync = (primaryArray, ...otherArrays) => {
+    if (!primaryArray) return;
+
+    const indices = Array.from({ length: primaryArray.length }, (_, i) => i);
+
+    for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
     }
+
+    const reorderArray = (array) => {
+        return indices.map(index => array[index]);
+    };
+
+    const shuffledArrays = [reorderArray(primaryArray)];
+    otherArrays.forEach(array => {
+        shuffledArrays.push(reorderArray(array));
+    });
+
+    return shuffledArrays;
 }
 
 const onScroll = () => {
@@ -281,9 +294,11 @@ onBeforeUnmount(() => {
 
 onMounted(async () => {
     quizData.value = props.quizDetails.question;
+
     quizData.value.forEach((question, index) => {
         answerData.value[index] = JSON.parse(question.content);
     });
+
     quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
 
     difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'level_one';
@@ -292,9 +307,13 @@ onMounted(async () => {
         const levelList = ['level_one', 'level_two', 'level_three', 'level_four'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
     }
-    if (props.quizDetails.shuffle_question) {
-        shuffleArray(quizData.value);
+
+    if (props.quizDetails.shuffle_question && (quizConfiguration.value.is_answer_hint_visible || quizConfiguration.value.is_answer_extra_hint_visible)) {
+        const [shuffledQuizData, shuffledAnswerData] = shuffleArraysInSync(quizData.value, answerData.value);
+        quizData.value = shuffledQuizData;
+        answerData.value = shuffledAnswerData;
     }
+
     if (stickyHeader.value) {
         stickyTop.value = stickyHeader.value.offsetTop;
         window.addEventListener('scroll', onScroll);

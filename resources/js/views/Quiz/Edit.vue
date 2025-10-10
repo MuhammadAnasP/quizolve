@@ -368,6 +368,11 @@ onMounted(async () => {
                 <SingleCheckboxField label="Shuffle questions for each plays"
                     extraLabel="The order of questions will be randomized each time a user starts the quiz."
                     v-model="quizData.shuffle_question" />
+
+                <p class="mb-3 text-sm font-semibold text-slate-400">NOTE:
+                    "Shuffle questions for each plays" setting is ignored for Guess and Type quizzes if no hint or extra
+                    hint is provided.</p>
+
                 <SingleCheckboxField label="Make this quiz eligble for points"
                     extraLabel="Players will earn points for completing this quiz, based on their performance."
                     v-model="quizData.points_eligibility" />

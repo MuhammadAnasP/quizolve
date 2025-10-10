@@ -8,6 +8,8 @@ import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
+import Tick from '../../components/icons/Tick.vue';
+import Copy from '../../components/icons/Copy.vue';
 
 const route = useRoute();
 const displayId = Number(route.params.id);
@@ -17,6 +19,7 @@ const quizDetails = ref([]);
 const userPlays = ref([]);
 const statsData = ref({});
 
+const linkCopied = ref(false);
 const isLoading = ref(true);
 const statsLoading = ref(false);
 const filterData = reactive({
@@ -50,6 +53,25 @@ const getParticipationData = (data, type = 'time') => {
         return parsedData.user_score + '/' + parsedData.total_score;
     } else {
         return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' + getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
+    }
+}
+
+const createSlug = (text) => {
+    return text.toString().toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
+const getLink = () => {
+    return window.location.origin + '/quiz/play/' + quizDetails.value.display_id + '/' + createSlug(quizDetails.value.title);
+}
+
+const copyLink = async () => {
+    try {
+        await navigator.clipboard.writeText(getLink());
+        linkCopied.value = true;
+
+        setTimeout(() => linkCopied.value = false, 2000);
+    } catch (err) {
+        console.error('Failed to copy:', err);
     }
 }
 
@@ -91,6 +113,14 @@ onMounted(async () => {
                         :value="quizStats.avg_rating" />
                 </div>
             </div>
+        </div>
+        <div class="border-t-4 border-blue-800 pt-5">
+            <h1 class="text-2xl font-semibold flex-1">Link</h1>
+        </div>
+        <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
+            <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
+            <Tick v-if="linkCopied" />
+            <Copy v-else @click="copyLink" class="cursor-pointer" />
         </div>
         <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
             <h1 class="text-2xl font-semibold flex-1">Participations</h1>
@@ -135,7 +165,7 @@ onMounted(async () => {
                 </tbody>
             </table>
         </div>
-        <div class="flex gap-3 py-5 justify-end">
+        <div class="flex gap-3 py-5 justify-end border-t-4 border-blue-800">
             <h1 class="text-2xl font-semibold flex-1">Stats</h1>
             <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                 v-model="filterData.difficultyLevel">
