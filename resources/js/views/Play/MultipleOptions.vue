@@ -33,6 +33,7 @@ const currentSelectedValue = ref('');
 const userScore = ref(0);
 const userSelections = ref({});
 
+const levelUpInfo = ref({});
 const submissionType = ref('completed_all');
 const isSubmissionLoading = ref(false);
 const showSubmissionModal = ref(false);
@@ -208,7 +209,7 @@ const submitQuizResults = async (type = 'completed_all') => {
         const response = await axios.post(`/quizzes/${props.quizDetails.display_id}/submit`, quizResults);
         if (response.status === 201) {
             emits('quiz-submitted');
-            // User levelup modal and other updates here.
+            levelUpInfo.value = response.data.data;
         }
     } catch (error) {
         console.error('quiz submission failed: ', error);
@@ -246,7 +247,7 @@ onMounted(async () => {
         <div class="border-t-2 border-blue-100">
             <LoginModal v-model:display="showLoginModal" />
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
-                :hideResults="quizDetails.hide_results" quizType="multiple_options" />
+                :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="multiple_options" />
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
                 || (!quizDetails.private && !maxAttempted)

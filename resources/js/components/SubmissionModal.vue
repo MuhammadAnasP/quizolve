@@ -12,6 +12,7 @@ const props = defineProps({
     },
     submissionType: String,
     hideResults: Number,
+    levelUpInfo: Object,
     quizType: String
 });
 
@@ -30,7 +31,8 @@ watch(() => props.display, (newVal) => {
 <template>
     <div v-if="displayModal" class="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center w-full">
         <div class="bg-white p-8 rounded-md shadow-lg relative w-full sm:w-1/2 mx-4 sm:mx-0">
-            <p class="text-green-600 text-2xl font-bold mb-2">Quiz Submitted!</p>
+            <p class="text-2xl font-bold mb-2">Quiz Submitted!</p>
+
             <p class="font-semibold">
                 {{
                     {
@@ -42,10 +44,17 @@ watch(() => props.display, (newVal) => {
                     }[submissionType]
                 }}
             </p>
+
             <p v-if="!hideResults" class="font-semibold text-slate-500 mt-2">
                 You can check the results and stats<span v-if="quizType !== 'guess_and_type'"> using the provided
                     options</span>.
             </p>
+
+            <div v-if="levelUpInfo.level_up" class="mt-4 p-4 bg-green-100 border border-green-300 rounded">
+                <p class="text-green-700 font-semibold">
+                    🎉 Congratulations! You have reached Level {{ levelUpInfo.level }}!</p>
+            </div>
+
             <button @click="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
                 <Close class="w-6 h-6" />
             </button>

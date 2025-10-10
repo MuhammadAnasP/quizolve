@@ -18,7 +18,34 @@ const isButtonLoading = ref(false);
 const isSubmitted = ref(false);
 const errors = ref({});
 
+const validateEmail = (email) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+};
+
+const validateForm = () => {
+    errors.value = {};
+
+    if (!formData.name.trim()) {
+        errors.value.name = ['Name is required.'];
+    }
+
+    if (!formData.email.trim()) {
+        errors.value.email = ['Email is required.'];
+    } else if (!validateEmail(formData.email)) {
+        errors.value.email = ['Enter a valid email address.'];
+    }
+
+    if (!formData.message.trim()) {
+        errors.value.message = ['Message is required.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doContact = async () => {
+    if (!validateForm()) return;
+
     isButtonLoading.value = true;
     try {
         const response = await axios.post('/contact', formData);
@@ -49,11 +76,10 @@ const doContact = async () => {
     <section class="-m-5 lg:-m-6">
         <FlashMessage v-if="isSubmitted" type="success" mode="popup" content="Contact form submitted successfully" />
         <div class="relative flex overflow-hidden">
-            <div class="container">
+            <div class="w-full">
                 <div class="flex items-center min-h-[80vh] w-full">
-                    <div
-                        class="flex flex-col w-full max-w-full px-3 mx-auto lg:flex-0 shrink-0 lg:w-6/12 lg:w-5/12 xl:w-4/12">
-                        <div class="relative min-w-0 my-10 shadow-lg p-6 border border-gray-200">
+                    <div class="flex flex-col w-full lg:w-6/12 px-3 lg:px-0 justify-center">
+                        <div class="relative mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg w-full">
                             <div class="p-1 pb-0">
                                 <h1 class="font-bold text-xl">Contact us</h1>
                                 <p>Fill out the form below to get in touch with us</p>
@@ -62,7 +88,8 @@ const doContact = async () => {
                                 <form @submit.prevent="doContact">
                                     <InputField label="Name" v-model="formData.name" :errors="errors.name" />
                                     <InputField label="Email" v-model="formData.email" :errors="errors.email" />
-                                    <TextareaField label="Message" v-model="formData.message" :errors="errors.email" />
+                                    <TextareaField label="Message" v-model="formData.message"
+                                        :errors="errors.message" />
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isButtonLoading">Submit</span>
                                         <ButtonLoader v-else />
@@ -72,8 +99,8 @@ const doContact = async () => {
                         </div>
                     </div>
                     <div
-                        class="w-full max-w-full px-3 lg:flex-0 shrink-0 lg:w-6/12 bg-black flex items-center justify-center min-h-[80vh]">
-                        <div class="flex flex-col items-start space-y-6 text-white px-6 w-full">
+                        class="hidden lg:flex w-full lg:w-6/12 bg-black items-center justify-center min-h-[80vh] sticky top-0 px-3 lg:px-0">
+                        <div class="flex flex-col items-center space-y-6 text-white w-full mx-6">
                             <img src="../assets/images/logo/logo.png" alt="Logo" class="w-32 h-auto" />
                             <TypeWriter mode="informative" />
                         </div>
