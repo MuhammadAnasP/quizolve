@@ -91,7 +91,7 @@ watch(() => route.query.page, (newPage) => {
                                 {{ quizPlay.username }}
                             </router-link>
                         </td>
-                        <td class="p-3">{{ quizPlay.level.toUpperCase() }}</td>
+                        <td class="p-3">{{ $getDifficultyLevels(quizPlay.level).toUpperCase() }}</td>
                         <td class="p-3 font-bold" v-html="getParticipationData(quizPlay.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(quizPlay.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(quizPlay.created_at) }}</td>

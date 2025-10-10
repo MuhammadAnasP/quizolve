@@ -3,7 +3,7 @@ import './bootstrap';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 
-import { createSlug, formatTime, formatDate, getStatusClass, formatNumber } from './utils/utils';
+import { createSlug, formatTime, formatDate, getStatusClass, formatNumber, getDifficultyLevels } from './utils/utils';
 
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import App from './App.vue';
@@ -19,7 +19,8 @@ const globalUtils = {
     formatTime,
     formatDate,
     getStatusClass,
-    formatNumber
+    formatNumber,
+    getDifficultyLevels
 };
 
 Object.entries(globalUtils).forEach(([key, fn]) => {

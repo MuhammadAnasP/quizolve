@@ -60,14 +60,21 @@ export function getQuizTypes(type = '') {
     return quizTypes;
 }
 
-export function getDifficultyLevels() {
-    return {
+export function getDifficultyLevels(key = null) {
+    const levels = {
         'level_one': 'Level 1',
         'level_two': 'Level 2',
         'level_three': 'Level 3',
         'level_four': 'Level 4'
     };
+
+    if (key) {
+        return levels[key] || null;
+    }
+
+    return levels;
 }
+
 
 export function getYears(from = '', to = '') {
     const currentYear = new Date().getFullYear();

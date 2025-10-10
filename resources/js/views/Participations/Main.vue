@@ -81,7 +81,7 @@ onMounted(async () => {
                                 {{ userPlay.quiz.title }}
                             </router-link>
                         </td>
-                        <td class="p-3">{{ userPlay.level.toUpperCase() }}</td>
+                        <td class="p-3">{{ $getDifficultyLevels(userPlay.level).toUpperCase() }}</td>
                         <td class="p-3 font-bold" v-html="getParticipationData(userPlay.content)"></td>
                         <td class="p-3 font-bold">{{ getParticipationData(userPlay.content, 'score') }}</td>
                         <td class="p-3">{{ $formatDate(userPlay.created_at) }}</td>

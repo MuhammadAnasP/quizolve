@@ -1,6 +1,5 @@
 <script setup>
 import { ref, reactive } from 'vue';
-import { getDifficultyLevels } from '../../utils/utils';
 
 import SelectField from '../../components/SelectField.vue';
 import SingleCheckboxField from '../../components/SingleCheckboxField.vue';
@@ -62,7 +61,7 @@ const doSavePreferencesDetails = async () => {
 <template>
     <h1 class="text-2xl font-semibold mb-5">User preferences</h1>
     <form @submit.prevent="doSavePreferencesDetails">
-        <SelectField label="Default difficulty level" :options="getDifficultyLevels()"
+        <SelectField label="Default difficulty level" :options="$getDifficultyLevels()"
             v-model="preferencesData.default_difficulty_level" :errors="errors.default_difficulty_level" />
         <SingleCheckboxField label="Show contribution stats in profile page"
             extra-label="Stats for your contribution in the app: quizzes, plays, likes, dislikes, comments, and ratings."

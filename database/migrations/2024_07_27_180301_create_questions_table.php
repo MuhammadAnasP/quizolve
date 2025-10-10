@@ -17,6 +17,16 @@ return new class extends Migration
             $table->foreignIdFor(Quiz::class);
             $table->string('title', 800);
             $table->text('content');
+            $table->integer('total_attempts')->default(0);
+            $table->integer('correct_attempts')->default(0);
+            $table->integer('total_attempts_level_one')->default(0);
+            $table->integer('correct_attempts_level_one')->default(0);
+            $table->integer('total_attempts_level_two')->default(0);
+            $table->integer('correct_attempts_level_two')->default(0);
+            $table->integer('total_attempts_level_three')->default(0);
+            $table->integer('correct_attempts_level_three')->default(0);
+            $table->integer('total_attempts_level_four')->default(0);
+            $table->integer('correct_attempts_level_four')->default(0);
             $table->timestamps();
         });
     }

@@ -6,7 +6,6 @@ use App\Models\Answer;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\Question;
-use App\Models\QuestionStat;
 use App\Models\Quiz;
 use App\Models\Rating;
 use App\Models\Reaction;
@@ -329,30 +328,6 @@ class QuizController extends Controller
                     DB::table('questions')->where('quiz_id', $quiz_id)->delete();
                 }
             }
-
-            $questions = Question::where('quiz_id', $quiz_id)->select('id', 'title')->get();
-            $valid_question_ids = $questions->pluck('id')->toArray();
-
-            DB::table('question_stats')
-                ->where('quiz_id', $quiz_id)
-                ->whereNotIn('question_id', $valid_question_ids)
-                ->delete();
-
-            if (! empty($valid_question_ids)) {
-                foreach ($questions as $question_item) {
-                    DB::table('question_stats')->updateOrInsert(
-                        [
-                            'quiz_id' => $quiz_id,
-                            'question_id' => $question_item->id,
-                        ],
-                        [
-                            'quiz_id' => $quiz_id,
-                            'question_id' => $question_item->id,
-                            'title' => $question_item->title
-                        ]
-                    );
-                }
-            }
         }
 
         return response()->json([
@@ -605,45 +580,17 @@ class QuizController extends Controller
 
                     case 'multiple_options':
                     case 'guess_and_type':
-                        $question_titles = Question::whereIn('id', array_keys($result))
-                            ->pluck('title', 'id');
 
                         foreach ($result as $question_id => $value) {
                             $correctAttempt = $value === 'true' ? 1 : 0;
-                            $title = $question_titles[$question_id] ?? 'Untitled';
 
-                            $updated = DB::table('question_stats')
-                                ->where('quiz_id', $quiz_id)
-                                ->where('question_id', $question_id)
+                            Question::where('id', $question_id)
                                 ->update([
-                                    'title' => $title,
                                     'total_attempts' => DB::raw('total_attempts + 1'),
                                     'correct_attempts' => DB::raw("correct_attempts + $correctAttempt"),
                                     "total_attempts_{$difficulty_level}" => DB::raw("total_attempts_{$difficulty_level} + 1"),
                                     "correct_attempts_{$difficulty_level}" => DB::raw("correct_attempts_{$difficulty_level} + $correctAttempt"),
                                 ]);
-
-                            if (!$updated) {
-                                DB::table('question_stats')->insert([
-                                    'quiz_id' => $quiz_id,
-                                    'question_id' => $question_id,
-                                    'title' => $title,
-                                    'total_attempts' => 1,
-                                    'correct_attempts' => $correctAttempt,
-
-                                    'total_attempts_level_one'     => $difficulty_level === 'level_one' ? 1 : 0,
-                                    'correct_attempts_level_one'   => $difficulty_level === 'level_one' ? $correctAttempt : 0,
-
-                                    'total_attempts_level_two'     => $difficulty_level === 'level_two' ? 1 : 0,
-                                    'correct_attempts_level_two'   => $difficulty_level === 'level_two' ? $correctAttempt : 0,
-
-                                    'total_attempts_level_three'   => $difficulty_level === 'level_three' ? 1 : 0,
-                                    'correct_attempts_level_three' => $difficulty_level === 'level_three' ? $correctAttempt : 0,
-
-                                    'total_attempts_level_four'    => $difficulty_level === 'level_four' ? 1 : 0,
-                                    'correct_attempts_level_four'  => $difficulty_level === 'level_four' ? $correctAttempt : 0,
-                                ]);
-                            }
                         }
                         break;
 
@@ -691,7 +638,7 @@ class QuizController extends Controller
             return;
         }
 
-        $questions = QuestionStat::where('quiz_id', $quiz_id)->get();
+        $questions = Question::where('quiz_id', $quiz_id)->get();
         if ($questions->isNotEmpty()) {
             foreach ($questions as $question) {
                 $question_title = $question->title;

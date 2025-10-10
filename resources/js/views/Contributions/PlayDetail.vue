@@ -58,7 +58,7 @@ onMounted(async () => {
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="text-sm font-semibold">
-                        {{ answerDetails.level.toUpperCase() }}
+                        {{ $getDifficultyLevels(answerDetails.level).toUpperCase() }}
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="text-sm font-semibold">
