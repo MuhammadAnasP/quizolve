@@ -1,10 +1,11 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, reactive, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import Pagination from '../../components/Pagination.vue';
 import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
+import ButtonSecondary from '../../components/ButtonSecondary.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -18,16 +19,33 @@ const quizPlays = ref({
     last_page: 1
 });
 
+const filterData = reactive({
+    difficultyLevel: '',
+    userType: '',
+    sortBy: 'time_desc'
+});
+
 const isLoading = ref(true);
+
+const updateFiltersFromRoute = () => {
+    filterData.difficultyLevel = route.query.difficulty || '';
+    filterData.userType = route.query.user_type || '';
+    filterData.sortBy = route.query.sort_by || 'time_desc';
+};
 
 const fetchPlays = async (page = 1) => {
     isLoading.value = true;
     try {
         const response = await axios.get(`/contributions/quizzes/${displayId}/plays`, {
-            params: { page }
+            params: {
+                page,
+                difficulty: route.query.difficulty || '',
+                user_type: route.query.user_type || '',
+                sort_by: route.query.sort_by || 'time_desc'
+            }
         });
-        const { quiz_details, user_plays } = response.data;
 
+        const { quiz_details, user_plays } = response.data;
         quizDetails.value = quiz_details;
         quizPlays.value = user_plays;
     } catch (error) {
@@ -35,17 +53,37 @@ const fetchPlays = async (page = 1) => {
     } finally {
         isLoading.value = false;
     }
-}
+};
 
-const handlePageChange = (page) => {
-    router.push({ path: `/contributions/quiz/${displayId}/plays`, query: { page } });
+const filterPlays = async () => {
+    await router.push({
+        path: `/contributions/quiz/${displayId}/plays`,
+        query: {
+            difficulty: filterData.difficultyLevel,
+            user_type: filterData.userType,
+            sort_by: filterData.sortBy,
+            page: 1
+        }
+    });
+
+    await fetchPlays(1);
+};
+
+const handlePageChange = async (page) => {
+    await router.push({
+        path: `/contributions/quiz/${displayId}/plays`,
+        query: {
+            ...route.query,
+            page
+        }
+    });
 };
 
 const getFormattedTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     seconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-}
+};
 
 const getParticipationData = (data, type = 'time') => {
     const parsedData = JSON.parse(data);
@@ -54,15 +92,18 @@ const getParticipationData = (data, type = 'time') => {
     } else {
         return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' + getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
     }
-}
+};
 
 onMounted(() => {
+    updateFiltersFromRoute();
     const page = parseInt(route.query.page) || 1;
     fetchPlays(page);
 });
 
-watch(() => route.query.page, (newPage) => {
-    fetchPlays(parseInt(newPage) || 1);
+watch(() => route.query, () => {
+    updateFiltersFromRoute();
+    const page = parseInt(route.query.page) || 1;
+    fetchPlays(page);
 });
 </script>
 
@@ -70,11 +111,42 @@ watch(() => route.query.page, (newPage) => {
     <div class="mx-auto">
         <div class="mb-5">
             <h1 class="text-3xl mb-5">{{ quizDetails.title }}</h1>
+
+            <div class="flex gap-3 pt-5 justify-end border-t-4 border-blue-800">
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="filterData.difficultyLevel">
+                    <option value="">All levels</option>
+                    <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
+                    <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
+                    <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
+                    <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
+                </select>
+
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="filterData.userType">
+                    <option value="">All users</option>
+                    <option value="guest">Guest</option>
+                    <option value="members">Members</option>
+                </select>
+
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="filterData.sortBy">
+                    <option value="time_asc">Sort by time - ascending</option>
+                    <option value="time_desc">Sort by time - descending</option>
+                    <option value="score_asc">Sort by score - ascending</option>
+                    <option value="score_desc">Sort by score - descending</option>
+                </select>
+
+                <ButtonSecondary @click="filterPlays">FILTER</ButtonSecondary>
+            </div>
+
             <Loader v-if="isLoading" />
+
             <table v-else class="w-full text-left text-md border border-black my-5">
                 <thead class="text-gray-700 bg-gray-200">
                     <tr>
-                        <th class="p-3">Title</th>
+                        <th class="p-3">#</th>
+                        <th class="p-3">Name</th>
                         <th class="p-3">Level</th>
                         <th class="p-3">Time</th>
                         <th class="p-3">Score</th>
@@ -83,6 +155,7 @@ watch(() => route.query.page, (newPage) => {
                 </thead>
                 <tbody class="p-3">
                     <tr v-for="(quizPlay, key) in quizPlays.data" :key="key" class="odd:bg-white even:bg-gray-100">
+                        <td class="p-3">{{ key + 1 }}</td>
                         <td class="p-3">
                             <p v-if="'Guest' === quizPlay.username">-</p>
                             <router-link v-else
@@ -104,12 +177,13 @@ watch(() => route.query.page, (newPage) => {
                         </td>
                     </tr>
                     <tr v-if="!isLoading && !quizPlays.data.length">
-                        <td class="p-3 text-center" colspan="4">YThis quiz hasn’t been played yet</td>
+                        <td class="p-3 text-center" colspan="6">No records found</td>
                     </tr>
                 </tbody>
             </table>
+
+            <Pagination v-if="!isLoading" :currentPage="quizPlays.current_page" :lastPage="quizPlays.last_page"
+                @page-change="handlePageChange" />
         </div>
-        <Pagination v-if="!isLoading" :currentPage="quizPlays.current_page" :lastPage="quizPlays.last_page"
-            @page-change="handlePageChange" />
     </div>
 </template>

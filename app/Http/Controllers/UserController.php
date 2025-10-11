@@ -305,8 +305,14 @@ class UserController extends Controller
             $user_preference = $user_details->user_detail->preference;
             $user_preference = html_entity_decode($user_preference);
             $user_preference = json_decode($user_preference);
-            $show_contributions = isset($user_preference->contribution_stats) ? ($user_preference->contribution_stats || Auth::user()->admin) : false;
-            $show_participations = isset($user_preference->participation_stats) ? ($user_preference->participation_stats || Auth::user()->admin) : false;
+
+            $show_contributions = Auth::user()->admin
+                ? true
+                : (isset($user_preference->contribution_stats) ? $user_preference->contribution_stats : false);
+
+            $show_participations = Auth::user()->admin
+                ? true
+                : (isset($user_preference->participation_stats) ? $user_preference->participation_stats : false);
         }
 
         $quiz_ids = Quiz::where('user_id', $user_id)->where('status', 'published')->pluck('id');
@@ -531,12 +537,15 @@ class UserController extends Controller
      */
     public function get_contributed_quiz_play_list($display_id)
     {
-        $quiz_details = Quiz::where('display_id', $display_id)->select('id', 'user_id', 'title')->firstOrFail();
+        $quiz_details = Quiz::where('display_id', $display_id)
+            ->select('id', 'user_id', 'title', 'level_one', 'level_two', 'level_three', 'level_four')
+            ->firstOrFail();
+
         if (!Auth::user()->admin && $quiz_details->user_id !== Auth::id()) {
             abort(404);
         }
 
-        $user_plays = Answer::where('quiz_id', $quiz_details->id)
+        $query = Answer::where('quiz_id', $quiz_details->id)
             ->leftJoin('users', 'answers.user_id', '=', 'users.id')
             ->select(
                 'answers.id',
@@ -546,16 +555,51 @@ class UserController extends Controller
                 'answers.user_id',
                 'users.display_id',
                 DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
-            )
-            ->latest()
-            ->paginate();
+            );
 
-        $data = [
+        if (request()->filled('difficulty')) {
+            $query->where('answers.level', request('difficulty'));
+        }
+
+        if (request()->filled('user_type')) {
+            if (request('user_type') === 'guest') {
+                $query->where('answers.user_id', 0);
+            } elseif (request('user_type') === 'members') {
+                $query->where('answers.user_id', '!=', 0);
+            }
+        }
+
+        $sortBy = request('sort_by', 'time_desc');
+
+        switch ($sortBy) {
+            case 'time_asc':
+                $query->orderBy('answers.created_at', 'asc');
+                break;
+
+            case 'time_desc':
+                $query->orderBy('answers.created_at', 'desc');
+                break;
+
+            case 'score_asc':
+                $query->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(content, '$.user_score')) + 0 asc")
+                    ->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(content, '$.user_time_ms')) + 0 desc");
+                break;
+
+            case 'score_desc':
+                $query->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(content, '$.user_score')) + 0 desc")
+                    ->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(content, '$.user_time_ms')) + 0 asc");
+                break;
+
+            default:
+                $query->orderBy('answers.created_at', 'desc');
+        }
+
+        $user_plays = $query->paginate(20);
+
+        return response()->json([
             'quiz_details' => $quiz_details,
             'user_plays' => $user_plays
-        ];
-
-        return response()->json($data);
+        ]);
     }
 
     /**

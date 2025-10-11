@@ -470,6 +470,7 @@ class QuizController extends Controller
             'user_score'       => 'required',
             'total_score'      => 'required',
             'user_time'        => 'required',
+            'user_time_ms'     => 'required',
             'total_time'       => 'required',
             'result'           => 'required',
             'difficulty_level' => 'required|in:level_one,level_two,level_three,level_four'

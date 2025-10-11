@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\GeneralController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\SearchController;
@@ -81,6 +82,9 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('dashboard')->group(functio
 });
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);
+
+Route::get('/auth/google/url', [GoogleAuthController::class, 'get_auth_url']);
+Route::post('/auth/google/callback', [GoogleAuthController::class, 'handle_callback']);
 
 Route::get('/quizzes/search', [SearchController::class, 'get_result']);
 

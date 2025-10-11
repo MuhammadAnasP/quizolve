@@ -200,6 +200,7 @@ const submitQuizResults = async (type = 'completed_all') => {
         user_score: userScore.value,
         total_score: questionCount.value,
         user_time: quizTotalTime.value - Math.floor(timeRemaining.value / 1000),
+        user_time_ms: quizTotalTime.value * 1000 - timeRemaining.value,
         total_time: quizTotalTime.value,
         time_increased: isTimeIncreased.value,
         result: userResult.value
