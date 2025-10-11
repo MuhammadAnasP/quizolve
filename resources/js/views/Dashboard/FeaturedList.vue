@@ -51,72 +51,74 @@ watch(() => route.query.page, (newPage) => {
         <div class="mb-5">
             <h1 class="text-3xl mb-5">Featured quizzes</h1>
             <Loader v-if="isLoading" />
-            <table v-else class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">Title</th>
-                        <th class="p-3">Details</th>
-                        <th class="p-3">Date</th>
-                        <th class="p-3" colspan="2">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(appFeatured, key) in appFeaturedQuizzes.data" :key="key"
-                        class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">
-                            <router-link v-if="'draft' !== appFeatured.status"
-                                :to="`/dashboard/quiz/${appFeatured.display_id}`">
-                                {{ appFeatured.title }}
-                            </router-link>
-                            <p v-else>{{ appFeatured.title }}</p>
-                            <p v-if="appFeatured.user" class="text-md font-semibold text-blue-800 hover:underline">
-                                [ <router-link
-                                    :to="'/profile/' + appFeatured.user.display_id + '/' + $createSlug(appFeatured.user.username)">
-                                    {{ appFeatured.user.username }}
-                                </router-link> ]
-                            </p>
-                        </td>
-                        <td class="p-3">
-                            <p class="text-sm text-gray-500 font-semibold">
-                                {{ appFeatured.type.toUpperCase().replace(/_/g, ' ') }}
-                                [ {{ $formatTime(appFeatured.time) }} ]
-                            </p>
-                            <p v-if="appFeatured.private" class="text-sm text-red-500 font-semibold">
-                                PRIVATE
-                            </p>
-                            <p v-else class="text-sm text-green-500 font-semibold">
-                                PUBLIC
-                            </p>
-                        </td>
-                        <td class="p-3">
-                            {{ $formatDate(appFeatured.created_at) }}
-                        </td>
-                        <td class="p-3">
-                            <p :class="$getStatusClass(appFeatured.status)">
-                                {{ appFeatured.status.toUpperCase() }}
-                            </p>
-                        </td>
-                        <td class="p-3 align-middle">
-                            <div class="flex justify-end items-center gap-3">
+            <div v-else class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Details</th>
+                            <th class="p-3">Date</th>
+                            <th class="p-3" colspan="2">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(appFeatured, key) in appFeaturedQuizzes.data" :key="key"
+                            class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">
                                 <router-link v-if="'draft' !== appFeatured.status"
                                     :to="`/dashboard/quiz/${appFeatured.display_id}`">
-                                    <Eye class="w-6 h-6" />
+                                    {{ appFeatured.title }}
                                 </router-link>
-                                <router-link :to="`/quiz/edit/${appFeatured.display_id}`">
-                                    <Pencil class="w-6 h-6" />
-                                </router-link>
-                                <router-link
-                                    :to="`/quiz/play/${appFeatured.display_id}/${$createSlug(appFeatured.title)}`">
-                                    <Play />
-                                </router-link>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr v-if="!isLoading && !appFeaturedQuizzes.data.length">
-                        <td class="p-3 text-center" colspan="4">No quizzes marked as featured</td>
-                    </tr>
-                </tbody>
-            </table>
+                                <p v-else>{{ appFeatured.title }}</p>
+                                <p v-if="appFeatured.user" class="text-md font-semibold text-blue-800 hover:underline">
+                                    [ <router-link
+                                        :to="'/profile/' + appFeatured.user.display_id + '/' + $createSlug(appFeatured.user.username)">
+                                        {{ appFeatured.user.username }}
+                                    </router-link> ]
+                                </p>
+                            </td>
+                            <td class="p-3">
+                                <p class="text-sm text-gray-500 font-semibold">
+                                    {{ appFeatured.type.toUpperCase().replace(/_/g, ' ') }}
+                                    [ {{ $formatTime(appFeatured.time) }} ]
+                                </p>
+                                <p v-if="appFeatured.private" class="text-sm text-red-500 font-semibold">
+                                    PRIVATE
+                                </p>
+                                <p v-else class="text-sm text-green-500 font-semibold">
+                                    PUBLIC
+                                </p>
+                            </td>
+                            <td class="p-3">
+                                {{ $formatDate(appFeatured.created_at) }}
+                            </td>
+                            <td class="p-3">
+                                <p :class="$getStatusClass(appFeatured.status)">
+                                    {{ appFeatured.status.toUpperCase() }}
+                                </p>
+                            </td>
+                            <td class="p-3 align-middle">
+                                <div class="flex justify-end items-center gap-3">
+                                    <router-link v-if="'draft' !== appFeatured.status"
+                                        :to="`/dashboard/quiz/${appFeatured.display_id}`">
+                                        <Eye class="w-6 h-6" />
+                                    </router-link>
+                                    <router-link :to="`/quiz/edit/${appFeatured.display_id}`">
+                                        <Pencil class="w-6 h-6" />
+                                    </router-link>
+                                    <router-link
+                                        :to="`/quiz/play/${appFeatured.display_id}/${$createSlug(appFeatured.title)}`">
+                                        <Play />
+                                    </router-link>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="!isLoading && !appFeaturedQuizzes.data.length">
+                            <td class="p-3 text-center" colspan="4">No quizzes marked as featured</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <Pagination v-if="!isLoading" :currentPage="appFeaturedQuizzes.current_page"
             :lastPage="appFeaturedQuizzes.last_page" @page-change="handlePageChange" />

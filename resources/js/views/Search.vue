@@ -45,12 +45,10 @@ const isSubcategoryReady = ref(false);
 
 const fetchSubcategoriesByIds = async (ids = []) => {
     if (!ids.length) return [];
-
     try {
         const response = await axios.get('/subcategories', {
             params: { ids: ids.join(',') }
         });
-
         return response.data.map(sub => ({
             id: String(sub.id),
             title: sub.title
@@ -107,7 +105,6 @@ const applyFilters = async () => {
             page: 1
         }
     });
-    await fetchQuizzes(1);
 };
 
 const handlePageChange = async (page) => {
@@ -164,9 +161,7 @@ const removeUserFilter = async () => {
             page: 1
         }
     });
-    await fetchQuizzes(1);
-}
-
+};
 
 watch(route, async () => {
     await updateSearchDataFromRoute();

@@ -65,8 +65,6 @@ const filterPlays = async () => {
             page: 1
         }
     });
-
-    await fetchPlays(1);
 };
 
 const handlePageChange = async (page) => {
@@ -112,8 +110,8 @@ watch(() => route.query, () => {
         <div class="mb-5">
             <h1 class="text-3xl mb-5">{{ quizDetails.title }}</h1>
 
-            <div class="flex gap-3 pt-5 justify-end border-t-4 border-blue-800">
-                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+            <div class="flex flex-col sm:flex-row gap-3 pt-5 justify-end border-t-4 border-blue-800">
+                <select class="w-full sm:w-auto rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                     v-model="filterData.difficultyLevel">
                     <option value="">All levels</option>
                     <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
@@ -122,14 +120,14 @@ watch(() => route.query, () => {
                     <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                 </select>
 
-                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                <select class="w-full sm:w-auto rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                     v-model="filterData.userType">
                     <option value="">All users</option>
                     <option value="guest">Guest</option>
                     <option value="members">Members</option>
                 </select>
 
-                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                <select class="w-full sm:w-auto rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
                     v-model="filterData.sortBy">
                     <option value="time_asc">Sort by time - ascending</option>
                     <option value="time_desc">Sort by time - descending</option>
@@ -137,50 +135,52 @@ watch(() => route.query, () => {
                     <option value="score_desc">Sort by score - descending</option>
                 </select>
 
-                <ButtonSecondary @click="filterPlays">FILTER</ButtonSecondary>
+                <ButtonSecondary class="w-full sm:w-auto" @click="filterPlays">FILTER</ButtonSecondary>
             </div>
 
             <Loader v-if="isLoading" />
 
-            <table v-else class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">#</th>
-                        <th class="p-3">Name</th>
-                        <th class="p-3">Level</th>
-                        <th class="p-3">Time</th>
-                        <th class="p-3">Score</th>
-                        <th class="p-3" colspan="2">Date</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(quizPlay, key) in quizPlays.data" :key="key" class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">{{ key + 1 }}</td>
-                        <td class="p-3">
-                            <p v-if="'Guest' === quizPlay.username">-</p>
-                            <router-link v-else
-                                :to="'/profile/' + quizPlay.display_id + '/' + $createSlug(quizPlay.username)"
-                                class="text-blue-700 font-semibold hover:underline">
-                                {{ quizPlay.username }}
-                            </router-link>
-                        </td>
-                        <td class="p-3">{{ $getDifficultyLevels(quizPlay.level).toUpperCase() }}</td>
-                        <td class="p-3 font-bold" v-html="getParticipationData(quizPlay.content)"></td>
-                        <td class="p-3 font-bold">{{ getParticipationData(quizPlay.content, 'score') }}</td>
-                        <td class="p-3">{{ $formatDate(quizPlay.created_at) }}</td>
-                        <td class="p-3 align-middle">
-                            <div class="flex justify-end items-center gap-3">
-                                <router-link :to="`/contributions/quiz/plays/${quizPlay.id}`">
-                                    <Eye class="w-6 h-6" />
+            <div v-else class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">#</th>
+                            <th class="p-3">Name</th>
+                            <th class="p-3">Level</th>
+                            <th class="p-3">Time</th>
+                            <th class="p-3">Score</th>
+                            <th class="p-3" colspan="2">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(quizPlay, key) in quizPlays.data" :key="key" class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">{{ key + 1 }}</td>
+                            <td class="p-3">
+                                <p v-if="'Guest' === quizPlay.username">-</p>
+                                <router-link v-else
+                                    :to="'/profile/' + quizPlay.display_id + '/' + $createSlug(quizPlay.username)"
+                                    class="text-blue-700 font-semibold hover:underline">
+                                    {{ quizPlay.username }}
                                 </router-link>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr v-if="!isLoading && !quizPlays.data.length">
-                        <td class="p-3 text-center" colspan="6">No records found</td>
-                    </tr>
-                </tbody>
-            </table>
+                            </td>
+                            <td class="p-3">{{ $getDifficultyLevels(quizPlay.level).toUpperCase() }}</td>
+                            <td class="p-3 font-bold" v-html="getParticipationData(quizPlay.content)"></td>
+                            <td class="p-3 font-bold">{{ getParticipationData(quizPlay.content, 'score') }}</td>
+                            <td class="p-3">{{ $formatDate(quizPlay.created_at) }}</td>
+                            <td class="p-3 align-middle">
+                                <div class="flex justify-end items-center gap-3">
+                                    <router-link :to="`/contributions/quiz/plays/${quizPlay.id}`">
+                                        <Eye class="w-6 h-6" />
+                                    </router-link>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="!isLoading && !quizPlays.data.length">
+                            <td class="p-3 text-center" colspan="6">No records found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <Pagination v-if="!isLoading" :currentPage="quizPlays.current_page" :lastPage="quizPlays.last_page"
                 @page-change="handlePageChange" />

@@ -78,46 +78,48 @@ watch(() => route.query.page, (newPage) => {
                 @delete-item="deleteItem" />
             <h1 class="text-3xl mb-5">Contributed blogs</h1>
             <Loader v-if="isLoading" />
-            <table v-else class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">Title</th>
-                        <th class="p-3" colspan="2">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(userBlog, key) in contributedBlogs.data" :key="key"
-                        class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">
-                            <router-link v-if="'published' === userBlog.status"
-                                :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)"
-                                class="font-semibold hover:underline">{{
-                                    userBlog.title }}</router-link>
-                            <p v-else>{{ userBlog.title }}</p>
-                        </td>
-                        <td class="p-3">
-                            <p :class="$getStatusClass(userBlog.status)">
-                                {{ userBlog.status.toUpperCase() }}
-                            </p>
-                        </td>
-                        <td class="p-3 align-middle">
-                            <div class="flex justify-end items-center gap-3">
+            <div v-else class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3" colspan="2">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(userBlog, key) in contributedBlogs.data" :key="key"
+                            class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">
                                 <router-link v-if="'published' === userBlog.status"
-                                    :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)">
-                                    <Eye class="w-6 h-6" />
-                                </router-link>
-                                <router-link :to="`/blog/edit/${userBlog.display_id}`">
-                                    <Pencil class="w-6 h-6" />
-                                </router-link>
-                                <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
-                            </div>
-                        </td>
-                    </tr>
-                    <tr v-if="!isLoading && !contributedBlogs.data.length">
-                        <td class="p-3 text-center" colspan="4">You haven't created any blogs yet</td>
-                    </tr>
-                </tbody>
-            </table>
+                                    :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)"
+                                    class="font-semibold hover:underline">{{
+                                        userBlog.title }}</router-link>
+                                <p v-else>{{ userBlog.title }}</p>
+                            </td>
+                            <td class="p-3">
+                                <p :class="$getStatusClass(userBlog.status)">
+                                    {{ userBlog.status.toUpperCase() }}
+                                </p>
+                            </td>
+                            <td class="p-3 align-middle">
+                                <div class="flex justify-end items-center gap-3">
+                                    <router-link v-if="'published' === userBlog.status"
+                                        :to="`/blog/${userBlog.display_id}/` + $createSlug(userBlog.title)">
+                                        <Eye class="w-6 h-6" />
+                                    </router-link>
+                                    <router-link :to="`/blog/edit/${userBlog.display_id}`">
+                                        <Pencil class="w-6 h-6" />
+                                    </router-link>
+                                    <Trash class="w-6 h-6 cursor-pointer" @click="setupDeletion(userBlog)" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="!isLoading && !contributedBlogs.data.length">
+                            <td class="p-3 text-center" colspan="4">You haven't created any blogs yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <Pagination v-if="!isLoading" :currentPage="contributedBlogs.current_page"
             :lastPage="contributedBlogs.last_page" @page-change="handlePageChange" />

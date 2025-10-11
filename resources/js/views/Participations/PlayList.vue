@@ -65,45 +65,48 @@ watch(() => route.query.page, (newPage) => {
         <div class="mb-5">
             <h1 class="text-3xl mb-5">Participated quizzes</h1>
             <Loader v-if="isLoading" />
-            <table v-else class="w-full text-left text-md border border-black my-5">
-                <thead class="text-gray-700 bg-gray-200">
-                    <tr>
-                        <th class="p-3">Title</th>
-                        <th class="p-3">Level</th>
-                        <th class="p-3">Time</th>
-                        <th class="p-3">Score</th>
-                        <th class="p-3" colspan="2">Date</th>
-                    </tr>
-                </thead>
-                <tbody class="p-3">
-                    <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
-                        class="odd:bg-white even:bg-gray-100">
-                        <td class="p-3">
-                            <router-link :to="`/participations/plays/${userQuiz.id}`" class="font-semibold hover:underline">
-                                {{ userQuiz.quiz.title }}
-                            </router-link>
-                        </td>
-                        <td class="p-3">{{ $getDifficultyLevels(userQuiz.level).toUpperCase() }}</td>
-                        <td class="p-3 font-bold" v-html="getParticipationData(userQuiz.content)"></td>
-                        <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
-                        <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
-                        <td class="p-3 align-middle">
-                            <div class="flex justify-end items-center gap-3">
-                                <router-link :to="`/participations/plays/${userQuiz.id}`">
-                                    <Eye class="w-6 h-6" />
+            <div v-else class="overflow-x-auto">
+                <table class="w-full text-left text-md border border-black my-5">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Level</th>
+                            <th class="p-3">Time</th>
+                            <th class="p-3">Score</th>
+                            <th class="p-3" colspan="2">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="p-3">
+                        <tr v-for="(userQuiz, key) in participatedQuizzes.data" :key="key"
+                            class="odd:bg-white even:bg-gray-100">
+                            <td class="p-3">
+                                <router-link :to="`/participations/plays/${userQuiz.id}`"
+                                    class="font-semibold hover:underline">
+                                    {{ userQuiz.quiz.title }}
                                 </router-link>
-                                <router-link
-                                    :to="`/quiz/play/${userQuiz.quiz.display_id}/${$createSlug(userQuiz.quiz.title)}`">
-                                    <Play />
-                                </router-link>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr v-if="!isLoading && !participatedQuizzes.data.length">
-                        <td class="p-3 text-center" colspan="4">You haven't played any quizzes yet</td>
-                    </tr>
-                </tbody>
-            </table>
+                            </td>
+                            <td class="p-3">{{ $getDifficultyLevels(userQuiz.level).toUpperCase() }}</td>
+                            <td class="p-3 font-bold" v-html="getParticipationData(userQuiz.content)"></td>
+                            <td class="p-3 font-bold">{{ getParticipationData(userQuiz.content, 'score') }}</td>
+                            <td class="p-3">{{ $formatDate(userQuiz.created_at) }}</td>
+                            <td class="p-3 align-middle">
+                                <div class="flex justify-end items-center gap-3">
+                                    <router-link :to="`/participations/plays/${userQuiz.id}`">
+                                        <Eye class="w-6 h-6" />
+                                    </router-link>
+                                    <router-link
+                                        :to="`/quiz/play/${userQuiz.quiz.display_id}/${$createSlug(userQuiz.quiz.title)}`">
+                                        <Play />
+                                    </router-link>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="!isLoading && !participatedQuizzes.data.length">
+                            <td class="p-3 text-center" colspan="4">You haven't played any quizzes yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <Pagination v-if="!isLoading" :currentPage="participatedQuizzes.current_page"
             :lastPage="participatedQuizzes.last_page" @page-change="handlePageChange" />

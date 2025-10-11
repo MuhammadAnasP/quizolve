@@ -533,9 +533,10 @@ class UserController extends Controller
      * Retrieves the plays list of a specific contributed quiz list.
      *
      * @since    1.0.0
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz play list.
      */
-    public function get_contributed_quiz_play_list($display_id)
+    public function get_contributed_quiz_play_list($display_id, Request $request)
     {
         $quiz_details = Quiz::where('display_id', $display_id)
             ->select('id', 'user_id', 'title', 'level_one', 'level_two', 'level_three', 'level_four')
@@ -594,7 +595,7 @@ class UserController extends Controller
                 $query->orderBy('answers.created_at', 'desc');
         }
 
-        $user_plays = $query->paginate(20);
+        $user_plays = (isset($request['type']) && 'top_list' === $request['type']) ? $query->take(10)->get() : $query->paginate(20);
 
         return response()->json([
             'quiz_details' => $quiz_details,
