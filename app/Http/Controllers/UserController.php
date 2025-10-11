@@ -488,21 +488,6 @@ class UserController extends Controller
 
         $quiz_id = $quiz_details->id;
 
-        $user_plays = Answer::where('quiz_id', $quiz_id)
-            ->leftJoin('users', 'answers.user_id', '=', 'users.id')
-            ->select(
-                'answers.id',
-                'answers.level',
-                'answers.content',
-                'answers.created_at',
-                'answers.user_id',
-                'users.display_id',
-                DB::raw('CASE WHEN answers.user_id = 0 THEN "Guest" ELSE users.username END as username')
-            )
-            ->latest()
-            ->take(10)
-            ->get();
-
         $comments = Comment::where('quiz_id', $quiz_id)->count();
         $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
             ->where('quiz_id', $quiz_id)
@@ -517,7 +502,6 @@ class UserController extends Controller
 
         $data = [
             'quiz_details' => $quiz_details,
-            'user_plays'   => $user_plays,
             'quiz_stats'   => [
                 'plays'      => $quiz_details->plays,
                 'likes'      => $likes,
@@ -540,7 +524,7 @@ class UserController extends Controller
     public function get_contributed_quiz_play_list($display_id, Request $request)
     {
         $quiz_details = Quiz::where('display_id', $display_id)
-            ->select('id', 'user_id', 'title', 'level_one', 'level_two', 'level_three', 'level_four')
+            ->select('id', 'user_id', 'title', 'level_one', 'level_two', 'level_three', 'level_four', 'private')
             ->firstOrFail();
 
         if (!Auth::user()->admin && $quiz_details->user_id !== Auth::id()) {
@@ -585,7 +569,8 @@ class UserController extends Controller
             $query->whereDate('answers.created_at', '<=', Carbon::parse($endDate)->endOfDay());
         }
 
-        $sortBy = request('sort_by', 'time_desc');
+        $default_sort = $quiz_details->private ? 'score_desc' : 'time_desc';
+        $sortBy = request('sort_by', $default_sort);
 
         switch ($sortBy) {
             case 'time_asc':

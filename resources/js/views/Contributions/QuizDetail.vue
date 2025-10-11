@@ -85,7 +85,7 @@ const copyLink = async () => {
     }
 }
 
-const filterPlays = async () => {
+const viewPlays = async () => {
     playsLoading.value = true;
     try {
         const response = await axios.get(`/contributions/quizzes/${displayId}/plays`, {
@@ -105,16 +105,30 @@ const filterPlays = async () => {
     }
 }
 
+const clearFilters = async () => {
+    filterData.difficultyLevel = '';
+    filterData.userType = '';
+    filterData.startDate = '';
+    filterData.endDate = '';
+    filterData.sortBy = quizDetails.value.private ? 'score_desc' : 'time_desc';
+
+    await viewPlays();
+}
+
 onMounted(async () => {
     try {
         const { data } = await axios.get(`/contributions/quizzes/${displayId}`);
-        const { quiz_stats, quiz_details, user_plays } = data;
+        const { quiz_stats, quiz_details } = data;
 
         quizStats.value = quiz_stats;
         quizDetails.value = quiz_details;
-        userPlays.value = user_plays;
         isLoading.value = false;
 
+        if (quizDetails.value.private) {
+            filterData.sortBy = 'score_desc';
+        }
+
+        viewPlays();
         viewStats();
     } catch (error) {
         console.error('Error fetching contributions quiz data: ', error);
@@ -190,7 +204,8 @@ onMounted(async () => {
             <input type="date" v-model="filterData.endDate" class="rounded-md border border-gray-500 p-2 cursor-pointer"
                 placeholder="End date" />
 
-            <ButtonSecondary class="w-full sm:w-auto" @click="filterPlays">FILTER</ButtonSecondary>
+            <ButtonSecondary class="w-full sm:w-auto" @click="viewPlays">FILTER</ButtonSecondary>
+            <ButtonSecondary class="w-full sm:w-auto text-red-500" @click="clearFilters">RESET</ButtonSecondary>
         </div>
         <Loader v-if="playsLoading" />
         <div v-else class="overflow-x-auto">

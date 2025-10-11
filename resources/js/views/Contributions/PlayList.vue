@@ -22,7 +22,7 @@ const quizPlays = ref({
 const filterData = reactive({
     difficultyLevel: '',
     userType: '',
-    sortBy: 'time_desc',
+    sortBy: '',
     startDate: '',
     endDate: ''
 });
@@ -32,9 +32,18 @@ const isLoading = ref(true);
 const updateFiltersFromRoute = () => {
     filterData.difficultyLevel = route.query.difficulty || '';
     filterData.userType = route.query.user_type || '';
-    filterData.sortBy = route.query.sort_by || 'time_desc';
     filterData.startDate = route.query.start_date || '';
     filterData.endDate = route.query.end_date || '';
+
+    const routeSort = route.query.sort_by;
+
+    if (routeSort) {
+        filterData.sortBy = routeSort;
+    } else if (quizDetails.value.private) {
+        filterData.sortBy = 'score_desc';
+    } else {
+        filterData.sortBy = 'time_desc';
+    }
 };
 
 const fetchPlays = async (page = 1) => {
@@ -45,7 +54,7 @@ const fetchPlays = async (page = 1) => {
                 page,
                 difficulty: route.query.difficulty || '',
                 user_type: route.query.user_type || '',
-                sort_by: route.query.sort_by || 'time_desc',
+                sort_by: route.query.sort_by || '',
                 start_date: route.query.start_date || '',
                 end_date: route.query.end_date || ''
             }
@@ -54,8 +63,12 @@ const fetchPlays = async (page = 1) => {
         const { quiz_details, user_plays } = response.data;
         quizDetails.value = quiz_details;
         quizPlays.value = user_plays;
+
+        if (!route.query.sort_by) {
+            filterData.sortBy = quizDetails.value.private ? 'score_desc' : 'time_desc';
+        }
     } catch (error) {
-        console.error('Error fetching contributed quiz plays: ', error);
+        console.error('Error fetching contributed quiz plays:', error);
     } finally {
         isLoading.value = false;
     }
@@ -78,9 +91,9 @@ const filterPlays = async () => {
 const clearFilters = async () => {
     filterData.difficultyLevel = '';
     filterData.userType = '';
-    filterData.sortBy = 'time_desc';
     filterData.startDate = '';
     filterData.endDate = '';
+    filterData.sortBy = quizDetails.value.private ? 'score_desc' : 'time_desc';
 
     await router.push({
         path: `/contributions/quiz/${displayId}/plays`
@@ -110,20 +123,19 @@ const getParticipationData = (data, type = 'time') => {
     if (type === 'score') {
         return parsedData.user_score + '/' + parsedData.total_score;
     } else {
-        return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' + getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
+        return '<span class="text-' + (parsedData.time_increased ? 'orange-500' : 'black') + '">' +
+            getFormattedTime(parsedData.user_time) + '/' + getFormattedTime(parsedData.total_time) + '</span>';
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
+    await fetchPlays(parseInt(route.query.page) || 1);
     updateFiltersFromRoute();
-    const page = parseInt(route.query.page) || 1;
-    fetchPlays(page);
 });
 
-watch(() => route.query, () => {
+watch(() => route.query, async () => {
+    await fetchPlays(parseInt(route.query.page) || 1);
     updateFiltersFromRoute();
-    const page = parseInt(route.query.page) || 1;
-    fetchPlays(page);
 });
 </script>
 
