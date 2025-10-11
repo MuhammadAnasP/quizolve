@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\UserDetail;
 use App\Models\UserQuizAttempt;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -570,6 +571,20 @@ class UserController extends Controller
             }
         }
 
+        $startDate = request('start_date');
+        $endDate = request('end_date');
+
+        if ($startDate && $endDate) {
+            $query->whereBetween(DB::raw('DATE(answers.created_at)'), [
+                Carbon::parse($startDate)->startOfDay(),
+                Carbon::parse($endDate)->endOfDay()
+            ]);
+        } elseif ($startDate) {
+            $query->whereDate('answers.created_at', '>=', Carbon::parse($startDate)->startOfDay());
+        } elseif ($endDate) {
+            $query->whereDate('answers.created_at', '<=', Carbon::parse($endDate)->endOfDay());
+        }
+
         $sortBy = request('sort_by', 'time_desc');
 
         switch ($sortBy) {
@@ -595,7 +610,9 @@ class UserController extends Controller
                 $query->orderBy('answers.created_at', 'desc');
         }
 
-        $user_plays = (isset($request['type']) && 'top_list' === $request['type']) ? $query->take(10)->get() : $query->paginate(20);
+        $user_plays = (isset($request['type']) && $request['type'] === 'top_list')
+            ? $query->take(10)->get()
+            : $query->paginate(20);
 
         return response()->json([
             'quiz_details' => $quiz_details,

@@ -22,7 +22,9 @@ const quizPlays = ref({
 const filterData = reactive({
     difficultyLevel: '',
     userType: '',
-    sortBy: 'time_desc'
+    sortBy: 'time_desc',
+    startDate: '',
+    endDate: ''
 });
 
 const isLoading = ref(true);
@@ -31,6 +33,8 @@ const updateFiltersFromRoute = () => {
     filterData.difficultyLevel = route.query.difficulty || '';
     filterData.userType = route.query.user_type || '';
     filterData.sortBy = route.query.sort_by || 'time_desc';
+    filterData.startDate = route.query.start_date || '';
+    filterData.endDate = route.query.end_date || '';
 };
 
 const fetchPlays = async (page = 1) => {
@@ -41,7 +45,9 @@ const fetchPlays = async (page = 1) => {
                 page,
                 difficulty: route.query.difficulty || '',
                 user_type: route.query.user_type || '',
-                sort_by: route.query.sort_by || 'time_desc'
+                sort_by: route.query.sort_by || 'time_desc',
+                start_date: route.query.start_date || '',
+                end_date: route.query.end_date || ''
             }
         });
 
@@ -62,9 +68,25 @@ const filterPlays = async () => {
             difficulty: filterData.difficultyLevel,
             user_type: filterData.userType,
             sort_by: filterData.sortBy,
+            start_date: filterData.startDate,
+            end_date: filterData.endDate,
             page: 1
         }
     });
+};
+
+const clearFilters = async () => {
+    filterData.difficultyLevel = '';
+    filterData.userType = '';
+    filterData.sortBy = 'time_desc';
+    filterData.startDate = '';
+    filterData.endDate = '';
+
+    await router.push({
+        path: `/contributions/quiz/${displayId}/plays`
+    });
+
+    await fetchPlays(1);
 };
 
 const handlePageChange = async (page) => {
@@ -135,7 +157,14 @@ watch(() => route.query, () => {
                     <option value="score_desc">Sort by score - descending</option>
                 </select>
 
+                <input type="date" v-model="filterData.startDate"
+                    class="rounded-md border border-gray-500 p-2 cursor-pointer" placeholder="Start date" />
+
+                <input type="date" v-model="filterData.endDate"
+                    class="rounded-md border border-gray-500 p-2 cursor-pointer" placeholder="End date" />
+
                 <ButtonSecondary class="w-full sm:w-auto" @click="filterPlays">FILTER</ButtonSecondary>
+                <ButtonSecondary class="w-full sm:w-auto text-red-500" @click="clearFilters">RESET</ButtonSecondary>
             </div>
 
             <Loader v-if="isLoading" />

@@ -27,8 +27,11 @@ const statsLoading = ref(false);
 const filterData = reactive({
     difficultyLevel: '',
     userType: '',
-    sortBy: 'time_desc'
+    sortBy: 'time_desc',
+    startDate: '',
+    endDate: ''
 });
+
 const filterStatsData = reactive({
     difficultyLevel: '',
 });
@@ -90,6 +93,8 @@ const filterPlays = async () => {
                 difficulty_level: filterData.difficultyLevel,
                 user_type: filterData.userType,
                 sort_by: filterData.sortBy,
+                start_date: filterData.startDate || '',
+                end_date: filterData.endDate || '',
                 type: 'top_list'
             }
         });
@@ -179,6 +184,12 @@ onMounted(async () => {
                 <option value="score_desc">Sort by score - descending</option>
             </select>
 
+            <input type="date" v-model="filterData.startDate"
+                class="rounded-md border border-gray-500 p-2 cursor-pointer" placeholder="Start date" />
+
+            <input type="date" v-model="filterData.endDate" class="rounded-md border border-gray-500 p-2 cursor-pointer"
+                placeholder="End date" />
+
             <ButtonSecondary class="w-full sm:w-auto" @click="filterPlays">FILTER</ButtonSecondary>
         </div>
         <Loader v-if="playsLoading" />
@@ -216,7 +227,7 @@ onMounted(async () => {
                         </td>
                     </tr>
                     <tr v-if="!userPlays.length">
-                        <td class="p-3 text-center" colspan="5">This quiz hasn’t been played yet</td>
+                        <td class="p-3 text-center" colspan="5">No records found</td>
                     </tr>
                 </tbody>
             </table>
