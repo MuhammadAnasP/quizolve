@@ -7,7 +7,7 @@
             <tr>
                 <td style="text-align: center;">
                     <h1>Hello User,</h1>
-                    <p>Welcome to quizolv</p>
+                    <p>Welcome to quizolve</p>
                 </td>
             </tr>
         </table>

@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="isHomePage" class="w-full p-5 lg:p-6 bg-black font-mono">
-        <h1 class="lg:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLV</h1>
+        <h1 class="lg:text-5xl text-3xl mt-5 text-white">WELCOME TO QUIZOLVE</h1>
         <h1 class="lg:text-xl text-white">Your brain's best workout!</h1>
         <hr class="border-t-2 border-dashed border-gray-500 my-4" />
         <h1 class="lg:text-3xl text-xl text-white my-5">Dive in and test yourself, or craft your own quizzes focused on
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
                     <hr class="border-t-2 border-gray-300 w-1/3" />
                 </div>
                 <p class="text-white text-xs mt-4 text-center">
-                    © {{ new Date().getFullYear() }} Quizolv. All rights reserved.
+                    © {{ new Date().getFullYear() }} Quizolve. All rights reserved.
                 </p>
             </div>
             <div>

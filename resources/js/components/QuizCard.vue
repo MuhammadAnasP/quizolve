@@ -46,7 +46,7 @@ onMounted(() => {
                 <h2 :class="['text-xl font-bold', userAttempts ? 'text-blue-700' : '']">
                     {{ details.title }}
                 </h2>
-                <div class="flex justify-between mt-2">
+                <!-- <div class="flex justify-between mt-2">
                     <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
                         {{ details.category ? details.category.title.toUpperCase() : '---' }}
                     </p>
@@ -54,7 +54,21 @@ onMounted(() => {
                         <GuessAndType v-if="'guess_and_type' === details.type" class="w-4 h-4" />
                         <MultipleChoice v-if="'multiple_options' === details.type" class="w-4 h-4" />
                     </div>
+                </div> -->
+                <div class="flex justify-between mt-2">
+                    <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
+                        {{ details.category ? details.category.title.toUpperCase() : '---' }}
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <div :class="['w-4 h-4 rounded-md', details.category?.color_class || 'bg-gray-400']"></div>
+                        <!-- <div class="w-4 h-4 bg-red-600 rounded-md"></div> -->
+                        <div class="text-sm font-bold border-2 border-blue-900 px-2 py-1 tracking-wider rounded-md">
+                            <GuessAndType v-if="'guess_and_type' === details.type" class="w-4 h-4" />
+                            <MultipleChoice v-if="'multiple_options' === details.type" class="w-4 h-4" />
+                        </div>
+                    </div>
                 </div>
+
                 <div class="flex justify-between mt-2 border-y-2 border-r-2 border-blue-900 rounded-md">
                     <div class="flex gap-1 items-center">
                         <div v-if="details.level_one" class="bg-blue-300 p-2 rounded-md"></div>
@@ -81,6 +95,7 @@ onMounted(() => {
                     {{ truncateDescription(details.description) }}
                 </p>
             </div>
+            <!-- <div :class="['p-1', details.category?.color_class || 'bg-gray-400']"></div> -->
         </router-link>
     </div>
 </template>
