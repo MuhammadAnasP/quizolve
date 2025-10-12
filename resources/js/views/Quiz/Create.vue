@@ -108,22 +108,24 @@ onMounted(async () => {
                         label="Use rich text editor for questions. Enable this if you need to use images or text formatting in your questions."
                         v-model="quizData.rich_question" />
 
-                    <ButtonPrimary customClass="mt-2">
-                        <span v-if="!isButtonLoading">Save</span>
-                        <ButtonLoader v-else />
-                    </ButtonPrimary>
+                    <div class="flex flex-col sm:flex-row justify-end gap-3 mt-6">
+                        <ButtonPrimary class="w-full sm:w-1/3">
+                            <span v-if="!isButtonLoading">Save & Continue</span>
+                            <ButtonLoader v-else />
+                        </ButtonPrimary>
+                    </div>
                 </form>
             </div>
         </div>
 
         <div class="lg:w-1/4">
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
+            <div class="bg-blue-50 border-2 border-blue-800 rounded-md p-3 mt-5">
                 <h1 class="text-xl font-semibold">Quiz types</h1>
 
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Guess and type</p>
-                        <a href="#" class="text-blue-700 hover:underline" target="_blank">
+                        <a href="#" target="_blank">
                             <Play />
                         </a>
                     </div>
@@ -132,10 +134,10 @@ onMounted(async () => {
                     </dl>
                 </div>
 
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>
-                        <a href="#" class="text-blue-700 hover:underline" target="_blank">
+                        <a href="#" target="_blank">
                             <Play />
                         </a>
                     </div>

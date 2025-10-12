@@ -98,7 +98,7 @@ onMounted(async () => {
                 <div class="flex items-stretch min-h-screen w-full">
                     <div class="flex flex-col w-full lg:w-6/12 px-3 lg:px-0">
                         <div
-                            class="relative my-10 mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg xl:max-w-xl w-full">
+                            class="relative my-10 mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg xl:max-w-xl w-full rounded-md">
                             <div class="p-1 pb-0">
                                 <h1 class="text-3xl mb-5">User details</h1>
                             </div>
@@ -122,7 +122,7 @@ onMounted(async () => {
                                                 v-model="userDetails.categories" :value="category.id"
                                                 :id="`category_${category.id}`" />
                                             <label :for="`category_${category.id}`"
-                                                class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">
+                                                class="inline-block px-2 py-1 border-2 rounded-md bg-white cursor-pointer peer-checked:border-blue-800">
                                                 {{ category.title }}
                                             </label>
                                         </span>

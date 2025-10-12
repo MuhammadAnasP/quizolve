@@ -418,27 +418,50 @@ class QuizController extends Controller
             'rating_count'   => $rating_data->rating_count ?? 0
         ];
 
-        $subcategory_quizzes = collect();
-        $subcategory_ids = [];
+        $related_quizzes = collect();
+        $tags = [];
 
-        if ($quiz_details->subcategory->isNotEmpty()) {
-            $subcategory_ids = $quiz_details->subcategory->pluck('id')->toArray();
-
-            $subcategory_quizzes = Quiz::whereHas('subcategory', function ($query) use ($subcategory_ids) {
-                $query->whereIn('subcategories.id', $subcategory_ids);
-            })
-                ->where('id', '!=', $quiz_id)
-                ->where('status', 'published')
-                ->where('private', 0)
-                ->inRandomOrder()
-                ->take(10)
-                ->get();
+        if (!empty($quiz_details->tags)) {
+            $tags = array_filter(array_map('trim', preg_split('/\s*\|\s*/', $quiz_details->tags)));
         }
 
-        $excluded_ids = $subcategory_quizzes->pluck('id')->toArray();
+        $subcategory_ids = $quiz_details->subcategory->isNotEmpty()
+            ? $quiz_details->subcategory->pluck('id')->toArray()
+            : [];
+
+        $related_quizzes = Quiz::query()
+            ->where('id', '!=', $quiz_id)
+            ->where('private', 0)
+            ->where('status', 'published')
+            ->where(function ($query) use ($subcategory_ids, $tags) {
+                if (!empty($subcategory_ids)) {
+                    $query->orWhereHas('subcategory', function ($q) use ($subcategory_ids) {
+                        $q->whereIn('subcategories.id', $subcategory_ids);
+                    });
+                }
+
+                if (!empty($tags)) {
+                    $query->orWhere(function ($tagQuery) use ($tags) {
+                        foreach ($tags as $tag) {
+                            $tagQuery->orWhere(function ($subQuery) use ($tag) {
+                                $subQuery->where('tags', 'like', "$tag")
+                                    ->orWhere('tags', 'like', "$tag |%")
+                                    ->orWhere('tags', 'like', "%| $tag")
+                                    ->orWhere('tags', 'like', "%| $tag |%");
+                            });
+                        }
+                    });
+                }
+            })
+            ->inRandomOrder()
+            ->take(10)
+            ->get();
+
+        $excluded_ids = $related_quizzes->pluck('id')->toArray();
         $excluded_ids[] = $quiz_id;
 
-        $category_quizzes = Quiz::where('id', '!=', $quiz_id)
+        $category_quizzes = Quiz::query()
+            ->where('id', '!=', $quiz_id)
             ->where('private', 0)
             ->where('status', 'published')
             ->where('category_id', $quiz_details['category_id'])
@@ -454,8 +477,8 @@ class QuizController extends Controller
             'max_attempted'       => $max_attempted,
             'reaction'            => $reaction,
             'rating'              => $rating,
-            'subcategory_quizzes' => $subcategory_quizzes,
-            'category_quizzes'    => $category_quizzes,
+            'related_quizzes'     => $related_quizzes,
+            'category_quizzes'    => $category_quizzes
         ];
         return response()->json($data);
     }
@@ -492,6 +515,11 @@ class QuizController extends Controller
             return response()->json([
                 'status'  => 'success',
                 'message' => 'Quiz results submitted successfully.',
+                'data'    => [
+                    'points'   => 0,
+                    'level'    => 0,
+                    'level_up' => 0
+                ]
             ], 201);
         }
 

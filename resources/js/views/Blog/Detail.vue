@@ -52,8 +52,8 @@ onMounted(async () => {
                 </router-link>
             </div>
             <img class="mt-5 w-full" :src="blog.image" alt="Blog image">
-            <div class="bg-blue-100 my-5">
-                <p class="p-5">{{ blog.highlighted_content }}</p>
+            <div class="bg-blue-100 my-5 rounded-md border-2 border-blue-800">
+                <p class="p-5 font-semibold">{{ blog.highlighted_content }}</p>
             </div>
             <p class="py-3 border-t-4 border-blue-800" v-html="blog.content"></p>
             <div class="border-t-4 border-blue-800 mt-5">

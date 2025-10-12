@@ -47,7 +47,19 @@ const addComment = () => {
     }
 }
 
+const validateForm = () => {
+    errors.value = {};
+
+    if (!commentData.comment.trim()) {
+        errors.value.comment = ['Comment is required.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const saveComment = async () => {
+    if (!validateForm()) return;
+
     isLoading.value = true;
     try {
         const response = await axios.post(`/${props.module}/${props.id}/comments`, commentData);
@@ -106,7 +118,7 @@ onMounted(async () => {
 
 <template>
     <LoginModal v-model:display="showLoginModal" />
-    <div class="flex gap-3 justify-content mt-5">
+    <div class="flex gap-3 justify-content items-center mt-5">
         <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ $formatNumber(commentsCount) }}</span>
             {{ 1 === commentsCount ? 'Comment' : 'Comments' }}
         </h1>
@@ -125,11 +137,11 @@ onMounted(async () => {
         <Loader v-if="isLoading" :size="10" />
         <div v-else>
             <div v-if="!comments.length && commentsLoaded"
-                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
+                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm rounded-md">
                 <p class="mt-2">No comments found</p>
             </div>
             <div v-else v-for="(comment, key) in comments" :key="key"
-                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm">
+                class="flex flex-col gap-4 p-4 border border-gray-100 shadow-sm rounded-md">
                 <div class="flex gap-5 items-start">
                     <img width="40" :src="comment.user.user_detail.image" alt="comment_user_image" class="rounded-full">
                     <div class="flex-1">

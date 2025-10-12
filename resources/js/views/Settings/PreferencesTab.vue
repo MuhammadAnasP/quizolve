@@ -59,7 +59,7 @@ const doSavePreferencesDetails = async () => {
 </script>
 
 <template>
-    <h1 class="text-2xl font-semibold mb-5">User preferences</h1>
+    <h1 class="text-2xl font-semibold mt-1 mb-5">User preferences</h1>
     <form @submit.prevent="doSavePreferencesDetails">
         <SelectField label="Default difficulty level" :options="$getDifficultyLevels()"
             v-model="preferencesData.default_difficulty_level" :errors="errors.default_difficulty_level" />
@@ -75,7 +75,7 @@ const doSavePreferencesDetails = async () => {
                 <input type="checkbox" class="hidden peer" name="categories[]" v-model="preferencesData.user_categories"
                     :value="category.id" :id="`category_${category.id}`" />
                 <label :for="`category_${category.id}`"
-                    class="inline-block p-2 border-2 rounded-md bg-blue-100 cursor-pointer peer-checked:border-blue-800">
+                    class="inline-block px-2 py-1 border-2 rounded-md bg-white cursor-pointer peer-checked:border-blue-800">
                     {{ category.title }}
                 </label>
             </span>

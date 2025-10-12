@@ -66,7 +66,8 @@ onMounted(async () => {
             </div>
             <div class="py-5 border-t-2 border-blue-100">
                 <div v-if="'multiple_options' === quizDetails.type">
-                    <div v-for="(questionDetail, key) in questionDetails" :key="key" class="p-3 bg-blue-50 mb-3">
+                    <div v-for="(questionDetail, key) in questionDetails" :key="key"
+                        class="p-3 bg-blue-50 mb-6 rounded-md border-2 border-blue-800">
                         <label v-if="quizDetails.rich_question" v-html="questionDetail.title" class="text-lg"></label>
                         <label v-else class="text-lg font-bold">{{ key + 1 + '. ' + questionDetail.title }}</label>
                         <div class="border-t-2 border-blue-800 pt-3 mt-3">
@@ -89,7 +90,7 @@ onMounted(async () => {
                 <div v-else-if="'guess_and_type' === quizDetails.type">
                     <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                         <div v-for="(questionDetail, key) in questionDetails" :key="key"
-                            class="p-4 bg-blue-50 border-2 font-semibold"
+                            class="p-4 bg-blue-50 border-2 font-semibold rounded-md"
                             :class="questionDetail.is_correct ? 'text-green-500 border-green-500' : 'text-red-500 border-red-500'">
                             {{ questionDetail.title }}
                         </div>

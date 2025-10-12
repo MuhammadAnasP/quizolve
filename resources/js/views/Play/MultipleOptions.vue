@@ -173,14 +173,14 @@ const getOptionClass = (option) => {
     const selected = userSelections.value[currentIndex.value];
 
     if (!selected) {
-        return option.is_correct ? 'bg-red-500' : 'bg-gray-300';
+        return option.is_correct ? 'bg-red-500' : 'bg-gray-200';
     }
 
     if (option.value === selected) {
         return option.is_correct ? 'bg-green-500' : 'bg-red-500';
     }
 
-    return option.is_correct ? 'bg-green-500' : 'bg-gray-300';
+    return option.is_correct ? 'bg-green-500' : 'bg-gray-200';
 }
 
 const setupQuestion = () => {
@@ -300,7 +300,7 @@ onMounted(async () => {
 
                 <div class="flex gap-4 mt-5 lg:mt-0 items-center">
                     <h1 v-if="quizStatus.notStarted" @click="changeSettings"
-                        class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
+                        class="font-semibold text-red-700 text-sm cursor-pointer">CHANGE TIME</h1>
                     &nbsp;
                     <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
                     &nbsp;
@@ -314,26 +314,25 @@ onMounted(async () => {
                 </div>
             </div>
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
-                class="text-green-600 font-semibold mb-2 demo-quiz-msg">
+                class="text-green-600 font-semibold my-2">
                 <span class="font-bold">NOTE:</span>
-                As this quiz was created by you, please be advised that the results will not be recorded.
+                As this quiz was created by you, please be advised that the results will not be recorded. Click to
                 <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                    target="_blank">VIEW</router-link> or
+                    target="_blank">view</router-link> or
                 <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                    target="_blank">EDIT</router-link>
+                    target="_blank">edit</router-link> the quiz.
             </p>
             <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
-                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+                class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ?
                     quizConfiguration.locked_message
                     : 'This quiz is currently not available for participation.' }}
             </p>
-            <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
+            <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this
                 quiz.
             </p>
-            <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
-                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+            <p v-else-if="!authStore.isLoggedIn && quizDetails.private" class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
                 <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
             </p>
@@ -350,11 +349,11 @@ onMounted(async () => {
                 <div v-if="quizStatus.onGoing">
                     <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                         @click="selectOption(currentItemOption)" :class="{
-                            'bg-gray-300': !isSelected(currentItemOption),
+                            'bg-gray-200': !isSelected(currentItemOption),
                             'bg-blue-300': quizDetails.hide_results && isSelected(currentItemOption),
                             'bg-green-500': !quizDetails.hide_results && isSelected(currentItemOption) && currentItemOption.is_correct,
                             'bg-red-500': !quizDetails.hide_results && isSelected(currentItemOption) && !currentItemOption.is_correct
-                        }" class="my-3 p-5 cursor-pointer">
+                        }" class="my-3 p-5 cursor-pointer border-2 border-blue-800 rounded-md">
                         {{ currentItemOption.label }}
                     </div>
                 </div>
@@ -364,7 +363,8 @@ onMounted(async () => {
                     </p>
                     <div v-else>
                         <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
-                            :class="getOptionClass(currentItemOption)" class="my-3 p-5">
+                            :class="getOptionClass(currentItemOption)"
+                            class="my-3 p-5 rounded-md border-2 border-blue-800">
                             {{ currentItemOption.label }}
                         </div>
                     </div>

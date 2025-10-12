@@ -26,19 +26,19 @@ const showLegend = ref(false)
 
         <div v-show="showLegend" class="mt-4 space-y-2">
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-300 p-2"></div>
+                <div class="bg-blue-300 p-2 rounded-md"></div>
                 <p>Level 1</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-500 p-2"></div>
+                <div class="bg-blue-500 p-2 rounded-md"></div>
                 <p>Level 2</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-700 p-2"></div>
+                <div class="bg-blue-700 p-2 rounded-md"></div>
                 <p>Level 3</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-900 p-2"></div>
+                <div class="bg-blue-900 p-2 rounded-md"></div>
                 <p>Level 4</p>
             </div>
             <div class="flex gap-1 items-center">
@@ -67,19 +67,19 @@ const showLegend = ref(false)
     <div class="legend lg:flex lg:justify-between gap-5 hidden lg:flex">
         <div class="flex gap-5 flex-wrap">
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-300 p-2"></div>
+                <div class="bg-blue-300 p-2 rounded-md"></div>
                 <p>Level 1</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-500 p-2"></div>
+                <div class="bg-blue-500 p-2 rounded-md"></div>
                 <p>Level 2</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-700 p-2"></div>
+                <div class="bg-blue-700 p-2 rounded-md"></div>
                 <p>Level 3</p>
             </div>
             <div class="flex gap-1 items-center">
-                <div class="bg-blue-900 p-2"></div>
+                <div class="bg-blue-900 p-2 rounded-md"></div>
                 <p>Level 4</p>
             </div>
         </div>

@@ -15,7 +15,8 @@ const errors = ref({});
             <div class="w-full">
                 <div class="flex items-center min-h-[80vh] w-full">
                     <div class="flex flex-col w-full lg:w-6/12 px-3 lg:px-0 justify-center">
-                        <div class="relative mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg w-full">
+                        <div
+                            class="relative mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg w-full rounded-md">
                             <div class="p-1 pb-0">
                                 <h1 class="font-bold text-xl">Forgot password?</h1>
                                 <p>Enter your email to reset</p>

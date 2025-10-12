@@ -382,7 +382,7 @@ onMounted(async () => {
 
                 <div class="flex gap-4 mt-5 lg:mt-0 items-center">
                     <h1 v-if="quizStatus.notStarted" @click="changeSettings"
-                        class="font-semibold text-red-700 text-sm cursor-pointer">SETTINGS</h1>
+                        class="font-semibold text-red-700 text-sm cursor-pointer">CHANGE TIME</h1>
                     &nbsp;
                     <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
                     &nbsp;
@@ -396,26 +396,26 @@ onMounted(async () => {
                 </div>
             </div>
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
-                class="text-green-600 font-semibold mb-2">
+                class="text-green-600 font-semibold my-2">
                 <span class="font-bold">NOTE:</span>
-                As this quiz was created by you, please be advised that the results will not be recorded.
+                As this quiz was created by you, please be advised that the results will not be recorded. Click to
                 <router-link :to="`/contributions/quiz/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                    target="_blank">VIEW</router-link> or
+                    target="_blank">view</router-link> or
                 <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
-                    target="_blank">EDIT</router-link>
+                    target="_blank">edit</router-link> the quiz.
             </p>
             <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
-                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+                class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ?
                     quizConfiguration.locked_message
                     : 'This quiz is currently not available for participation.' }}
             </p>
-            <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2 demo-quiz-msg">
+            <p v-else-if="maxAttempted" class="text-orange-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this
                 quiz.
             </p>
             <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
-                class="text-red-500 font-semibold my-2 demo-quiz-msg">
+                class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
                 <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
             </p>

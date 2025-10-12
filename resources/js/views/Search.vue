@@ -189,99 +189,104 @@ onMounted(async () => {
 
 <template>
     <div class="mx-auto">
-        <div class="mb-5">
-            <Loader v-if="isLoading || !isSubcategoryReady" />
+        <Loader v-if="isLoading || !isSubcategoryReady" />
 
-            <div v-else>
-                <h1 class="text-3xl">Quizzes</h1>
-                <p v-if="filterUser && !isResultLoading" class="my-2 text-green-600 font-semibold">
-                    Displaying the quizzes created by
-                    <router-link :to="'/profile/' + filterUser.display_id + '/' + $createSlug(filterUser.username)"
-                        class="text-blue-700 font-semibold hover:underline">
-                        {{ filterUser.username }}
-                    </router-link>.
-                    To remove the user filter,
-                    <span class="font-bold hover:underline cursor-pointer text-red-500" @click="removeUserFilter">click
-                        here</span>.
-                </p>
-                <div class="flex flex-col lg:flex-row gap-3 py-5 justify-end">
-                    <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
-                        placeholder="Search by keyword" />
+        <div v-else>
+            <h1 class="text-3xl">Quizzes</h1>
+            <p v-if="filterUser && !isResultLoading" class="my-2 text-green-600 font-semibold">
+                Displaying the quizzes created by
+                <router-link :to="'/profile/' + filterUser.display_id + '/' + $createSlug(filterUser.username)"
+                    class="text-blue-700 font-semibold hover:underline">
+                    {{ filterUser.username }}
+                </router-link>.
+                To remove the user filter,
+                <span class="font-bold hover:underline cursor-pointer text-red-500" @click="removeUserFilter">click
+                    here</span>.
+            </p>
+            <div class="flex flex-col lg:flex-row gap-3 py-5 justify-end">
+                <InputField v-model="searchData.keyword" class="flex-1" divClass="mb-0" :inline="true"
+                    placeholder="Search by keyword" />
 
-                    <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.category">
-                        <option value="">All categories</option>
-                        <option v-for="(category, key) in categories" :key="key" :value="category.id">
-                            {{ category.title }}
-                        </option>
-                    </select>
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="searchData.category">
+                    <option value="">All categories</option>
+                    <option v-for="(category, key) in categories" :key="key" :value="category.id">
+                        {{ category.title }}
+                    </option>
+                </select>
 
-                    <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.type">
-                        <option value="">All types</option>
-                        <option v-for="(type, key) in getQuizTypes()" :key="key" :value="key">
-                            {{ type }}
-                        </option>
-                    </select>
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="searchData.type">
+                    <option value="">All types</option>
+                    <option v-for="(type, key) in getQuizTypes()" :key="key" :value="key">
+                        {{ type }}
+                    </option>
+                </select>
 
-                    <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.time">
-                        <option value="">All durations</option>
-                        <option v-for="(time, key) in getTimes()" :key="key" :value="key">
-                            {{ time }}
-                        </option>
-                    </select>
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="searchData.time">
+                    <option value="">All durations</option>
+                    <option v-for="(time, key) in getTimes()" :key="key" :value="key">
+                        {{ time }}
+                    </option>
+                </select>
 
-                    <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.period">
-                        <option value="">All times</option>
-                        <option value="day">Last 24 hours</option>
-                        <option value="week">Last 7 days</option>
-                        <option value="month">Last 30 days</option>
-                        <option value="year">Last 12 months</option>
-                    </select>
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="searchData.period">
+                    <option value="">All times</option>
+                    <option value="day">Last 24 hours</option>
+                    <option value="week">Last 7 days</option>
+                    <option value="month">Last 30 days</option>
+                    <option value="year">Last 12 months</option>
+                </select>
 
-                    <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
-                        v-model="searchData.points">
-                        <option value="">All variants</option>
-                        <option value="yes">With points</option>
-                        <option value="no">Without points</option>
-                    </select>
+                <select class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer"
+                    v-model="searchData.points">
+                    <option value="">All variants</option>
+                    <option value="yes">With points</option>
+                    <option value="no">Without points</option>
+                </select>
 
-                    <ButtonSecondary @click="applyFilters">FILTER</ButtonSecondary>
-                </div>
-
-                <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
-                    :selected-options="selectedSubcategoryObjects" api-endpoint="/api/subcategories"
-                    placeholder="Search subcategories" inputClass="subcategory-search-input"
-                    @update:selected-options="selectedSubcategoryObjects = $event" />
-
-                <hr class="mb-5 border-t-4 border-blue-800" />
-
-                <Loader v-if="isResultLoading" />
-                <div v-else>
-                    <div v-if="filteredQuizzes.data.length">
-                        <h1 class="text-lg text-green-600 font-semibold mb-4">
-                            {{ $formatNumber(totalCount) }} {{ totalCount === 1 ? 'quiz' : 'quizzes' }} found
-                        </h1>
-
-                        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-                            <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
-                                <QuizCard :details="featuredQuiz" />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div v-else>
-                        <FlashMessage type="error" content="No quizzes found" />
-                    </div>
-                </div>
+                <ButtonSecondary @click="applyFilters">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4  inline" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L15 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 019 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
+                    </svg>
+                    FILTER
+                </ButtonSecondary>
             </div>
 
-            <Pagination v-if="!isResultLoading" :currentPage="filteredQuizzes.current_page"
-                :lastPage="filteredQuizzes.last_page" @page-change="handlePageChange" />
+            <InputSearchField v-model="selectedSubcategories" :prefill-options="prefilledSubcategoryOptions"
+                :selected-options="selectedSubcategoryObjects" api-endpoint="/api/subcategories"
+                placeholder="Search subcategories" inputClass="subcategory-search-input"
+                @update:selected-options="selectedSubcategoryObjects = $event" />
 
-            <Legend />
+            <hr class="mb-5 border-t-4 border-blue-800" />
+
+            <Loader v-if="isResultLoading" />
+            <div v-else>
+                <div v-if="filteredQuizzes.data.length">
+                    <h1 class="text-lg text-green-600 font-semibold mb-4">
+                        {{ $formatNumber(totalCount) }} {{ totalCount === 1 ? 'quiz' : 'quizzes' }} found
+                    </h1>
+
+                    <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                        <div v-for="(featuredQuiz, quizId) in filteredQuizzes.data" :key="quizId">
+                            <QuizCard :details="featuredQuiz" />
+                        </div>
+                    </div>
+                </div>
+
+                <div v-else>
+                    <FlashMessage type="error" content="No quizzes found" />
+                </div>
+            </div>
         </div>
+
+        <Pagination v-if="!isResultLoading" :currentPage="filteredQuizzes.current_page"
+            :lastPage="filteredQuizzes.last_page" @page-change="handlePageChange" />
+
+        <Legend />
     </div>
 </template>

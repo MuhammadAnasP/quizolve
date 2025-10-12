@@ -40,7 +40,7 @@ onMounted(async () => {
 <template>
     <Loader v-if="isLoading" />
     <div v-else>
-        <div class="bg-white shadow-md flex flex-col lg:flex-row p-3 border border-gray-200">
+        <div class="bg-white shadow-md flex flex-col lg:flex-row p-3 rounded-md border-2 border-gray-300">
             <div class="w-full lg:w-1/4 mb-6 lg:mb-0">
                 <img class="w-40 rounded-full mx-auto border-4 border-blue-800" :src="userDetails.user_detail.image"
                     alt="Profile picture">
@@ -48,7 +48,7 @@ onMounted(async () => {
             <div class="w-full lg:w-3/4 lg:pl-6">
                 <h1 class="text-3xl font-semibold mb-2">{{ userDetails.username }}</h1>
                 <div v-if="userDetails.user_detail"
-                    class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-sm p-3 flex justify-between items-center my-3">
+                    class="bg-gradient-to-b from-blue-100 to-blue-50 shadow-md rounded-md p-3 flex justify-between items-center my-3 border-2 border-blue-800">
                     <h1 class="text-lg font-bold">LEVEL {{ userDetails.user_detail.level }}</h1>
                 </div>
                 <p v-if="userDetails.user_detail" class="text-gray-600">

@@ -8,10 +8,10 @@ const model = defineModel();
 
 <template>
     <div class="mb-3">
-        <label class="cursor-pointer text-slate-700 font-semibold text-sm">
-            <input type="checkbox" v-model="model">
-            {{ label }}
-        </label>&nbsp;
-        <p v-if="extraLabel" class="pl-5 font-semibold text-sm text-slate-400">{{ extraLabel }}</p>
+        <label class="flex items-center cursor-pointer text-slate-700 font-semibold text-sm space-x-2">
+            <input type="checkbox" v-model="model" class="form-checkbox" />
+            <span>{{ label }}</span>
+        </label>
+        <p v-if="extraLabel" class="pl-6 font-semibold text-sm text-slate-400">{{ extraLabel }}</p>
     </div>
 </template>

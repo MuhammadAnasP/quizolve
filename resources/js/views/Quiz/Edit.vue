@@ -334,7 +334,7 @@ onMounted(async () => {
         <h1 class="text-3xl mb-5">
             {{ 'draft' === quizDetails.status ? 'Setup' : 'Edit' }} quiz
         </h1>
-        <div class="quiz-creation-section bg-gray-50 border border-gray-300 px-2 py-5">
+        <div class="bg-gray-50 border-2 border-blue-800 px-2 py-5 rounded-md">
             <div class="lg:flex justify-between">
                 <h2 class="text-xl font-bold lg:mb-4 lg:pl-2">General information</h2>
                 <h2 class="text-sm font-semibold mb-4 lg:pr-2">
@@ -453,7 +453,7 @@ onMounted(async () => {
                 <TextareaField class="lg:mr-2" label="Locked quiz message (Visible to participants)"
                     v-model="quizData.configuration.locked_message" />
 
-                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
+                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5 rounded-md">
                     <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
                     <Tick v-if="linkCopied" />
                     <Copy v-else @click="copyLink" class="cursor-pointer" />
@@ -501,7 +501,7 @@ onMounted(async () => {
                                         quiz
                                     </dd>
                                 </dl>
-                                <p class="p-3 bg-blue-300"></p>
+                                <p class="p-3 bg-blue-300 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 1" v-model="quizData.points_level_one" />
@@ -516,7 +516,7 @@ onMounted(async () => {
                                         quiz
                                     </dd>
                                 </dl>
-                                <p class="p-3 bg-blue-500"></p>
+                                <p class="p-3 bg-blue-500 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 2" v-model="quizData.points_level_two" />
@@ -530,7 +530,7 @@ onMounted(async () => {
                                     <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz
                                     </dd>
                                 </dl>
-                                <p class="p-3 bg-blue-700"></p>
+                                <p class="p-3 bg-blue-700 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 3"
@@ -545,7 +545,7 @@ onMounted(async () => {
                                     <dd>- Wrong answers <span class="font-bold text-red-500">will end</span> the quiz
                                     </dd>
                                 </dl>
-                                <p class="p-3 bg-blue-900"></p>
+                                <p class="p-3 bg-blue-900 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 4" v-model="quizData.points_level_four" />
@@ -599,7 +599,7 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Wild guess option</dd>
                                 </dl>
-                                <p class="p-3 bg-blue-300"></p>
+                                <p class="p-3 bg-blue-300 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 1" v-model="quizData.points_level_one" />
@@ -610,7 +610,7 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Hint skip option available</dd>
                                 </dl>
-                                <p class="p-3 bg-blue-500"></p>
+                                <p class="p-3 bg-blue-500 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 2" v-model="quizData.points_level_two" />
@@ -621,7 +621,7 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Need to follow the order strictly</dd>
                                 </dl>
-                                <p class="p-3 bg-blue-700"></p>
+                                <p class="p-3 bg-blue-700 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 3"
@@ -633,7 +633,7 @@ onMounted(async () => {
                                 <dl class="font-normal">
                                     <dd>- Need to submit correct answer</dd>
                                 </dl>
-                                <p class="p-3 bg-blue-900"></p>
+                                <p class="p-3 bg-blue-900 rounded-md"></p>
                             </div>
                         </RichCheckbox>
                         <InputField type="number" label="Max points for level 4" v-model="quizData.points_level_four" />
@@ -686,7 +686,7 @@ onMounted(async () => {
                 </div>
             </div>
 
-            <div class="flex justify-end gap-4 mt-5">
+            <div class="flex justify-end gap-4 mt-5 px-2">
                 <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="lg:w-auto w-1/3">
                     <span v-if="!isDraftButtonLoading">Draft</span>
                     <ButtonLoader v-else />

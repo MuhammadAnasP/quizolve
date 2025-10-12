@@ -8,7 +8,7 @@ const props = defineProps({
 
 <template>
     <button :current-cnt="currentCnt"
-        :class="['inline-block px-4 py-1 font-bold text-center border border-gray-600 rounded-sm cursor-pointer shadow-lg hover:bg-gray-200', customClass]"
+        :class="['inline-block px-4 py-2 font-bold text-center bg-blue-100 border-2 border-blue-800 rounded-md cursor-pointer shadow-lg hover:bg-blue-950 hover:text-white', customClass]"
         v-bind="custom_attrs">
         <slot></slot>
     </button>

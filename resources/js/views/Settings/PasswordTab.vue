@@ -47,7 +47,7 @@ const doUpdatePassword = async () => {
 </script>
 
 <template>
-    <h1 class="text-2xl font-semibold mb-5">Password reset</h1>
+    <h1 class="text-2xl font-semibold mt-1 mb-5">Password reset</h1>
     <form @submit.prevent="doUpdatePassword">
         <InputField label="Current Password" type="password" v-model="passwordData.current_password"
             :errors="errors.current_password" />

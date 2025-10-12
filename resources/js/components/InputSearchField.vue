@@ -134,7 +134,7 @@ watch(() => props.prefillOptions, (newOptions) => {
 
             <div v-show="dropdownVisible"
                 class="absolute z-10 bg-white border border-gray-300 rounded-md w-full max-h-60 overflow-y-auto mt-1">
-                <div v-if="loading" class="px-3 py-2 text-gray-600 text-sm">Loading...</div>
+                <div v-if="loading" class="px-3 py-2 text-gray-400 text-sm font-semibold">Loading...</div>
 
                 <div v-for="option in options" :key="option.id"
                     class="px-3 py-2 cursor-pointer hover:bg-gray-100 flex items-center text-sm font-semibold"
@@ -143,7 +143,8 @@ watch(() => props.prefillOptions, (newOptions) => {
                     {{ option.title }}
                 </div>
 
-                <div v-if="!loading && options.length === 0" class="px-3 py-2 text-gray-600 text-sm">No results found.</div>
+                <div v-if="!loading && options.length === 0" class="px-3 py-2 text-red-500 text-sm font-semibold">No
+                    results found</div>
             </div>
         </div>
 
@@ -154,7 +155,7 @@ watch(() => props.prefillOptions, (newOptions) => {
         <div class="selected-subcategories flex flex-wrap gap-4 mt-3">
             <span v-for="id in modelValue" :key="id" class="subcategory-item" @click="toggleSelection(id)">
                 <input type="checkbox" class="hidden" :value="id" checked />
-                <label class="inline-block p-2 border-2 rounded-md bg-blue-100 border-blue-800 cursor-pointer">
+                <label class="inline-block px-2 py-1 border-2 rounded-md bg-white border-blue-800 cursor-pointer">
                     {{ getOptionById(id)?.title || `#${id}` }}
                 </label>
             </span>

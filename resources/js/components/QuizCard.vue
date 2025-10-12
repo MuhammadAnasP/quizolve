@@ -33,9 +33,10 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="relative bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-sm overflow-hidden">
+    <div
+        class="relative bg-gradient-to-b from-blue-100 to-blue-50 shadow-lg rounded-md overflow-hidden border-2 border-blue-800">
         <div v-if="authStore.isLoggedIn && authStore.userData.is_admin" :class="[
-            'absolute right-0 top-0 w-6 h-6 text-white text-sm font-bold flex items-center justify-center rounded-sm',
+            'absolute right-0 top-0 w-6 h-6 text-white text-sm font-bold flex items-center justify-center rounded-md',
             details.featured ? 'bg-green-800' : 'bg-red-800'
         ]" @click="toggleFeatured(details.display_id)">
         </div>
@@ -49,17 +50,17 @@ onMounted(() => {
                     <p :class="['text-sm font-semibold', userAttempts ? 'text-blue-700' : '']">
                         {{ details.category ? details.category.title.toUpperCase() : '---' }}
                     </p>
-                    <div class="text-sm font-bold border-2 border-blue-900 px-2 py-1 tracking-wider">
+                    <div class="text-sm font-bold border-2 border-blue-900 px-2 py-1 tracking-wider rounded-md">
                         <GuessAndType v-if="'guess_and_type' === details.type" class="w-4 h-4" />
                         <MultipleChoice v-if="'multiple_options' === details.type" class="w-4 h-4" />
                     </div>
                 </div>
-                <div class="flex justify-between mt-2 border-y-2 border-blue-900">
+                <div class="flex justify-between mt-2 border-y-2 border-r-2 border-blue-900 rounded-md">
                     <div class="flex gap-1 items-center">
-                        <div v-if="details.level_one" class="bg-blue-300 p-2"></div>
-                        <div v-if="details.level_two" class="bg-blue-500 p-2"></div>
-                        <div v-if="details.level_three" class="bg-blue-700 p-2"></div>
-                        <div v-if="details.level_four" class="bg-blue-900 p-2"></div>
+                        <div v-if="details.level_one" class="bg-blue-300 p-2 rounded-md"></div>
+                        <div v-if="details.level_two" class="bg-blue-500 p-2 rounded-md"></div>
+                        <div v-if="details.level_three" class="bg-blue-700 p-2 rounded-md"></div>
+                        <div v-if="details.level_four" class="bg-blue-900 p-2 rounded-md"></div>
                     </div>
                     <div class="flex gap-1 items-center">
                         <Shuffle v-if="details.shuffle_question" class="text-blue-900" />

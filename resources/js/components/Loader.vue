@@ -14,9 +14,9 @@ const props = defineProps({
         <span class="text-lg font-semibold">Loading...</span>
     </div> -->
     <div class="flex space-x-2 items-center justify-center h-[25vh]">
-        <div class="h-6 w-6 bg-blue-300 animate-pulse"></div>
-        <div class="h-6 w-6 bg-blue-500 animate-pulse"></div>
-        <div class="h-6 w-6 bg-blue-700 animate-pulse"></div>
-        <div class="h-6 w-6 bg-blue-900 animate-pulse"></div>
+        <div class="h-6 w-6 bg-blue-300 animate-pulse rounded-md"></div>
+        <div class="h-6 w-6 bg-blue-500 animate-pulse rounded-md"></div>
+        <div class="h-6 w-6 bg-blue-700 animate-pulse rounded-md"></div>
+        <div class="h-6 w-6 bg-blue-900 animate-pulse rounded-md"></div>
     </div>
 </template>

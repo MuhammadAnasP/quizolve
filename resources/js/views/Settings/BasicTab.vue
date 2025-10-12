@@ -49,7 +49,7 @@ const doSaveBasicDetails = async () => {
 </script>
 
 <template>
-    <h1 class="text-2xl font-semibold mb-5">Basic details</h1>
+    <h1 class="text-2xl font-semibold mt-1 mb-5">Basic details</h1>
     <form @submit.prevent="doSaveBasicDetails">
         <TextareaField label="About" v-model="basicData.description" :errors="errors.description" />
         <RadioField label="Gender" :options="{ 'male': 'Male', 'female': 'Female' }" v-model="basicData.gender"

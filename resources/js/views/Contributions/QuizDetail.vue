@@ -90,7 +90,7 @@ const viewPlays = async () => {
     try {
         const response = await axios.get(`/contributions/quizzes/${displayId}/plays`, {
             params: {
-                difficulty_level: filterData.difficultyLevel,
+                difficulty: filterData.difficultyLevel,
                 user_type: filterData.userType,
                 sort_by: filterData.sortBy,
                 start_date: filterData.startDate || '',
@@ -162,7 +162,7 @@ onMounted(async () => {
         <div class="border-t-4 border-blue-800 pt-5">
             <h1 class="text-2xl font-semibold flex-1">Link</h1>
         </div>
-        <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5">
+        <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5 rounded-md">
             <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
             <Tick v-if="linkCopied" />
             <Copy v-else @click="copyLink" class="cursor-pointer" />

@@ -41,7 +41,7 @@ const statsLoading = ref(false);
 const statsDifficultyLevel = ref('');
 const statsSection = ref(null);
 
-const subcategoryQuizzes = ref([]);
+const relatedQuizzes = ref([]);
 const categoryQuizzes = ref([]);
 
 const isLoading = ref(true);
@@ -176,7 +176,7 @@ const getQuizData = async () => {
             }
         }
 
-        subcategoryQuizzes.value = response.data.subcategory_quizzes;
+        relatedQuizzes.value = response.data.related_quizzes;
         categoryQuizzes.value = response.data.category_quizzes;
     } catch (error) {
         console.error('Error fetching data: ', error);
@@ -271,7 +271,7 @@ onMounted(() => {
                 @view-stats="viewStats">
             </component>
             <div v-if="quizNotStarted"
-                class="w-full flex items-center justify-center bg-gray-200 shadow-lg border border-gray-300 h-[250px] p-8">
+                class="w-full flex items-center justify-center bg-gray-200 border-2 border-blue-800 h-[250px] p-8 rounded-md">
                 <svg width="120" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -304,7 +304,8 @@ onMounted(() => {
             </div>
         </div>
         <div class="lg:w-1/4">
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 flex justify-between quiz-overall-rating-block">
+            <div
+                class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 flex justify-between quiz-overall-rating-block rounded-md">
                 <div class="flex space-x-1 items-center">
                     <Star v-for="key in Math.floor(ratingDetails.average_rating)" :key="key"
                         class="w-6 h-6 text-yellow-400" />
@@ -367,7 +368,7 @@ onMounted(() => {
                 </div>
             </div>
             <div v-if="quizDetails.subcategory.length"
-                class="bg-blue-50 border border-blue-300 p-3 mt-5 flex flex-wrap gap-3">
+                class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 flex flex-wrap gap-3 rounded-md">
                 <div v-for="(quizSubcategory, key) in quizDetails.subcategory">
                     {{ (0 !== key ? '|' : '') }}
                     <router-link v-if="quizSubcategory.title" :to="'/search?subCategories=' + quizSubcategory.id"
@@ -376,10 +377,10 @@ onMounted(() => {
                     </router-link>
                 </div>
             </div>
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5">
+            <div class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 rounded-md">
                 <h1 class="text-xl font-semibold">Difficulty levels</h1>
                 <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
-                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 1</p>
                             <div class="bg-blue-300 p-3"></div>
@@ -393,7 +394,7 @@ onMounted(() => {
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 2</p>
                             <div class="bg-blue-500 p-3"></div>
@@ -407,7 +408,7 @@ onMounted(() => {
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 3</p>
                             <div class="bg-blue-700 p-3"></div>
@@ -421,7 +422,7 @@ onMounted(() => {
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 4</p>
                             <div class="bg-blue-900 p-3"></div>
@@ -437,7 +438,7 @@ onMounted(() => {
                     </div>
                 </div>
                 <div v-if="'guess_and_type' === quizDetails.type">
-                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_one" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 1</p>
                             <div class="bg-blue-300 p-3"></div>
@@ -450,7 +451,7 @@ onMounted(() => {
                             </dd>
                         </dl>
                     </div>
-                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_two" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 2</p>
                             <div class="bg-blue-500 p-3"></div>
@@ -464,7 +465,7 @@ onMounted(() => {
                         </dl>
                     </div>
 
-                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_three" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 3</p>
                             <div class="bg-blue-700 p-3"></div>
@@ -478,7 +479,7 @@ onMounted(() => {
                         </dl>
                     </div>
 
-                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-300 py-2">
+                    <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 4</p>
                             <div class="bg-blue-700 p-3"></div>
@@ -494,8 +495,7 @@ onMounted(() => {
                 </div>
             </div>
             <div>
-                <QuizSideList v-if="subcategoryQuizzes.length" heading="Related quizzes"
-                    :quizzes="subcategoryQuizzes" />
+                <QuizSideList v-if="relatedQuizzes.length" heading="Related quizzes" :quizzes="relatedQuizzes" />
                 <QuizSideList v-if="categoryQuizzes.length"
                     :heading="`Based on the ${quizDetails.category ? quizDetails.category.title : 'category'}`"
                     :quizzes="categoryQuizzes" />
