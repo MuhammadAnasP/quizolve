@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
                     class="block px-4 py-2 text-white">My profile</router-link>
                 <router-link @click.native="showMobileMenu = false" to="/my-profile/edit/basic"
                     class="block px-4 py-2 text-white">Settings</router-link>
-                <button @click="doLogout; showMobileMenu = false" class="block px-4 py-2 text-white">
+                <button @click="doLogout" class="block px-4 py-2 text-white">
                     Logout
                 </button>
             </div>

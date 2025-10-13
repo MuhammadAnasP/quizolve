@@ -30,9 +30,28 @@ const loginData = reactive({
 const isLoading = ref(false);
 const errors = ref({});
 
+const validateForm = () => {
+    errors.value = {};
+
+    if (!loginData.email.trim()) {
+        errors.value.email = ['Email is required.'];
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginData.email)) {
+        errors.value.email = ['Enter a valid email address.'];
+    }
+
+    if (!loginData.password.trim()) {
+        errors.value.password = ['Password is required.'];
+    }
+
+    return Object.keys(errors.value).length === 0;
+};
+
 const doLogin = async () => {
+    if (!validateForm()) return;
+
     isLoading.value = true;
     await doLogout();
+
     try {
         const response = await axios.post('/login', loginData);
         if (response.status === 200 && response.data?.user_id) {
@@ -41,7 +60,14 @@ const doLogin = async () => {
             authStore.setUserData(response.data);
             messageStore.setMessage('Logged in successfully.');
             messageStore.setType('success');
-            router.replace(router.currentRoute.value.fullPath);
+            router.replace({
+                path: router.currentRoute.value.path,
+                query: {
+                    ...router.currentRoute.value.query,
+                    t: Date.now()
+                }
+            });
+
             displayModal.value = false;
         }
     } catch (error) {
