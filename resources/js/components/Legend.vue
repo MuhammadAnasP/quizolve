@@ -49,9 +49,10 @@ const showLegend = ref(false)
                 <Star class="w-5 h-5 text-blue-900" />
                 <p>Points available</p>
             </div>
-            <div v-if="authStore.isLoggedIn" class="flex gap-1 items-center">
+            <div class="flex gap-1 items-center">
                 <Star class="w-5 h-5 text-gray-300" />
-                <p>Points already earned/lost</p>
+                <p v-if="authStore.isLoggedIn">Points already earned/lost</p>
+                <p v-else>No points available</p>
             </div>
             <div class="flex gap-1 items-center">
                 <GuessAndType class="w-5 h-5 mr-1" />
@@ -93,9 +94,10 @@ const showLegend = ref(false)
                 <Star class="w-5 h-5 text-blue-900" />
                 <p>Points available</p>
             </div>
-            <div v-if="authStore.isLoggedIn" class="flex items-center">
+            <div class="flex items-center">
                 <Star class="w-5 h-5 text-gray-300" />
-                <p>Points already earned/lost</p>
+                <p v-if="authStore.isLoggedIn">Points already earned/lost</p>
+                <p v-else>No points available</p>
             </div>
             <div class="flex items-center">
                 <GuessAndType class="w-5 h-5 mr-1" />

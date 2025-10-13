@@ -9,6 +9,22 @@ export default {
         './resources/**/*.js',
         './resources/**/*.vue',
     ],
+    safelist: [
+        'bg-blue-600',
+        'bg-green-600',
+        'bg-purple-700',
+        'bg-yellow-800',
+        'bg-teal-600',
+        'bg-rose-700',
+        'bg-red-600',
+        'bg-indigo-700',
+        'bg-gray-700',
+        'bg-orange-600',
+        'bg-cyan-600',
+        'bg-amber-700',
+        'bg-pink-600',
+        'text-cyan-300',
+    ],
     theme: {
         extend: {
             fontFamily: {

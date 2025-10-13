@@ -429,33 +429,37 @@ class QuizController extends Controller
             ? $quiz_details->subcategory->pluck('id')->toArray()
             : [];
 
-        $related_quizzes = Quiz::query()
-            ->where('id', '!=', $quiz_id)
-            ->where('private', 0)
-            ->where('status', 'published')
-            ->where(function ($query) use ($subcategory_ids, $tags) {
-                if (!empty($subcategory_ids)) {
-                    $query->orWhereHas('subcategory', function ($q) use ($subcategory_ids) {
-                        $q->whereIn('subcategories.id', $subcategory_ids);
-                    });
-                }
+        $related_quizzes = collect();
+        if (!empty($subcategory_ids) || !empty($tags)) {
+            $related_quizzes = Quiz::query()
+                ->where('id', '!=', $quiz_id)
+                ->where('private', 0)
+                ->where('status', 'published')
+                ->where(function ($query) use ($subcategory_ids, $tags) {
+                    if (!empty($subcategory_ids)) {
+                        $query->orWhereHas('subcategory', function ($q) use ($subcategory_ids) {
+                            $q->whereIn('subcategories.id', $subcategory_ids);
+                        });
+                    }
 
-                if (!empty($tags)) {
-                    $query->orWhere(function ($tagQuery) use ($tags) {
-                        foreach ($tags as $tag) {
-                            $tagQuery->orWhere(function ($subQuery) use ($tag) {
-                                $subQuery->where('tags', 'like', "$tag")
-                                    ->orWhere('tags', 'like', "$tag |%")
-                                    ->orWhere('tags', 'like', "%| $tag")
-                                    ->orWhere('tags', 'like', "%| $tag |%");
-                            });
-                        }
-                    });
-                }
-            })
-            ->inRandomOrder()
-            ->take(10)
-            ->get();
+                    if (!empty($tags)) {
+                        $query->orWhere(function ($tagQuery) use ($tags) {
+                            foreach ($tags as $tag) {
+                                $tag = trim($tag);
+                                $tagQuery->orWhere(function ($subQuery) use ($tag) {
+                                    $subQuery->where('tags', 'like', "$tag")
+                                        ->orWhere('tags', 'like', "$tag |%")
+                                        ->orWhere('tags', 'like', "%| $tag")
+                                        ->orWhere('tags', 'like', "%| $tag |%");
+                                });
+                            }
+                        });
+                    }
+                })
+                ->inRandomOrder()
+                ->take(10)
+                ->get();
+        }
 
         $excluded_ids = $related_quizzes->pluck('id')->toArray();
         $excluded_ids[] = $quiz_id;

@@ -347,7 +347,7 @@ onMounted(async () => {
                         <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
                         <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
-                    <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
+                    <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-xl w-full lg:w-1/2">
                         PLAY QUIZ
                     </ButtonSecondary>
                 </div>
@@ -414,8 +414,7 @@ onMounted(async () => {
                 <span class="font-bold">NOTE:</span> You have reached the maximum number of attempts allowed for this
                 quiz.
             </p>
-            <p v-else-if="!authStore.isLoggedIn && quizDetails.private"
-                class="text-red-500 font-semibold my-2">
+            <p v-else-if="!authStore.isLoggedIn && quizDetails.private" class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
                 <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
             </p>
