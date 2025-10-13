@@ -659,7 +659,7 @@ class QuizController extends Controller
             return;
         }
 
-        $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
+        $quiz = Quiz::where('display_id', $display_id)->select('id', 'type', 'configuration')->firstOrFail();
         $quiz_id = $quiz->id;
 
         $data = [];
@@ -671,31 +671,53 @@ class QuizController extends Controller
             return;
         }
 
+        $answer_title = ('guess_and_type' === $quiz->type ? 'Answer' : 'Question');
+        $hint = $extra_hint = '';
+
+        if ($quiz->configuration) {
+            $config = json_decode($quiz->configuration);
+            $hint = $config->is_answer_hint_visible && $config->answer_hint_title ? $config->answer_hint_title : '';
+            $answer_title = $config->answer_title ? $config->answer_title : $answer_title;
+            $extra_hint = $config->is_answer_extra_hint_visible && $config->answer_extra_hint_title ? $config->answer_extra_hint_title : '';
+        }
+
+        if ($hint) {
+            $header['hint'] = $hint;
+        }
+
+        $header['title'] = $answer_title;
+
+        if ($extra_hint) {
+            $header['extra_hint'] = $extra_hint;
+        }
+
+        $header['percentage'] = 'Percentage';
+        $data['header'] = $header;
+
         $questions = Question::where('quiz_id', $quiz_id)->get();
         if ($questions->isNotEmpty()) {
+            $content = [];
+
             foreach ($questions as $question) {
-                $question_title = $question->title;
-                $data[$question_title] = [
-                    'title'      => $question_title,
-                    'percentage' => ! empty($question->{'total_attempts' . $difficulty_level}) ?
+                $question_content = json_decode($question->content);
+
+                $content[] = [
+                    'hint'        => $hint && isset($question_content->hint) && !empty($question_content->hint) ? $question_content->hint : '',
+                    'title'       => $question->title,
+                    'extra_hint'  => $extra_hint && isset($question_content->extra_hint) && !empty($question_content->extra_hint) ? $question_content->extra_hint : '',
+                    'percentage'  => !empty($question->{'total_attempts' . $difficulty_level}) ?
                         round($question->{'correct_attempts' . $difficulty_level} * 100 / $question->{'total_attempts' . $difficulty_level}, 2)
-                        : 0
+                        : 0,
                 ];
             }
+
+            usort($content, function ($a, $b) {
+                return $b['percentage'] <=> $a['percentage'];
+            });
+
+            $data['content'] = $content;
         }
 
-        if ($data) {
-            $data = collect($data)
-                ->sort(function ($a, $b) {
-                    if ($a['percentage'] === $b['percentage']) {
-                        return strcmp($a['title'], $b['title']);
-                    }
-
-                    return $a['percentage'] < $b['percentage'] ? 1 : -1;
-                })
-                ->values()
-                ->all();
-        }
         return response()->json($data);
     }
 

@@ -18,6 +18,7 @@ const quizStats = ref([]);
 const quizDetails = ref([]);
 const userPlays = ref([]);
 const statsData = ref({});
+const statsHeader = ref({});
 
 const linkCopied = ref(false);
 const isLoading = ref(true);
@@ -44,7 +45,8 @@ const viewStats = async () => {
                 difficulty_level: filterStatsData.difficultyLevel
             }
         });
-        statsData.value = statsResponse.data;
+        statsData.value = statsResponse.data.content;
+        statsHeader.value = statsResponse.data.header;
         statsLoading.value = false;
     } catch (error) {
         console.error('Error fetching report: ', error);
@@ -260,6 +262,6 @@ onMounted(async () => {
             <ButtonSecondary @click="viewStats">FILTER</ButtonSecondary>
         </div>
         <Loader v-if="statsLoading" />
-        <PercentageReport v-else :data="statsData" />
+        <PercentageReport v-else :data="statsData" :header="statsHeader" />
     </div>
 </template>

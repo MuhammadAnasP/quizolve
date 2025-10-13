@@ -36,6 +36,7 @@ const pointsLevelThree = ref(0);
 const pointsLevelFour = ref(0);
 
 const statsData = ref({});
+const statsHeader = ref({});
 const showStats = ref(false);
 const statsLoading = ref(false);
 const statsDifficultyLevel = ref('');
@@ -92,7 +93,8 @@ const viewStats = async (difficultyLevel = '', scroll = true) => {
         const statsResponse = await axios.get(`/quizzes/${quizDetails.value.display_id}/stats`, {
             params: { difficulty_level: difficultyLevel }
         });
-        statsData.value = statsResponse.data;
+        statsData.value = statsResponse.data.content;
+        statsHeader.value = statsResponse.data.header;
         showStats.value = true;
         statsLoading.value = false;
         nextTick(() => {
@@ -292,7 +294,7 @@ onMounted(() => {
                     </select>
                 </div>
                 <Loader v-if="statsLoading" />
-                <PercentageReport v-else :data="statsData" />
+                <PercentageReport v-else :data="statsData" :header="statsHeader" />
             </div>
             <div class="border-t-4 border-blue-800 mt-5">
                 <Comments module="quizzes" :id="quizDetails.display_id" />
