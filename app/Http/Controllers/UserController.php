@@ -96,15 +96,58 @@ class UserController extends Controller
      */
     public function my_profile()
     {
+        $user_id = Auth::user()->id;
         $user_details = User::with(['user_detail' => function ($query) {
-            $query->select('user_id', 'description', 'level', 'grade', 'image');
+            $query->select('user_id', 'description', 'level', 'grade', 'image', 'points', 'activity_points');
         }])
             ->select('id', 'username', 'email')
-            ->where('id', Auth::user()->id)
+            ->where('id', $user_id)
             ->firstOrFail();
 
+        $quiz_ids = Quiz::where('user_id', $user_id)->where('status', 'published')->pluck('id');
+
+        $plays = Quiz::where('user_id', $user_id)->where('status', 'published')->sum('plays');
+        $comments = Comment::whereIn('quiz_id', $quiz_ids)->count();
+
+        $reaction_counts = Reaction::select('reaction', DB::raw('count(*) as count'))
+            ->whereIn('quiz_id', $quiz_ids)
+            ->groupBy('reaction')
+            ->pluck('count', 'reaction');
+        $likes = $reaction_counts->get('like', 0);
+        $dislikes = $reaction_counts->get('dislike', 0);
+
+        $ratings = Rating::whereIn('quiz_id', $quiz_ids)
+            ->selectRaw('avg(rating) as rating, count(*) as rating_count')
+            ->first();
+
+        $participations_plays = UserQuizAttempt::where('user_id', $user_id)->sum('attempts');
+        $participations_reactions = Reaction::where('user_id', $user_id)->count('id');
+        $participations_comments = Comment::where('user_id', $user_id)->count('id');
+        $participations_ratings = Rating::where('user_id', $user_id)->count('id');
+
+        $data = [
+            'details'             => $user_details,
+            'contributions_stats' => [
+                'quizzes'    => count($quiz_ids),
+                'plays'      => $plays,
+                'likes'      => $likes,
+                'dislikes'   => $dislikes,
+                'comments'   => $comments,
+                'avg_rating' => round($ratings->rating, 2),
+                'ratings'    => $ratings->rating_count
+            ],
+            'participations_stats' => [
+                'plays'      => $participations_plays,
+                'points'     => $user_details->user_detail->points,
+                'act_points' => $user_details->user_detail->activity_points,
+                'reactions'  => $participations_reactions,
+                'comments'   => $participations_comments,
+                'ratings'    => $participations_ratings,
+            ]
+        ];
+
         // Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new WelcomeUser());
-        return response()->json($user_details);
+        return response()->json($data);
     }
 
     /**

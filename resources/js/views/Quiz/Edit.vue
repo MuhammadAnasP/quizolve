@@ -408,7 +408,7 @@ onMounted(async () => {
                     v-model="quizData.hide_results" />
 
                 <div v-if="'draft' === quizDetails.status"
-                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
+                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-blue-800 p-5 rounded-md">
                     <div>
                         <p v-if="quizData.locked"
                             class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
@@ -428,7 +428,7 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div v-else
-                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-slate-300 p-5">
+                    class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-blue-800 p-5 rounded-md">
                     <div>
                         <p v-if="quizData.locked"
                             class="flex items-center gap-1 text-blue-700 text-xs lg:text-lg font-bold">
@@ -453,10 +453,15 @@ onMounted(async () => {
                 <TextareaField class="lg:mr-2" label="Locked quiz message (Visible to participants)"
                     v-model="quizData.configuration.locked_message" />
 
-                <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5 rounded-md">
-                    <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
-                    <Tick v-if="linkCopied" />
-                    <Copy v-else @click="copyLink" class="cursor-pointer" />
+                <div
+                    class="my-3 lg:mr-2 flex flex-col lg:flex-row lg:items-center border-2 border-blue-800 p-5 rounded-md">
+                    <p class="text-blue-700 font-bold text-xs lg:text-lg break-all w-full">
+                        {{ getLink() }}
+                    </p>
+                    <div class="flex gap-3 mt-3 lg:mt-0 lg:ml-auto">
+                        <Tick v-if="linkCopied" />
+                        <Copy v-else @click="copyLink" class="cursor-pointer" />
+                    </div>
                 </div>
             </div>
 

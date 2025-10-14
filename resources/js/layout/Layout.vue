@@ -189,18 +189,19 @@ onBeforeUnmount(() => {
                     <div v-if="showProfileMenu" ref="profileMenuRef"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/dashboard" v-if="authStore.isLoggedIn && authStore.userData.is_admin"
-                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                            class="block px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">
                             Dashboard
                         </router-link>
-                        <router-link to="/my-profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                        <router-link to="/my-profile"
+                            class="block px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">
                             My profile
                         </router-link>
                         <router-link to="/my-profile/edit/basic"
-                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                            class="block px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">
                             Settings
                         </router-link>
                         <button @click="doLogout"
-                            class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left">
+                            class="block px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100 w-full text-left">
                             Logout
                         </button>
                     </div>

@@ -10,6 +10,7 @@ import Loader from '../../components/Loader.vue';
 import Eye from '../../components/icons/Eye.vue';
 import Tick from '../../components/icons/Tick.vue';
 import Copy from '../../components/icons/Copy.vue';
+import Play from '../../components/icons/Play.vue';
 
 const route = useRoute();
 const displayId = Number(route.params.id);
@@ -164,10 +165,17 @@ onMounted(async () => {
         <div class="border-t-4 border-blue-800 pt-5">
             <h1 class="text-2xl font-semibold flex-1">Link</h1>
         </div>
-        <div class="my-3 lg:mr-2 flex gap-3 border-2 border-slate-300 p-5 rounded-md">
-            <p class="text-blue-700 font-bold text-xs lg:text-lg">{{ getLink() }}</p>
-            <Tick v-if="linkCopied" />
-            <Copy v-else @click="copyLink" class="cursor-pointer" />
+        <div class="my-3 flex flex-col lg:flex-row lg:items-center border-2 border-blue-800 p-5 rounded-md">
+            <p class="text-blue-700 font-bold text-xs lg:text-lg break-all w-full">
+                {{ getLink() }}
+            </p>
+            <div class="flex gap-3 mt-3 lg:mt-0 lg:ml-auto">
+                <Tick v-if="linkCopied" />
+                <Copy v-else @click="copyLink" class="cursor-pointer" />
+                <router-link :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}`">
+                    <Play />
+                </router-link>
+            </div>
         </div>
         <div class="flex gap-2 items-center border-t-4 border-blue-800 pt-5">
             <h1 class="text-2xl font-semibold flex-1">Participations</h1>
