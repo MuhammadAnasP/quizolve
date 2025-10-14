@@ -84,6 +84,9 @@ watch(() => route.query.page, (newPage) => {
                                     class="font-semibold hover:underline">
                                     {{ userQuiz.quiz.title }}
                                 </router-link>
+                                <p v-if="userQuiz.quiz.private" class="text-xs text-red-500 font-semibold">
+                                    PRIVATE
+                                </p>
                             </td>
                             <td class="p-3">{{ $getDifficultyLevels(userQuiz.level).toUpperCase() }}</td>
                             <td class="p-3 font-bold" v-html="getParticipationData(userQuiz.content)"></td>

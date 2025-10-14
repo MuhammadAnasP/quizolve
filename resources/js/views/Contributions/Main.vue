@@ -96,6 +96,9 @@ onMounted(async () => {
                                 class="font-semibold hover:underline">{{ userQuiz.title }}</router-link>
                             <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
+                            <p v-if="userQuiz.private" class="text-xs text-red-500 font-semibold">
+                                PRIVATE
+                            </p>
                         </td>
                         <td class="p-3">
                             <p :class="$getStatusClass(userQuiz.status)">

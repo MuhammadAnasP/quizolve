@@ -508,6 +508,10 @@ class QuizController extends Controller
         $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
         $quiz_id = $quiz->id;
 
+        if ('multiple_options' === $quiz->type) {
+            $answer_content['answers'] = $request['answers'];
+        }
+
         $level_points_key = 'points_' . $answer_content['difficulty_level'];
         $level_points = $quiz->$level_points_key;
         $user_score = $answer_content['user_score'];

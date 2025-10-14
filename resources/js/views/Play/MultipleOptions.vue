@@ -32,6 +32,7 @@ const currentItemOptions = ref({});
 const currentSelectedValue = ref('');
 const userScore = ref(0);
 const userSelections = ref({});
+const userAnswers = ref({});
 
 const levelUpInfo = ref({});
 const submissionType = ref('completed_all');
@@ -116,6 +117,7 @@ const selectOption = (option) => {
     currentSelectedValue.value = option.value;
     attended.value.push(currentIndex.value);
     userSelections.value[currentIndex.value] = option.value;
+    userAnswers.value[currentItem.value.id] = option.value;
 
     if (option.is_correct) {
         userScore.value++;
@@ -203,7 +205,8 @@ const submitQuizResults = async (type = 'completed_all') => {
         user_time_ms: quizTotalTime.value * 1000 - timeRemaining.value,
         total_time: quizTotalTime.value,
         time_increased: isTimeIncreased.value,
-        result: userResult.value
+        result: userResult.value,
+        answers: userAnswers.value
     };
 
     try {

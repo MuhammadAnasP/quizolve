@@ -80,14 +80,23 @@ onMounted(async () => {
                     <div v-for="(questionDetail, key) in questionDetails" :key="key"
                         class="p-3 bg-blue-50 mb-6 rounded-md border-2 border-blue-800">
                         <label v-if="quizDetails.rich_question" v-html="questionDetail.title" class="text-lg"></label>
-                        <label v-else class="text-lg font-bold">{{ key + 1 + '. ' + questionDetail.title }}</label>
+                        <label v-else class="text-lg font-bold">
+                            {{ key + 1 + '. ' + questionDetail.title }}
+                        </label>
+
                         <div class="border-t-2 border-blue-800 pt-3 mt-3">
                             <div v-for="(questionItem, itemKey) in questionDetail.content" :key="itemKey" :class="[
-                                'mb-2 flex gap-3',
-                                questionItem.is_correct && questionDetail.is_correct
-                                    ? 'bg-green-500'
+                                'mb-2 flex gap-3 p-2 rounded',
+                                questionDetail.answer
+                                    ? questionItem.value === questionDetail.answer && questionDetail.is_correct
+                                        ? 'bg-green-500 text-white'
+                                        : !questionDetail.is_correct && questionItem.is_correct
+                                            ? 'bg-green-500 text-white'
+                                            : !questionDetail.is_correct && questionItem.value === questionDetail.answer
+                                                ? 'bg-red-500 text-white'
+                                                : ''
                                     : questionItem.is_correct
-                                        ? 'bg-red-500'
+                                        ? 'bg-red-500 text-white'
                                         : ''
                             ]">
                                 <svg viewBox="0 0 24 24" width="24" height="24">

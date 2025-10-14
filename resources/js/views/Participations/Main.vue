@@ -80,6 +80,9 @@ onMounted(async () => {
                                 class="font-semibold hover:underline">
                                 {{ userPlay.quiz.title }}
                             </router-link>
+                            <p v-if="userPlay.quiz.private" class="text-xs text-red-500 font-semibold">
+                                PRIVATE
+                            </p>
                         </td>
                         <td class="p-3">{{ $getDifficultyLevels(userPlay.level).toUpperCase() }}</td>
                         <td class="p-3 font-bold" v-html="getParticipationData(userPlay.content)"></td>

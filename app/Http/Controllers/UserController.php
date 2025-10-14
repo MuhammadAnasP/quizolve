@@ -488,7 +488,7 @@ class UserController extends Controller
             ->first();
 
         $data = [
-            'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'status')->latest()->take(10)->get(),
+            'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest()->take(10)->get(),
             'user_blogs'   => Auth::user()->blog()->select('display_id', 'title', 'status')->latest()->take(10)->get(),
             'quiz_stats' => [
                 'quizzes'    => count($quiz_ids),
@@ -511,7 +511,7 @@ class UserController extends Controller
      */
     public function get_contributed_quiz_list()
     {
-        $data = Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'status')->latest()->paginate(20);
+        $data = Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest()->paginate(20);
         return response()->json($data);
     }
 
@@ -681,14 +681,13 @@ class UserController extends Controller
 
                 foreach ($questionIds as $qid) {
                     $question = $questions->get($qid);
-                    $isCorrect = $content['result'][$qid] === 'true';
-
                     if ($question) {
                         $questionResults[] = [
                             'id' => $question->id,
                             'title' => $question->title,
                             'content' => json_decode($question->content, true),
-                            'is_correct' => $isCorrect,
+                            'is_correct' => $content['result'][$qid] === 'true',
+                            'answer' => isset($content['answers'][$qid]) && ! empty($content['answers'][$qid]) ? $content['answers'][$qid] : ''
                         ];
                     }
                 }
@@ -699,12 +698,10 @@ class UserController extends Controller
 
                 foreach ($questionIds as $qid) {
                     $question = $questions->get($qid);
-                    $isCorrect = $content['result'][$qid] === 'true';
-
                     if ($question) {
                         $questionResults[] = [
                             'title' => $question->title,
-                            'is_correct' => $isCorrect,
+                            'is_correct' => $content['result'][$qid] === 'true'
                         ];
                     }
                 }
@@ -819,14 +816,13 @@ class UserController extends Controller
 
                 foreach ($questionIds as $qid) {
                     $question = $questions->get($qid);
-                    $isCorrect = $content['result'][$qid] === 'true';
-
                     if ($question) {
                         $questionResults[] = [
                             'id' => $question->id,
                             'title' => $question->title,
                             'content' => json_decode($question->content, true),
-                            'is_correct' => $isCorrect,
+                            'is_correct' => $content['result'][$qid] === 'true',
+                            'answer' => isset($content['answers'][$qid]) && ! empty($content['answers'][$qid]) ? $content['answers'][$qid] : ''
                         ];
                     }
                 }
@@ -837,12 +833,10 @@ class UserController extends Controller
 
                 foreach ($questionIds as $qid) {
                     $question = $questions->get($qid);
-                    $isCorrect = $content['result'][$qid] === 'true';
-
                     if ($question) {
                         $questionResults[] = [
                             'title' => $question->title,
-                            'is_correct' => $isCorrect,
+                            'is_correct' => $content['result'][$qid] === 'true'
                         ];
                     }
                 }
