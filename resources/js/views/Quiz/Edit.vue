@@ -359,6 +359,19 @@ onMounted(async () => {
                     extraLabel="Quiz will be displayed in the featured list." v-model="quizData.featured" />
             </div>
 
+            <div class="lg:pl-2">
+                <div
+                    class="my-3 lg:mr-2 flex flex-col lg:flex-row lg:items-center border-2 border-blue-800 p-5 rounded-md">
+                    <p class="text-blue-700 font-bold text-xs lg:text-lg break-all w-full">
+                        {{ getLink() }}
+                    </p>
+                    <div class="flex gap-3 mt-3 lg:mt-0 lg:ml-auto">
+                        <Tick v-if="linkCopied" />
+                        <Copy v-else @click="copyLink" class="cursor-pointer" />
+                    </div>
+                </div>
+            </div>
+
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Advanced settings</h1>
@@ -394,19 +407,7 @@ onMounted(async () => {
             <p class="px-2 mb-3 text-sm font-semibold text-slate-400 hidden lg:block">NOTE: For private quizzes, set
                 "Quiz maximum attempts per user" to 1 to allow only a single attempt per user.</p>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
-            <div class="mb-4 lg:pl-2">
-                <h1 class="text-xl font-bold">Private quiz settings</h1>
-            </div>
-
             <div class="lg:pl-2">
-                <SingleCheckboxField label="Mark this as a private quiz"
-                    extraLabel="A link will be provided to access private quizzes. You can share this link to the players/contestants."
-                    v-model="quizData.private" />
-                <SingleCheckboxField label="Hide all quiz results and feedback"
-                    extraLabel="Hides scores and correct answers during and after the quiz. Results are shown only after official publishing. Recommended to discourage answer sharing."
-                    v-model="quizData.hide_results" />
-
                 <div v-if="'draft' === quizDetails.status"
                     class="my-3 lg:mr-2 lg:flex lg:flex-row items-center justify-between border-2 border-blue-800 p-5 rounded-md">
                     <div>
@@ -452,17 +453,20 @@ onMounted(async () => {
                 </div>
                 <TextareaField class="lg:mr-2" label="Locked quiz message (Visible to participants)"
                     v-model="quizData.configuration.locked_message" />
+            </div>
 
-                <div
-                    class="my-3 lg:mr-2 flex flex-col lg:flex-row lg:items-center border-2 border-blue-800 p-5 rounded-md">
-                    <p class="text-blue-700 font-bold text-xs lg:text-lg break-all w-full">
-                        {{ getLink() }}
-                    </p>
-                    <div class="flex gap-3 mt-3 lg:mt-0 lg:ml-auto">
-                        <Tick v-if="linkCopied" />
-                        <Copy v-else @click="copyLink" class="cursor-pointer" />
-                    </div>
-                </div>
+            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <div class="mb-4 lg:pl-2">
+                <h1 class="text-xl font-bold">Private quiz settings</h1>
+            </div>
+
+            <div class="lg:pl-2">
+                <SingleCheckboxField label="Mark this as a private quiz"
+                    extraLabel="A link will be provided to access private quizzes. You can share this link to the players/contestants."
+                    v-model="quizData.private" />
+                <SingleCheckboxField label="Hide all quiz results and feedback"
+                    extraLabel="Hides scores and correct answers during and after the quiz. Results are shown only after official publishing. Recommended to discourage answer sharing."
+                    v-model="quizData.hide_results" />
             </div>
 
             <hr class="mb-6 mx-2 border-t-4 border-blue-800">

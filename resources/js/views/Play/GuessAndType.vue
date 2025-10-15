@@ -335,7 +335,7 @@ onMounted(async () => {
                 :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="guess_and_type" />
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
-                || (!quizDetails.private && !maxAttempted)
+                || (!quizDetails.private && !quizDetails.locked && !maxAttempted)
                 || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
                 id="sticky-header" ref="stickyHeader"
                 :class="['lg:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
@@ -404,8 +404,7 @@ onMounted(async () => {
                 <router-link :to="`/quiz/edit/${quizDetails.display_id}`" class="hover:underline text-blue-700"
                     target="_blank">edit</router-link> the quiz.
             </p>
-            <p v-else-if="authStore.isLoggedIn && quizDetails.private && quizDetails.locked"
-                class="text-red-500 font-semibold my-2">
+            <p v-else-if="quizDetails.locked" class="text-red-500 font-semibold my-2">
                 <span class="font-bold">NOTE:</span> {{ quizConfiguration.locked_message ?
                     quizConfiguration.locked_message
                     : 'This quiz is currently not available for participation.' }}
