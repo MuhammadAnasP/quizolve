@@ -25,7 +25,6 @@ class AdminController extends Controller
      * @since    1.0.0
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the dashboard data.
      */
-
     public function dashboard()
     {
         $three_days_ago = Carbon::now()->subDays(3);
@@ -62,13 +61,13 @@ class AdminController extends Controller
 
         $data = [
             'quizzes' => Quiz::with('user:id,display_id,username')
-                ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
+                ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
                 ->latest()
                 ->take(10)
                 ->get(),
 
             'featured' => Quiz::with('user:id,display_id,username')
-                ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'private', 'created_at', 'user_id')
+                ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'private', 'plays', 'created_at', 'user_id')
                 ->where('featured', 1)
                 ->latest()
                 ->take(10)
@@ -105,7 +104,7 @@ class AdminController extends Controller
     public function get_quiz_list()
     {
         $data = Quiz::with('user:id,display_id,username')
-            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
+            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
             ->latest()
             ->paginate(20);
         return response()->json($data);
@@ -121,7 +120,7 @@ class AdminController extends Controller
     {
         $data = Quiz::with('user:id,display_id,username')
             ->where('featured', 1)
-            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'created_at', 'user_id')
+            ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
             ->latest()
             ->paginate(20);
         return response()->json($data);
@@ -143,7 +142,7 @@ class AdminController extends Controller
      * Retrieves a specific user details to display in the user edit page.
      *
      * @since    1.0.0
-     * @param    int    $display_id             Thev display ID of the user for which the details are to be viewed.
+     * @param    int    $display_id             The display ID of the user for which the details are to be viewed.
      * @return   \Illuminate\Http\JsonResponse  JSON response containing the user details.
      */
     public function edit_user($display_id)
@@ -220,7 +219,7 @@ class AdminController extends Controller
      * Delete a contact entry.
      *
      * @since    1.0.0
-     * @param    int    $contact_id             The ID of the contact entry to be updated.
+     * @param    int    $contact_id             The ID of the contact entry to be deleted.
      * @return   \Illuminate\Http\JsonResponse  JSON response with contact entry deletion status.
      */
     public function delete_contact($contact_id)
@@ -242,5 +241,22 @@ class AdminController extends Controller
             ->latest()
             ->paginate(20);
         return response()->json($data);
+    }
+
+    /**
+     * Add or remove a quiz from featured list.
+     *
+     * @since    1.0.0
+     * @param    int    $display_id             The display ID of the quiz to be added or removed from the featured list.
+     * @return   \Illuminate\Http\JsonResponse  JSON response with toggle status.
+     */
+    public function do_toggle_featured_quiz($display_id)
+    {
+        $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
+        $quiz->featured = $quiz->featured == 0 ? 1 : 0;
+        $quiz->save();
+        return response()->json([
+            'message' => 'Quiz featured toggled successfully',
+        ]);
     }
 }

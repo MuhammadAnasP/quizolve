@@ -82,7 +82,7 @@ class QuizController extends Controller
      * Retrieves the random quiz details.
      *
      * @since    1.0.0
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the ramdom quiz details.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the random quiz details.
      */
     public function random_quiz()
     {
@@ -109,14 +109,12 @@ class QuizController extends Controller
         $quiz_basic_data = $request->validate([
             'title'         => 'required|string|max:255',
             'category_id'   => 'required',
-            'type'          => 'required|string|in:guess_and_type,multiple_options,items_pick',
+            'type'          => 'required|string|in:guess_and_type,multiple_options',
             'options_count' => 'required_if:type,multiple_options'
         ], [
             'category_id.required'      => 'The category field is required',
             'options_count.required_if' => 'The options count field is required when type is Multiple options.'
         ]);
-
-        $quiz_type = $quiz_basic_data['type'];
 
         $quiz_other_details = [
             'user_id'                => Auth::user()->id,
@@ -156,6 +154,13 @@ class QuizController extends Controller
         ], 201);
     }
 
+    /**
+     * Load quiz details for edit page.
+     *
+     * @since    1.0.0
+     * @param    int    $display_id             The display ID of the quiz to be loaded for editing.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quiz details.
+     */
     public function edit($display_id)
     {
         $quiz_details = Quiz::with(['question', 'subcategory'])->where('display_id', $display_id)->firstOrFail();
@@ -168,6 +173,14 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Edit quiz.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz to be edited.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the updation status.
+     */
     public function do_edit($display_id, Request $request)
     {
         if (empty($display_id)) {
@@ -336,6 +349,14 @@ class QuizController extends Controller
         ], 201);
     }
 
+    /**
+     * Lock or unlock quiz.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz to be locked or unlocked.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the updation status.
+     */
     public function do_lock_or_unlock($display_id, Request $request)
     {
         $quiz = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])
@@ -355,6 +376,13 @@ class QuizController extends Controller
         ], 201);
     }
 
+    /**
+     * Load quiz details for play page.
+     *
+     * @since    1.0.0
+     * @param    int    $display_id             The display ID of the quiz to be played.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quiz details.
+     */
     public function play_quiz($display_id)
     {
         $quiz_details = Quiz::with(['user', 'category', 'question', 'reactions', 'subcategory'])
@@ -487,6 +515,14 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Submit the results after playing the quiz.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz for which the result will be submitted after playing.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the result details and submission status.
+     */
     public function do_submit_quiz_results($display_id, Request $request)
     {
         if (empty($display_id)) {
@@ -657,6 +693,14 @@ class QuizController extends Controller
         }
     }
 
+    /**
+     * Fetch the percentage stats of a specific quiz.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz for which the percentage stats will be loaded.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the percentage stats.
+     */
     public function get_quiz_stats($display_id, Request $request)
     {
         if (empty($display_id)) {
@@ -725,6 +769,14 @@ class QuizController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * React the quiz by like or dislike.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz to be reacted.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the reaction stats and details.
+     */
     public function do_react_quiz($display_id, Request $request)
     {
         if (! Auth::user()) {
@@ -776,6 +828,14 @@ class QuizController extends Controller
         ], 200);
     }
 
+    /**
+     * Rate the quiz out of five.
+     *
+     * @since    1.0.0
+     * @param    int                        $display_id     The display ID of the quiz to be rated.
+     * @param    \Illuminate\Http\Request   $request        The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response containing the rating stats and details.
+     */
     public function do_rate_quiz($display_id, Request $request)
     {
         if (! Auth::user()) {
@@ -816,18 +876,13 @@ class QuizController extends Controller
         ]);
     }
 
-    public function do_toggle_featured_quiz($display_id)
-    {
-        if (Auth::user()->admin) {
-            $quiz = Quiz::where('display_id', $display_id)->firstOrFail();
-            $quiz->featured = $quiz->featured == 0 ? 1 : 0;
-            $quiz->save();
-            return response()->json([
-                'message' => 'Quiz featured toggled successfully',
-            ]);
-        }
-    }
-
+    /**
+     * Retrieves the total number of comments associated with a specific quiz.
+     *
+     * @since    1.0.0
+     * @param    int    $display_id             The display ID of the quiz for which the comment count needs to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quiz comments count.
+     */
     public function get_comments_count($display_id)
     {
         $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
@@ -835,6 +890,13 @@ class QuizController extends Controller
         return response()->json($comments_count);
     }
 
+    /**
+     * Retrieves all comments associated with a specific quiz.
+     *
+     * @since    1.0.0
+     * @param    int    $display_id             The display ID of the quiz for which comments are to be retrieved.
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing the quiz comments.
+     */
     public function get_comments($display_id)
     {
         $quiz = Quiz::where('display_id', $display_id)->select('id')->firstOrFail();
@@ -849,6 +911,14 @@ class QuizController extends Controller
         return response()->json($comments);
     }
 
+    /**
+     * Adds a new comment to a specific quiz.
+     *
+     * @since    1.0.0
+     * @param    int                         $display_id    The display ID of the quiz for which comment is to be added.
+     * @param    \Illuminate\Http\Request    $request       The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse              JSON response indicating success or failure.
+     */
     public function add_comment($display_id, Request $request)
     {
         $request->validate([
@@ -876,6 +946,14 @@ class QuizController extends Controller
         ], 201);
     }
 
+    /**
+     * Deletes a specific comment from a quiz.
+     *
+     * @since    1.0.0
+     * @param    int    $quiz_id                  The ID of the quiz for which comment is to be deleted.
+     * @param    int    $comment_id               The ID of the comment to be deleted.
+     * @return   \Illuminate\Http\JsonResponse    JSON response indicating the success or failure.
+     */
     public function delete_comment($quiz_id, $comment_id)
     {
         if (! Auth::user()) {

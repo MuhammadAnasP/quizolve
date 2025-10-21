@@ -11,6 +11,13 @@ use Intervention\Image\Encoders\PngEncoder;
 
 class ImageUploadController extends Controller
 {
+    /**
+     * Crop and upload the image to the server.
+     *
+     * @since    1.0.0
+     * @param    \Illuminate\Http\Request   $request    The request object containing user input.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the uploaded image path and uploading status.
+     */
     public function upload(Request $request)
     {
         $request->validate([

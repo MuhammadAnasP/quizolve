@@ -88,6 +88,7 @@ watch(() => route.query.page, (newPage) => {
                                 <p v-else class="text-sm text-green-500 font-semibold">
                                     PUBLIC
                                 </p>
+                                <p class="text-sm text-gray-500 font-semibold">[ {{ appFeatured.plays }} ]</p>
                             </td>
                             <td class="p-3">
                                 {{ $formatDate(appFeatured.created_at) }}

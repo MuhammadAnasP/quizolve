@@ -91,6 +91,7 @@ watch(() => route.query.page, (newPage) => {
                                 <p v-else class="text-sm text-green-500 font-semibold">
                                     PUBLIC
                                 </p>
+                                <p class="text-sm text-gray-500 font-semibold">[ {{ appQuiz.plays }} ]</p>
                             </td>
                             <td class="p-3">
                                 <Star v-if="appQuiz.featured" class="w-5 h-5" />

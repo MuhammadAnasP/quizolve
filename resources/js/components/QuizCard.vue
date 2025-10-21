@@ -16,7 +16,7 @@ const userAttempts = ref(0);
 const pointsCreditedUserAttempts = ref(0);
 
 const toggleFeatured = async (id) => {
-    const response = await axios.post(`/quizzes/${id}/toggle-featured`);
+    const response = await axios.post(`/dashboard/quizzes/${id}/toggle-featured`);
     console.log(response);
 }
 

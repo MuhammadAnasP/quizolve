@@ -105,7 +105,7 @@ class BlogController extends Controller
      *
      * @since    1.0.0
      * @param    \Illuminate\Http\Request    $request    The request object containing user input.
-     * @return   \Illuminate\Http\JsonResponse           JSON response containing the uploaded blog image path.
+     * @return   \Illuminate\Http\JsonResponse           JSON response containing the uploaded blog image path and uploading status.
      */
     public function upload_image(Request $request)
     {
@@ -240,7 +240,7 @@ class BlogController extends Controller
      * Adds a new comment to a specific blog post.
      *
      * @since    1.0.0
-     * @param    int                         $display_id    The display ID of the blog for which comments are to be added.
+     * @param    int                         $display_id    The display ID of the blog for which comment is to be added.
      * @param    \Illuminate\Http\Request    $request       The request object containing user input.
      * @return   \Illuminate\Http\JsonResponse              JSON response indicating success or failure.
      */
@@ -272,7 +272,7 @@ class BlogController extends Controller
      * Deletes a specific comment from a blog post.
      *
      * @since    1.0.0
-     * @param    int    $blog_id                  The ID of the blog for which comments are to be deleted.
+     * @param    int    $blog_id                  The ID of the blog for which comment is to be deleted.
      * @param    int    $comment_id               The ID of the comment to be deleted.
      * @return   \Illuminate\Http\JsonResponse    JSON response indicating the success or failure.
      */

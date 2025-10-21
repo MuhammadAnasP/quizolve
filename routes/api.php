@@ -49,7 +49,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/quizzes/{id}/react', [QuizController::class, 'do_react_quiz']);
     Route::post('/quizzes/{id}/rate', [QuizController::class, 'do_rate_quiz']);
-    Route::post('/quizzes/{id}/toggle-featured', [QuizController::class, 'do_toggle_featured_quiz']);
 
     Route::post('/quizzes/{id}/comments', [QuizController::class, 'add_comment']);
     Route::delete('/quizzes/{id}/comments/{comment_id}', [QuizController::class, 'delete_comment']);
@@ -79,6 +78,8 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('dashboard')->group(functio
     Route::delete('/contacts/{id}', [AdminController::class, 'delete_contact']);
 
     Route::get('/blogs', [AdminController::class, 'get_blogs']);
+
+    Route::post('/quizzes/{id}/toggle-featured', [AdminController::class, 'do_toggle_featured_quiz']);
 });
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);

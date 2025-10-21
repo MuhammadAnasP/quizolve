@@ -562,7 +562,7 @@ class UserController extends Controller
      *
      * @since    1.0.0
      * @param    \Illuminate\Http\Request   $request    The request object containing user input.
-     * @return   \Illuminate\Http\JsonResponse  JSON response containing the contributed quiz play list.
+     * @return   \Illuminate\Http\JsonResponse          JSON response containing the contributed quiz play list.
      */
     public function get_contributed_quiz_play_list($display_id, Request $request)
     {
