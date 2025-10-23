@@ -330,9 +330,9 @@ onMounted(() => {
                 <p>{{ ratingDetails.average_rating }} out of {{ 1 === ratingDetails.rating_count ? '1 rating' :
                     $formatNumber(ratingDetails.rating_count) + ' ratings' }}</p>
             </div>
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 lg:hidden" id="quiz-mobile-details">
+            <div class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 lg:hidden rounded-md" id="quiz-mobile-details">
                 <h1 class="text-xl font-semibold">Quiz details</h1>
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <p class="font-bold">Creator</p>
                     <dl class="font-normal">
                         <dd>
@@ -343,7 +343,7 @@ onMounted(() => {
                             </router-link></dd>
                     </dl>
                 </div>
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <p class="font-bold">Category</p>
                     <dl class="font-normal">
                         <dd>
@@ -354,7 +354,7 @@ onMounted(() => {
                         </dd>
                     </dl>
                 </div>
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <p class="font-bold">Type</p>
                     <dl class="font-normal">
                         <dd>
@@ -363,7 +363,7 @@ onMounted(() => {
                             </router-link></dd>
                     </dl>
                 </div>
-                <div class="mt-3 border-t-2 border-blue-300 py-2">
+                <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <p class="font-semibold"><span class="quiz-plays-count">{{ $formatNumber(playsCount) }}</span>
                         {{ 1 === playsCount ? 'Play' : 'Plays' }}
                     </p>

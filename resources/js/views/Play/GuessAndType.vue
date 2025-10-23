@@ -438,6 +438,7 @@ onMounted(async () => {
                             <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">
                                 {{ answer.answer }}
                             </span>
+                            <span v-else>---</span>
                         </td>
                         <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint }}
                         </td>
