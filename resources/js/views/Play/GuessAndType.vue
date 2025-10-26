@@ -7,8 +7,10 @@ import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import LoginModal from '../../components/LoginModal.vue';
 import SettingsModal from '../../components/SettingsModal.vue';
 import Shuffle from '../../components//icons/Shuffle.vue';
+import Settings from '../../components/icons/Settings.vue';
 import Loader from '../../components/Loader.vue';
 import SubmissionModal from '../../components/SubmissionModal.vue';
+import GiveUpModal from '../../components/GiveUpModal.vue';
 
 const emits = defineEmits();
 const authStore = useAuthStore();
@@ -43,6 +45,7 @@ const levelUpInfo = ref({});
 const submissionType = ref('completed_all');
 const isSubmissionLoading = ref(false);
 const showSubmissionModal = ref(false);
+const showGiveUpModal = ref(false);
 
 const showLoginModal = ref(false);
 const showSettingsModal = ref(false);
@@ -204,6 +207,7 @@ const selectRow = (index) => {
 }
 
 const submitQuizResults = async (type = 'completed_all') => {
+    showGiveUpModal.value = false;
     submissionType.value = type;
 
     quizStatus.onGoing = false;
@@ -334,67 +338,136 @@ onMounted(async () => {
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
                 :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="guess_and_type" />
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
+            <GiveUpModal v-model:display="showGiveUpModal" @give-up="submitQuizResults('give_up')" />
+
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
                 || (!quizDetails.private && !quizDetails.locked && !maxAttempted)
                 || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
                 id="sticky-header" ref="stickyHeader"
                 :class="['lg:flex items-center justify-between my-3', { 'sticky-top': isSticky }]">
-                <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
+
+                <div v-if="quizStatus.notStarted" class="flex flex-row items-center lg:w-2/3 gap-3">
                     <select v-model="difficultyLevel"
-                        class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                        class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer sm:w-auto lg:w-auto">
                         <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
                         <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
                         <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
                         <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
-                    <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-xl w-full lg:w-1/2">
+                    <ButtonSecondary @click="startQuiz"
+                        customClass="bg-blue-100 text-xl lg:text-xl w-full sm:w-auto lg:w-1/2 py-2">
                         PLAY QUIZ
                     </ButtonSecondary>
                 </div>
 
-                <div v-if="quizStatus.onGoing" class="flex items-center gap-1">
-                    <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="previousRow">PREV</ButtonSecondary>
-                    <p :class="['py-4 px-2', indicatorClass]"></p>
-                    <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput" ref="answerRef"
-                        placeholder="Type here..." divClass="mb-0" :inline="true" inputClass="border-2" />
-                    <p :class="['py-4 px-2', indicatorClass]"></p>
-                    <ButtonSecondary v-if="difficultyLevel === 'level_four'" @click="checkMatchForSpecificRow">
-                        ENTER
-                    </ButtonSecondary>
-                    <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="nextRow">NEXT</ButtonSecondary>
+                <div v-if="quizStatus.onGoing" class="space-y-4 lg:space-y-0 lg:flex lg:items-center lg:gap-3">
+                    <div class="hidden lg:flex justify-center gap-3 lg:justify-start">
+                        <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="previousRow"
+                            customClass="w-full lg:w-auto">
+                            PREV
+                        </ButtonSecondary>
+                        <div class="flex items-center gap-1">
+                            <p :class="['py-4 px-2', indicatorClass]"></p>
+                            <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput"
+                                ref="answerRef" placeholder="Type here..." divClass="mb-0" :inline="true"
+                                inputClass="border-2" />
+                            <p :class="['py-4 px-2', indicatorClass]"></p>
+                        </div>
+                        <ButtonSecondary v-if="difficultyLevel === 'level_four'" @click="checkMatchForSpecificRow"
+                            customClass="w-full lg:w-auto">
+                            ENTER
+                        </ButtonSecondary>
+                        <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="nextRow"
+                            customClass="w-full lg:w-auto">
+                            NEXT
+                        </ButtonSecondary>
+                    </div>
+
+                    <div class="lg:hidden flex flex-col gap-3">
+                        <div class="flex items-center gap-1 justify-center">
+                            <p :class="['py-4 px-2', indicatorClass]"></p>
+                            <InputField @input="handleInputChange" @enter="handleEnterKey" v-model="userInput"
+                                ref="answerRef" placeholder="Type here..." divClass="mb-0" :inline="true"
+                                inputClass="border-2 w-full" />
+                            <p :class="['py-4 px-2', indicatorClass]"></p>
+                        </div>
+
+                        <div class="flex gap-3 justify-center">
+                            <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="previousRow"
+                                customClass="flex-1">
+                                PREV
+                            </ButtonSecondary>
+                            <ButtonSecondary v-if="difficultyLevel === 'level_four'" @click="checkMatchForSpecificRow"
+                                customClass="flex-1">
+                                ENTER
+                            </ButtonSecondary>
+                            <ButtonSecondary v-if="difficultyLevel === 'level_two'" @click="nextRow"
+                                customClass="flex-1">
+                                NEXT
+                            </ButtonSecondary>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center lg:mx-auto">
+                        <ButtonSecondary @click="showGiveUpModal = true"
+                            customClass="w-full lg:w-auto bg-red-100 text-red-700">
+                            GIVE UP
+                        </ButtonSecondary>
+                    </div>
                 </div>
 
-                <div v-if="quizStatus.onGoing" class="flex gap-4">
-                    <ButtonSecondary @click="submitQuizResults('give_up')" customClass="mt-5 lg:mt-0">GIVE UP
-                    </ButtonSecondary>
+                <div v-if="quizStatus.concluded" class="space-y-4 lg:space-y-0 lg:flex lg:items-center lg:gap-3">
+                    <h1 class="text-2xl font-bold text-blue-800 lg:text-left">Quiz completed</h1>
+                    <div class="flex flex-col lg:flex-row gap-3 w-full lg:w-auto">
+                        <div class="flex gap-2 w-full lg:w-auto">
+                            <ButtonSecondary v-if="!quizDetails.hide_results"
+                                @click="emits('view-stats', difficultyLevel)"
+                                customClass="lg:flex-none w-1/2 lg:w-auto">
+                                VIEW STATS
+                            </ButtonSecondary>
+                            <router-link
+                                :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}?t=${Date.now()}`"
+                                class="lg:flex-none w-1/2 lg:w-auto">
+                                <ButtonSecondary customClass="w-full">RETAKE QUIZ</ButtonSecondary>
+                            </router-link>
+                        </div>
+                    </div>
                 </div>
 
-                <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
-                    <h1 class="text-2xl font-bold text-blue-800">Quiz completed</h1>
-                    <ButtonSecondary v-if="!quizDetails.hide_results" @click="emits('view-stats', difficultyLevel)">
-                        VIEW STATS
-                    </ButtonSecondary>
-                    <router-link
-                        :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}?t=${Date.now()}`">
-                        <ButtonSecondary>RETAKE QUIZ</ButtonSecondary>
-                    </router-link>
-                </div>
+                <div class="lg:flex lg:items-center lg:gap-3 lg:mt-0">
+                    <div class="flex justify-between items-center w-full mt-5 lg:hidden">
+                        <h1 :style="timerStyle" :class="`text-2xl font-bold min-w-[80px]`">
+                            {{ formattedTime }}
+                        </h1>
+                        <div class="flex items-center gap-2">
+                            <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 text-2xl" />
+                            <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                                class="font-semibold text-red-700 text-sm cursor-pointer">
+                                <Settings />
+                            </h1>
+                        </div>
+                        <h1 v-if="!quizDetails.hide_results" class="text-2xl font-bold min-w-[80px] text-right">
+                            {{ userScore + '/' + (quizData ? quizData.length : 0) }}
+                        </h1>
+                    </div>
 
-                <div class="flex gap-4 mt-5 lg:mt-0 items-center">
-                    <h1 v-if="quizStatus.notStarted" @click="changeSettings"
-                        class="font-semibold text-red-700 text-sm cursor-pointer">CHANGE TIME</h1>
-                    &nbsp;
-                    <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
-                    &nbsp;
-                    <h1 :style="timerStyle"
-                        :class="`text-3xl font-bold ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
-                        {{ formattedTime }}
-                    </h1>
-                    <h1 v-if="quizData && !quizDetails.hide_results" class="text-3xl font-bold">
-                        {{ userScore + '/' + quizData.length }}
-                    </h1>
+                    <div class="hidden lg:flex items-center justify-end gap-3 w-full px-0 mx-0">
+                        <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                            class="font-semibold text-red-700 text-sm cursor-pointer flex items-center m-0 p-0">
+                            <Settings />
+                        </h1>
+                        <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 m-0 p-0" />
+                        <h1 :style="timerStyle"
+                            :class="`text-3xl font-bold m-0 p-0 ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                            {{ formattedTime }}
+                        </h1>
+                        <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold text-right m-0 p-0">
+                            {{ userScore + '/' + (quizData ? quizData.length : 0) }}
+                        </h1>
+                    </div>
                 </div>
             </div>
+
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
                 class="text-green-600 font-semibold my-2">
                 <span class="font-bold">NOTE:</span>
@@ -417,42 +490,47 @@ onMounted(async () => {
                 <span class="font-bold">NOTE:</span> This is a private quiz. You must be logged in to attend this quiz.
                 <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
             </p>
-            <table v-if="!quizStatus.notStarted" class="w-full text-left text-md border border-black">
-                <thead v-if="quizStatus.onGoing || !quizDetails.hide_results" class="text-gray-700 bg-gray-200">
-                    <tr class="border border-2">
-                        <th v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{
-                            quizConfiguration.answer_hint_title }}</th>
-                        <th class="p-3">{{ quizConfiguration.answer_title }}</th>
-                        <th v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{
-                            quizConfiguration.answer_extra_hint_title }}</th>
-                    </tr>
-                </thead>
-                <tbody v-if="quizStatus.onGoing || !quizDetails.hide_results">
-                    <tr v-for="(answer, key) in answerData" :key="key" class="border border-2">
-                        <td v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
-                        <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'level_one' ? 'bg-green-200' : '',
-                            difficultyLevel === 'level_two' ? 'cursor-pointer' : '']">
-                            <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">
-                                {{ answer.answer }}
-                            </span>
-                            <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">
-                                {{ answer.answer }}
-                            </span>
-                            <span v-else>---</span>
-                        </td>
-                        <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint }}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <p v-if="quizStatus.concluded && quizDetails.hide_results" class="font-semibold">
-                Your answers has been submitted. Thank you for your participation.
-            </p>
+
+            <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
+                <table v-if="quizStatus.onGoing || !quizDetails.hide_results"
+                    class="w-full text-left text-md border border-black">
+                    <thead class="text-gray-700 bg-gray-200">
+                        <tr class="border border-2">
+                            <th v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{
+                                quizConfiguration.answer_hint_title }}</th>
+                            <th class="p-3">{{ quizConfiguration.answer_title }}</th>
+                            <th v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{
+                                quizConfiguration.answer_extra_hint_title }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(answer, key) in answerData" :key="key" class="border border-2">
+                            <td v-if="quizConfiguration.is_answer_hint_visible" class="p-3">{{ answer.hint }}</td>
+                            <td @click="selectRow(key)" :class="['p-3', currentRowIndex === key && difficultyLevel !== 'level_one' ? 'bg-green-200' : '',
+                                difficultyLevel === 'level_two' ? 'cursor-pointer' : '']">
+                                <span v-if="selectedRows.includes(key)" class="text-green-600 font-bold">
+                                    {{ answer.answer }}
+                                </span>
+                                <span v-else-if="remainingRows.includes(key)" class="text-red-600 font-bold">
+                                    {{ answer.answer }}
+                                </span>
+                                <span v-else>---</span>
+                            </td>
+                            <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint
+                            }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p v-if="quizStatus.concluded && quizDetails.hide_results" class="font-semibold">
+                    Your answers has been submitted. Thank you for your participation.
+                </p>
+            </div>
         </div>
     </div>
 </template>
 
-<style setup>
+<style scoped>
 .sticky-top {
     position: fixed;
     top: 0;
@@ -468,6 +546,16 @@ onMounted(async () => {
 @media (max-width: 768px) {
     .sticky-top {
         width: 100%;
+    }
+
+    .flex.items-center.gap-1 {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .flex.items-center.gap-1>* {
+        flex-shrink: 0;
     }
 }
 </style>

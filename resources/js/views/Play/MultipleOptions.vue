@@ -5,9 +5,11 @@ import { useAuthStore } from '../../store/authStore';
 import ButtonSecondary from '../../components/ButtonSecondary.vue';
 import LoginModal from '../../components/LoginModal.vue';
 import Shuffle from '../../components/icons/Shuffle.vue';
+import Settings from '../../components/icons/Settings.vue';
 import Loader from '../../components/Loader.vue';
 import SubmissionModal from '../../components/SubmissionModal.vue';
 import SettingsModal from '../../components/SettingsModal.vue';
+import GiveUpModal from '../../components/GiveUpModal.vue';
 
 const emits = defineEmits();
 const authStore = useAuthStore();
@@ -41,6 +43,7 @@ const showSubmissionModal = ref(false);
 
 const showLoginModal = ref(false);
 const showSettingsModal = ref(false);
+const showGiveUpModal = ref(false);
 
 const quizStatus = reactive({
     notStarted: true,
@@ -175,14 +178,14 @@ const getOptionClass = (option) => {
     const selected = userSelections.value[currentIndex.value];
 
     if (!selected) {
-        return option.is_correct ? 'bg-red-500' : 'bg-gray-200';
+        return option.is_correct ? 'bg-red-500 text-white' : 'bg-gray-200';
     }
 
     if (option.value === selected) {
-        return option.is_correct ? 'bg-green-500' : 'bg-red-500';
+        return option.is_correct ? 'bg-green-500 text-white' : 'bg-red-500 text-white';
     }
 
-    return option.is_correct ? 'bg-green-500' : 'bg-gray-200';
+    return option.is_correct ? 'bg-green-500 text-white' : 'bg-gray-200';
 }
 
 const setupQuestion = () => {
@@ -191,6 +194,7 @@ const setupQuestion = () => {
 }
 
 const submitQuizResults = async (type = 'completed_all') => {
+    showGiveUpModal.value = false;
     submissionType.value = type;
 
     quizStatus.onGoing = false;
@@ -250,70 +254,106 @@ onMounted(async () => {
         </div>
         <div class="border-t-2 border-blue-100">
             <LoginModal v-model:display="showLoginModal" />
+
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
                 :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="multiple_options" />
+
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
+
+            <GiveUpModal v-model:display="showGiveUpModal" @give-up="submitQuizResults('give_up')" />
+
             <div v-if="(authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id)
                 || (!quizDetails.private && !quizDetails.locked && !maxAttempted)
                 || (authStore.isLoggedIn && quizDetails.private && !quizDetails.locked && !maxAttempted)"
                 class="lg:flex items-center justify-between my-3">
-                <div v-if="quizStatus.notStarted" class="flex items-center lg:w-2/3 gap-3">
+
+                <div v-if="quizStatus.notStarted" class="flex flex-row items-center lg:w-2/3 gap-3">
                     <select v-model="difficultyLevel"
-                        class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer">
+                        class="rounded-md border border-solid border-gray-500 p-2 cursor-pointer sm:w-auto lg:w-auto">
                         <option v-if="quizDetails.level_one" value="level_one">Level 1</option>
                         <option v-if="quizDetails.level_two" value="level_two">Level 2</option>
                         <option v-if="quizDetails.level_three" value="level_three">Level 3</option>
                         <option v-if="quizDetails.level_four" value="level_four">Level 4</option>
                     </select>
-                    <ButtonSecondary @click="startQuiz" customClass="bg-blue-100 text-2xl w-full lg:w-1/2">
+                    <ButtonSecondary @click="startQuiz"
+                        customClass="bg-blue-100 text-xl lg:text-xl w-full sm:w-auto lg:w-1/2 py-2">
                         PLAY QUIZ
                     </ButtonSecondary>
                 </div>
 
-                <div v-if="quizStatus.onGoing" class="flex items-center gap-4">
-                    <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
-                        @click="previousQuestion">
-                        PREV
-                    </ButtonSecondary>
-                    <ButtonSecondary v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
-                        @click="nextQuestion">
-                        NEXT
-                    </ButtonSecondary>
-                </div>
-
-                <div v-if="quizStatus.onGoing">
-                    <ButtonSecondary @click="submitQuizResults('give_up')" customClass="mt-5 lg:mt-0">GIVE UP
-                    </ButtonSecondary>
-                </div>
-
-                <div v-if="quizStatus.concluded" class="flex flex-wrap gap-4 items-center">
-                    <h1 class="text-2xl font-bold text-blue-800">Quiz completed</h1>
-                    <div v-if="!quizDetails.hide_results" class="flex items-center gap-4">
-                        <ButtonSecondary @click="previousQuestionResult">PREV</ButtonSecondary>
-                        <ButtonSecondary @click="nextQuestionResult">NEXT</ButtonSecondary>
+                <div v-if="quizStatus.onGoing" class="space-y-4 lg:space-y-0 lg:flex lg:items-center lg:gap-3">
+                    <div v-if="difficultyLevel === 'level_one' || difficultyLevel === 'level_three'"
+                        class="flex justify-center gap-3 lg:justify-start">
+                        <ButtonSecondary @click="previousQuestion" customClass="w-full lg:w-auto">
+                            PREV
+                        </ButtonSecondary>
+                        <ButtonSecondary @click="nextQuestion" customClass="w-full lg:w-auto">
+                            NEXT
+                        </ButtonSecondary>
                     </div>
-                    <ButtonSecondary v-if="!quizDetails.hide_results" @click="emits('view-stats', difficultyLevel)">
-                        VIEW STATS
-                    </ButtonSecondary>
-                    <router-link
-                        :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}?t=${Date.now()}`">
-                        <ButtonSecondary>RETAKE QUIZ</ButtonSecondary>
-                    </router-link>
+                    <div class="flex justify-center lg:mx-auto">
+                        <ButtonSecondary @click="showGiveUpModal = true"
+                            customClass="w-full lg:w-auto bg-red-100 text-red-700">
+                            GIVE UP
+                        </ButtonSecondary>
+                    </div>
                 </div>
 
-                <div class="flex gap-4 mt-5 lg:mt-0 items-center">
-                    <h1 v-if="quizStatus.notStarted" @click="changeSettings"
-                        class="font-semibold text-red-700 text-sm cursor-pointer">CHANGE TIME</h1>
-                    &nbsp;
-                    <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 mt-1" />
-                    &nbsp;
-                    <h1 :style="timerStyle"
-                        :class="`text-3xl font-bold ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
-                        {{ formattedTime }}
-                    </h1>
-                    <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold">
-                        {{ userScore + '/' + questionCount }}
-                    </h1>
+                <div v-if="quizStatus.concluded" class="space-y-4 lg:space-y-0 lg:flex lg:items-center lg:gap-3">
+                    <h1 class="text-2xl font-bold text-blue-800 lg:text-left">Quiz completed</h1>
+                    <div v-if="!quizDetails.hide_results" class="flex gap-2 w-full lg:w-auto justify-center">
+                        <ButtonSecondary @click="previousQuestionResult" customClass="flex-1 lg:flex-none">PREV
+                        </ButtonSecondary>
+                        <ButtonSecondary @click="nextQuestionResult" customClass="flex-1 lg:flex-none">NEXT
+                        </ButtonSecondary>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-3 w-full lg:w-auto">
+                        <div class="flex gap-2 w-full lg:w-auto">
+                            <ButtonSecondary v-if="!quizDetails.hide_results"
+                                @click="emits('view-stats', difficultyLevel)"
+                                customClass="lg:flex-none w-1/2 lg:w-auto">
+                                VIEW STATS
+                            </ButtonSecondary>
+                            <router-link
+                                :to="`/quiz/play/${quizDetails.display_id}/${$createSlug(quizDetails.title)}?t=${Date.now()}`"
+                                class="lg:flex-none w-1/2 lg:w-auto">
+                                <ButtonSecondary customClass="w-full">RETAKE QUIZ</ButtonSecondary>
+                            </router-link>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:flex lg:items-center lg:gap-3 lg:mt-0">
+                    <div class="flex justify-between items-center w-full mt-5 lg:hidden">
+                        <h1 :style="timerStyle" :class="`text-2xl font-bold min-w-[80px]`">
+                            {{ formattedTime }}
+                        </h1>
+                        <div class="flex items-center gap-2">
+                            <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 text-2xl" />
+                            <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                                class="font-semibold text-red-700 text-sm cursor-pointer">
+                                <Settings />
+                            </h1>
+                        </div>
+                        <h1 v-if="!quizDetails.hide_results" class="text-2xl font-bold min-w-[80px] text-right">
+                            {{ userScore + '/' + questionCount }}
+                        </h1>
+                    </div>
+
+                    <div class="hidden lg:flex items-center justify-end gap-3 w-full px-0 mx-0">
+                        <h1 v-if="quizStatus.notStarted" @click="changeSettings"
+                            class="font-semibold text-red-700 text-sm cursor-pointer flex items-center m-0 p-0">
+                            <Settings />
+                        </h1>
+                        <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 m-0 p-0" />
+                        <h1 :style="timerStyle"
+                            :class="`text-3xl font-bold m-0 p-0 ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                            {{ formattedTime }}
+                        </h1>
+                        <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold text-right m-0 p-0">
+                            {{ userScore + '/' + questionCount }}
+                        </h1>
+                    </div>
                 </div>
             </div>
             <p v-if="authStore.isLoggedIn && authStore.userData.user_id === quizDetails.user.id"
@@ -353,8 +393,8 @@ onMounted(async () => {
                         @click="selectOption(currentItemOption)" :class="{
                             'bg-gray-200': !isSelected(currentItemOption),
                             'bg-blue-300': quizDetails.hide_results && isSelected(currentItemOption),
-                            'bg-green-500': !quizDetails.hide_results && isSelected(currentItemOption) && currentItemOption.is_correct,
-                            'bg-red-500': !quizDetails.hide_results && isSelected(currentItemOption) && !currentItemOption.is_correct
+                            'bg-green-500 text-white': !quizDetails.hide_results && isSelected(currentItemOption) && currentItemOption.is_correct,
+                            'bg-red-500 text-white': !quizDetails.hide_results && isSelected(currentItemOption) && !currentItemOption.is_correct
                         }" class="my-3 p-5 cursor-pointer border-2 border-blue-800 rounded-md">
                         {{ currentItemOption.label }}
                     </div>

@@ -118,12 +118,14 @@ onMounted(async () => {
 
 <template>
     <LoginModal v-model:display="showLoginModal" />
-    <div class="flex gap-3 justify-content items-center mt-5">
+    <div class="flex gap-3 justify-between items-center mt-5">
         <h1 class="text-2xl font-semibold"><span class=blog-comments-count>{{ $formatNumber(commentsCount) }}</span>
             {{ 1 === commentsCount ? 'Comment' : 'Comments' }}
         </h1>
-        <ButtonSecondary @click="showComments">SHOW</ButtonSecondary>
-        <ButtonSecondary @click="addComment">ADD</ButtonSecondary>
+        <div class="flex gap-3">
+            <ButtonSecondary @click="showComments">SHOW</ButtonSecondary>
+            <ButtonSecondary @click="addComment">ADD</ButtonSecondary>
+        </div>
     </div>
     <FlashMessage v-if="commentSuccess" class="mt-5" type="success" :content="commentSuccess" />
     <div v-if="showAddCommentBlock" class="mt-5 blog-add-comment-block">
