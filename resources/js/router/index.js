@@ -309,10 +309,10 @@ const routes = [
         meta: { requiresAuth: true }
     },
     {
-        path: '/not-found',
+        path: '/:pathMatch(.*)*',
         name: 'NotFound',
-        component: NotFound,
-    },
+        component: NotFound
+    }
 ];
 
 const router = createRouter({

@@ -457,7 +457,6 @@ class QuizController extends Controller
             ? $quiz_details->subcategory->pluck('id')->toArray()
             : [];
 
-        $related_quizzes = collect();
         if (!empty($subcategory_ids) || !empty($tags)) {
             $related_quizzes = Quiz::query()
                 ->where('id', '!=', $quiz_id)
