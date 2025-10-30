@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignIdFor(Quiz::class);
             $table->string('title', 800);
             $table->text('content');
+            $table->smallInteger('display_order')->default(0);
             $table->integer('total_attempts')->default(0);
             $table->integer('correct_attempts')->default(0);
             $table->integer('total_attempts_level_one')->default(0);

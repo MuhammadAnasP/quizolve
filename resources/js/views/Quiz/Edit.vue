@@ -87,6 +87,51 @@ const titleRef = ref(null);
 const categoryRef = ref(null);
 const timeRef = ref(null);
 
+const currentDragIndex = ref(null);
+
+const onDragStart = (index) => {
+    currentDragIndex.value = index;
+};
+
+const onDragOver = (event, index) => {
+    event.preventDefault();
+};
+
+const onDrop = (event, targetIndex) => {
+    event.preventDefault();
+
+    if (currentDragIndex.value === null || currentDragIndex.value === targetIndex) {
+        currentDragIndex.value = null;
+        return;
+    }
+
+    let questionsArray;
+    switch (quizData.type) {
+        case 'guess_and_type':
+            questionsArray = quizData.gat_data.questions;
+            break;
+        case 'multiple_options':
+            questionsArray = quizData.mto_data.questions;
+            break;
+        case 'items_pick':
+            questionsArray = quizData.ip_data.questions;
+            break;
+        default:
+            currentDragIndex.value = null;
+            return;
+    }
+
+    const itemToMove = questionsArray[currentDragIndex.value];
+    questionsArray.splice(currentDragIndex.value, 1);
+    questionsArray.splice(targetIndex, 0, itemToMove);
+
+    currentDragIndex.value = null;
+};
+
+const onDragEnd = () => {
+    currentDragIndex.value = null;
+};
+
 const addGatItem = () => {
     quizData.gat_data.questions.push({
         title: '',
@@ -254,29 +299,35 @@ onMounted(async () => {
         const isNewQuiz = quizDetails.value.time.length === 0;
 
         if ('guess_and_type' === quizDetails.value.type) {
-            quizData.gat_data.questions = quizDetails.value.question.map((question) => {
-                return {
-                    id: question.id,
-                    title: question.title,
-                    content: JSON.parse(question.content)
-                };
-            });
+            quizData.gat_data.questions = quizDetails.value.question
+                .sort((a, b) => a.display_order - b.display_order)
+                .map((question) => {
+                    return {
+                        id: question.id,
+                        title: question.title,
+                        content: JSON.parse(question.content)
+                    };
+                });
         } else if ('multiple_options' === quizDetails.value.type) {
-            quizData.mto_data.questions = quizDetails.value.question.map((question) => {
-                return {
-                    id: question.id,
-                    title: question.title,
-                    content: JSON.parse(question.content)
-                };
-            });
+            quizData.mto_data.questions = quizDetails.value.question
+                .sort((a, b) => a.display_order - b.display_order)
+                .map((question) => {
+                    return {
+                        id: question.id,
+                        title: question.title,
+                        content: JSON.parse(question.content)
+                    };
+                });
         } else if ('items_pick' === quizDetails.value.type) {
-            quizData.ip_data.questions = quizDetails.value.question.map((question) => {
-                return {
-                    id: question.id,
-                    title: question.title,
-                    content: question.content
-                };
-            });
+            quizData.ip_data.questions = quizDetails.value.question
+                .sort((a, b) => a.display_order - b.display_order)
+                .map((question) => {
+                    return {
+                        id: question.id,
+                        title: question.title,
+                        content: JSON.parse(question.content)
+                    };
+                });
         }
 
         quizData.category_id = quizDetails.value.category_id;
@@ -494,8 +545,8 @@ onMounted(async () => {
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Difficulty levels</h1>
                 <p class="font-semibold text-sm text-slate-400">
-                    Click to select or unselect. Atleast one difficulty level required.</p>
-                <p class="font-semibold text-sm text-slate-400">We recommend to select them all.</p>
+                    Click to select or unselect. Atleast one difficulty level required.
+                </p>
             </div>
 
             <div v-if="'multiple_options' === quizDetails.type || 'items_pick' === quizDetails.type">
@@ -567,7 +618,9 @@ onMounted(async () => {
                     <h2 class="text-xl font-bold mb-4 lg:pl-2">Questions and answers</h2>
                     <Accordion v-for="(mtoQuestion, key) in quizData.mto_data.questions" :key="key"
                         :title="generateAccordionTitle(mtoQuestion.title, key)" :isOpen="'' === mtoQuestion.title"
-                        @delete-icon-clicked="deleteItem(key)">
+                        @delete-icon-clicked="deleteItem(key)" @drag-start="onDragStart(key)"
+                        @drag-over="(event) => onDragOver(event, key)" @drag-end="onDragEnd"
+                        @drop="(event) => onDrop(event, key)">
                         <div>
                             <RichTextEditor v-if="quizDetails.rich_question" v-model="mtoQuestion.title" />
                             <TextareaField v-else class="w-full" label="Question" v-model="mtoQuestion.title" />
@@ -590,7 +643,9 @@ onMounted(async () => {
                         <h2 class="text-xl font-bold mb-4 lg:pl-2">Questions and answers</h2>
                         <Accordion v-for="(ipQuestion, key) in quizData.ip_data.questions" :key="key"
                             :title="generateAccordionTitle(ipQuestion.title, key)" :isOpen="'' === ipQuestion.title"
-                            @delete-icon-clicked="deleteItem(key)">
+                            @delete-icon-clicked="deleteItem(key)" @drag-start="onDragStart(key)"
+                            @drag-over="(event) => onDragOver(event, key)" @drag-end="onDragEnd"
+                            @drop="(event) => onDrop(event, key)">
                             <TextareaField class="w-full" label="Question" v-model="ipQuestion.title" />
                             <TextareaField class="w-full" label='Answers (Use "|" to separate items)'
                                 v-model="ipQuestion.content" />
@@ -678,7 +733,9 @@ onMounted(async () => {
 
                     <Accordion v-for="(gatAnswer, key) in quizData.gat_data.questions" :key="key"
                         :title="generateAccordionTitle(gatAnswer.content.answer, key)"
-                        :isOpen="'' === gatAnswer.content.answer" @delete-icon-clicked="deleteItem(key)">
+                        :isOpen="'' === gatAnswer.content.answer" @delete-icon-clicked="deleteItem(key)"
+                        @drag-start="onDragStart(key)" @drag-over="(event) => onDragOver(event, key)"
+                        @drag-end="onDragEnd" @drop="(event) => onDrop(event, key)">
                         <div class="lg:flex">
                             <InputField class="flex-1 lg:flex-none lg:w-1/4 lg:p-2" label="Hint"
                                 v-model="gatAnswer.content.hint" />

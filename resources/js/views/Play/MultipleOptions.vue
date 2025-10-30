@@ -35,6 +35,7 @@ const currentSelectedValue = ref('');
 const userScore = ref(0);
 const userSelections = ref({});
 const userAnswers = ref({});
+const questionIdOrder = ref([]);
 
 const levelUpInfo = ref({});
 const submissionType = ref('completed_all');
@@ -210,7 +211,8 @@ const submitQuizResults = async (type = 'completed_all') => {
         total_time: quizTotalTime.value,
         time_increased: isTimeIncreased.value,
         result: userResult.value,
-        answers: userAnswers.value
+        answers: userAnswers.value,
+        display_order: questionIdOrder.value
     };
 
     try {
@@ -248,13 +250,20 @@ onMounted(async () => {
 
     questionCount.value = props.quizDetails.question.length;
 
-    props.quizDetails.question.forEach((question) => {
+    const workingQuestions = [...props.quizDetails.question]
+        .sort((a, b) => a.display_order - b.display_order);
+
+    if (props.quizDetails.shuffle_question) {
+        shuffleArray(workingQuestions);
+    }
+
+    props.quizDetails.question = workingQuestions;
+
+    workingQuestions.forEach((question) => {
         userResult.value[question.id] = 'false';
     });
 
-    if (props.quizDetails.shuffle_question) {
-        shuffleArray(props.quizDetails.question);
-    }
+    questionIdOrder.value = workingQuestions.map(question => question.id);
 });
 </script>
 

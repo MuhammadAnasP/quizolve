@@ -229,8 +229,11 @@ class QuizController extends Controller
 
         $question_data = $updated_questions = [];
         $question_og_list = Question::where('quiz_id', $quiz_id)->pluck('id');
+
         if ($quiz->type) {
             $quiz_type = $quiz->type;
+            $display_order = 1;
+
             if ('multiple_options' === $quiz_type) {
                 $mto_request = $request['mto_data'];
                 if ($mto_request['questions']) {
@@ -250,19 +253,22 @@ class QuizController extends Controller
                             $question_obj = Question::find($mto_question['id']);
                             if ($question_obj) {
                                 $question_data = [
-                                    'title'   => $mto_question['title'],
-                                    'content' => json_encode($content)
+                                    'title'         => $mto_question['title'],
+                                    'content'       => json_encode($content),
+                                    'display_order' => $display_order
                                 ];
                                 $question_obj->update($question_data);
                             }
                         } else {
                             $question_data = [
-                                'quiz_id' => $quiz_id,
-                                'title'   => $mto_question['title'],
-                                'content' => json_encode($content)
+                                'quiz_id'       => $quiz_id,
+                                'title'         => $mto_question['title'],
+                                'content'       => json_encode($content),
+                                'display_order' => $display_order
                             ];
                             Question::create($question_data);
                         }
+                        $display_order++;
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
@@ -283,19 +289,22 @@ class QuizController extends Controller
                             $question_obj = Question::find($ip_question['id']);
                             if ($question_obj) {
                                 $question_data = [
-                                    'title'   => $ip_question['title'],
-                                    'content' => $ip_question['content']
+                                    'title'         => $ip_question['title'],
+                                    'content'       => $ip_question['content'],
+                                    'display_order' => $display_order
                                 ];
                                 $question_obj->update($question_data);
                             }
                         } else {
                             $question_data = [
-                                'quiz_id' => $quiz_id,
-                                'title'   => $ip_question['title'],
-                                'content' => $ip_question['content']
+                                'quiz_id'       => $quiz_id,
+                                'title'         => $ip_question['title'],
+                                'content'       => $ip_question['content'],
+                                'display_order' => $display_order
                             ];
                             Question::create($question_data);
                         }
+                        $display_order++;
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
@@ -316,19 +325,22 @@ class QuizController extends Controller
                             $question_obj = Question::find($gat_question['id']);
                             if ($question_obj) {
                                 $question_data = [
-                                    'title'   => $gat_question['title'],
-                                    'content' => json_encode($gat_question['content'])
+                                    'title'         => $gat_question['title'],
+                                    'content'       => json_encode($gat_question['content']),
+                                    'display_order' => $display_order
                                 ];
                                 $question_obj->update($question_data);
                             }
                         } else {
                             $question_data = [
-                                'quiz_id' => $quiz_id,
-                                'title'   => $gat_question['title'],
-                                'content' => json_encode($gat_question['content'])
+                                'quiz_id'       => $quiz_id,
+                                'title'         => $gat_question['title'],
+                                'content'       => json_encode($gat_question['content']),
+                                'display_order' => $display_order
                             ];
                             Question::create($question_data);
                         }
+                        $display_order++;
                     }
                     $updated_questions = collect($updated_questions);
                     $deleted_questions = $question_og_list->diff($updated_questions)->values()->toArray();
@@ -535,6 +547,7 @@ class QuizController extends Controller
             'user_time_ms'     => 'required',
             'total_time'       => 'required',
             'result'           => 'required',
+            'display_order'    => 'required',
             'difficulty_level' => 'required|in:level_one,level_two,level_three,level_four'
         ]);
 
@@ -741,7 +754,7 @@ class QuizController extends Controller
         $header['percentage'] = 'Percentage';
         $data['header'] = $header;
 
-        $questions = Question::where('quiz_id', $quiz_id)->get();
+        $questions = Question::where('quiz_id', $quiz_id)->orderBy('display_order', 'asc')->get();
         if ($questions->isNotEmpty()) {
             $content = [];
 

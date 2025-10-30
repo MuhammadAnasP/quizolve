@@ -676,7 +676,7 @@ class UserController extends Controller
         $questionResults = [];
         switch ($answer->quiz->type) {
             case 'multiple_options':
-                $questionIds = array_keys($content['result']);
+                $questionIds = $content['display_order'] ?? array_keys($content['result']);
                 $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
 
                 foreach ($questionIds as $qid) {
@@ -693,7 +693,7 @@ class UserController extends Controller
                 }
                 break;
             case 'guess_and_type':
-                $questionIds = array_keys($content['result']);
+                $questionIds = $content['display_order'] ?? array_keys($content['result']);
                 $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
 
                 foreach ($questionIds as $qid) {
@@ -811,7 +811,7 @@ class UserController extends Controller
         $questionResults = [];
         switch ($answer->quiz->type) {
             case 'multiple_options':
-                $questionIds = array_keys($content['result']);
+                $questionIds = $content['display_order'] ?? array_keys($content['result']);
                 $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
 
                 foreach ($questionIds as $qid) {
@@ -828,7 +828,7 @@ class UserController extends Controller
                 }
                 break;
             case 'guess_and_type':
-                $questionIds = array_keys($content['result']);
+                $questionIds = $content['display_order'] ?? array_keys($content['result']);
                 $questions = Question::whereIn('id', $questionIds)->get()->keyBy('id');
 
                 foreach ($questionIds as $qid) {

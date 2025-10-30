@@ -27,6 +27,7 @@ const answerData = ref([]);
 const difficultyLevel = ref('');
 const quizTotalTime = ref(props.quizDetails.time);
 const isTimeIncreased = ref(false);
+const questionIdOrder = ref([]);
 
 const stickyHeader = ref(null);
 const isSticky = ref(false);
@@ -232,7 +233,8 @@ const submitQuizResults = async (type = 'completed_all') => {
         user_time_ms: quizTotalTime.value * 1000 - timeRemaining.value,
         total_time: quizTotalTime.value,
         time_increased: isTimeIncreased.value,
-        result: result
+        result: result,
+        display_order: questionIdOrder.value
     };
 
     try {
@@ -299,25 +301,34 @@ onBeforeUnmount(() => {
 });
 
 onMounted(async () => {
+    quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
+
     quizData.value = props.quizDetails.question;
 
-    quizData.value.forEach((question, index) => {
-        answerData.value[index] = JSON.parse(question.content);
-    });
+    const workingQuizData = [...quizData.value]
+        .sort((a, b) => a.display_order - b.display_order);
 
-    quizConfiguration.value = JSON.parse(props.quizDetails.configuration);
+    const workingAnswerData = workingQuizData.map(question =>
+        JSON.parse(question.content)
+    );
+
+    questionIdOrder.value = workingQuizData.map(question => question.id);
+
+    if (props.quizDetails.shuffle_question && (quizConfiguration.value.is_answer_hint_visible || quizConfiguration.value.is_answer_extra_hint_visible)) {
+        const [shuffledQuizData, shuffledAnswerData] = shuffleArraysInSync(workingQuizData, workingAnswerData);
+        quizData.value = shuffledQuizData;
+        answerData.value = shuffledAnswerData;
+        questionIdOrder.value = shuffledQuizData.map(question => question.id);
+    } else {
+        quizData.value = workingQuizData;
+        answerData.value = workingAnswerData;
+    }
 
     difficultyLevel.value = authStore.isLoggedIn ? JSON.parse(props.userPreferences).default_difficulty_level : 'level_one';
 
     if (!props.quizDetails[difficultyLevel.value]) {
         const levelList = ['level_one', 'level_two', 'level_three', 'level_four'];
         difficultyLevel.value = levelList.find(item => props.quizDetails[item] === 1) || null;
-    }
-
-    if (props.quizDetails.shuffle_question && (quizConfiguration.value.is_answer_hint_visible || quizConfiguration.value.is_answer_extra_hint_visible)) {
-        const [shuffledQuizData, shuffledAnswerData] = shuffleArraysInSync(quizData.value, answerData.value);
-        quizData.value = shuffledQuizData;
-        answerData.value = shuffledAnswerData;
     }
 
     if (stickyHeader.value) {
@@ -517,7 +528,7 @@ onMounted(async () => {
                                 <span v-else>---</span>
                             </td>
                             <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint
-                            }}
+                                }}
                             </td>
                         </tr>
                     </tbody>
