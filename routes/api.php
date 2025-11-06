@@ -84,6 +84,10 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('dashboard')->group(functio
 
 Route::get('/check-auth', [UserController::class, 'do_check_auth_status']);
 
+Route::post('/forgot-password', [GeneralController::class, 'send_reset_link_email']);
+Route::post('/reset-password', [GeneralController::class, 'reset_password']);
+Route::get('/check-reset-token', [GeneralController::class, 'check_reset_token']);
+
 Route::get('/auth/google/url', [GoogleAuthController::class, 'get_auth_url']);
 Route::post('/auth/google/callback', [GoogleAuthController::class, 'handle_callback']);
 

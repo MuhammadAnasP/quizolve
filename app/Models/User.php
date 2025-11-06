@@ -6,7 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Contracts\Auth\CanResetPassword;
+use App\Notifications\CustomResetPassword;
 
 class User extends Authenticatable
 {
@@ -28,6 +28,12 @@ class User extends Authenticatable
         } while (self::where('display_id', $display_id)->exists());
 
         return $display_id;
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $url = config('app.frontend_url') . '/reset-password?token=' . $token . '&email=' . urlencode($this->email);
+        $this->notify(new CustomResetPassword($url, $this));
     }
 
     public function user_detail()

@@ -74,13 +74,14 @@ const doContact = async () => {
 
 <template>
     <section class="-m-5 lg:-m-6">
-        <FlashMessage v-if="isSubmitted" type="success" mode="popup" content="Contact form submitted successfully" />
         <div class="relative flex overflow-hidden">
             <div class="w-full">
                 <div class="flex items-center min-h-[80vh] w-full">
                     <div class="flex flex-col w-full lg:w-6/12 px-3 lg:px-0 justify-center">
                         <div
                             class="relative mx-auto shadow-lg p-6 border border-gray-200 max-w-md lg:max-w-lg w-full rounded-md">
+                            <FlashMessage v-if="isSubmitted" type="success"
+                                content="Contact form submitted successfully" />
                             <div class="p-1 pb-0">
                                 <h1 class="font-bold text-xl">Contact us</h1>
                                 <p>Fill out the form below to get in touch with us</p>

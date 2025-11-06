@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\WebController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebController::class, 'seoHome'])->name('seo.home');
@@ -14,6 +15,13 @@ Route::get('/quiz/play/{id}/{slug}', [WebController::class, 'seoQuizDetails'])->
 Route::get('/privacy-policy', [WebController::class, 'seoPrivacyPolicy'])->name('seo.privacy_policy');
 Route::get('/about', [WebController::class, 'seoAbout'])->name('seo.about');
 Route::get('/contact', [WebController::class, 'seoContact'])->name('seo.contact');
+
+Route::get('/mailtemplate', function () {
+    return view('emails.reset-password', [
+        'user' => User::where('email', 'userqz1@yopmail.com')->first(),
+        'url'  => 'https://quizolve.com'
+    ]);
+});
 
 Route::get('/{any}', function () {
     return view('index');

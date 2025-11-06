@@ -12,6 +12,7 @@ import Login from '../views/Auth/Login.vue';
 import Register from '../views/Auth/Register.vue';
 import UserSetup from '../views/UserSetup.vue';
 import ForgotPassword from '../views/Auth/ForgotPassword.vue';
+import ResetPassword from '../views/Auth/ResetPassword.vue';
 
 import Handpicked from '../views/Handpicked.vue';
 
@@ -119,6 +120,12 @@ const routes = [
         path: '/forgot-password',
         name: 'forgot-password',
         component: ForgotPassword,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/reset-password',
+        name: 'reset-password',
+        component: ResetPassword,
         meta: { requiresAuth: false }
     },
     {

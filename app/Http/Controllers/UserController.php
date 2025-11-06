@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+// use App\Notifications\WelcomeEmail;
 
 class UserController extends Controller
 {
@@ -85,6 +86,10 @@ class UserController extends Controller
         $form_data = array_merge($form_data_validated, $form_data_extra);
 
         $user_details = UserDetail::create($form_data);
+
+        // $user = User::find(Auth::user()->id);
+        // $user->notify(new WelcomeEmail($user));
+
         return response()->json($user_details);
     }
 
@@ -146,7 +151,7 @@ class UserController extends Controller
             ]
         ];
 
-        // Mail::mailer('smtp')->to('abc9981@yopmail.com')->send(new WelcomeUser());
+        // Mail::mailer('smtp')->to('userqz1@yopmail.com')->send(new WelcomeUser());
         return response()->json($data);
     }
 
