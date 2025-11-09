@@ -4,7 +4,7 @@
     <h1 class="text-3xl mb-5">Privacy policy</h1>
 
     <p>
-        Welcome to Quizolv - Your brain's best workout!<br>
+        Welcome to Quizolve - Your brain's best workout!<br>
         We are committed to protecting your privacy and ensuring that your personal information is handled in a safe and
         responsible manner.
         This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our quiz web

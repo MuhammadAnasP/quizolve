@@ -3,10 +3,10 @@
 <template>
     <h1 class="text-3xl mb-5">About us</h1>
 
-    <p>Welcome to Quizolv - Your brain's best workout!</p><br>
+    <p>Welcome to Quizolve - Your brain's best workout!</p><br>
 
     <p>
-        At Quizolv, we believe that learning should be as engaging and enjoyable as it is educational. Our mission is
+        At Quizolve, we believe that learning should be as engaging and enjoyable as it is educational. Our mission is
         simple: to provide you with an interactive platform where you can
         challenge your mind, expand your knowledge, and have a blast doing it!
     </p>
@@ -14,7 +14,7 @@
     <h1 class="text-md font-bold mt-5">Who we are</h1>
 
     <p>
-        Quizolv was founded with the vision of transforming the traditional quiz experience. We are a team of passionate
+        Quizolve was founded with the vision of transforming the traditional quiz experience. We are a team of passionate
         quiz and trivia enthusiasts dedicated to creating a quiz app
         that not only tests your knowledge but also keeps you coming back for more. We combine our expertise to craft
         quizzes that are both fun and intellectually stimulating.
@@ -22,25 +22,25 @@
 
     <h1 class="text-md font-bold mt-5">What we offer</h1>
     <p>
-        Diverse Quiz Categories: From general knowledge and science to pop culture and history, Quizolv offers a wide range
+        Diverse Quiz Categories: From general knowledge and science to pop culture and history, Quizolve offers a wide range
         of topics to suit all interests and knowledge levels.<br>
         Interactive Learning: Our quizzes are designed to be engaging and challenging, offering instant feedback to help you
         learn and grow with each question.<br>
         Personalized Experience: Track your progress, earn badges, and compete with friends or players worldwide. Whether
-        you're a trivia novice or a seasoned quiz master, Quizolv adapts to your skill level and interests.<br>
+        you're a trivia novice or a seasoned quiz master, Quizolve adapts to your skill level and interests.<br>
         Regular Updates: We constantly update our quiz library with new and exciting content to keep you entertained and
         informed.
     </p>
 
     <h1 class="text-md font-bold mt-5">Our philosophy</h1>
     <p>
-        At Quizolv, we believe that exercising your brain should be both fun and rewarding. We're committed to providing a
+        At Quizolve, we believe that exercising your brain should be both fun and rewarding. We're committed to providing a
         platform where learning meets play, helping you stay sharp and curious in a dynamic and enjoyable way.
     </p>
 
-    <h1 class="text-md font-bold mt-5">Join the Quizolv community</h1>
+    <h1 class="text-md font-bold mt-5">Join the Quizolve community</h1>
     <p>
-        Ready to put your brain to the test? Dive into the world of quizzes with Quizolv and experience your brain's best
+        Ready to put your brain to the test? Dive into the world of quizzes with Quizolve and experience your brain's best
         workout.
         Whether you're here to challenge yourself, learn something new, or just have fun, we're excited to have you with us
         on this journey.
@@ -54,7 +54,7 @@
         features and quizzes.
     </p>
 
-    <p>Thank you for choosing Quizolv. Here's to endless learning and fun!</p><br>
+    <p>Thank you for choosing Quizolve. Here's to endless learning and fun!</p><br>
 
-    <p>Team Quizolv</p>
+    <p>Team Quizolve</p>
 </template>

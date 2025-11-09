@@ -17,7 +17,7 @@ Route::get('/about', [WebController::class, 'seoAbout'])->name('seo.about');
 Route::get('/contact', [WebController::class, 'seoContact'])->name('seo.contact');
 
 Route::get('/mailtemplate', function () {
-    return view('emails.reset-password', [
+    return view('emails.welcome', [
         'user' => User::where('email', 'userqz1@yopmail.com')->first(),
         'url'  => 'https://quizolve.com'
     ]);

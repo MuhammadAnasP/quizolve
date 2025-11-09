@@ -1,6 +1,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
+import { useMessageStore } from '../../store/messageStore';
 
 import InputField from '../../components/InputField.vue';
 import Loader from '../../components/Loader.vue';
@@ -10,6 +11,8 @@ import FlashMessage from '../../components/FlashMessage.vue';
 import TypeWriter from '../../components/TypeWriter.vue';
 
 const route = useRoute();
+const router = useRouter();
+const messageStore = useMessageStore();
 
 const email = ref(route.query.email || '');
 const token = ref(route.query.token || '');
@@ -57,8 +60,9 @@ const doReset = async () => {
         email.value = '';
         password.value = '';
         password_confirmation.value = '';
-        alert.content = res.data.message;
-        alert.type = 'success';
+        messageStore.setMessage('Password reset successfully. Please login.');
+        messageStore.setType('success');
+        router.push('/login');
     } catch (err) {
         errors.value = err.response?.data?.errors || {};
         alert.content = err.response?.data?.message || 'Something went wrong';
@@ -109,8 +113,8 @@ onMounted(async () => {
                             <div class="flex-auto p-1">
                                 <form v-if="!tokenExpired" @submit.prevent="doReset">
                                     <p>Email : <span class="font-semibold">{{ email }}</span></p>
-                                    <InputField label="Password" v-model="password" :errors="errors.password" />
-                                    <InputField label="Confirm password" v-model="password_confirmation"
+                                    <InputField type="password" label="Password" v-model="password" :errors="errors.password" />
+                                    <InputField type="password" label="Confirm password" v-model="password_confirmation"
                                         :errors="errors.password_confirmation" />
                                     <ButtonPrimary customClass="mt-2">
                                         <span v-if="!isButtonLoading">Submit</span>

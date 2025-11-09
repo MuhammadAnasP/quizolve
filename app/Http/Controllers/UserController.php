@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\WelcomeUser;
 use App\Models\Answer;
 use App\Models\Blog;
 use App\Models\Category;
@@ -15,6 +14,7 @@ use App\Models\SubCategory;
 use App\Models\User;
 use App\Models\UserDetail;
 use App\Models\UserQuizAttempt;
+use App\Notifications\WelcomeEmail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +22,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
-// use App\Notifications\WelcomeEmail;
 
 class UserController extends Controller
 {
@@ -87,8 +86,8 @@ class UserController extends Controller
 
         $user_details = UserDetail::create($form_data);
 
-        // $user = User::find(Auth::user()->id);
-        // $user->notify(new WelcomeEmail($user));
+        $user = User::find(Auth::user()->id);
+        $user->notify(new WelcomeEmail($user));
 
         return response()->json($user_details);
     }
@@ -151,7 +150,6 @@ class UserController extends Controller
             ]
         ];
 
-        // Mail::mailer('smtp')->to('userqz1@yopmail.com')->send(new WelcomeUser());
         return response()->json($data);
     }
 
