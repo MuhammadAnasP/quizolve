@@ -407,7 +407,9 @@ onMounted(async () => {
                             class="text-sm lg:text-xl mb-3 whitespace-pre-wrap break-words overflow-x-auto max-w-full">
                         </h1>
                     </div>
-                    <h1 v-else v-html="(currentIndex + 1) + '. ' + currentItem.title" class="text-2xl mb-3"></h1>
+                    <h1 v-else v-html="`<span class='text-green-500'>${currentIndex + 1}.</span> ${currentItem.title}`"
+                        class="text-2xl mb-3">
+                    </h1>
                 </div>
                 <div v-if="quizStatus.onGoing">
                     <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"

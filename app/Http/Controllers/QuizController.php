@@ -90,8 +90,16 @@ class QuizController extends Controller
             $user_id = Auth::user()->id;
 
             $random_quiz = Quiz::whereNotIn('id', function ($query) use ($user_id) {
-                $query->select('quiz_id')->from('answers')->where('user_id', $user_id);
+                $query->select('quiz_id')->from('user_quiz_attempts')->where('user_id', $user_id);
             })->where('status', 'published')->where('private', 0)->inRandomOrder()->select('display_id', 'title')->first();
+
+            if (!$random_quiz) {
+                $random_quiz = Quiz::where('status', 'published')
+                    ->where('private', 0)
+                    ->inRandomOrder()
+                    ->select('display_id', 'title')
+                    ->first();
+            }
 
             return response()->json($random_quiz);
         }

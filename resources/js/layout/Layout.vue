@@ -265,7 +265,7 @@ onBeforeUnmount(() => {
 
     <div v-if="authStore.isLoggedIn"
         class="flex justify-between items-center w-full p-5 lg:p-6 bg-gradient-to-b from-blue-100 to-blue-50">
-        <h1 class="text-xl">Welcome, {{ authStore.userData.username }}</h1>
+        <h1 class="text-xl">Welcome, <span class="font-bold">{{ authStore.userData.username }}</span></h1>
         <ButtonSecondary @click="playRandom" customClass="bg-blue-200">
             <span v-if="!isRandomQuizLoading">Play random quiz</span>
             <ButtonLoader v-else />
@@ -321,7 +321,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div class="flex flex-col items-center space-y-4 hidden lg:block mt-5">
                     <div class="flex items-center gap-5">
-                        <a href="" target="_blank">
+                        <!-- <a href="" target="_blank">
                             <Instagram />
                         </a>
                         <a href="" target="_blank">
@@ -329,14 +329,14 @@ onBeforeUnmount(() => {
                         </a>
                         <a href="" target="_blank">
                             <Linkedin />
-                        </a>
+                        </a> -->
                     </div>
                 </div>
             </div>
         </div>
         <div class="flex space-x-4 lg:hidden">
             <div class="flex items-center gap-5">
-                <a href="" target="_blank">
+                <!-- <a href="" target="_blank">
                     <Instagram />
                 </a>
                 <a href="" target="_blank">
@@ -344,7 +344,7 @@ onBeforeUnmount(() => {
                 </a>
                 <a href="" target="_blank">
                     <Linkedin />
-                </a>
+                </a> -->
             </div>
         </div>
     </footer>

@@ -188,7 +188,15 @@ class BlogController extends Controller
             $query->select('id', 'display_id', 'username');
         }])->where('display_id', $display_id)->first();
 
-        return response()->json($blog);
+        $latest_blogs = Blog::where('display_id', '<>', $display_id)
+            ->latest()->take(10)->get();
+        
+        $data = [
+            'blog' => $blog,
+            'latest_blogs' => $latest_blogs
+        ];
+
+        return response()->json($data);
     }
 
     /**

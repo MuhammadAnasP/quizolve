@@ -214,7 +214,7 @@ onMounted(() => {
                                 d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z">
                             </path>
                         </svg>
-                        &nbsp;<span class="quiz-like-count font-bold">{{ $formatNumber(reaction.like_count) }}</span>
+                        <!-- &nbsp;<span class="quiz-like-count font-bold">{{ $formatNumber(reaction.like_count) }}</span> -->
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <p class="flex">
@@ -224,8 +224,7 @@ onMounted(() => {
                                 d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z">
                             </path>
                         </svg>
-                        &nbsp;<span class="quiz-dislike-count font-bold">{{ $formatNumber(reaction.dislike_count)
-                            }}</span>
+                        <!-- &nbsp;<span class="quiz-dislike-count font-bold">{{ $formatNumber(reaction.dislike_count) }}</span> -->
                     </p>
                     <p class="text-lg text-gray-500">|</p>
                     <div class="quiz-rating-block">
@@ -239,11 +238,11 @@ onMounted(() => {
                         </div>
                         <input type="hidden" id="quiz-user-rating" value="0">
                     </div>
-                    <p class="text-lg text-gray-500 hidden lg:block">|</p>
+                    <!-- <p class="text-lg text-gray-500 hidden lg:block">|</p>
                     <p class="text-sm font-semibold hidden lg:block">
                         <span class="quiz-plays-count">{{ $formatNumber(playsCount) }}</span> {{ 1 === playsCount ?
                             'PLAY' : 'PLAYS' }}
-                    </p>
+                    </p> -->
                 </div>
                 <div v-if="quizDetails && quizDetails.category"
                     class="lg:flex flex-wrap gap-5 items-center hidden lg:block">
@@ -363,11 +362,11 @@ onMounted(() => {
                             </router-link></dd>
                     </dl>
                 </div>
-                <div class="mt-3 border-t-2 border-blue-800 py-2">
+                <!-- <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <p class="font-semibold"><span class="quiz-plays-count">{{ $formatNumber(playsCount) }}</span>
                         {{ 1 === playsCount ? 'Play' : 'Plays' }}
                     </p>
-                </div>
+                </div> -->
             </div>
             <div v-if="quizDetails.subcategory.length"
                 class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 flex flex-wrap gap-3 rounded-md">
@@ -484,7 +483,7 @@ onMounted(() => {
                     <div v-if="quizDetails.level_four" class="mt-3 border-t-2 border-blue-800 py-2">
                         <div class="flex flex-row justify-between">
                             <p class="font-bold">Level 4</p>
-                            <div class="bg-blue-700 p-3 rounded-md"></div>
+                            <div class="bg-blue-900 p-3 rounded-md"></div>
                         </div>
                         <dl class="font-normal">
                             <dd>- Need to enter correct answer</dd>
@@ -499,7 +498,7 @@ onMounted(() => {
             <div>
                 <QuizSideList v-if="relatedQuizzes.length" heading="Related quizzes" :quizzes="relatedQuizzes" />
                 <QuizSideList v-if="categoryQuizzes.length"
-                    :heading="`Based on the ${quizDetails.category ? quizDetails.category.title : 'category'}`"
+                    :heading="`Based on ${quizDetails.category ? quizDetails.category.title : 'the category'}`"
                     :quizzes="categoryQuizzes" />
             </div>
         </div>

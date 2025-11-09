@@ -248,11 +248,11 @@ onMounted(async () => {
                 </select>
 
                 <ButtonSecondary @click="applyFilters">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4  inline" fill="none" viewBox="0 0 24 24"
+                    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4  inline" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L15 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 019 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
-                    </svg>
+                    </svg> -->
                     FILTER
                 </ButtonSecondary>
             </div>
