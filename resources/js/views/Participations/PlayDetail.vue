@@ -107,7 +107,7 @@ onMounted(async () => {
                 </div>
             </div>
         </div>
-        <div class="lg:w-1/4">
+        <aside class="lg:w-1/4">
             <div class="bg-blue-50 border border-blue-300 p-3 mt-5 lg:hidden" id="quiz-mobile-details">
                 <h1 class="text-xl font-semibold">Quiz details</h1>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
@@ -130,6 +130,6 @@ onMounted(async () => {
                 <x-quiz-quick-list heading="Featured quizzes" :quizzes="$featured_quizzes" /> -->
             </div>
             <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
-        </div>
+        </aside>
     </section>
 </template>

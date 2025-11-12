@@ -188,4 +188,82 @@ class WebController extends Controller
 
         return preg_match('/' . implode('|', $crawlers) . '/i', $userAgent);
     }
+
+    /**
+     * Generate dynamic XML sitemap for all published, public quizzes.
+     */
+    public function sitemap()
+    {
+        $staticPages = [
+            ['url' => url('/'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'daily', 'priority' => '1.0'],
+            ['url' => url('/featured'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'daily', 'priority' => '0.9'],
+            ['url' => url('/blog'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '0.7'],
+            ['url' => url('/about'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['url' => url('/contact'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['url' => url('/privacy-policy'), 'lastmod' => now()->toAtomString(), 'changefreq' => 'yearly', 'priority' => '0.3'],
+        ];
+
+        $quizzes = Quiz::where('status', 'published')
+            ->where('private', 0)
+            ->orderBy('updated_at', 'desc')
+            ->select(['id', 'display_id', 'title', 'updated_at'])
+            ->paginate(50000);
+
+        $xml = view('sitemap.xml', [
+            'static_pages' => $staticPages,
+            'quizzes' => $quizzes,
+        ])->render();
+
+        return response($xml, 200)
+            ->header('Content-Type', 'application/xml')
+            ->header('Cache-Control', 'public, max-age=86400');
+    }
+
+    /**
+     * Sitemap index for multiple sitemaps (if > 50k quizzes).
+     */
+    public function sitemapIndex()
+    {
+        $quizCount = Quiz::where('status', 'published')->where('private', 0)->count();
+        $sitemapCount = ceil($quizCount / 50000);
+
+        $sitemaps = [];
+        for ($i = 1; $i <= $sitemapCount; $i++) {
+            $sitemaps[] = [
+                'loc' => url("/sitemap-{$i}.xml"),
+                'lastmod' => now()->toAtomString(),
+            ];
+        }
+
+        $xml = view('sitemap.index', compact('sitemaps'))->render();
+
+        return response($xml, 200)->header('Content-Type', 'application/xml');
+    }
+
+    /**
+     * Safely redirect to internal URLs only.
+     * Prevents open redirect vulnerability.
+     */
+    public function redirect(Request $request)
+    {
+        $redirectTo = $request->query('redirect_to', '/');
+
+        if (!$this->isInternalUrl($redirectTo)) {
+            return redirect('/');
+        }
+
+        return redirect($redirectTo);
+    }
+
+    private function isInternalUrl(string $url): bool
+    {
+        if (preg_match('#^(https?:|//)#i', $url)) {
+            $parsedUrl = parse_url($url);
+            $appHost = parse_url(config('app.url'), PHP_URL_HOST);
+
+            return isset($parsedUrl['host']) && $parsedUrl['host'] === $appHost;
+        }
+
+        return str_starts_with($url, '/') && !str_starts_with($url, '//');
+    }
 }

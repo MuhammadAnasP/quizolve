@@ -1,25 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
-    <meta name="description" content="@yield('description')">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ url()->current() }}">
-    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>@yield('title', 'Quizolve')</title>
+
+    <meta name="description" content="@yield('description', 'Quizolve — Your brains best workout.')">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+
     <!-- Open Graph -->
-    <meta property="og:title" content="@yield('title')">
-    <meta property="og:description" content="@yield('description')">
+    <meta property="og:title" content="@yield('title', 'Quizolve')">
+    <meta property="og:description" content="@yield('description', 'Your brains best workout.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
-    
+    <meta property="og:image" content="@yield('og_image', url('/images/og-default.png'))">
+    <meta property="og:site_name" content="Quizolve">
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title')">
-    <meta name="twitter:description" content="@yield('description')">
-    
-    <!-- Structured Data -->
+    <meta name="twitter:title" content="@yield('title', 'Quizolve')">
+    <meta name="twitter:description" content="@yield('description', 'Your brains best workout.')">
+    <meta name="twitter:image" content="@yield('og_image', url('/images/og-default.png'))">
+    {{-- <meta name="twitter:creator" content="@YourTwitterHandle"> --}}
+
+    <!-- Apple & PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Quizolve">
+    <link rel="apple-touch-icon" href="{{ url('/images/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url('/favicon.ico') }}">
+    <link rel="manifest" href="{{ url('/manifest.json') }}">
+
+    <!-- Preconnect to external domains (fonts, analytics, CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     @yield('structured-data')
     
     <style>

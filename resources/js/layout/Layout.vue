@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../store/authStore';
 import { useMessageStore } from '../store/messageStore';
 
+import axios from 'axios';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
 import Typewriter from '../components/TypeWriter.vue';
@@ -13,6 +14,8 @@ import FlashMessage from '../components/FlashMessage.vue';
 import Instagram from '../components/icons/Instagram.vue';
 import Facebook from '../components/icons/Facebook.vue';
 import Linkedin from '../components/icons/Linkedin.vue';
+
+import logo from '../assets/images/logo/logo.png';
 
 const route = useRoute();
 const router = useRouter();
@@ -24,7 +27,6 @@ const showMobileMenu = ref(false);
 const searchKeyword = ref('');
 const isRandomQuizLoading = ref(false);
 
-// Refs to DOM elements for outside click detection
 const profileMenuRef = ref(null);
 const profileMenuButtonRef = ref(null);
 const mobileMenuRef = ref(null);
@@ -39,7 +41,10 @@ const toggleMobileMenu = () => {
 }
 
 const doSearch = () => {
-    router.push('/search?keyword=' + searchKeyword.value);
+    if (!searchKeyword.value || !searchKeyword.value.trim()) {
+        return;
+    }
+    router.push('/search?keyword=' + encodeURIComponent(searchKeyword.value.trim()));
 }
 
 const playRandom = async () => {
@@ -58,9 +63,10 @@ const playRandom = async () => {
             router.push(`/quiz/play/${response.data.display_id}/${slug}?t=${Date.now()}`);
         }
     } catch (error) {
-        console.error('Random quiz loading failed: ', error);
+        console.error('Random quiz loading failed:', error);
+    } finally {
+        isRandomQuizLoading.value = false;
     }
-    isRandomQuizLoading.value = false;
 }
 
 const doLogout = () => {
@@ -90,15 +96,12 @@ watch(
     }
 );
 
-// Handler to detect clicks outside menus
 const handleClickOutside = (event) => {
     const clickedElement = event.target;
 
-    // Detect screen width to distinguish mobile vs desktop
-    const isMobile = window.innerWidth < 1024; // Tailwind lg breakpoint is 1024px
+    const isMobile = window.innerWidth < 1024;
 
     if (!isMobile) {
-        // Desktop: Close profile menu if clicking outside profile menu and profile button
         if (
             showProfileMenu.value &&
             profileMenuRef.value &&
@@ -109,22 +112,21 @@ const handleClickOutside = (event) => {
             showProfileMenu.value = false;
         }
     } else {
-        // Mobile: Close mobile menu if clicking outside mobile menu, or on a menu item, or toggle button
         if (showMobileMenu.value) {
-            // If click is outside mobile menu and toggle button, close menu
             const clickedInsideMobileMenu = mobileMenuRef.value && mobileMenuRef.value.contains(clickedElement);
             const clickedOnToggleButton = mobileMenuToggleButtonRef.value && mobileMenuToggleButtonRef.value.contains(clickedElement);
 
-            // Also close if clicked on any router-link or button inside mobile menu
-            const clickedOnMenuItem = mobileMenuRef.value && mobileMenuRef.value.querySelectorAll('a, button');
+            const menuItemNodeList = mobileMenuRef.value && mobileMenuRef.value.querySelectorAll('a, button');
             let clickedMenuItem = false;
-            clickedOnMenuItem.forEach(el => {
-                if (el.contains(clickedElement) || el === clickedElement) {
-                    clickedMenuItem = true;
-                }
-            });
+            if (menuItemNodeList) {
+                menuItemNodeList.forEach(el => {
+                    if (el.contains(clickedElement) || el === clickedElement) {
+                        clickedMenuItem = true;
+                    }
+                });
+            }
 
-            if (!clickedInsideMobileMenu && !clickedOnToggleButton || clickedMenuItem) {
+            if ((!clickedInsideMobileMenu && !clickedOnToggleButton) || clickedMenuItem) {
                 showMobileMenu.value = false;
             }
         }
@@ -144,8 +146,8 @@ onBeforeUnmount(() => {
     <nav class="bg-gradient-to-b from-blue-950 to-black p-5 lg:p-6">
         <div class="flex justify-between items-center gap-3">
             <div class="text-white text-lg font-bold">
-                <router-link to="/">
-                    <img width="150" src="../assets/images/logo/logo.png" />
+                <router-link to="/" aria-label="Go to homepage">
+                    <img :src="logo" width="150" alt="Quizolve logo" loading="lazy" />
                 </router-link>
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
@@ -159,11 +161,11 @@ onBeforeUnmount(() => {
                 </router-link>
             </div>
             <div class="relative w-full lg:w-1/3">
-                <form @submit.prevent="doSearch">
-                    <input type="text" v-model="searchKeyword"
+                <form @submit.prevent="doSearch" role="search" aria-label="Search quizzes">
+                    <input type="text" v-model="searchKeyword" aria-label="Search quizzes"
                         class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:font-semibold"
                         placeholder="Search quizzes...">
-                    <button type="submit" class="absolute right-0 top-0 mt-2 mr-4">
+                    <button type="submit" class="absolute right-0 top-0 mt-2 mr-4" aria-label="Search">
                         <Lens class="h-6 w-6 text-gray-500" />
                     </button>
                 </form>
@@ -185,7 +187,7 @@ onBeforeUnmount(() => {
                 </router-link>
                 <div ref="profileMenuButtonRef" @click="toggleProfileMenu" class="relative inline-block text-left">
                     <img width="40" class="cursor-pointer rounded-full" :src="authStore.userData.user_image"
-                        alt="Profile picture">
+                        alt="Profile picture" loading="lazy" />
                     <div v-if="showProfileMenu" ref="profileMenuRef"
                         class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                         <router-link to="/dashboard" v-if="authStore.isLoggedIn && authStore.userData.is_admin"
@@ -219,9 +221,10 @@ onBeforeUnmount(() => {
                     active-class="text-cyan-300 font-semibold">Login</router-link>
             </div>
             <div class="lg:hidden">
-                <button ref="mobileMenuToggleButtonRef" @click="toggleMobileMenu" class="text-white focus:outline-none">
+                <button ref="mobileMenuToggleButtonRef" @click="toggleMobileMenu" class="text-white focus:outline-none"
+                    aria-label="Toggle mobile menu">
                     <img v-if="authStore.isLoggedIn" width="60" class="rounded-full"
-                        :src="authStore.userData.user_image" alt="Profile picture">
+                        :src="authStore.userData.user_image" alt="Profile picture" loading="lazy">
                     <Hamburger v-else class="w-6 h-6" />
                 </button>
             </div>
@@ -290,8 +293,8 @@ onBeforeUnmount(() => {
     <footer class="bg-gradient-to-b from-black to-blue-950 p-5 lg:p-6">
         <div class="flex flex-row justify-between items-start">
             <div>
-                <router-link to="/">
-                    <img width="130" src="../assets/images/logo/logo.png" />
+                <router-link to="/" aria-label="Go to homepage">
+                    <img :src="logo" width="130" alt="Quizolve logo" loading="lazy" />
                 </router-link>
                 <p class="mt-2 text-white">Your brain's best workout!</p>
             </div>

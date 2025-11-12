@@ -16,6 +16,10 @@ Route::get('/privacy-policy', [WebController::class, 'seoPrivacyPolicy'])->name(
 Route::get('/about', [WebController::class, 'seoAbout'])->name('seo.about');
 Route::get('/contact', [WebController::class, 'seoContact'])->name('seo.contact');
 
+Route::get('/sitemap.xml', [WebController::class, 'sitemap'])->name('sitemap');
+Route::get('/sitemap-index.xml', [WebController::class, 'sitemapIndex'])->name('sitemap.index');
+Route::get('/redirect', [WebController::class, 'redirect'])->middleware('throttle:60,1');
+
 Route::get('/mailtemplate', function () {
     return view('emails.welcome', [
         'user' => User::where('email', 'userqz1@yopmail.com')->first(),

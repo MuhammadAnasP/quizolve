@@ -118,7 +118,7 @@ onMounted(async () => {
             </div>
         </div>
 
-        <div class="lg:w-1/4">
+        <aside class="lg:w-1/4">
             <div class="bg-blue-50 border-2 border-blue-800 rounded-md p-3 mt-5">
                 <h1 class="text-xl font-semibold">Quiz types</h1>
 
@@ -146,6 +146,6 @@ onMounted(async () => {
                     </dl>
                 </div>
             </div>
-        </div>
+        </aside>
     </section>
 </template>

@@ -304,7 +304,7 @@ onMounted(() => {
                 </div>
             </div>
         </div>
-        <div class="lg:w-1/4">
+        <aside class="lg:w-1/4">
             <div
                 class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 flex justify-between quiz-overall-rating-block rounded-md">
                 <div class="flex space-x-1 items-center">
@@ -501,6 +501,6 @@ onMounted(() => {
                     :heading="`Based on ${quizDetails.category ? quizDetails.category.title : 'the category'}`"
                     :quizzes="categoryQuizzes" />
             </div>
-        </div>
+        </aside>
     </section>
 </template>

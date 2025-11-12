@@ -69,7 +69,7 @@ onMounted(async () => {
                     </div>
                 </div>
             </div>
-            <div class="lg:w-1/4">
+            <aside class="lg:w-1/4">
                 <div class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 rounded-md">
                     <h1 class="text-xl font-semibold">Difficulty levels - multiple options</h1>
                     <div>
@@ -158,7 +158,7 @@ onMounted(async () => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </aside>
         </section>
 
         <section class="lg:hidden mt-5">

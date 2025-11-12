@@ -1,2 +1,19 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /?*sort=
+Disallow: /?*filter=
+Crawl-delay: 1
+
+User-agent: AdsBot-Google
+Disallow: 
+
+User-agent: Googlebot-Image
+Disallow: 
+
+Sitemap: http://127.0.0.1:8001/sitemap.xml

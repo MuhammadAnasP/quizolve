@@ -59,7 +59,8 @@ onMounted(async () => {
 
             <div class="flex justify-center my-6">
                 <div class="max-w-3xl w-full bg-gray-100 rounded-md overflow-hidden border border-gray-300 shadow-sm">
-                    <img :src="blog.image" alt="Blog image" class="w-full object-contain mx-auto bg-white" />
+                    <img :src="blog.image" alt="Blog image" class="w-full object-contain mx-auto bg-white"
+                        loading="lazy" />
                 </div>
             </div>
 

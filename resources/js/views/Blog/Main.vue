@@ -58,7 +58,7 @@ onMounted(async () => {
                 <router-link :to="'/blog/' + blog.display_id + '/' + $createSlug(blog.title)">
                     <div class="lg:flex gap-5 mb-5 shadow-lg">
                         <div class="lg:w-1/2">
-                            <img class="w-full" :src="blog.image" alt="Blog image">
+                            <img class="w-full" :src="blog.image" alt="Blog image" loading="lazy">
                         </div>
                         <div class="lg:w-1/2 p-3">
                             <h1 class="text-3xl">{{ blog.title }}</h1>
@@ -70,8 +70,8 @@ onMounted(async () => {
                 </router-link>
             </div>
         </div>
-        <div class="lg:w-1/4">
+        <aside class="lg:w-1/4">
             <QuizSideList heading="Latest quizzes" :quizzes="sideList" />
-        </div>
+        </aside>
     </section>
 </template>

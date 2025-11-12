@@ -14,15 +14,24 @@ class Quiz extends Model
         parent::boot();
 
         static::creating(function ($quiz) {
-            $quiz->display_id = self::generateUniqueDisplayId();
+            if (empty($quiz->display_id)) {
+                $quiz->display_id = self::generateUniqueDisplayId();
+            }
         });
     }
 
     private static function generateUniqueDisplayId()
     {
+        $tries = 0;
         do {
-            $display_id = rand(100000, 999999);
-        } while (self::where('display_id', $display_id)->exists());
+            $display_id = random_int(100000, 999999);
+            $exists = self::where('display_id', $display_id)->exists();
+            $tries++;
+            if ($tries > 10) {
+                $display_id = (int) (microtime(true) * 1000) % 900000 + 100000;
+                break;
+            }
+        } while ($exists);
 
         return $display_id;
     }

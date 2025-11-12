@@ -94,9 +94,9 @@ onMounted(async () => {
                     </div>
                 </form>
             </div>
-            <div class="lg:w-1/4">
+            <aside class="lg:w-1/4">
                 <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
-            </div>
+            </aside>
         </section>
     </div>
 </template>
