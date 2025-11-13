@@ -117,6 +117,18 @@ const timerStyle = computed(() => {
     };
 });
 
+const shouldHideResults = computed(() => {
+    if (authStore.isLoggedIn) {
+        return props.quizDetails.hide_results;
+    }
+
+    if (props.quizDetails.hide_results) {
+        return true;
+    }
+
+    return props.quizDetails.points_eligibility === 1;
+});
+
 const selectOption = (option) => {
     currentSelectedValue.value = option.value;
     attended.value.push(currentIndex.value);
@@ -277,7 +289,7 @@ onMounted(async () => {
             <LoginModal v-model:display="showLoginModal" />
 
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
-                :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="multiple_options" />
+                :hideResults="shouldHideResults" :levelUpInfo="levelUpInfo" quizType="multiple_options" />
 
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
 
@@ -322,7 +334,7 @@ onMounted(async () => {
 
                 <div v-if="quizStatus.concluded" class="space-y-4 lg:space-y-0 lg:flex lg:items-center lg:gap-3">
                     <h1 class="text-2xl font-bold text-blue-800 lg:text-left">Quiz completed</h1>
-                    <div v-if="!quizDetails.hide_results" class="flex gap-2 w-full lg:w-auto justify-center">
+                    <div v-if="!shouldHideResults" class="flex gap-2 w-full lg:w-auto justify-center">
                         <ButtonSecondary @click="previousQuestionResult" customClass="flex-1 lg:flex-none">PREV
                         </ButtonSecondary>
                         <ButtonSecondary @click="nextQuestionResult" customClass="flex-1 lg:flex-none">NEXT
@@ -330,8 +342,7 @@ onMounted(async () => {
                     </div>
                     <div class="flex flex-col lg:flex-row gap-3 w-full lg:w-auto">
                         <div class="flex gap-2 w-full lg:w-auto">
-                            <ButtonSecondary v-if="!quizDetails.hide_results"
-                                @click="emits('view-stats', difficultyLevel)"
+                            <ButtonSecondary v-if="!shouldHideResults" @click="emits('view-stats', difficultyLevel)"
                                 customClass="lg:flex-none w-1/2 lg:w-auto">
                                 VIEW STATS
                             </ButtonSecondary>
@@ -356,7 +367,7 @@ onMounted(async () => {
                                 <Settings />
                             </h1>
                         </div>
-                        <h1 v-if="!quizDetails.hide_results" class="text-2xl font-bold min-w-[80px] text-right">
+                        <h1 v-if="!shouldHideResults" class="text-2xl font-bold min-w-[80px] text-right">
                             {{ userScore + '/' + questionCount }}
                         </h1>
                     </div>
@@ -368,10 +379,10 @@ onMounted(async () => {
                         </h1>
                         <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 m-0 p-0" />
                         <h1 :style="timerStyle"
-                            :class="`text-3xl font-bold m-0 p-0 ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                            :class="`text-3xl font-bold m-0 p-0 ${!shouldHideResults ? 'min-w-[100px]' : ''}`">
                             {{ formattedTime }}
                         </h1>
-                        <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold text-right m-0 p-0">
+                        <h1 v-if="!shouldHideResults" class="text-3xl font-bold text-right m-0 p-0">
                             {{ userScore + '/' + questionCount }}
                         </h1>
                     </div>
@@ -400,7 +411,7 @@ onMounted(async () => {
                 <span @click="showLoginModal = true" class="underline cursor-pointer">Click to login</span>.
             </p>
             <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
-                <div v-if="quizStatus.onGoing || !quizDetails.hide_results" class="py-3">
+                <div v-if="quizStatus.onGoing || !shouldHideResults" class="py-3">
                     <div v-if="quizDetails.rich_question">
                         <h1 class="mb-3 text-green-600">Question {{ (currentIndex + 1) }}</h1>
                         <h1 v-html="currentItem.title"
@@ -415,17 +426,22 @@ onMounted(async () => {
                     <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                         @click="selectOption(currentItemOption)" :class="{
                             'bg-gray-200': !isSelected(currentItemOption),
-                            'bg-blue-300': quizDetails.hide_results && isSelected(currentItemOption),
-                            'bg-green-500 text-white': !quizDetails.hide_results && isSelected(currentItemOption) && currentItemOption.is_correct,
-                            'bg-red-500 text-white': !quizDetails.hide_results && isSelected(currentItemOption) && !currentItemOption.is_correct
+                            'bg-blue-300': shouldHideResults && isSelected(currentItemOption),
+                            'bg-green-500 text-white': !shouldHideResults && isSelected(currentItemOption) && currentItemOption.is_correct,
+                            'bg-red-500 text-white': !shouldHideResults && isSelected(currentItemOption) && !currentItemOption.is_correct
                         }" class="my-3 p-5 cursor-pointer border-2 border-blue-800 rounded-md">
                         {{ currentItemOption.label }}
                     </div>
                 </div>
                 <div v-else-if="quizStatus.concluded">
-                    <p v-if="quizDetails.hide_results" class="font-semibold">
+                    <div v-if="shouldHideResults" class="font-semibold">
                         Your answers has been submitted. Thank you for your participation.
-                    </p>
+                        <p v-if="!authStore.isLoggedIn">
+                            <span @click="showLoginModal = true"
+                                class="font-semibold underline text-blue-700 cursor-pointer">Login</span>
+                            and play to check the correct answers and quiz stats.
+                        </p>
+                    </div>
                     <div v-else>
                         <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                             :class="getOptionClass(currentItemOption)"

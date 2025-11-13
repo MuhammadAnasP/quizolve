@@ -266,6 +266,18 @@ const timerStyle = computed(() => {
     };
 });
 
+const shouldHideResults = computed(() => {
+    if (authStore.isLoggedIn) {
+        return props.quizDetails.hide_results;
+    }
+
+    if (props.quizDetails.hide_results) {
+        return true;
+    }
+
+    return props.quizDetails.points_eligibility === 1;
+});
+
 const shuffleArraysInSync = (primaryArray, ...otherArrays) => {
     if (!primaryArray) return;
 
@@ -347,7 +359,7 @@ onMounted(async () => {
         <div class="border-t-2 border-blue-100">
             <LoginModal v-model:display="showLoginModal" />
             <SubmissionModal v-model:display="showSubmissionModal" :submissionType="submissionType"
-                :hideResults="quizDetails.hide_results" :levelUpInfo="levelUpInfo" quizType="guess_and_type" />
+                :hideResults="shouldHideResults" :levelUpInfo="levelUpInfo" quizType="guess_and_type" />
             <SettingsModal v-model:display="showSettingsModal" :quizTime="quizTotalTime" @time-updated="updateTime" />
             <GiveUpModal v-model:display="showGiveUpModal" @give-up="submitQuizResults('give_up')" />
 
@@ -431,8 +443,7 @@ onMounted(async () => {
                     <h1 class="text-2xl font-bold text-blue-800 lg:text-left">Quiz completed</h1>
                     <div class="flex flex-col lg:flex-row gap-3 w-full lg:w-auto">
                         <div class="flex gap-2 w-full lg:w-auto">
-                            <ButtonSecondary v-if="!quizDetails.hide_results"
-                                @click="emits('view-stats', difficultyLevel)"
+                            <ButtonSecondary v-if="!shouldHideResults" @click="emits('view-stats', difficultyLevel)"
                                 customClass="lg:flex-none w-1/2 lg:w-auto">
                                 VIEW STATS
                             </ButtonSecondary>
@@ -457,7 +468,7 @@ onMounted(async () => {
                                 <Settings />
                             </h1>
                         </div>
-                        <h1 v-if="!quizDetails.hide_results" class="text-2xl font-bold min-w-[80px] text-right">
+                        <h1 class="text-2xl font-bold min-w-[80px] text-right">
                             {{ userScore + '/' + (quizData ? quizData.length : 0) }}
                         </h1>
                     </div>
@@ -468,11 +479,10 @@ onMounted(async () => {
                             <Settings />
                         </h1>
                         <Shuffle v-if="quizDetails.shuffle_question" class="text-blue-900 m-0 p-0" />
-                        <h1 :style="timerStyle"
-                            :class="`text-3xl font-bold m-0 p-0 ${!quizDetails.hide_results ? 'min-w-[100px]' : ''}`">
+                        <h1 :style="timerStyle" class="text-3xl font-bold m-0 p-0 min-w-[100px]">
                             {{ formattedTime }}
                         </h1>
-                        <h1 v-if="!quizDetails.hide_results" class="text-3xl font-bold text-right m-0 p-0">
+                        <h1 class="text-3xl font-bold text-right m-0 p-0">
                             {{ userScore + '/' + (quizData ? quizData.length : 0) }}
                         </h1>
                     </div>
@@ -503,7 +513,7 @@ onMounted(async () => {
             </p>
 
             <div v-if="!quizStatus.notStarted" class="pt-3 mt-5 border-t-4 border-blue-800">
-                <table v-if="quizStatus.onGoing || !quizDetails.hide_results"
+                <table v-if="quizStatus.onGoing || !shouldHideResults"
                     class="w-full text-left text-md border border-black">
                     <thead class="text-gray-700 bg-gray-200">
                         <tr class="border border-2">
@@ -528,14 +538,19 @@ onMounted(async () => {
                                 <span v-else>---</span>
                             </td>
                             <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint
-                                }}
+                            }}
                             </td>
                         </tr>
                     </tbody>
                 </table>
-                <p v-if="quizStatus.concluded && quizDetails.hide_results" class="font-semibold">
+                <div v-if="quizStatus.concluded && shouldHideResults" class="font-semibold">
                     Your answers has been submitted. Thank you for your participation.
-                </p>
+                    <p v-if="!authStore.isLoggedIn">
+                        <span @click="showLoginModal = true"
+                            class="font-semibold underline text-blue-700 cursor-pointer">Login</span>
+                        and play to check the correct answers and quiz stats.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
