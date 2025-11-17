@@ -423,7 +423,7 @@ onMounted(async () => {
                 </div>
             </div>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Advanced settings</h1>
             </div>
@@ -493,6 +493,12 @@ onMounted(async () => {
                             <Unlock /> Unlocked — <span class="text-green-500">Users can take this quiz.</span>
                             <span class="hidden lg:block">Click "Lock" to disable access</span>
                         </p>
+                        <p class="text-sm font-semibold text-slate-400">
+                            NOTE: This setting allows you to restrict quiz access as needed.
+                            For private quizzes, participants' attempts will remain hidden from their participation
+                            history until the quiz is locked (concluded). This prevents users from reviewing and sharing
+                            answers before the quiz officially ends.
+                        </p>
                     </div>
                     <div class="mt-4 lg:mt-0">
                         <ButtonSecondary @click="lockOrUnlokQuiz(!quizData.locked)"
@@ -506,7 +512,7 @@ onMounted(async () => {
                     v-model="quizData.configuration.locked_message" />
             </div>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Private quiz settings</h1>
             </div>
@@ -520,7 +526,7 @@ onMounted(async () => {
                     v-model="quizData.hide_results" />
             </div>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz subcategories</h1>
             </div>
@@ -531,7 +537,7 @@ onMounted(async () => {
                     inputClass="subcategory-search-input" />
             </div>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Quiz tags and keywords</h1>
                 <p class="font-semibold text-sm text-slate-400">Use "|" to separate items (maximum 400 characters).</p>
@@ -541,7 +547,7 @@ onMounted(async () => {
                 <TextareaField v-model="quizData.tags" />
             </div>
 
-            <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+            <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
             <div class="mb-4 lg:pl-2">
                 <h1 class="text-xl font-bold">Difficulty levels</h1>
                 <p class="font-semibold text-sm text-slate-400">
@@ -612,7 +618,7 @@ onMounted(async () => {
                     </div>
                 </div>
 
-                <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+                <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
 
                 <div v-if="'multiple_options' === quizDetails.type">
                     <h2 class="text-xl font-bold mb-4 lg:pl-2">Questions and answers</h2>
@@ -635,7 +641,7 @@ onMounted(async () => {
                             </div>
                         </div>
                     </Accordion>
-                    <ButtonSecondary @click="addMtoItem" class="m-2">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addMtoItem" class="lg:mx-2 my-2">+ADD</ButtonSecondary>
                 </div>
 
                 <div v-else>
@@ -651,7 +657,7 @@ onMounted(async () => {
                                 v-model="ipQuestion.content" />
                         </Accordion>
                     </div>
-                    <ButtonSecondary @click="addIpItem" class="m-2">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addIpItem" class="lg:mx-2 my-2">+ADD</ButtonSecondary>
                 </div>
             </div>
 
@@ -704,7 +710,7 @@ onMounted(async () => {
                     </div>
                 </div>
 
-                <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+                <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
                 <div class="mb-4 lg:pl-2">
                     <h1 class="text-xl font-bold">Heading settings</h1>
                 </div>
@@ -726,7 +732,7 @@ onMounted(async () => {
                 </div>
 
                 <div class="quiz-gat-block accordion-block">
-                    <hr class="mb-6 mx-2 border-t-4 border-blue-800">
+                    <hr class="mb-6 lg:mx-2 border-t-4 border-blue-800">
                     <div class="mb-4 lg:pl-2">
                         <h1 class="text-xl font-bold">Answer details</h1>
                     </div>
@@ -748,11 +754,11 @@ onMounted(async () => {
                                 v-model="gatAnswer.content.extra_hint" />
                         </div>
                     </Accordion>
-                    <ButtonSecondary @click="addGatItem" class="m-2">+ADD</ButtonSecondary>
+                    <ButtonSecondary @click="addGatItem" class="lg:mx-2 my-2">+ADD</ButtonSecondary>
                 </div>
             </div>
 
-            <div class="flex justify-end gap-4 mt-5 px-2">
+            <div class="flex justify-end gap-4 mt-5 lg:px-2">
                 <ButtonSecondary @click="doUpdateQuiz('draft')" customClass="lg:w-auto w-1/3">
                     <span v-if="!isDraftButtonLoading">Draft</span>
                     <ButtonLoader v-else />

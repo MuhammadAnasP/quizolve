@@ -62,6 +62,10 @@ onMounted(async () => {
                 <ButtonPrimary>View all</ButtonPrimary>
             </router-link>
         </div>
+        <p class="text-sm font-semibold text-slate-400">
+            NOTE: If you have played a private quiz that isn’t concluded yet, that attempt will be hidden for now. It
+            will appear once the quiz ends.
+        </p>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-md border border-black my-5">
                 <thead class="text-gray-700 bg-gray-200">

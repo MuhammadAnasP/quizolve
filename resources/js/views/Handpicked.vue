@@ -69,7 +69,8 @@ watch(() => route.query.page, (newPage) => {
                 <p v-if="noSubCategotyMatch" class="mb-2 text-orange-600 font-semibold">
                     <span class="font-bold">NOTE:</span>
                     We could not find quizzes matching your subcategory preferences. You can set it from
-                    <a href="/my-profile/edit/preferences" class="text-blue-700 hover:underline">here</a>.
+                    <router-link to="/my-profile/edit/preferences"
+                        class="text-blue-700 hover:underline">here</router-link>.
                 </p>
                 <div v-if="handpickedQuizzes.data.length"
                     class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
@@ -82,8 +83,8 @@ watch(() => route.query.page, (newPage) => {
                 </div>
             </div>
         </div>
-        <Pagination v-if="!isLoading" :currentPage="handpickedQuizzes.current_page" :lastPage="handpickedQuizzes.last_page"
-            @page-change="handlePageChange" />
+        <Pagination v-if="!isLoading" :currentPage="handpickedQuizzes.current_page"
+            :lastPage="handpickedQuizzes.last_page" @page-change="handlePageChange" />
         <Legend />
     </div>
 </template>

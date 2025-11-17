@@ -63,7 +63,12 @@ watch(() => route.query.page, (newPage) => {
 <template>
     <div class="mx-auto">
         <div class="mb-5">
-            <h1 class="text-3xl mb-5">Participated quizzes</h1>
+            <h1 class="text-3xl mb-2">Participated quizzes</h1>
+            <p class="text-sm font-semibold text-slate-400">
+                NOTE: If you have played a private quiz that isn’t concluded yet, that attempt will be hidden for now.
+                It
+                will appear once the quiz ends.
+            </p>
             <Loader v-if="isLoading" />
             <div v-else class="overflow-x-auto">
                 <table class="w-full text-left text-md border border-black my-5">

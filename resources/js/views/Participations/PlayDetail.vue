@@ -3,6 +3,7 @@ import { ref, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import Loader from '../../components/Loader.vue';
+import QuizSideList from '../../components/QuizSideList.vue';
 
 const route = useRoute();
 const answerId = Number(route.params.id);
@@ -10,14 +11,23 @@ const answerId = Number(route.params.id);
 const quizDetails = ref({});
 const questionDetails = ref([]);
 const answerDetails = ref([]);
+
+const sideList = ref([]);
+
 const isLoading = ref(true);
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`/participations/plays/${answerId}`);
-        quizDetails.value = response.data.quiz;
-        questionDetails.value = response.data.questions;
-        answerDetails.value = response.data.answer;
+        const [playResponse, sideListResponse] = await Promise.all([
+            axios.get(`/participations/plays/${answerId}`),
+            axios.get('/quizzes/quick')
+        ]);
+
+        quizDetails.value = playResponse.data.quiz;
+        questionDetails.value = playResponse.data.questions;
+        answerDetails.value = playResponse.data.answer;
+
+        sideList.value = sideListResponse.data;
     } catch (error) {
         console.error('Error fetching participations play data: ', error);
     }
@@ -64,7 +74,7 @@ onMounted(async () => {
                         answerDetails.content_summary.total_score }}</h1>
                 </div>
             </div>
-            <div class="py-5 border-t-2 border-blue-100">
+            <div class="border-t-2 border-blue-100">
                 <div v-if="'multiple_options' === quizDetails.type">
                     <div v-for="(questionDetail, key) in questionDetails" :key="key"
                         class="p-3 bg-blue-50 mb-6 rounded-md border-2 border-blue-800">
@@ -108,7 +118,7 @@ onMounted(async () => {
             </div>
         </div>
         <aside class="lg:w-1/4">
-            <div class="bg-blue-50 border border-blue-300 p-3 mt-5 lg:hidden" id="quiz-mobile-details">
+            <div class="bg-blue-50 border-2 border-blue-800 p-3 mt-5 lg:hidden rounded-md" id="quiz-mobile-details">
                 <h1 class="text-xl font-semibold">Quiz details</h1>
                 <div class="mt-3 border-t-2 border-blue-300 py-2">
                     <p class="font-bold">Time</p>
@@ -124,12 +134,7 @@ onMounted(async () => {
                     </dl>
                 </div>
             </div>
-            <div class="lg:hidden">
-                <!-- <x-quiz-quick-list heading="Subcategory quizzes" :quizzes="$subcategory_quizzes" />
-                <x-quiz-quick-list heading="Category quizzes" :quizzes="$category_quizzes" />
-                <x-quiz-quick-list heading="Featured quizzes" :quizzes="$featured_quizzes" /> -->
-            </div>
-            <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
+            <QuizSideList heading="Latest quizzes" :quizzes="sideList" />
         </aside>
     </section>
 </template>

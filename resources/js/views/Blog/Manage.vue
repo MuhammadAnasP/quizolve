@@ -9,6 +9,7 @@ import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 import Loader from '../../components/Loader.vue';
 import RichTextEditor from '../../components/RichTextEditor.vue';
+import QuizSideList from '../../components/QuizSideList.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -20,6 +21,9 @@ const blogData = reactive({
     content: '',
     image: ''
 });
+
+const sideList = ref([]);
+
 const isLoading = ref(true);
 const isButtonLoading = ref(false);
 
@@ -57,11 +61,20 @@ const loadImageValue = (image) => {
 onMounted(async () => {
     try {
         if (displayId) {
-            const response = await axios.get(`/blogs/${displayId}`);
-            blogData.title = response.data.title;
-            blogData.highlighted_content = response.data.highlighted_content;
-            blogData.content = response.data.content;
-            blogData.image = response.data.image;
+            const [blogResponse, sideListResponse] = await Promise.all([
+                axios.get(`/blogs/${displayId}`),
+                axios.get('/quizzes/quick')
+            ]);
+
+            blogData.title = blogResponse.data.title;
+            blogData.highlighted_content = blogResponse.data.highlighted_content;
+            blogData.content = blogResponse.data.content;
+            blogData.image = blogResponse.data.image;
+
+            sideList.value = sideListResponse.data;
+        } else {
+            const sideListResponse = await axios.get('/quizzes/quick');
+            sideList.value = sideListResponse.data;
         }
         isLoading.value = false;
     } catch {
@@ -80,9 +93,11 @@ onMounted(async () => {
                     <InputField label="Title" v-model="blogData.title" :errors="errors.title" />
                     <TextareaField label="Highlight content" v-model="blogData.highlighted_content"
                         :errors="errors.highlighted_content" />
-                    <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content" :imageUpload="false" />
+                    <RichTextEditor label="Content" v-model="blogData.content" :errors="errors.content"
+                        :imageUpload="false" />
                     <div class="w-full lg:w-1/3 mb-6 lg:mb-0">
-                        <FileUpload v-if="displayId" type="blog" mode="edit" :id="displayId" :imageName="blogData.image" />
+                        <FileUpload v-if="displayId" type="blog" mode="edit" :id="displayId"
+                            :imageName="blogData.image" />
                         <FileUpload v-else type="blog" mode="add" :imageName="blogData.image"
                             @item-image="loadImageValue" />
                     </div>
@@ -95,7 +110,7 @@ onMounted(async () => {
                 </form>
             </div>
             <aside class="lg:w-1/4">
-                <!-- <x-quiz-quick-list heading="Latest quizzes" :quizzes="$latest_quizzes" /> -->
+                <QuizSideList heading="Latest quizzes" :quizzes="sideList" />
             </aside>
         </section>
     </div>

@@ -76,7 +76,7 @@ const handleDragHandleMouseDown = (event) => {
 </script>
 
 <template>
-    <div class="accordion-item border-b border-gray-300 m-2 transition-all duration-200 ease-in-out transform" :class="{
+    <div class="accordion-item border-b border-gray-300 lg:mx-2 my-2 transition-all duration-200 ease-in-out transform" :class="{
         'opacity-60 scale-105 shadow-lg border-blue-500 bg-blue-50': isDragging,
         'border-green-400 bg-green-50 shadow-md': isDragOver && !isDragging,
         'hover:bg-gray-50': !isDragging && !isDragOver

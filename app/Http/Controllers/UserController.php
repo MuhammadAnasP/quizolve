@@ -768,8 +768,21 @@ class UserController extends Controller
             ->selectRaw('avg(rating) as rating, count(*) as rating_count')
             ->first();
 
+        $user_plays = Answer::where('user_id', $user_id)
+            ->whereHas('quiz', function ($q) {
+                $q->where(function ($q2) {
+                    $q2->where('private', 0)
+                        ->orWhere('locked', 1);
+                });
+            })
+            ->with(['quiz'])
+            ->select('id', 'level', 'content', 'created_at', 'quiz_id')
+            ->latest()
+            ->take(10)
+            ->get();
+
         $data = [
-            'user_plays' => Answer::where('user_id', $user_id)->with(['quiz'])->select('id', 'level', 'content', 'created_at', 'quiz_id')->latest()->take(10)->get(),
+            'user_plays' => $user_plays,
             'quiz_stats' => [
                 'quizzes'    => $quizzes,
                 'plays'      => $plays,
@@ -791,7 +804,18 @@ class UserController extends Controller
      */
     public function get_participated_play_list()
     {
-        $data = Answer::where('user_id', Auth::id())->with(['quiz'])->select('id', 'level', 'content', 'created_at', 'quiz_id')->latest()->paginate(20);
+        $data = Answer::where('user_id', Auth::id())
+            ->whereHas('quiz', function ($q) {
+                $q->where(function ($q2) {
+                    $q2->where('private', false)
+                        ->orWhere('locked', true);
+                });
+            })
+            ->with(['quiz'])
+            ->select('id', 'level', 'content', 'created_at', 'quiz_id')
+            ->latest()
+            ->paginate(20);
+
         return response()->json($data);
     }
 
@@ -804,6 +828,12 @@ class UserController extends Controller
     public function get_participated_play_details($id)
     {
         $answer = Answer::with('quiz')->findOrFail($id);
+
+        if ($answer->quiz->private && ! $answer->quiz->locked) {
+            return response()->json([
+                'error' => 'Details for this quiz attempt will be available once the quiz is concluded.'
+            ], 403);
+        }
 
         $content = json_decode($answer->content, true);
 
