@@ -126,11 +126,9 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(appQuiz, key) in appQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'draft' !== appQuiz.status"
-                                :to="`/dashboard/quiz/${appQuiz.display_id}`">
+                            <router-link :to="`/dashboard/quiz/${appQuiz.display_id}`">
                                 {{ appQuiz.title }}
                             </router-link>
-                            <p v-else>{{ appQuiz.title }}</p>
                             <p v-if="appQuiz.user" class="text-md font-semibold text-blue-800 hover:underline">
                                 [ <router-link
                                     :to="'/profile/' + appQuiz.user.display_id + '/' + $createSlug(appQuiz.user.username)">
@@ -165,8 +163,7 @@ onMounted(async () => {
                         </td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <router-link v-if="'draft' !== appQuiz.status"
-                                    :to="`/dashboard/quiz/${appQuiz.display_id}`">
+                                <router-link :to="`/dashboard/quiz/${appQuiz.display_id}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link :to="`/quiz/edit/${appQuiz.display_id}`">

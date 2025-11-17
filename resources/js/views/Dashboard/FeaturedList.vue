@@ -65,11 +65,9 @@ watch(() => route.query.page, (newPage) => {
                         <tr v-for="(appFeatured, key) in appFeaturedQuizzes.data" :key="key"
                             class="odd:bg-white even:bg-gray-100">
                             <td class="p-3">
-                                <router-link v-if="'draft' !== appFeatured.status"
-                                    :to="`/dashboard/quiz/${appFeatured.display_id}`">
+                                <router-link :to="`/dashboard/quiz/${appFeatured.display_id}`">
                                     {{ appFeatured.title }}
                                 </router-link>
-                                <p v-else>{{ appFeatured.title }}</p>
                                 <p v-if="appFeatured.user" class="text-md font-semibold text-blue-800 hover:underline">
                                     [ <router-link
                                         :to="'/profile/' + appFeatured.user.display_id + '/' + $createSlug(appFeatured.user.username)">
@@ -100,8 +98,7 @@ watch(() => route.query.page, (newPage) => {
                             </td>
                             <td class="p-3 align-middle">
                                 <div class="flex justify-end items-center gap-3">
-                                    <router-link v-if="'draft' !== appFeatured.status"
-                                        :to="`/dashboard/quiz/${appFeatured.display_id}`">
+                                    <router-link :to="`/dashboard/quiz/${appFeatured.display_id}`">
                                         <Eye class="w-6 h-6" />
                                     </router-link>
                                     <router-link :to="`/quiz/edit/${appFeatured.display_id}`">

@@ -91,10 +91,8 @@ onMounted(async () => {
                 <tbody class="p-3">
                     <tr v-for="(userQuiz, key) in userQuizzes" :key="key" class="odd:bg-white even:bg-gray-100">
                         <td class="p-3">
-                            <router-link v-if="'draft' !== userQuiz.status"
-                                :to="`/contributions/quiz/${userQuiz.display_id}`"
+                            <router-link :to="`/contributions/quiz/${userQuiz.display_id}`"
                                 class="font-semibold hover:underline">{{ userQuiz.title }}</router-link>
-                            <p v-else>{{ userQuiz.title }}</p>
                             <p class="text-xs text-gray-500">{{ userQuiz.type.toUpperCase().replace(/_/g, ' ') }}</p>
                             <p v-if="userQuiz.private" class="text-xs text-red-500 font-semibold">
                                 PRIVATE
@@ -107,8 +105,7 @@ onMounted(async () => {
                         </td>
                         <td class="p-3 align-middle">
                             <div class="flex justify-end items-center gap-3">
-                                <router-link v-if="'draft' !== userQuiz.status"
-                                    :to="`/contributions/quiz/${userQuiz.display_id}`">
+                                <router-link :to="`/contributions/quiz/${userQuiz.display_id}`">
                                     <Eye class="w-6 h-6" />
                                 </router-link>
                                 <router-link :to="`/quiz/edit/${userQuiz.display_id}`">

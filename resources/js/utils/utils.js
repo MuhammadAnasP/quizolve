@@ -156,6 +156,14 @@ export function getTimeElapsedString(datetime, full = false) {
     return 'just now';
 }
 
+export function getSampleQuizzes(type = 'guess_and_type') {
+    var slug = '/quiz/play/212129/days-of-a-week';
+    if (type === 'multiple_options') {
+        slug = '/quiz/play/281756/countries-and-capitals';
+    }
+    return slug;
+}
+
 export function getTopics() {
     return [
         'Cricket',

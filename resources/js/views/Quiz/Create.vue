@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { getQuizTypes } from '../../utils/utils';
+import { getQuizTypes, getSampleQuizzes } from '../../utils/utils';
 
 import InputField from '../../components/InputField.vue';
 import SelectField from '../../components/SelectField.vue';
@@ -125,7 +125,7 @@ onMounted(async () => {
                 <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Guess and type</p>
-                        <a href="#" target="_blank">
+                        <a :href="getSampleQuizzes('guess_and_type')" target="_blank">
                             <Play />
                         </a>
                     </div>
@@ -137,7 +137,7 @@ onMounted(async () => {
                 <div class="mt-3 border-t-2 border-blue-800 py-2">
                     <div class="flex justify-between">
                         <p class="font-bold">Multiple options</p>
-                        <a href="#" target="_blank">
+                        <a :href="getSampleQuizzes('multiple_options')" target="_blank">
                             <Play />
                         </a>
                     </div>
