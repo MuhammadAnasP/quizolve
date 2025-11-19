@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-require_once app_path('Helpers/helpers.php');
+require_once app_path('Helpers/Helpers.php');
 
 class QuizController extends Controller
 {

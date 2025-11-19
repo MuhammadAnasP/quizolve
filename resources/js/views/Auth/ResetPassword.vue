@@ -9,6 +9,7 @@ import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 import FlashMessage from '../../components/FlashMessage.vue';
 import TypeWriter from '../../components/TypeWriter.vue';
+import Logo from '../../components/icons/Logo.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -113,7 +114,8 @@ onMounted(async () => {
                             <div class="flex-auto p-1">
                                 <form v-if="!tokenExpired" @submit.prevent="doReset">
                                     <p>Email : <span class="font-semibold">{{ email }}</span></p>
-                                    <InputField type="password" label="Password" v-model="password" :errors="errors.password" />
+                                    <InputField type="password" label="Password" v-model="password"
+                                        :errors="errors.password" />
                                     <InputField type="password" label="Confirm password" v-model="password_confirmation"
                                         :errors="errors.password_confirmation" />
                                     <ButtonPrimary customClass="mt-2">
@@ -132,7 +134,8 @@ onMounted(async () => {
                     <div
                         class="hidden lg:flex w-full lg:w-6/12 bg-black items-center justify-center min-h-[80vh] sticky top-0 px-3 lg:px-0">
                         <div class="flex flex-col items-center space-y-6 text-white w-full mx-6">
-                            <img src="../../assets/images/logo/logo.png" alt="Logo" class="w-32 h-auto" />
+                            <!-- <img src="../../assets/images/logo/logo.png" alt="Logo" class="w-32 h-auto" /> -->
+                            <Logo />
                             <TypeWriter mode="informative" />
                         </div>
                     </div>

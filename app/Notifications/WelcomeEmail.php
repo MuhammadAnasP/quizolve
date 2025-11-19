@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class WelcomeEmail extends Notification // Need implements ShouldQueue in production
+class WelcomeEmail extends Notification implements ShouldQueue
 {
     use Queueable;
 

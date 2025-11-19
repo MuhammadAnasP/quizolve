@@ -7,6 +7,7 @@ import ButtonPrimary from '../components/ButtonPrimary.vue';
 import FlashMessage from '../components/FlashMessage.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
 import TypeWriter from '../components/TypeWriter.vue';
+import Logo from '../components/icons/Logo.vue';
 
 const formData = reactive({
     name: '',
@@ -103,7 +104,8 @@ const doContact = async () => {
                     <div
                         class="hidden lg:flex w-full lg:w-6/12 bg-black items-center justify-center min-h-[80vh] sticky top-0 px-3 lg:px-0">
                         <div class="flex flex-col items-center space-y-6 text-white w-full mx-6">
-                            <img src="../assets/images/logo/logo.png" alt="Logo" class="w-32 h-auto" />
+                            <!-- <img src="../assets/images/logo/logo.png" alt="Logo" class="w-32 h-auto" /> -->
+                            <Logo />
                             <TypeWriter mode="informative" />
                         </div>
                     </div>

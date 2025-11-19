@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class CustomResetPassword extends Notification // Need implements ShouldQueue in production
+class CustomResetPassword extends Notification implements ShouldQueue
 {
     use Queueable;
 
