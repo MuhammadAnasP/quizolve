@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 25, 2025 at 04:46 PM
+-- Generation Time: Nov 26, 2025 at 06:08 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,8 @@ CREATE TABLE `answers` (
 --
 
 INSERT INTO `answers` (`id`, `user_id`, `quiz_id`, `level`, `content`, `points_credited`, `created_at`, `updated_at`) VALUES
-(387, 0, 64, 'level_one', '{\"user_score\":0,\"total_score\":27,\"user_time\":180,\"user_time_ms\":180000,\"total_time\":\"180\",\"result\":{\"869\":\"false\",\"870\":\"false\",\"871\":\"false\",\"872\":\"false\",\"873\":\"false\",\"874\":\"false\",\"875\":\"false\",\"876\":\"false\",\"877\":\"false\",\"878\":\"false\",\"879\":\"false\",\"880\":\"false\",\"881\":\"false\",\"882\":\"false\",\"883\":\"false\",\"884\":\"false\",\"885\":\"false\",\"886\":\"false\",\"887\":\"false\",\"888\":\"false\",\"889\":\"false\",\"890\":\"false\",\"891\":\"false\",\"892\":\"false\",\"893\":\"false\",\"894\":\"false\",\"895\":\"false\"},\"display_order\":[869,870,871,872,873,874,875,876,877,878,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895],\"time_increased\":false}', 0.00, '2025-11-23 05:58:17', '2025-11-23 05:58:17');
+(387, 0, 64, 'level_one', '{\"user_score\":0,\"total_score\":27,\"user_time\":180,\"user_time_ms\":180000,\"total_time\":\"180\",\"result\":{\"869\":\"false\",\"870\":\"false\",\"871\":\"false\",\"872\":\"false\",\"873\":\"false\",\"874\":\"false\",\"875\":\"false\",\"876\":\"false\",\"877\":\"false\",\"878\":\"false\",\"879\":\"false\",\"880\":\"false\",\"881\":\"false\",\"882\":\"false\",\"883\":\"false\",\"884\":\"false\",\"885\":\"false\",\"886\":\"false\",\"887\":\"false\",\"888\":\"false\",\"889\":\"false\",\"890\":\"false\",\"891\":\"false\",\"892\":\"false\",\"893\":\"false\",\"894\":\"false\",\"895\":\"false\"},\"display_order\":[869,870,871,872,873,874,875,876,877,878,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895],\"time_increased\":false}', 0.00, '2025-11-23 05:58:17', '2025-11-23 05:58:17'),
+(388, 0, 114, 'level_one', '{\"user_score\":0,\"total_score\":6,\"user_time\":15,\"user_time_ms\":15000,\"total_time\":\"15\",\"result\":{\"1954\":\"false\",\"1955\":\"false\",\"1956\":\"false\",\"1957\":\"false\",\"1958\":\"false\",\"1959\":\"false\"},\"display_order\":[1954,1955,1956,1957,1958,1959],\"time_increased\":false}', 0.00, '2025-11-26 09:40:29', '2025-11-26 09:40:29');
 
 -- --------------------------------------------------------
 
@@ -96,8 +97,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('313756e5199032b4f1850a42ce33d1b2', 'i:1;', 1764076494),
-('313756e5199032b4f1850a42ce33d1b2:timer', 'i:1764076494;', 1764076494);
+('313756e5199032b4f1850a42ce33d1b2', 'i:1;', 1764174379),
+('313756e5199032b4f1850a42ce33d1b2:timer', 'i:1764174379;', 1764174379);
 
 -- --------------------------------------------------------
 
@@ -2045,7 +2046,117 @@ INSERT INTO `questions` (`id`, `quiz_id`, `title`, `content`, `display_order`, `
 (1945, 112, 'Argon', '{\"hint\":\"Ar\",\"answer\":\"Argon\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:15:51', '2025-11-25 10:15:51'),
 (1946, 112, 'Krypton', '{\"hint\":\"Kr\",\"answer\":\"Krypton\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:15:51', '2025-11-25 10:15:51'),
 (1947, 112, 'Xenon', '{\"hint\":\"Xe\",\"answer\":\"Xenon\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:15:51', '2025-11-25 10:15:51'),
-(1948, 112, 'Radon', '{\"hint\":\"Rn\",\"answer\":\"Radon\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:15:51', '2025-11-25 10:15:51');
+(1948, 112, 'Radon', '{\"hint\":\"Rn\",\"answer\":\"Radon\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:15:51', '2025-11-25 10:15:51'),
+(1949, 113, 'Fluorine', '{\"hint\":\"F\",\"answer\":\"Fluorine\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:45:41', '2025-11-25 10:45:41'),
+(1950, 113, 'Chlorine', '{\"hint\":\"Cl\",\"answer\":\"Chlorine\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:45:41', '2025-11-25 10:45:41'),
+(1951, 113, 'Bromine', '{\"hint\":\"Br\",\"answer\":\"Bromine\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:45:41', '2025-11-25 10:45:41'),
+(1952, 113, 'Iodine', '{\"hint\":\"I\",\"answer\":\"Iodine\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:45:41', '2025-11-25 10:45:41'),
+(1953, 113, 'Astatine', '{\"hint\":\"At\",\"answer\":\"Astatine\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:45:41', '2025-11-25 10:45:41'),
+(1954, 114, 'Lithium', '{\"hint\":\"Li\",\"answer\":\"Lithium\",\"extra_match\":null,\"extra_hint\":null}', 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1955, 114, 'Sodium', '{\"hint\":\"Na\",\"answer\":\"Sodium\",\"extra_match\":null,\"extra_hint\":null}', 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1956, 114, 'Potassium', '{\"hint\":\"K\",\"answer\":\"Potassium\",\"extra_match\":null,\"extra_hint\":null}', 3, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1957, 114, 'Rubidium', '{\"hint\":\"Rb\",\"answer\":\"Rubidium\",\"extra_match\":null,\"extra_hint\":null}', 4, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1958, 114, 'Cesium', '{\"hint\":\"Cs\",\"answer\":\"Cesium\",\"extra_match\":null,\"extra_hint\":null}', 5, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1959, 114, 'Francium', '{\"hint\":\"Fr\",\"answer\":\"Francium\",\"extra_match\":null,\"extra_hint\":null}', 6, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:48:31', '2025-11-26 09:40:29'),
+(1960, 115, 'Canada', '{\"hint\":\"Second-largest country in the world by land area\",\"answer\":\"Canada\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1961, 115, 'France', '{\"hint\":\"Famous for the Eiffel Tower and French cuisine\",\"answer\":\"France\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1962, 115, 'Germany', '{\"hint\":\"Known for its engineering, cars, and Oktoberfest\",\"answer\":\"Germany\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1963, 115, 'Italy', '{\"hint\":\"Home of Rome, pasta, and Renaissance art\",\"answer\":\"Italy\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1964, 115, 'Japan', '{\"hint\":\"An island nation in East Asia known for technology and sushi\",\"answer\":\"Japan\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1965, 115, 'United Kingdom', '{\"hint\":\"Includes England, Scotland, Wales, and Northern Ireland\",\"answer\":\"United Kingdom\",\"extra_match\":\"UK\",\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1966, 115, 'United States', '{\"hint\":\"Largest economy in the G7, located in North America\",\"answer\":\"United States\",\"extra_match\":\"US\",\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 10:56:13', '2025-11-25 10:56:13'),
+(1967, 116, 'Red', '{\"hint\":\"Primary\",\"answer\":\"Red\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1968, 116, 'Blue', '{\"hint\":\"Primary\",\"answer\":\"Blue\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1969, 116, 'Yellow', '{\"hint\":\"Primary\",\"answer\":\"Yellow\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1970, 116, 'Green', '{\"hint\":\"Secondary\",\"answer\":\"Green\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1971, 116, 'Orange', '{\"hint\":\"Secondary\",\"answer\":\"Orange\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1972, 116, 'Purple', '{\"hint\":\"Secondary\",\"answer\":\"Purple\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:13:05', '2025-11-25 11:13:05'),
+(1973, 117, 'Meter (m)', '{\"hint\":\"The SI unit of length; roughly the distance light travels in 1\\/299,792,458 seconds\",\"answer\":\"Meter (m)\",\"extra_match\":\"Meter\",\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1974, 117, 'Kilogram (kg)', '{\"hint\":\"The SI unit of mass; originally defined by a platinum-iridium cylinder\",\"answer\":\"Kilogram (kg)\",\"extra_match\":\"Kilogram\",\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1975, 117, 'Second (s)', '{\"hint\":\"The SI unit of time; based on the vibrations of cesium atoms\",\"answer\":\"Second (s)\",\"extra_match\":\"Second\",\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1976, 117, 'Ampere (A)', '{\"hint\":\"The SI unit of electric current\",\"answer\":\"Ampere (A)\",\"extra_match\":\"Ampere\",\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1977, 117, 'Kelvin (K)', '{\"hint\":\"The SI unit of temperature; absolute zero is 0 K\",\"answer\":\"Kelvin (K)\",\"extra_match\":\"Kelvin\",\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1978, 117, 'Mole (mol)', '{\"hint\":\"The SI unit of amount of substance; 1 mole contains Avogadro\\u2019s number of particles\",\"answer\":\"Mole (mol)\",\"extra_match\":\"Mole\",\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1979, 117, 'Candela (cd)', '{\"hint\":\"The SI unit of luminous intensity; measures brightness of light\",\"answer\":\"Candela (cd)\",\"extra_match\":\"Candela\",\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:23:31', '2025-11-25 11:23:31'),
+(1980, 118, 'Solid', '{\"hint\":\"Has a fixed shape and volume; particles are tightly packed and vibrate in place\",\"answer\":\"Solid\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:29:48', '2025-11-25 11:29:48'),
+(1981, 118, 'Liquid', '{\"hint\":\"Has a fixed volume but takes the shape of its container; particles are close but can move past each other\",\"answer\":\"Liquid\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:29:48', '2025-11-25 11:29:48'),
+(1982, 118, 'Gas', '{\"hint\":\"Has neither fixed shape nor fixed volume; particles move freely and spread out to fill any container\",\"answer\":\"Gas\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:29:48', '2025-11-25 11:29:48'),
+(1983, 118, 'Plasma', '{\"hint\":\"An ionized gas found in stars and neon lights; particles carry electric charge and move very fast\",\"answer\":\"Plasma\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 11:29:48', '2025-11-25 11:29:48'),
+(1984, 119, 'Andorra', '{\"hint\":\"A tiny country in the Pyrenees mountains between France and Spain\",\"answer\":\"Andorra\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1985, 119, 'Austria', '{\"hint\":\"Famous for Vienna and alpine skiing\",\"answer\":\"Austria\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1986, 119, 'Belarus', '{\"hint\":\"Located east of Poland, known for its forests and Minsk\",\"answer\":\"Belarus\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1987, 119, 'Czech Republic', '{\"hint\":\"Home of Prague and historic Bohemia\",\"answer\":\"Czech Republic\",\"extra_match\":\"Czechia\",\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1988, 119, 'Hungary', '{\"hint\":\"Famous for Budapest and Lake Balaton\",\"answer\":\"Hungary\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1989, 119, 'Liechtenstein', '{\"hint\":\"A very small country between Switzerland and Austria\",\"answer\":\"Liechtenstein\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1990, 119, 'Luxembourg', '{\"hint\":\"Small wealthy nation bordered by Belgium, France, and Germany\",\"answer\":\"Luxembourg\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1991, 119, 'North Macedonia', '{\"hint\":\"Located in the Balkans, with Skopje as its capital\",\"answer\":\"North Macedonia\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1992, 119, 'San Marino', '{\"hint\":\"Enclosed within Italy; one of the world\\u2019s oldest republics\",\"answer\":\"San Marino\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1993, 119, 'Serbia', '{\"hint\":\"Balkan country with Belgrade as its capital\",\"answer\":\"Serbia\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1994, 119, 'Slovakia', '{\"hint\":\"Landlocked country with Bratislava and the Tatra mountains\",\"answer\":\"Slovakia\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1995, 119, 'Switzerland', '{\"hint\":\"Famous for Alps, chocolate, and banking\",\"answer\":\"Switzerland\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1996, 119, 'Kosovo', '{\"hint\":\"Declared independence from Serbia in 2008; landlocked in the Balkans\",\"answer\":\"Kosovo\",\"extra_match\":null,\"extra_hint\":null}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-25 12:20:49', '2025-11-25 12:20:49'),
+(1997, 120, 'Brunei Darussalam', '{\"hint\":\"Known for its wealth and the long-reigning Sultan\",\"answer\":\"Brunei Darussalam\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:00:22', '2025-11-26 03:00:22'),
+(1998, 120, 'Cambodia', '{\"hint\":\"Home to Angkor Wat, one of the largest religious monuments in the world\",\"answer\":\"Cambodia\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:00:22', '2025-11-26 03:00:22'),
+(1999, 120, 'Indonesia', '{\"hint\":\"Its main island of Java is the most populous island on Earth\",\"answer\":\"Indonesia\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:00:22', '2025-11-26 03:00:22'),
+(2000, 120, 'Lao People’s Democratic Republic', '{\"hint\":\"The only landlocked country in Southeast Asia\",\"answer\":\"Lao People\\u2019s Democratic Republic\",\"extra_match\":\"Laos\",\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:00:22', '2025-11-26 03:00:22'),
+(2001, 120, 'Malaysia', '{\"hint\":\"Known for the Petronas Twin Towers\",\"answer\":\"Malaysia\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2002, 120, 'Myanmar', '{\"hint\":\"Formerly known as Burma\",\"answer\":\"Myanmar\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2003, 120, 'Philippines', '{\"hint\":\"Known for its beaches, jeepneys, and the capital city, Manila\",\"answer\":\"Philippines\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2004, 120, 'Singapore', '{\"hint\":\"Known for its strict cleanliness, modern skyline, and Merlion statue\",\"answer\":\"Singapore\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2005, 120, 'Thailand', '{\"hint\":\"Known for Bangkok, beautiful temples, and spicy cuisine\",\"answer\":\"Thailand\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2006, 120, 'Vietnam', '{\"hint\":\"Famous for Ha Long Bay and its long S-shaped coastline\",\"answer\":\"Vietnam\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 03:04:20', '2025-11-26 03:04:20'),
+(2007, 121, 'Argentina', '{\"hint\":\"Home of tango, Patagonia, and the Pampas\",\"answer\":\"Argentina\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:00:39', '2025-11-26 11:00:39'),
+(2008, 121, 'Bolivia', '{\"hint\":\"Landlocked nation with Lake Titicaca and the Uyuni salt flats\",\"answer\":\"Bolivia\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2009, 121, 'Brazil', '{\"hint\":\"Largest country in South America; famous for the Amazon and Carnival\",\"answer\":\"Brazil\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2010, 121, 'Chile', '{\"hint\":\"Long, narrow country stretching along the Andes and the Pacific\",\"answer\":\"Chile\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2011, 121, 'Colombia', '{\"hint\":\"The only South American country with coasts on both the Pacific and Caribbean\",\"answer\":\"Colombia\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2012, 121, 'Ecuador', '{\"hint\":\"Named for the equator; gateway to the Gal\\u00e1pagos Islands\",\"answer\":\"Ecuador\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2013, 121, 'Guyana', '{\"hint\":\"English-speaking nation known for rainforests and Kaieteur Falls\",\"answer\":\"Guyana\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2014, 121, 'Paraguay', '{\"hint\":\"Landlocked country where Guaran\\u00ed is widely spoken\",\"answer\":\"Paraguay\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2015, 121, 'Peru', '{\"hint\":\"Home of Machu Picchu and ancient Inca civilization\",\"answer\":\"Peru\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2016, 121, 'Suriname', '{\"hint\":\"Small Dutch-speaking country with dense jungle and diverse culture\",\"answer\":\"Suriname\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2017, 121, 'Uruguay', '{\"hint\":\"Known for beaches, mate culture, and high quality of life\",\"answer\":\"Uruguay\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2018, 121, 'Venezuela', '{\"hint\":\"Home to Angel Falls, the world\\u2019s tallest waterfall\",\"answer\":\"Venezuela\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:03:33', '2025-11-26 11:03:33'),
+(2019, 122, 'Russia', '{\"hint\":\"The largest country in the world, spanning Eastern Europe and northern Asia\",\"answer\":\"Russia\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2020, 122, 'Canada', '{\"hint\":\"Second largest, known for its immense wilderness and countless lakes\",\"answer\":\"Canada\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2021, 122, 'China', '{\"hint\":\"The biggest country in East Asia with diverse landscapes and climates\",\"answer\":\"China\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2022, 122, 'United States', '{\"hint\":\"Includes the mainland plus Alaska, one of the most expansive regions on Earth\",\"answer\":\"United States\",\"extra_match\":\"US\",\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2023, 122, 'Brazil', '{\"hint\":\"The largest country in South America and home to most of the Amazon Rainforest\",\"answer\":\"Brazil\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2024, 122, 'Australia', '{\"hint\":\"A country and continent known for deserts, reefs, and unique wildlife\",\"answer\":\"Australia\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2025, 122, 'India', '{\"hint\":\"One of the largest and most populous countries, stretching from the Himalayas to coastal plains\",\"answer\":\"India\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2026, 122, 'Argentina', '{\"hint\":\"Second largest in South America, featuring Patagonia and the Pampas\",\"answer\":\"Argentina\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2027, 122, 'Kazakhstan', '{\"hint\":\"A vast landlocked country in Central Asia and part of Eastern Europe\",\"answer\":\"Kazakhstan\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2028, 122, 'Algeria', '{\"hint\":\"Africa\\u2019s largest country, dominated by the Sahara Desert\",\"answer\":\"Algeria\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:14:44', '2025-11-26 11:14:44'),
+(2029, 123, 'New moon', '{\"hint\":\"The Moon is between Earth and the Sun; its illuminated side faces away from us.\",\"answer\":\"New moon\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:23', '2025-11-26 11:20:23'),
+(2030, 123, 'Waxing crescent', '{\"hint\":\"A small sliver of the Moon becomes visible on the right side.\",\"answer\":\"Waxing crescent\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2031, 123, 'First quarter', '{\"hint\":\"Half of the Moon\\u2019s disk is illuminated on the right.\",\"answer\":\"First quarter\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2032, 123, 'Waxing gibbous', '{\"hint\":\"More than half of the Moon is illuminated as it approaches full.\",\"answer\":\"Waxing gibbous\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2033, 123, 'Full moon', '{\"hint\":\"The entire face of the Moon is illuminated and fully visible.\",\"answer\":\"Full moon\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2034, 123, 'Waning gibbous', '{\"hint\":\"The illumination decreases, starting from the right side.\",\"answer\":\"Waning gibbous\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2035, 123, 'Last quarter', '{\"hint\":\"Half of the Moon is lit on the left side.\",\"answer\":\"Last quarter\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2036, 123, 'Waning crescent', '{\"hint\":\"Only a thin crescent on the left side remains before returning to New Moon.\",\"answer\":\"Waning crescent\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:20:24', '2025-11-26 11:20:24'),
+(2037, 124, 'Circle', '{\"hint\":\"A perfectly round shape with no edges or corners.\",\"answer\":\"Circle\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2038, 124, 'Square', '{\"hint\":\"Four equal sides and four right angles.\",\"answer\":\"Square\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2039, 124, 'Rectangle', '{\"hint\":\"Opposite sides equal with four right angles.\",\"answer\":\"Rectangle\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2040, 124, 'Triangle', '{\"hint\":\"Three sides and three angles.\",\"answer\":\"Triangle\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2041, 124, 'Pentagon', '{\"hint\":\"Five-sided polygon.\",\"answer\":\"Pentagon\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2042, 124, 'Hexagon', '{\"hint\":\"Six-sided polygon.\",\"answer\":\"Hexagon\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2043, 124, 'Octagon', '{\"hint\":\"Eight-sided polygon, often seen on stop signs.\",\"answer\":\"Octagon\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2044, 124, 'Oval', '{\"hint\":\"A stretched circle with two focal points.\",\"answer\":\"Oval\",\"extra_match\":\"Ellipse\",\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2045, 124, 'Parallelogram', '{\"hint\":\"Opposite sides parallel and equal in length.\",\"answer\":\"Parallelogram\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2046, 124, 'Trapezoid', '{\"hint\":\"A quadrilateral with at least one pair of parallel sides.\",\"answer\":\"Trapezoid\",\"extra_match\":\"Trapezium\",\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:24:50', '2025-11-26 11:24:50'),
+(2047, 125, 'Bahamas', '{\"hint\":\"amous for its islands and pink sand beaches; Nassau is the capital.\",\"answer\":\"Bahamas\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2048, 125, 'Barbados', '{\"hint\":\"The easternmost island in the Caribbean, known for its beautiful beaches and historic Bridgetown.\",\"answer\":\"Barbados\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2049, 125, 'Cuba', '{\"hint\":\"The largest Caribbean island; Havana is the capital.\",\"answer\":\"Cuba\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2050, 125, 'Jamaica', '{\"hint\":\"An island nation famous for its Blue Mountains, lush rainforests, and tropical climate.\",\"answer\":\"Jamaica\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2051, 125, 'Haiti', '{\"hint\":\"Shares the island of Hispaniola with the Dominican Republic; Port-au-Prince is the capital.\",\"answer\":\"Haiti\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2052, 125, 'Dominican Republic', '{\"hint\":\"Shares Hispaniola with Haiti; famous for Punta Cana and baseball.\",\"answer\":\"Dominican Republic\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2053, 125, 'Trinidad and Tobago', '{\"hint\":\"A twin-island nation located near Venezuela, known for its diverse wildlife and tropical beaches.\",\"answer\":\"Trinidad and Tobago\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2054, 125, 'Saint Lucia', '{\"hint\":\"Famous for the Pitons mountains and tropical beaches.\",\"answer\":\"Saint Lucia\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2055, 125, 'Grenada', '{\"hint\":\"Known as the \\u201cIsland of Spice\\u201d for its nutmeg production.\",\"answer\":\"Grenada\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2056, 125, 'Saint Kitts and Nevis', '{\"hint\":\"The smallest sovereign state in the Western Hemisphere.\",\"answer\":\"Saint Kitts and Nevis\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2057, 125, 'Antigua and Barbuda', '{\"hint\":\"365 beaches \\u2014 one for each day of the year!\",\"answer\":\"Antigua and Barbuda\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50'),
+(2058, 125, 'Saint Vincent and the Grenadines', '{\"hint\":\"Popular sailing destination, includes hundreds of small islands.\",\"answer\":\"Saint Vincent and the Grenadines\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-11-26 11:36:50', '2025-11-26 11:36:50');
 
 -- --------------------------------------------------------
 
@@ -2162,7 +2273,21 @@ INSERT INTO `quizzes` (`id`, `display_id`, `user_id`, `category_id`, `title`, `d
 (109, 131295, 14, 5, 'Trigonometry challenge - Part 10', 'A structured and progressive trigonometry quiz series designed to take learners from foundational trigonometric ratios and identities to advanced applications involving equations, transformations, and inverse trigonometry', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'trigonometry | angle | math | maths | basic | basics | advanced | sin | cos | tan', '2025-11-25 09:32:20', '2025-11-25 09:38:05'),
 (110, 570536, 14, 3, 'Standard chess pieces', 'Name the six standard chess pieces', 'guess_and_type', 4, -1, '10', 0, 0, 1, 1, 1, 1, 0, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":\"Piece\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'chess | piece | pieces', '2025-11-25 09:56:02', '2025-11-25 09:57:58'),
 (111, 841021, 14, 4, 'Organ systems of the human body', 'Identify the major organ systems that work together to keep the human body functioning', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Function\",\"answer_title\":\"Organ system\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'body | human | human body | organ | organs | organ system | organs system', '2025-11-25 09:59:41', '2025-11-25 10:10:29'),
-(112, 489059, 14, 4, 'Noble gases of the periodic table', 'Identify the six noble gases, known for being extremely stable and non-reactive', 'guess_and_type', 4, -1, '15', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Symbol\",\"answer_title\":\"Name\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'periodic table | periodic | element | elements | gas | gases | noble', '2025-11-25 10:13:27', '2025-11-25 10:15:51');
+(112, 489059, 14, 4, 'Noble gases of the periodic table', 'Identify the six noble gases, known for being extremely stable and non-reactive', 'guess_and_type', 4, -1, '15', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Symbol\",\"answer_title\":\"Name\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'periodic table | periodic | element | elements | gas | gases | noble', '2025-11-25 10:13:27', '2025-11-25 10:15:51'),
+(113, 619075, 14, 4, 'Halogens of the periodic table', 'Identify the five halogens — reactive non-metal elements in the same column of the periodic table', 'guess_and_type', 4, -1, '15', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Symbol\",\"answer_title\":\"Name\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'periodic table | periodic | element | elements | halogen | halogens', '2025-11-25 10:42:57', '2025-11-25 10:45:41'),
+(114, 686741, 14, 4, 'Alkali metals of the periodic table', 'Identify the six soft, highly reactive metals known as alkali metals', 'guess_and_type', 4, -1, '15', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 1, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Symbol\",\"answer_title\":\"Name\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'periodic table | periodic | element | elements | alkali | alkali metal | alkali metals | metal | metals', '2025-11-25 10:46:03', '2025-11-26 09:40:29'),
+(115, 151705, 14, 3, 'G7 Countries', 'Identify the seven major advanced economies that form the Group of Seven (G7)', 'guess_and_type', 4, -1, '15', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'country | countries | g7 | global | economy | global economy', '2025-11-25 10:50:18', '2025-11-25 10:56:13'),
+(116, 807302, 14, 15, 'Primary and secondary colors', 'Test your knowledge of the basic colors from which all other colors are made, including both primary and secondary colors', 'guess_and_type', 4, -1, '10', 0, 0, 1, 0, 0, 0, 0, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Type\",\"answer_title\":\"Color\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'primary | secondary | color | colors | colour | colours', '2025-11-25 11:10:27', '2025-11-25 11:13:05');
+INSERT INTO `quizzes` (`id`, `display_id`, `user_id`, `category_id`, `title`, `description`, `type`, `options_count`, `max_attempts`, `time`, `rich_question`, `shuffle_question`, `level_one`, `level_two`, `level_three`, `level_four`, `points_eligibility`, `points_level_one`, `points_level_two`, `points_level_three`, `points_level_four`, `points_drop_percentage`, `featured`, `private`, `hide_results`, `locked`, `plays`, `status`, `configuration`, `tags`, `created_at`, `updated_at`) VALUES
+(117, 261594, 14, 4, 'The seven SI base units', 'Identify the seven fundamental units of measurement in the International System of Units (SI), which form the foundation for all other measurements in science and engineering.', 'guess_and_type', 4, -1, '30', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Description\",\"answer_title\":\"Unit\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'si unit | si units | unit | units | measurment | measurments | instrument | instruments | physics | physical science | science | chemistry', '2025-11-25 11:18:08', '2025-11-25 11:23:31'),
+(118, 949506, 14, 4, 'Fundamental states of matter', 'List out the four fundamental states of matter within five seconds', 'guess_and_type', 4, -1, '5', 0, 0, 1, 1, 1, 1, 0, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Description\",\"answer_title\":\"State\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'solid | liquid | gas | plasma', '2025-11-25 11:26:04', '2025-11-25 11:29:48'),
+(119, 100503, 14, 7, 'Landlocked countries of Europe', 'Identify the European countries that are completely surrounded by land, with no access to the ocean or sea', 'guess_and_type', 4, -1, '120', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'country | countries | europe', '2025-11-25 12:13:44', '2025-11-25 12:20:49'),
+(120, 391843, 14, 3, 'ASEAN member countries', 'Test your knowledge of the ten Association of Southeast Asian Nations (ASEAN) member countries', 'guess_and_type', 4, -1, '45', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'country | countries | asean | nation | nations | member | members | asia | asian | association | associations | southeast', '2025-11-26 02:55:05', '2025-11-26 03:04:20'),
+(121, 827226, 14, 7, 'South American countries', 'Think you can name every country in South America? Put your memory to the test in this quick geography challenge', 'guess_and_type', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'america | american | south america | south american | country | countries', '2025-11-26 10:57:30', '2025-11-26 11:04:10'),
+(122, 436342, 14, 7, 'Largest countries by area', 'Test your geography knowledge by identifying the world’s largest countries by total area', 'guess_and_type', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'country | countries | big | biggest | large | largest | area | world', '2025-11-26 11:11:52', '2025-11-26 11:14:44'),
+(123, 694726, 14, 4, 'Phases of the Moon', 'Learn the eight primary phases of the Moon as it orbits Earth. Test your ability to recognize each phase and understand how the Moon’s appearance changes over a full lunar cycle.', 'guess_and_type', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Description\",\"answer_title\":\"Phase\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'moon | solar | solar system | satellite | satellites | natural satellite | natural satellites | phase | phases | lunar | cycle | lunar cycle | crescent', '2025-11-26 11:15:32', '2025-11-26 11:20:23'),
+(124, 240256, 14, 5, 'Basic geometric shapes', 'Learn to identify the most common geometric shapes used in everyday math and design. Test your ability to recognize each shape by its properties and form.', 'guess_and_type', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Shape\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'math | maths | shape | shapes | geometry | design', '2025-11-26 11:22:04', '2025-11-26 11:24:50'),
+(125, 331643, 14, 7, 'Caribbean countries and territories', 'Can you identify these islands based on hints about their culture, landmarks, and famous features?', 'guess_and_type', 4, -1, '120', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Clue\",\"answer_title\":\"Country\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'country | countries | island | islands | caribbean | caribbeans | america | american | americas | south america | south american | south americans | latin america | latin american | latin americans', '2025-11-26 11:27:23', '2025-11-26 11:36:50');
 
 -- --------------------------------------------------------
 
@@ -2271,7 +2396,29 @@ INSERT INTO `quiz_subcategory` (`id`, `quiz_id`, `subcategory_id`) VALUES
 (99, 110, 140),
 (100, 111, 17),
 (101, 111, 14),
-(102, 112, 13);
+(102, 112, 13),
+(103, 113, 13),
+(104, 114, 13),
+(105, 115, 46),
+(106, 116, 136),
+(107, 117, 12),
+(108, 117, 21),
+(109, 117, 13),
+(110, 118, 13),
+(111, 118, 12),
+(112, 119, 46),
+(113, 121, 46),
+(114, 121, 47),
+(115, 121, 1),
+(116, 122, 46),
+(117, 122, 1),
+(118, 122, 47),
+(119, 123, 144),
+(120, 124, 138),
+(121, 124, 136),
+(122, 124, 25),
+(123, 125, 46),
+(124, 125, 47);
 
 -- --------------------------------------------------------
 
@@ -2319,7 +2466,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('7X0FM58m1U781s1oP6dqnQVCkZiBtipenLQoBjdw', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiSmZ5NUVvVzdFdGc5c1JIWU4xbmZmMnBqUzB1bUxqUU9PRERWZEozNSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NzA6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS8ud2VsbC1rbm93bi9hcHBzcGVjaWZpYy9jb20uY2hyb21lLmRldnRvb2xzLmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxNDtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2MDoiJDJ5JDEyJDFrRDZNZktqRncvRmE5THY4OG1DcS5nQ21xOC40SHVKOUFhUlEwNVl5SjBxNHNJbzBlRmphIjt9', 1764085551);
+('ZrLa6UzqxW2HDhE611EU388OH6eU27YyZk9TP7fn', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZG4zcHhiT2E3UzR0UzFFMjBGdmFBRDgxaENTMnBTcmJ0aXFmS3NZbCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS9hcGkvc3ViY2F0ZWdvcmllcz9zZWFyY2g9d29ybCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE0O3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjYwOiIkMnkkMTIkMWtENk1mS2pGdy9GYTlMdjg4bUNxLmdDbXE4LjRIdUo5QWFSUTA1WXlKMHE0c0lvMGVGamEiO30=', 1764176894);
 
 -- --------------------------------------------------------
 
@@ -2539,7 +2686,7 @@ CREATE TABLE `user_details` (
 --
 
 INSERT INTO `user_details` (`id`, `user_id`, `description`, `gender`, `dob_year`, `city`, `country`, `preference`, `points`, `level`, `activity_points`, `grade`, `image`, `status`, `created_at`, `updated_at`) VALUES
-(13, 14, '', 'male', '1995', 'Calicut', 'IN', '{\"categories\":[3,7,11,15],\"contribution_stats\":true,\"participation_stats\":true}', 0, 1, 351, 6, '/images/avatars/user.png', 'Active', '2025-11-20 11:33:04', '2025-11-25 10:13:27');
+(13, 14, '', 'male', '1995', 'Calicut', 'IN', '{\"categories\":[3,7,11,15],\"contribution_stats\":true,\"participation_stats\":true}', 0, 1, 416, 7, '/images/avatars/user.png', 'Active', '2025-11-20 11:33:04', '2025-11-26 11:27:23');
 
 -- --------------------------------------------------------
 
@@ -2730,7 +2877,7 @@ ALTER TABLE `user_quiz_attempts`
 -- AUTO_INCREMENT for table `answers`
 --
 ALTER TABLE `answers`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=388;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=389;
 
 --
 -- AUTO_INCREMENT for table `blogs`
@@ -2790,19 +2937,19 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT for table `questions`
 --
 ALTER TABLE `questions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1949;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2059;
 
 --
 -- AUTO_INCREMENT for table `quizzes`
 --
 ALTER TABLE `quizzes`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=113;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
 
 --
 -- AUTO_INCREMENT for table `quiz_subcategory`
 --
 ALTER TABLE `quiz_subcategory`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=125;
 
 --
 -- AUTO_INCREMENT for table `ratings`
