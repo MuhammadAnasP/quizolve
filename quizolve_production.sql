@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Dec 09, 2025 at 03:50 PM
+-- Generation Time: Dec 09, 2025 at 06:15 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -104,8 +104,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('313756e5199032b4f1850a42ce33d1b2', 'i:1;', 1765289527),
-('313756e5199032b4f1850a42ce33d1b2:timer', 'i:1765289527;', 1765289527);
+('313756e5199032b4f1850a42ce33d1b2', 'i:1;', 1765297350),
+('313756e5199032b4f1850a42ce33d1b2:timer', 'i:1765297350;', 1765297350);
 
 -- --------------------------------------------------------
 
@@ -3347,7 +3347,130 @@ INSERT INTO `questions` (`id`, `quiz_id`, `title`, `content`, `display_order`, `
 (3228, 235, 'Malawi', '[{\"label\":\"Blantyre\",\"value\":\"69351c10q0761\",\"is_correct\":false},{\"label\":\"Mzuzu\",\"value\":\"69351c10q0762\",\"is_correct\":false},{\"label\":\"Zomba\",\"value\":\"69351c10q0763\",\"is_correct\":false},{\"label\":\"Lilongwe\",\"value\":\"69351c10q0764\",\"is_correct\":true}]', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 14:46:19', '2025-12-09 14:46:19'),
 (3229, 235, 'Mozambique', '[{\"label\":\"Beira\",\"value\":\"69351c10q0765\",\"is_correct\":false},{\"label\":\"Maputo\",\"value\":\"69351c10q0766\",\"is_correct\":true},{\"label\":\"Nampula\",\"value\":\"69351c10q0767\",\"is_correct\":false},{\"label\":\"Matola\",\"value\":\"69351c10q0768\",\"is_correct\":false}]', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 14:46:19', '2025-12-09 14:46:19'),
 (3230, 235, 'Madagascar', '[{\"label\":\"Toamasina\",\"value\":\"69351c10q0769\",\"is_correct\":false},{\"label\":\"Antsirabe\",\"value\":\"69351c10q076a\",\"is_correct\":false},{\"label\":\"Antananarivo\",\"value\":\"69351c10q076b\",\"is_correct\":true},{\"label\":\"Fianarantsoa\",\"value\":\"69351c10q076c\",\"is_correct\":false}]', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 14:46:19', '2025-12-09 14:46:19'),
-(3231, 235, 'Mauritius', '[{\"label\":\"Port Louis\",\"value\":\"69351c10q076d\",\"is_correct\":true},{\"label\":\"Curepipe\",\"value\":\"69351c10q076e\",\"is_correct\":false},{\"label\":\"Quatre Bornes\",\"value\":\"69351c10q076f\",\"is_correct\":false},{\"label\":\"Vacoas\",\"value\":\"69351c10q0770\",\"is_correct\":false}]', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 14:46:19', '2025-12-09 14:46:19');
+(3231, 235, 'Mauritius', '[{\"label\":\"Port Louis\",\"value\":\"69351c10q076d\",\"is_correct\":true},{\"label\":\"Curepipe\",\"value\":\"69351c10q076e\",\"is_correct\":false},{\"label\":\"Quatre Bornes\",\"value\":\"69351c10q076f\",\"is_correct\":false},{\"label\":\"Vacoas\",\"value\":\"69351c10q0770\",\"is_correct\":false}]', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 14:46:19', '2025-12-09 14:46:19'),
+(3232, 236, 'Chennai Super Kings', '{\"hint\":\"2008\\u20132015, 2018\\u2013present\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":\"CSK\"}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:51:15', '2025-12-09 10:56:16'),
+(3233, 236, 'Deccan Chargers', '{\"hint\":\"2008\\u20132012\",\"answer\":\"Deccan Chargers\",\"extra_match\":null,\"extra_hint\":\"DCH\"}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:51:15', '2025-12-09 10:56:16'),
+(3234, 236, 'Delhi Capitals', '{\"hint\":\"2008\\u2013present\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":\"DC\"}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3235, 236, 'Gujarat Lions', '{\"hint\":\"2016\\u20132017\",\"answer\":\"Gujarat Lions\",\"extra_match\":null,\"extra_hint\":\"GL\"}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3236, 236, 'Gujarat Titans', '{\"hint\":\"2022\\u2013present\",\"answer\":\"Gujarat Titans\",\"extra_match\":null,\"extra_hint\":\"GT\"}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3237, 236, 'Kochi Tuskers Kerala', '{\"hint\":\"2011\",\"answer\":\"Kochi Tuskers Kerala\",\"extra_match\":null,\"extra_hint\":\"KTK\"}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3238, 236, 'Kolkata Knight Riders', '{\"hint\":\"2008\\u2013present\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":\"KKR\"}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3239, 236, 'Lucknow Super Giants', '{\"hint\":\"2022\\u2013present\",\"answer\":\"Lucknow Super Giants\",\"extra_match\":null,\"extra_hint\":\"LSG\"}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3240, 236, 'Mumbai Indians', '{\"hint\":\"2008\\u2013present\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":\"MI\"}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3241, 236, 'Punjab Kings', '{\"hint\":\"2008\\u2013present\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":\"PBKS\"}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3242, 236, 'Pune Warriors India', '{\"hint\":\"2011\\u20132013\",\"answer\":\"Pune Warriors India\",\"extra_match\":null,\"extra_hint\":\"PWI\"}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3243, 236, 'Rajasthan Royals', '{\"hint\":\"2008\\u20132015, 2018\\u2013present\",\"answer\":\"Rajasthan Royals\",\"extra_match\":null,\"extra_hint\":\"RR\"}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3244, 236, 'Rising Pune Supergiant', '{\"hint\":\"2016\\u20132017\",\"answer\":\"Rising Pune Supergiant\",\"extra_match\":null,\"extra_hint\":\"RPSG\"}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3245, 236, 'Royal Challengers Bengaluru', '{\"hint\":\"2008\\u2013present\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":\"RCB\"}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3246, 236, 'Sunrisers Hyderabad', '{\"hint\":\"2013\\u2013present\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":\"SRH\"}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 10:56:16', '2025-12-09 10:56:16'),
+(3247, 237, 'Rajasthan Royals', '{\"hint\":\"2008\",\"answer\":\"Rajasthan Royals\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3248, 237, 'Deccan Chargers', '{\"hint\":\"2009\",\"answer\":\"Deccan Chargers\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3249, 237, 'Chennai Super Kings', '{\"hint\":\"2010\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3250, 237, 'Chennai Super Kings', '{\"hint\":\"2011\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3251, 237, 'Kolkata Knight Riders', '{\"hint\":\"2012\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3252, 237, 'Mumbai Indians', '{\"hint\":\"2013\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3253, 237, 'Kolkata Knight Riders', '{\"hint\":\"2014\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3254, 237, 'Mumbai Indians', '{\"hint\":\"2015\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3255, 237, 'Sunrisers Hyderabad', '{\"hint\":\"2016\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3256, 237, 'Mumbai Indians', '{\"hint\":\"2017\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3257, 237, 'Chennai Super Kings', '{\"hint\":\"2018\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3258, 237, 'Mumbai Indians', '{\"hint\":\"2019\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3259, 237, 'Mumbai Indians', '{\"hint\":\"2020\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3260, 237, 'Chennai Super Kings', '{\"hint\":\"2021\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3261, 237, 'Gujarat Titans', '{\"hint\":\"2022\",\"answer\":\"Gujarat Titans\",\"extra_match\":null,\"extra_hint\":null}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3262, 237, 'Chennai Super Kings', '{\"hint\":\"2023\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3263, 237, 'Kolkata Knight Riders', '{\"hint\":\"2024\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":null}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3264, 237, 'Royal Challengers Bengaluru', '{\"hint\":\"2025\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:03:26', '2025-12-09 11:03:26'),
+(3265, 238, 'Chennai Super Kings', '{\"hint\":\"2008\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3266, 238, 'Royal Challengers Bengaluru', '{\"hint\":\"2009\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3267, 238, 'Mumbai Indians', '{\"hint\":\"2010\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3268, 238, 'Royal Challengers Bengaluru', '{\"hint\":\"2011\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3269, 238, 'Chennai Super Kings', '{\"hint\":\"2012\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3270, 238, 'Chennai Super Kings', '{\"hint\":\"2013\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3271, 238, 'Punjab Kings', '{\"hint\":\"2014\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3272, 238, 'Chennai Super Kings', '{\"hint\":\"2015\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3273, 238, 'Royal Challengers Bengaluru', '{\"hint\":\"2016\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3274, 238, 'Rising Pune Supergiant', '{\"hint\":\"2017\",\"answer\":\"Rising Pune Supergiant\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3275, 238, 'Sunrisers Hyderabad', '{\"hint\":\"2018\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3276, 238, 'Chennai Super Kings', '{\"hint\":\"2019\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3277, 238, 'Delhi Capitals', '{\"hint\":\"2020\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":null}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3278, 238, 'Kolkata Knight Riders', '{\"hint\":\"2021\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":null}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3279, 238, 'Rajasthan Royals', '{\"hint\":\"2022\",\"answer\":\"Rajasthan Royals\",\"extra_match\":null,\"extra_hint\":null}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3280, 238, 'Gujarat Titans', '{\"hint\":\"2023\",\"answer\":\"Gujarat Titans\",\"extra_match\":null,\"extra_hint\":null}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3281, 238, 'Sunrisers Hyderabad', '{\"hint\":\"2024\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":null}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3282, 238, 'Punjab Kings', '{\"hint\":\"2025\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":null}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:08:19', '2025-12-09 11:08:19'),
+(3283, 239, 'Deccan Chargers', '{\"hint\":\"2008\",\"answer\":\"Deccan Chargers\",\"extra_match\":null,\"extra_hint\":null}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3284, 239, 'Kolkata Knight Riders', '{\"hint\":\"2009\",\"answer\":\"Kolkata Knight Riders\",\"extra_match\":null,\"extra_hint\":null}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3285, 239, 'Punjab Kings', '{\"hint\":\"2010\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":null}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3286, 239, 'Delhi Capitals', '{\"hint\":\"2011\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":null}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3287, 239, 'Pune Warriors India', '{\"hint\":\"2012\",\"answer\":\"Pune Warriors India\",\"extra_match\":null,\"extra_hint\":null}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3288, 239, 'Delhi Capitals', '{\"hint\":\"2013\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":null}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3289, 239, 'Delhi Capitals', '{\"hint\":\"2014\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":null}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3290, 239, 'Punjab Kings', '{\"hint\":\"2015\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":null}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3291, 239, 'Punjab Kings', '{\"hint\":\"2016\",\"answer\":\"Punjab Kings\",\"extra_match\":null,\"extra_hint\":null}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3292, 239, 'Royal Challengers Bengaluru', '{\"hint\":\"2017\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3293, 239, 'Delhi Capitals', '{\"hint\":\"2018\",\"answer\":\"Delhi Capitals\",\"extra_match\":null,\"extra_hint\":null}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3294, 239, 'Royal Challengers Bengaluru', '{\"hint\":\"2019\",\"answer\":\"Royal Challengers Bengaluru\",\"extra_match\":null,\"extra_hint\":null}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3295, 239, 'Rajasthan Royals', '{\"hint\":\"2020\",\"answer\":\"Rajasthan Royals\",\"extra_match\":null,\"extra_hint\":null}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3296, 239, 'Sunrisers Hyderabad', '{\"hint\":\"2021\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":null}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3297, 239, 'Mumbai Indians', '{\"hint\":\"2022\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3298, 239, 'Sunrisers Hyderabad', '{\"hint\":\"2023\",\"answer\":\"Sunrisers Hyderabad\",\"extra_match\":null,\"extra_hint\":null}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3299, 239, 'Mumbai Indians', '{\"hint\":\"2024\",\"answer\":\"Mumbai Indians\",\"extra_match\":null,\"extra_hint\":null}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3300, 239, 'Chennai Super Kings', '{\"hint\":\"2025\",\"answer\":\"Chennai Super Kings\",\"extra_match\":null,\"extra_hint\":null}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:18:27', '2025-12-09 11:18:27'),
+(3301, 240, 'Shane Watson', '{\"hint\":\"2008\",\"answer\":\"Shane Watson\",\"extra_match\":\"Watson\",\"extra_hint\":\"RR\"}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3302, 240, 'Adam Gilchrist', '{\"hint\":\"2009\",\"answer\":\"Adam Gilchrist\",\"extra_match\":\"Gilchrist\",\"extra_hint\":\"DCH\"}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3303, 240, 'Sachin Tendulkar', '{\"hint\":\"2010\",\"answer\":\"Sachin Tendulkar\",\"extra_match\":\"Tendulkar\",\"extra_hint\":\"MI\"}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3304, 240, 'Chris Gayle', '{\"hint\":\"2011\",\"answer\":\"Chris Gayle\",\"extra_match\":\"Gayle\",\"extra_hint\":\"RCB\"}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3305, 240, 'Sunil Narine', '{\"hint\":\"2012\",\"answer\":\"Sunil Narine\",\"extra_match\":\"Narine\",\"extra_hint\":\"KKR\"}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3306, 240, 'Shane Watson', '{\"hint\":\"2013\",\"answer\":\"Shane Watson\",\"extra_match\":\"Watson\",\"extra_hint\":\"RR\"}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3307, 240, 'Glenn Maxwell', '{\"hint\":\"2014\",\"answer\":\"Glenn Maxwell\",\"extra_match\":\"Maxwell\",\"extra_hint\":\"PBKS\"}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3308, 240, 'Andre Russell', '{\"hint\":\"2015\",\"answer\":\"Andre Russell\",\"extra_match\":\"Russell\",\"extra_hint\":\"KKR\"}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3309, 240, 'Virat Kohli', '{\"hint\":\"2016\",\"answer\":\"Virat Kohli\",\"extra_match\":\"Kohli\",\"extra_hint\":\"RCB\"}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3310, 240, 'Ben Stokes', '{\"hint\":\"2017\",\"answer\":\"Ben Stokes\",\"extra_match\":\"Stokes\",\"extra_hint\":\"RPSG\"}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3311, 240, 'Sunil Narine', '{\"hint\":\"2018\",\"answer\":\"Sunil Narine\",\"extra_match\":\"Narine\",\"extra_hint\":\"KKR\"}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3312, 240, 'Andre Russell', '{\"hint\":\"2019\",\"answer\":\"Andre Russell\",\"extra_match\":\"Russell\",\"extra_hint\":\"KKR\"}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3313, 240, 'Jofra Archer', '{\"hint\":\"2020\",\"answer\":\"Jofra Archer\",\"extra_match\":\"Archer\",\"extra_hint\":\"RR\"}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3314, 240, 'Harshal Patel', '{\"hint\":\"2021\",\"answer\":\"Harshal Patel\",\"extra_match\":\"Patel\",\"extra_hint\":\"RCB\"}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3315, 240, 'Jos Buttler', '{\"hint\":\"2022\",\"answer\":\"Jos Buttler\",\"extra_match\":\"Buttler\",\"extra_hint\":\"RR\"}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3316, 240, 'Shubman Gill', '{\"hint\":\"2023\",\"answer\":\"Shubman Gill\",\"extra_match\":\"Gill\",\"extra_hint\":\"GT\"}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3317, 240, 'Sunil Narine', '{\"hint\":\"2024\",\"answer\":\"Sunil Narine\",\"extra_match\":\"Narine\",\"extra_hint\":\"KKR\"}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3318, 240, 'Suryakumar Yadav', '{\"hint\":\"2025\",\"answer\":\"Suryakumar Yadav\",\"extra_match\":\"Yadav\",\"extra_hint\":\"MI\"}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:30:40', '2025-12-09 11:38:20'),
+(3319, 241, 'Yusuf Pathan', '{\"hint\":\"2008\",\"answer\":\"Yusuf Pathan\",\"extra_match\":\"Pathan\",\"extra_hint\":\"RR\"}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3320, 241, 'Anil Kumble', '{\"hint\":\"2009\",\"answer\":\"Anil Kumble\",\"extra_match\":\"Kumble\",\"extra_hint\":\"RCB\"}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3321, 241, 'Suresh Raina', '{\"hint\":\"2010\",\"answer\":\"Suresh Raina\",\"extra_match\":\"Raina\",\"extra_hint\":\"CSK\"}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3322, 241, 'Murali Vijay', '{\"hint\":\"2011\",\"answer\":\"Murali Vijay\",\"extra_match\":\"Vijay\",\"extra_hint\":\"CSK\"}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3323, 241, 'Manvinder Bisla', '{\"hint\":\"2012\",\"answer\":\"Manvinder Bisla\",\"extra_match\":\"Bisla\",\"extra_hint\":\"KKR\"}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3324, 241, 'Kieron Pollard', '{\"hint\":\"2013\",\"answer\":\"Kieron Pollard\",\"extra_match\":\"Pollard\",\"extra_hint\":\"MI\"}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3325, 241, 'Manish Pandey', '{\"hint\":\"2014\",\"answer\":\"Manish Pandey\",\"extra_match\":\"Pandey\",\"extra_hint\":\"KKR\"}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3326, 241, 'Rohit Sharma', '{\"hint\":\"2015\",\"answer\":\"Rohit Sharma\",\"extra_match\":\"Sharma\",\"extra_hint\":\"MI\"}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3327, 241, 'Ben Cutting', '{\"hint\":\"2016\",\"answer\":\"Ben Cutting\",\"extra_match\":\"Cutting\",\"extra_hint\":\"SRH\"}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3328, 241, 'Krunal Pandya', '{\"hint\":\"2017\",\"answer\":\"Krunal Pandya\",\"extra_match\":\"Pandya\",\"extra_hint\":\"MI\"}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3329, 241, 'Shane Watson', '{\"hint\":\"2018\",\"answer\":\"Shane Watson\",\"extra_match\":\"Watson\",\"extra_hint\":\"CSK\"}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3330, 241, 'Jasprit Bumrah', '{\"hint\":\"2019\",\"answer\":\"Jasprit Bumrah\",\"extra_match\":\"Bumrah\",\"extra_hint\":\"MI\"}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3331, 241, 'Trent Boult', '{\"hint\":\"2020\",\"answer\":\"Trent Boult\",\"extra_match\":\"Boult\",\"extra_hint\":\"MI\"}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3332, 241, 'Faf du Plessis', '{\"hint\":\"2021\",\"answer\":\"Faf du Plessis\",\"extra_match\":\"du Plessis\",\"extra_hint\":\"CSK\"}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3333, 241, 'Hardik Pandya', '{\"hint\":\"2022\",\"answer\":\"Hardik Pandya\",\"extra_match\":\"Pandya\",\"extra_hint\":\"GT\"}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3334, 241, 'Devon Conway', '{\"hint\":\"2023\",\"answer\":\"Devon Conway\",\"extra_match\":\"Conway\",\"extra_hint\":\"CSK\"}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3335, 241, 'Mitchell Starc', '{\"hint\":\"2024\",\"answer\":\"Mitchell Starc\",\"extra_match\":\"Starc\",\"extra_hint\":\"KKR\"}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3336, 241, 'Krunal Pandya', '{\"hint\":\"2025\",\"answer\":\"Krunal Pandya\",\"extra_match\":\"Pandya\",\"extra_hint\":\"RCB\"}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:36:59', '2025-12-09 11:36:59'),
+(3337, 242, 'Shreevats Goswami', '{\"hint\":\"2008\",\"answer\":\"Shreevats Goswami\",\"extra_match\":\"Goswami\",\"extra_hint\":\"RCB\"}', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3338, 242, 'Rohit Sharma', '{\"hint\":\"2009\",\"answer\":\"Rohit Sharma\",\"extra_match\":\"Sharma\",\"extra_hint\":\"DCH\"}', 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3339, 242, 'Saurabh Tiwary', '{\"hint\":\"2010\",\"answer\":\"Saurabh Tiwary\",\"extra_match\":\"Tiwary\",\"extra_hint\":\"MI\"}', 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3340, 242, 'Iqbal Abdulla', '{\"hint\":\"2011\",\"answer\":\"Iqbal Abdulla\",\"extra_match\":\"Abdulla\",\"extra_hint\":\"KKR\"}', 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3341, 242, 'Mandeep Singh', '{\"hint\":\"2012\",\"answer\":\"Mandeep Singh\",\"extra_match\":\"Singh\",\"extra_hint\":\"PBKS\"}', 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3342, 242, 'Sanju Samson', '{\"hint\":\"2013\",\"answer\":\"Sanju Samson\",\"extra_match\":\"Samson\",\"extra_hint\":\"RR\"}', 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3343, 242, 'Axar Patel', '{\"hint\":\"2014\",\"answer\":\"Axar Patel\",\"extra_match\":\"Patel\",\"extra_hint\":\"PBKS\"}', 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3344, 242, 'Shreyas Iyer', '{\"hint\":\"2015\",\"answer\":\"Shreyas Iyer\",\"extra_match\":\"Iyer\",\"extra_hint\":\"DC\"}', 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3345, 242, 'Mustafizur Rahman', '{\"hint\":\"2016\",\"answer\":\"Mustafizur Rahman\",\"extra_match\":\"Rahman\",\"extra_hint\":\"SRH\"}', 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3346, 242, 'Basil Thampi', '{\"hint\":\"2017\",\"answer\":\"Basil Thampi\",\"extra_match\":\"Thampi\",\"extra_hint\":\"GL\"}', 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3347, 242, 'Rishabh Pant', '{\"hint\":\"2018\",\"answer\":\"Rishabh Pant\",\"extra_match\":\"Pant\",\"extra_hint\":\"DC\"}', 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3348, 242, 'Shubman Gill', '{\"hint\":\"2019\",\"answer\":\"Shubman Gill\",\"extra_match\":\"Gill\",\"extra_hint\":\"KKR\"}', 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3349, 242, 'Devdutt Padikkal', '{\"hint\":\"2020\",\"answer\":\"Devdutt Padikkal\",\"extra_match\":\"Padikkal\",\"extra_hint\":\"RCB\"}', 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3350, 242, 'Ruturaj Gaikwad', '{\"hint\":\"2021\",\"answer\":\"Ruturaj Gaikwad\",\"extra_match\":\"Gaikwad\",\"extra_hint\":\"CSK\"}', 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3351, 242, 'Umran Malik', '{\"hint\":\"2022\",\"answer\":\"Umran Malik\",\"extra_match\":\"Malik\",\"extra_hint\":\"SRH\"}', 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3352, 242, 'Yashasvi Jaiswal', '{\"hint\":\"2023\",\"answer\":\"Yashasvi Jaiswal\",\"extra_match\":\"Jaiswal\",\"extra_hint\":\"RR\"}', 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3353, 242, 'Nitish Kumar Reddy', '{\"hint\":\"2024\",\"answer\":\"Nitish Kumar Reddy\",\"extra_match\":\"Reddy\",\"extra_hint\":\"SRH\"}', 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48'),
+(3354, 242, 'Sai Sudharsan', '{\"hint\":\"2025\",\"answer\":\"Sai Sudharsan\",\"extra_match\":\"Sudharsan\",\"extra_hint\":\"GT\"}', 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '2025-12-09 11:44:48', '2025-12-09 11:44:48');
 
 -- --------------------------------------------------------
 
@@ -3589,7 +3712,14 @@ INSERT INTO `quizzes` (`id`, `display_id`, `user_id`, `category_id`, `title`, `d
 (232, 154728, 14, 7, 'Countries & capitals challenge - Part 7', 'Test your geography knowledge with this progressive quiz series on world capitals.', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'geography | countries | capitals | world knowledge | maps | trivia', '2025-12-09 14:09:17', '2025-12-09 14:09:17'),
 (233, 692815, 14, 7, 'Countries & capitals challenge - Part 8', 'Test your geography knowledge with this progressive quiz series on world capitals.', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'geography | countries | capitals | world knowledge | maps | trivia', '2025-12-09 14:09:17', '2025-12-09 14:09:17'),
 (234, 439567, 14, 7, 'Countries & capitals challenge - Part 9', 'Test your geography knowledge with this progressive quiz series on world capitals.', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'geography | countries | capitals | world knowledge | maps | trivia', '2025-12-09 14:09:17', '2025-12-09 14:09:17'),
-(235, 286941, 14, 7, 'Countries & capitals challenge - Part 10', 'Test your geography knowledge with this progressive quiz series on world capitals.', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'geography | countries | capitals | world knowledge | maps | trivia', '2025-12-09 14:09:17', '2025-12-09 14:09:17');
+(235, 286941, 14, 7, 'Countries & capitals challenge - Part 10', 'Test your geography knowledge with this progressive quiz series on world capitals.', 'multiple_options', 4, -1, '60', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":false,\"answer_hint_title\":null,\"answer_title\":null,\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'geography | countries | capitals | world knowledge | maps | trivia', '2025-12-09 14:09:17', '2025-12-09 14:09:17'),
+(236, 980703, 14, 9, 'Indian premier league (IPL) teams', 'Test your knowledge of every team that has competed in the IPL — from the original franchises to the now-defunct ones and the newest entrants.', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Team\",\"is_answer_extra_hint_visible\":true,\"answer_extra_hint_title\":\"Shortform\"}', 'ipl | t20 | cricket | team | teams | indian | india | league | leagues | franchise | tournament | tournaments', '2025-12-09 10:46:46', '2025-12-09 10:58:04'),
+(237, 925700, 14, 9, 'Indian premier league (IPL) champions', 'Put your cricket history knowledge to the test with past IPL champions.', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Team\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'cricket | final | finals | finalist | finalists | champion | champions | winner | winners | ipl | t20 | twentytwenty', '2025-12-09 10:58:49', '2025-12-09 11:03:26'),
+(238, 732111, 14, 9, 'Indian premier league (IPL) runner-ups', 'Put your cricket history knowledge to the test with past IPL runner-ups.', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Team\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'cricket | final | finals | finalist | finalists | runner up | runner-up | runner ups | runner-ups | ipl | t20 | twentytwenty', '2025-12-09 11:04:19', '2025-12-09 11:08:19'),
+(239, 258222, 14, 9, 'Indian premier league (IPL) bottom finishers', 'Put your cricket history knowledge to the test with past IPL bottom finished teams.', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Team\",\"is_answer_extra_hint_visible\":false,\"answer_extra_hint_title\":null}', 'cricket | ipl | t20 | twentytwenty | bottom | last | wooden spoon | team | teams | league | leagues | tournament | tournaments', '2025-12-09 11:10:59', '2025-12-09 11:18:27'),
+(240, 689626, 14, 9, 'Indian premier league (IPL) most valuable players', 'Put your cricket history knowledge to the test with past IPL most valuable players (MVP).', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Player\",\"is_answer_extra_hint_visible\":true,\"answer_extra_hint_title\":\"Team\"}', 'cricket | ipl | t20 | twentytwenty | league | leagues | tournament | tournaments | player | players | mvp | valuable', '2025-12-09 11:23:31', '2025-12-09 11:38:20'),
+(241, 218703, 14, 9, 'Indian premier league (IPL) player of the final', 'Put your cricket history knowledge to the test with past IPL player of the final.', 'guess_and_type', 4, -1, '90', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 100, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Player\",\"is_answer_extra_hint_visible\":true,\"answer_extra_hint_title\":\"Team\"}', 'cricket | ipl | t20 | twentytwenty | league | leagues | tournament | tournaments | player | players | final | finals | man of the match', '2025-12-09 11:31:21', '2025-12-09 11:36:59'),
+(242, 863169, 14, 9, 'Indian premier league (IPL) emerging players', 'Put your cricket history knowledge to the test with past IPL emerging players.', 'guess_and_type', 4, -1, '180', 0, 0, 1, 1, 1, 1, 1, 6, 7, 9, 10, 50, 0, 0, 0, 0, 0, 'published', '{\"locked_message\":\"This quiz is currently not available for participation.\",\"is_answer_hint_visible\":true,\"answer_hint_title\":\"Year\",\"answer_title\":\"Player\",\"is_answer_extra_hint_visible\":true,\"answer_extra_hint_title\":\"Team\"}', 'cricket | ipl | t20 | twentytwenty | league | leagues | tournament | tournaments | player | players | emerging | young', '2025-12-09 11:39:08', '2025-12-09 11:44:48');
 
 -- --------------------------------------------------------
 
@@ -3842,7 +3972,14 @@ INSERT INTO `quiz_subcategory` (`id`, `quiz_id`, `subcategory_id`) VALUES
 (243, 232, 46),
 (244, 233, 46),
 (245, 234, 46),
-(246, 235, 46);
+(246, 235, 46),
+(247, 236, 68),
+(248, 237, 68),
+(249, 238, 68),
+(250, 239, 68),
+(251, 240, 68),
+(252, 241, 68),
+(253, 242, 68);
 
 -- --------------------------------------------------------
 
@@ -3897,8 +4034,8 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('kXNwYTmLf4Htz5Y2sI8srut3VnbETdx4vbgpS5rw', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiTGpTeW56SXNKOVFNNTVoRXNKblMwaHZPbGN6NWJDVVpGcWpEMU0ydyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS9hcGkvc3ViY2F0ZWdvcmllcz9zZWFyY2g9d29ybGQlMjBmYSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE0O3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjYwOiIkMnkkMTIkMWtENk1mS2pGdy9GYTlMdjg4bUNxLmdDbXE4LjRIdUo5QWFSUTA1WXlKMHE0c0lvMGVGamEiO30=', 1765289275),
-('S72mJ81SboaDdiMD4MQbbx2qaXnekLG9m40KxfHV', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiRGZVbGVrVmZVdXRqZHVsQ25IRmxwM2ltd3lVVUJwdkh1T0pJOFNkVCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS9hcGkvc3ViY2F0ZWdvcmllcz9zZWFyY2g9Y291biI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE0O3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjYwOiIkMnkkMTIkMWtENk1mS2pGdy9GYTlMdjg4bUNxLmdDbXE4LjRIdUo5QWFSUTA1WXlKMHE0c0lvMGVGamEiO30=', 1765291704);
+('MaNMX72PIEDoInGshHrDytVZYKNC30C8CDVdH7i7', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoid09jVlFUcEo0TWtpZWFPMUNGWE5JRGxIcVpkUVFYT1MzQ01UWGJyQiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTA6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS9hcGkvc3ViY2F0ZWdvcmllcz9zZWFyY2g9Y3JpIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTQ7czoxNzoicGFzc3dvcmRfaGFzaF93ZWIiO3M6NjA6IiQyeSQxMiQxa0Q2TWZLakZ3L0ZhOUx2ODhtQ3EuZ0NtcTguNEh1SjlBYVJRMDVZeUowcTRzSW8wZUZqYSI7fQ==', 1765300489),
+('S72mJ81SboaDdiMD4MQbbx2qaXnekLG9m40KxfHV', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiRGZVbGVrVmZVdXRqZHVsQ25IRmxwM2ltd3lVVUJwdkh1T0pJOFNkVCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMS9hcGkvc3ViY2F0ZWdvcmllcz9zZWFyY2g9aW5kaSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE0O3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjYwOiIkMnkkMTIkMWtENk1mS2pGdy9GYTlMdjg4bUNxLmdDbXE4LjRIdUo5QWFSUTA1WXlKMHE0c0lvMGVGamEiO30=', 1765297276);
 
 -- --------------------------------------------------------
 
@@ -4118,7 +4255,7 @@ CREATE TABLE `user_details` (
 --
 
 INSERT INTO `user_details` (`id`, `user_id`, `description`, `gender`, `dob_year`, `city`, `country`, `preference`, `points`, `level`, `activity_points`, `grade`, `image`, `status`, `created_at`, `updated_at`) VALUES
-(13, 14, '', 'male', '1995', 'Calicut', 'IN', '{\"categories\":[3,7,11,15],\"contribution_stats\":true,\"participation_stats\":true}', 0, 1, 539, 8, '/images/avatars/user.png', 'Active', '2025-11-20 11:33:04', '2025-12-09 08:22:33');
+(13, 14, '', 'male', '1995', 'Calicut', 'IN', '{\"categories\":[3,7,11,15],\"contribution_stats\":true,\"participation_stats\":true}', 0, 1, 574, 8, '/images/avatars/user.png', 'Active', '2025-11-20 11:33:04', '2025-12-09 11:39:08');
 
 -- --------------------------------------------------------
 
@@ -4369,19 +4506,19 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT for table `questions`
 --
 ALTER TABLE `questions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3232;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3355;
 
 --
 -- AUTO_INCREMENT for table `quizzes`
 --
 ALTER TABLE `quizzes`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=236;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=243;
 
 --
 -- AUTO_INCREMENT for table `quiz_subcategory`
 --
 ALTER TABLE `quiz_subcategory`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=247;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=254;
 
 --
 -- AUTO_INCREMENT for table `ratings`
