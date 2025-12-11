@@ -62,14 +62,14 @@ class AdminController extends Controller
         $data = [
             'quizzes' => Quiz::with('user:id,display_id,username')
                 ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
-                ->latest()
+                ->latest('id')
                 ->take(10)
                 ->get(),
 
             'featured' => Quiz::with('user:id,display_id,username')
                 ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'private', 'plays', 'created_at', 'user_id')
                 ->where('featured', 1)
-                ->latest()
+                ->latest('id')
                 ->take(10)
                 ->get(),
 
@@ -105,7 +105,7 @@ class AdminController extends Controller
     {
         $data = Quiz::with('user:id,display_id,username')
             ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
-            ->latest()
+            ->latest('id')
             ->paginate(20);
         return response()->json($data);
     }
@@ -121,7 +121,7 @@ class AdminController extends Controller
         $data = Quiz::with('user:id,display_id,username')
             ->where('featured', 1)
             ->select('id', 'display_id', 'title', 'type', 'status', 'time', 'featured', 'private', 'plays', 'created_at', 'user_id')
-            ->latest()
+            ->latest('id')
             ->paginate(20);
         return response()->json($data);
     }

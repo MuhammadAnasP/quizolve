@@ -37,7 +37,7 @@ class QuizController extends Controller
             }]);
         }
 
-        $latest_quizzes = $query->latest()->take(30)->get();
+        $latest_quizzes = $query->latest('id')->take(30)->get();
 
         return response()->json($latest_quizzes);
     }
@@ -61,7 +61,7 @@ class QuizController extends Controller
             }]);
         }
 
-        $featured_quizzes = $query->latest()->paginate(30);
+        $featured_quizzes = $query->latest('id')->paginate(30);
 
         return response()->json($featured_quizzes);
     }
@@ -74,7 +74,7 @@ class QuizController extends Controller
      */
     public function get_quick_list()
     {
-        $quick_list = Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get();
+        $quick_list = Quiz::where('private', 0)->where('status', 'published')->latest('id')->take(10)->get();
         return response()->json($quick_list);
     }
 

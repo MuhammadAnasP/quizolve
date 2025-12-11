@@ -430,7 +430,8 @@ onMounted(async () => {
                             'bg-green-500 text-white': !shouldHideResults && isSelected(currentItemOption) && currentItemOption.is_correct,
                             'bg-red-500 text-white': !shouldHideResults && isSelected(currentItemOption) && !currentItemOption.is_correct
                         }" class="my-3 p-5 cursor-pointer border-2 border-blue-800 rounded-md">
-                        {{ currentItemOption.label }}
+                        <div v-if="quizDetails.rich_question" v-html="currentItemOption.label"></div>
+                        <p v-else>{{ currentItemOption.label }}</p>
                     </div>
                 </div>
                 <div v-else-if="quizStatus.concluded">
@@ -446,7 +447,8 @@ onMounted(async () => {
                         <div v-for="(currentItemOption, key) in currentItemOptions" :key="key"
                             :class="getOptionClass(currentItemOption)"
                             class="my-3 p-5 rounded-md border-2 border-blue-800">
-                            {{ currentItemOption.label }}
+                            <div v-if="quizDetails.rich_question" v-html="currentItemOption.label"></div>
+                            <p v-else>{{ currentItemOption.label }}</p>
                         </div>
                     </div>
                 </div>

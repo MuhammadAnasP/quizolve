@@ -15,8 +15,7 @@ import Instagram from '../components/icons/Instagram.vue';
 import Facebook from '../components/icons/Facebook.vue';
 import Linkedin from '../components/icons/Linkedin.vue';
 
-import logo from '../assets/images/logo/logo.png';
-import Logo from '../components/icons/Logo.vue';
+import Logo from '../assets/images/logo/logo.png';
 
 const route = useRoute();
 const router = useRouter();
@@ -148,9 +147,9 @@ onBeforeUnmount(() => {
         <div class="flex justify-between items-center gap-3">
             <div class="text-white text-lg font-bold">
                 <router-link to="/" aria-label="Go to homepage">
-                    <Logo class="hidden lg:block" />
-                    <Logo class="lg:hidden" width="150" />
-                    <!-- <img :src="logo" width="160" alt="Quizolve logo" loading="lazy" /> -->
+                    <!-- <Logo class="hidden lg:block" />
+                    <Logo class="lg:hidden" width="150" /> -->
+                    <img :src="Logo" width="160" alt="Quizolve logo" loading="lazy" />
                 </router-link>
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
@@ -297,9 +296,9 @@ onBeforeUnmount(() => {
         <div class="flex flex-row justify-between items-start">
             <div>
                 <router-link to="/" aria-label="Go to homepage">
-                    <Logo class="hidden lg:block" />
-                    <Logo class="lg:hidden" width="150" />
-                    <!-- <img :src="logo" width="100" alt="Quizolve logo" loading="lazy" /> -->
+                    <!-- <Logo class="hidden lg:block" />
+                    <Logo class="lg:hidden" width="150" /> -->
+                    <img :src="Logo" width="160" alt="Quizolve logo" loading="lazy" />
                 </router-link>
                 <p class="mt-2 text-white">Your brain's best workout!</p>
             </div>

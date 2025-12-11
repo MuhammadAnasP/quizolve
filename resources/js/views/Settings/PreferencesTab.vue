@@ -69,16 +69,16 @@ const doSavePreferencesDetails = async () => {
         <SingleCheckboxField label="Show participation stats in profile page"
             extra-label="Stats for your participation in the app: plays, points, activity points, reactions, comments, and ratings."
             v-model="preferencesData.participation_stats" />
+
         <h1 class="text-md font-semibold my-3">Categories</h1>
         <div class="flex flex-wrap gap-4">
-            <span v-for="(category, key) in categories" :key="key">
-                <input type="checkbox" class="hidden peer" name="categories[]" v-model="preferencesData.user_categories"
-                    :value="category.id" :id="`category_${category.id}`" />
-                <label :for="`category_${category.id}`"
-                    class="inline-block px-2 py-1 border-2 rounded-md bg-white cursor-pointer peer-checked:border-blue-800">
+            <label v-for="(category, key) in categories" :key="key" class="cursor-pointer">
+                <input type="checkbox" class="hidden" :value="category.id" v-model="preferencesData.user_categories" />
+                <span class="inline-block px-2 py-1 border-2 rounded-md bg-white"
+                    :class="preferencesData.user_categories.includes(category.id) ? 'border-blue-800' : ''">
                     {{ category.title }}
-                </label>
-            </span>
+                </span>
+            </label>
         </div>
 
         <h1 class="text-md font-semibold my-3">Subcategories</h1>

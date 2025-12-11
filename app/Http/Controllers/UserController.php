@@ -186,7 +186,7 @@ class UserController extends Controller
                 'user_subcategories'       => $user_subcategories
             ],
             'categories'     => Category::all(),
-            'latest_quizzes' => Quiz::where('private', 0)->where('status', 'published')->latest()->take(10)->get()
+            'latest_quizzes' => Quiz::where('private', 0)->where('status', 'published')->latest('id')->take(10)->get()
         ];
         return response()->json($data);
     }
@@ -385,7 +385,7 @@ class UserController extends Controller
 
         $data = [
             'user_details'   => $user_details,
-            'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('display_id', 'title', 'type', 'created_at')->latest()->take(10)->get(),
+            'user_quizzes'   => Quiz::where('user_id', $user_id)->where('private', 0)->where('status', 'published')->select('display_id', 'title', 'type', 'created_at')->latest('id')->take(10)->get(),
             'user_blogs'     => Blog::where('user_id', $user_id)->where('status', 'published')->select('display_id', 'title', 'created_at')->latest()->take(10)->get(),
             'show_contributions'  => $show_contributions,
             'show_participations' => $show_participations,
@@ -491,7 +491,7 @@ class UserController extends Controller
             ->first();
 
         $data = [
-            'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest()->take(10)->get(),
+            'user_quizzes' => Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest('id')->take(10)->get(),
             'user_blogs'   => Auth::user()->blog()->select('display_id', 'title', 'status')->latest()->take(10)->get(),
             'quiz_stats' => [
                 'quizzes'    => count($quiz_ids),
@@ -514,7 +514,7 @@ class UserController extends Controller
      */
     public function get_contributed_quiz_list()
     {
-        $data = Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest()->paginate(20);
+        $data = Auth::user()->quiz()->select('id', 'display_id', 'title', 'type', 'private', 'status')->latest('id')->paginate(20);
         return response()->json($data);
     }
 

@@ -97,7 +97,7 @@ class SearchController extends Controller
         }
 
         $total_count  = $query->count();
-        $search_results = $query->latest()->paginate(30);
+        $search_results = $query->latest('id')->paginate(30);
 
         $data = [
             'subcategory_data'  => $subcategory_data,
