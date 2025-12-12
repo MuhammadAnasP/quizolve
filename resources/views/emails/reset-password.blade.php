@@ -119,8 +119,8 @@
   <div class="email-wrapper">
     <div class="email-container">
       <div class="email-header">
-        {{-- <img src="{{ asset('images/logo/logo.png') }}" alt="{{ config('app.name') }} Logo"> --}}
-        <svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
+        <img src="{{ asset('images/logo/logo.png') }}" alt="{{ config('app.name') }} Logo">
+        {{-- <svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
           <defs>
               <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="rgba(255,255,255,0.10)" />
@@ -133,7 +133,7 @@
               font-weight="700" fill="white" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.5">
               Quizolve
           </text>
-        </svg>
+        </svg> --}}
       </div>
 
       <div class="email-body">

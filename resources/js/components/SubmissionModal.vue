@@ -11,7 +11,7 @@ const props = defineProps({
         default: false
     },
     submissionType: String,
-    hideResults: Number,
+    hideResults: Boolean,
     levelUpInfo: Object,
     quizType: String
 });

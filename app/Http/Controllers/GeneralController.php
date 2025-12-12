@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
@@ -23,12 +24,31 @@ class GeneralController extends Controller
     public function do_submit_contact_form(Request $request)
     {
         $form_data = $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email|string|max:255',
-            'message' => 'required|string|max:800'
+            'name'            => 'required|string|max:255',
+            'email'           => 'required|email|string|max:255',
+            'message'         => 'required|string|max:800',
+            'recaptcha_token' => 'required|string'
         ]);
 
+        $recaptchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret'   => config('services.recaptcha.secret'),
+            'response' => $request->recaptcha_token,
+            'remoteip' => $request->ip(),
+        ]);
+
+        if (
+            !$recaptchaResponse->json('success') ||
+            $recaptchaResponse->json('score') < 0.5
+        ) {
+            return response()->json([
+                'errors' => [
+                    'recaptcha' => ['reCAPTCHA verification failed. Please try again.']
+                ]
+            ], 422);
+        }
+
         $form_data['user_id'] = Auth::user() ? Auth::user()->id : 0;
+        unset($form_data['recaptcha_token']);
 
         $data = Contact::create($form_data);
         return response()->json($data);

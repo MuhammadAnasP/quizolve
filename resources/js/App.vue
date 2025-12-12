@@ -6,6 +6,7 @@ import { useMessageStore } from './store/messageStore';
 import Loader from './components/Loader.vue';
 import Layout from './layout/Layout.vue';
 import axios from 'axios';
+import CookieBanner from './components/CookieBanner.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -65,4 +66,5 @@ router.beforeEach(async (to, from, next) => {
 <template>
     <Loader v-if="authStore.isCheckingSession" />
     <Layout v-else />
+    <CookieBanner />
 </template>

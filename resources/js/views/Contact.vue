@@ -48,8 +48,15 @@ const doContact = async () => {
     if (!validateForm()) return;
 
     isButtonLoading.value = true;
+
     try {
-        const response = await axios.post('/contact', formData);
+        const token = await grecaptcha.execute('6LdnmygsAAAAABPlpOOQ5fmkXqhyg1gY3aZFfZkI', { action: 'contact' });
+
+        const response = await axios.post('/contact', {
+            ...formData,
+            recaptcha_token: token
+        });
+
         if (response.status === 200) {
             isSubmitted.value = true;
             formData.name = '';
@@ -57,10 +64,7 @@ const doContact = async () => {
             formData.message = '';
             errors.value = [];
 
-            isSubmitted.value = true;
-            setTimeout(() => {
-                isSubmitted.value = false;
-            }, 2000);
+            setTimeout(() => (isSubmitted.value = false), 2000);
         }
     } catch (error) {
         if (error.response && error.response.status === 422) {
@@ -69,6 +73,7 @@ const doContact = async () => {
             console.error('Contact form submission failed: ', error);
         }
     }
+
     isButtonLoading.value = false;
 }
 </script>
