@@ -147,12 +147,14 @@ onBeforeUnmount(() => {
         <div class="flex justify-between items-center gap-3">
             <div class="text-white text-lg font-bold">
                 <router-link to="/" aria-label="Go to homepage">
-                    <!-- <Logo class="hidden lg:block" />
-                    <Logo class="lg:hidden" width="150" /> -->
                     <img :src="Logo" width="160" alt="Quizolve logo" loading="lazy" />
                 </router-link>
             </div>
             <div v-if="authStore.isLoggedIn" class="hidden lg:flex space-x-6 items-center">
+                <router-link to="/explore" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-cyan-300 font-semibold">
+                    All quizzes
+                </router-link>
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-cyan-300 font-semibold">
                     Featured quizzes
@@ -162,7 +164,7 @@ onBeforeUnmount(() => {
                     Handpicked quizzes
                 </router-link>
             </div>
-            <div class="relative w-full lg:w-1/3">
+            <div :class="`relative w-full lg:w-1/${authStore.isLoggedIn ? '4' : '3'}`">
                 <form @submit.prevent="doSearch" role="search" aria-label="Search quizzes">
                     <input type="text" v-model="searchKeyword" aria-label="Search quizzes"
                         class="w-full py-2 px-4 bg-blue-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:font-semibold"
@@ -212,9 +214,10 @@ onBeforeUnmount(() => {
                 </div>
             </div>
             <div v-else class="hidden lg:flex space-x-6 items-center">
+                <router-link to="/explore" class="font-semibold text-white hover:text-blue-300"
+                    active-class="text-cyan-300 font-semibold">All quizzes</router-link>
                 <router-link to="/featured" class="font-semibold text-white hover:text-blue-300"
-                    active-class="text-cyan-300 font-semibold">Featured
-                    quizzes</router-link>
+                    active-class="text-cyan-300 font-semibold">Featured quizzes</router-link>
                 <router-link to="/blog" class="font-semibold text-white hover:text-blue-300"
                     active-class="text-cyan-300 font-semibold">Blog</router-link>
                 <router-link to="/register" class="font-semibold text-white hover:text-blue-300"
@@ -232,6 +235,8 @@ onBeforeUnmount(() => {
             </div>
         </div>
         <div v-if="showMobileMenu" ref="mobileMenuRef" class="hidden-menu lg:hidden bg-blue-900 p-4 rounded-md mt-2">
+            <router-link @click.native="showMobileMenu = false" to="/explore" class="block px-4 py-2 text-white">All
+                quizzes</router-link>
             <router-link @click.native="showMobileMenu = false" to="/featured"
                 class="block px-4 py-2 text-white">Featured quizzes</router-link>
             <div v-if="authStore.isLoggedIn">
@@ -296,8 +301,6 @@ onBeforeUnmount(() => {
         <div class="flex flex-row justify-between items-start">
             <div>
                 <router-link to="/" aria-label="Go to homepage">
-                    <!-- <Logo class="hidden lg:block" />
-                    <Logo class="lg:hidden" width="150" /> -->
                     <img :src="Logo" width="160" alt="Quizolve logo" loading="lazy" />
                 </router-link>
                 <p class="mt-2 text-white">Your brain's best workout!</p>

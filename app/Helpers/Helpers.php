@@ -115,7 +115,8 @@ function get_activity_points_by_grade($grade)
         7  => 400,
         8  => 500,
         9  => 600,
-        10 => 700
+        10 => 700,
+        11 => 8000,
     ];
     return $grade_activity_points[$grade];
 }

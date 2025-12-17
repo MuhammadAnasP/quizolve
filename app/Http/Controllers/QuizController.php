@@ -43,6 +43,29 @@ class QuizController extends Controller
     }
 
     /**
+     * Retrieves all quizzes.
+     *
+     * @since    1.0.0
+     * @return   \Illuminate\Http\JsonResponse  JSON response containing all quizzes.
+     */
+    public function get_all()
+    {
+        $query = Quiz::with('category')
+            ->where('private', 0)
+            ->where('status', 'published');
+
+        if (Auth::check()) {
+            $query->with(['userAttempt' => function ($q) {
+                $q->where('user_id', Auth::id());
+            }]);
+        }
+
+        $all_quizzes = $query->latest('id')->paginate(30);
+
+        return response()->json($all_quizzes);
+    }
+
+    /**
      * Retrieves the featured quizzes.
      *
      * @since    1.0.0

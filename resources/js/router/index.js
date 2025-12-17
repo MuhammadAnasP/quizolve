@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
 import Home from '../views/Home.vue';
+import Explore from '../views/Explore.vue';
 import Featured from '../views/Featured.vue';
 import Search from '../views/Search.vue';
 
@@ -58,6 +59,13 @@ const routes = [
         path: '/',
         name: 'home',
         component: Home,
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/explore',
+        name: 'explore',
+        component: Explore,
+        props: route => ({ page: parseInt(route.query.page) || 1 }),
         meta: { requiresAuth: false }
     },
     {

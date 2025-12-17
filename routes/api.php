@@ -94,6 +94,7 @@ Route::post('/auth/google/callback', [GoogleAuthController::class, 'handle_callb
 Route::get('/quizzes/search', [SearchController::class, 'get_result']);
 
 Route::get('/quizzes/latest', [QuizController::class, 'get_latest']);
+Route::get('/quizzes/explore', [QuizController::class, 'get_all']);
 Route::get('/quizzes/featured', [QuizController::class, 'get_featured']);
 Route::get('/quizzes/quick', [QuizController::class, 'get_quick_list']);
 
