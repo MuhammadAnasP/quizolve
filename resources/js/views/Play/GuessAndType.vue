@@ -268,7 +268,7 @@ const timerStyle = computed(() => {
 
 const shouldHideResults = computed(() => {
     if (authStore.isLoggedIn) {
-        return props.quizDetails.hide_results;
+        return Boolean(props.quizDetails.hide_results);
     }
 
     if (props.quizDetails.hide_results) {
@@ -538,7 +538,7 @@ onMounted(async () => {
                                 <span v-else>---</span>
                             </td>
                             <td v-if="quizConfiguration.is_answer_extra_hint_visible" class="p-3">{{ answer.extra_hint
-                            }}
+                                }}
                             </td>
                         </tr>
                     </tbody>
