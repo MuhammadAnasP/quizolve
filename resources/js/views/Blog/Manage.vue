@@ -66,10 +66,10 @@ onMounted(async () => {
                 axios.get('/quizzes/quick')
             ]);
 
-            blogData.title = blogResponse.data.title;
-            blogData.highlighted_content = blogResponse.data.highlighted_content;
-            blogData.content = blogResponse.data.content;
-            blogData.image = blogResponse.data.image;
+            blogData.title = blogResponse.data.blog.title;
+            blogData.highlighted_content = blogResponse.data.blog.highlighted_content;
+            blogData.content = blogResponse.data.blog.content;
+            blogData.image = blogResponse.data.blog.image;
 
             sideList.value = sideListResponse.data;
         } else {

@@ -118,6 +118,9 @@ const timerStyle = computed(() => {
 });
 
 const shouldHideResults = computed(() => {
+    // Temp fix for initial release.
+    return false;
+
     if (authStore.isLoggedIn) {
         return props.quizDetails.hide_results;
     }

@@ -7,7 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Figtree', Arial, sans-serif;
+      /* font-family: 'Figtree', Arial, sans-serif; */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+             Roboto, Helvetica, Arial, sans-serif;
       background-color: #f8f9fa;
       margin: 0;
       padding: 0;
@@ -60,19 +62,21 @@
     .button {
       display: inline-block;
       background: linear-gradient(to bottom, #173671, #000);
-      color: #ffffff;
+      color: #ffffff !important;
       text-decoration: none;
       padding: 12px 32px;
       border-radius: 8px;
       font-weight: 700;
       border: none;
       transition: background 0.3s ease;
-      font-family: 'Figtree', Arial, sans-serif;
+      /* font-family: 'Figtree', Arial, sans-serif; */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+             Roboto, Helvetica, Arial, sans-serif;
     }
 
-    .button:hover {
+    /* .button:hover {
       background: linear-gradient(to bottom, #0ea5e9, #075985);
-    }
+    } */
 
     .email-footer {
       background: linear-gradient(to bottom, #000, #173671);
@@ -115,21 +119,7 @@
   <div class="email-wrapper">
     <div class="email-container">
       <div class="email-header">
-        <img src="{{ asset('images/logo/logo.png') }}" alt="{{ config('app.name') }} Logo">
-        {{-- <svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
-          <defs>
-              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="rgba(255,255,255,0.10)" />
-                  <stop offset="100%" stop-color="rgba(255,255,255,0.05)" />
-              </linearGradient>
-          </defs>
-          <rect x="5" y="5" width="170" height="50" rx="12" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.25)"
-              stroke-width="1" />
-          <text x="90" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic"
-              font-weight="700" fill="white" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.5">
-              Quizolve
-          </text>
-        </svg> --}}
+        <img src="{{ config('app.url') }}/images/logo/logo.png" alt="{{ config('app.name') }} Logo">
       </div>
 
       <div class="email-body">

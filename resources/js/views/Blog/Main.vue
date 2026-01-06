@@ -62,8 +62,10 @@ onMounted(async () => {
                         </div>
                         <div class="lg:w-1/2 p-3">
                             <h1 class="text-3xl">{{ blog.title }}</h1>
-                            <p class="mt-1 text-gray-500 text-xs">By {{ blog.user.username + ' | ' +
-                                $formatDate(blog.created_at) }}</p>
+                            <p class="mt-1 text-gray-500 text-xs">
+                                By {{ blog.user.username }} 
+                                <!-- {{' | ' + $formatDate(blog.created_at) }} -->
+                            </p>
                             <p class="mt-3">{{ blog.highlighted_content }}</p>
                         </div>
                     </div>

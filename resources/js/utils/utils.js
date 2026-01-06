@@ -157,9 +157,9 @@ export function getTimeElapsedString(datetime, full = false) {
 }
 
 export function getSampleQuizzes(type = 'guess_and_type') {
-    var slug = '/quiz/play/212129/days-of-a-week';
+    var slug = '/quiz/play/739901/planets-in-the-solar-system';
     if (type === 'multiple_options') {
-        slug = '/quiz/play/281756/countries-and-capitals';
+        slug = '/quiz/play/831459/countries-capitals-challenge-part-1';
     }
     return slug;
 }

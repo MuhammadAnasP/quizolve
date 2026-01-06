@@ -11,6 +11,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <link rel="icon" type="image/x-icon" href="{{ asset('images/logo/favicon.png')}}" />
+        {{-- <link rel="icon" type="image/png" sizes="96x96" href="https://quizolve.com/images/logo/favicon.png"> --}}
 
         <!-- Styles / Scripts -->
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))

@@ -48,7 +48,7 @@ onMounted(async () => {
                             {{ blog.user.username }}
                         </router-link>
                     </p>
-                    <p class="text-gray-400 text-sm">{{ $formatDate(blog.created_at) }}</p>
+                    <!-- <p class="text-gray-400 text-sm">{{ $formatDate(blog.created_at) }}</p> -->
                 </div>
 
                 <router-link v-if="authStore.isLoggedIn && blog.user && blog.user.id === authStore.userData.user_id"
@@ -68,7 +68,7 @@ onMounted(async () => {
                 <p class="font-semibold text-blue-900">{{ blog.highlighted_content }}</p>
             </div>
 
-            <article class="prose max-w-none border-t-4 border-blue-800 pt-6 text-gray-800 leading-relaxed"
+            <article class="prose max-w-none border-t-4 border-blue-800 pt-6 text-gray-800 leading-relaxed blog-content"
                 v-html="blog.content"></article>
 
             <div class="border-t-4 border-blue-800 mt-8 pt-4">
@@ -92,3 +92,9 @@ onMounted(async () => {
         </aside>
     </section>
 </template>
+
+<style>
+.blog-content.prose p {
+    margin-bottom: 1rem;
+}
+</style>
