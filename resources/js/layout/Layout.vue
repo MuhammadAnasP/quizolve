@@ -7,7 +7,7 @@ import { useMessageStore } from '../store/messageStore';
 import axios from 'axios';
 import ButtonSecondary from '../components/ButtonSecondary.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
-import Typewriter from '../components/TypeWriter.vue';
+import Typewriter from '../components/Typewriter.vue';
 import Lens from '../components/icons/Lens.vue';
 import Hamburger from '../components/icons/Hamburger.vue';
 import FlashMessage from '../components/FlashMessage.vue';

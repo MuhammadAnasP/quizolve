@@ -11,7 +11,7 @@ import RadioField from '../components/RadioField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import Loader from '../components/Loader.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
-import TypeWriter from '../components/TypeWriter.vue';
+import TypeWriter from '../components/Typewriter.vue';
 import Logo from '../components/icons/Logo.vue';
 
 const router = useRouter();

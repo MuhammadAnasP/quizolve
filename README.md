@@ -76,21 +76,13 @@ The thresholds are defined in `app/Helpers/Helpers.php`.
    npm ci
    ```
 
-2. Create your local environment file. This replaces any existing `.env`:
+2. Create your local environment file:
 
    ```bash
    cp .env.example .env
    ```
 
-3. In `.env`, change `APP_URL` and add the other variables, which are not in `.env.example`:
-
-   ```dotenv
-   APP_URL=http://127.0.0.1:8001
-   APP_FRONTEND_URL=http://127.0.0.1:8001/
-   VITE_API_URL=http://127.0.0.1:8001/api
-   SERVER_PORT=8001
-   RECAPTCHA_SECRET=
-   ```
+3. Review `.env`. The defaults run the site at <http://127.0.0.1:8001> with SQLite. The settings specific to Quizolve are described under [Configuration](#configuration).
 
 4. Set up the database. The default is SQLite; create its file with:
 
@@ -134,6 +126,8 @@ php artisan serve
 npm run dev
 ```
 
+Optionally, `php artisan db:seed` adds a test user (`test@example.com`, password `password`). Use it for local development only.
+
 ### Creating an admin
 
 Register through the site and complete the profile setup, then promote the account:
@@ -160,7 +154,7 @@ These are the settings specific to Quizolve. The rest are standard Laravel optio
 
 The reCAPTCHA **site** key is hard-coded in `resources/views/index.blade.php` and `resources/js/views/Contact.vue`. Change both to use your own key.
 
-Never commit real credentials or database dumps.
+`.env` and `*.sql` files are ignored by Git. Never commit real credentials or database dumps.
 
 ## Project structure
 
@@ -227,9 +221,9 @@ php artisan config:cache
 
 Point the web server at the `public/` directory.
 
+In production the app redirects HTTP to HTTPS and sends a Content Security Policy and HSTS header. If TLS ends at a proxy or load balancer, it must send `X-Forwarded-Proto: https`, or the redirect will loop.
+
 ## Known issues
 
-- **The frontend fails to load or build on case-sensitive file systems**, such as Linux. Seven files import `TypeWriter.vue`, but the component is named `Typewriter.vue`. Correct the imports to build there.
-- **`php artisan db:seed` fails.** The user factory still uses Laravel's default `name` column, which this schema does not have.
 - **Google sign-in is unfinished.** The `/api/auth/google/*` endpoints depend on Laravel Socialite, which is not installed.
 - **The "Items pick" quiz type is incomplete.** Parts of it exist in the code, but such quizzes cannot be created.

@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->prepend(BlockEnvironmentQuery::class);
         $middleware->statefulApi();
+        $middleware->web(prepend: [ForceHttps::class, SecurityHeaders::class]);
+        $middleware->api(prepend: [ForceHttps::class, SecurityHeaders::class]);
         $middleware->alias([
             'admin' => IsAdmin::class,
             'security.headers' => SecurityHeaders::class,

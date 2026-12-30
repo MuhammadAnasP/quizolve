@@ -9,7 +9,10 @@ class ForceHttps
 {
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->secure() && app()->environment('production')) {
+        // Behind a TLS-terminating proxy the request arrives as plain HTTP; redirecting it would loop.
+        $is_secure = $request->secure() || $request->header('X-Forwarded-Proto') === 'https';
+
+        if (!$is_secure && app()->environment('production')) {
             $httpsUrl = preg_replace('/^http:/i', 'https:', $request->fullUrl());
             return redirect()->to($httpsUrl, 301);
         }

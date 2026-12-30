@@ -6,7 +6,7 @@ import TextareaField from '../components/TextareaField.vue';
 import ButtonPrimary from '../components/ButtonPrimary.vue';
 import FlashMessage from '../components/FlashMessage.vue';
 import ButtonLoader from '../components/ButtonLoader.vue';
-import TypeWriter from '../components/TypeWriter.vue';
+import TypeWriter from '../components/Typewriter.vue';
 import Logo from '../components/icons/Logo.vue';
 
 const formData = reactive({
