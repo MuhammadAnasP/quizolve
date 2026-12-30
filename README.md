@@ -1,66 +1,229 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="https://quizolve.com"><strong>quizolve.com</strong></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Quizolve
 
-## About Laravel
+**Your brain's best workout.** Quizolve is a web platform for creating, sharing and playing quizzes. Players pick a difficulty level, race the clock, earn points and compare their answers with everyone else's. Creators build quizzes in the browser and see how they are being played.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+It is a Vue 3 single-page application backed by a Laravel 11 JSON API, both served from this repository.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Playing**
+- Two quiz types: **Multiple options** and **Guess and type**
+- Four difficulty levels per quiz, with optional time limits, attempt limits and question shuffling
+- Guests can play public quizzes; signed-in users also earn points and keep a play history
+- Per-question success rates, filterable by difficulty level
+- Likes and dislikes, star ratings, comments and related quizzes
 
-## Learning Laravel
+**Finding quizzes**
+- Latest, featured and explore lists, plus a random quiz for signed-in users
+- Search by keyword, category, subcategory, type, time limit, points eligibility and date
+- *Handpicked* quizzes based on the categories and subcategories in your preferences
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Creating**
+- Quiz editor with drafts, optional rich-text questions, image uploads, tags and subcategories
+- Private quizzes, hidden results, locking, and configurable points per level
+- *Contributions* area listing your quizzes and blog posts, and the plays on your quizzes
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+**Accounts and administration**
+- Registration, login, password reset by email, profile, avatar and preferences
+- Admin dashboard for quizzes, featured quizzes, users, blog posts and contact messages
+- Blog with comments
+- Server-rendered pages for search and social crawlers, and an XML sitemap
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Difficulty levels
 
-## Laravel Sponsors
+| Level | Multiple options | Guess and type | Default points |
+| --- | --- | --- | --- |
+| 1 | Can skip questions; wrong answers don't end the quiz | Guess any answer in any order | 6 |
+| 2 | No skipping; wrong answers don't end the quiz | Move freely between hints | 7 |
+| 3 | Can skip questions; a wrong answer ends the quiz | Answer in strict order | 9 |
+| 4 | No skipping; a wrong answer ends the quiz | Submit each answer; it must be correct | 10 |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Points, levels and grades
 
-### Premium Partners
+- **Points** come from playing quizzes that have points enabled, in proportion to the score. Points raise your **level** (1–30). A quiz can reduce the points awarded on repeat attempts; by default only the first attempt counts. Playing your own quiz earns nothing.
+- **Activity points** come from taking part (playing, creating, rating, reacting, commenting, blogging) and raise your **grade**, from *Newbie* to *Elite*.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+The thresholds are defined in `app/Helpers/Helpers.php`.
 
-## Contributing
+## Tech stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 11, Fortify (authentication), Sanctum (cookie-based SPA sessions), Intervention Image |
+| Frontend | Vue 3, Vue Router, Pinia, Tailwind CSS 3, Tiptap (rich text), Cropper.js, Axios |
+| Build | Vite 6 |
+| Database | MySQL/MariaDB, or SQLite for local development |
+| Services | SMTP for email, Google reCAPTCHA v3 on the contact form |
 
-## Code of Conduct
+## Getting started
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Requirements
 
-## Security Vulnerabilities
+- PHP 8.2 or later with the GD extension and a PDO driver for your database (`pdo_mysql` or `pdo_sqlite`)
+- Composer 2
+- Node.js 20 or later, and npm
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Installation
 
-## License
+1. Clone the repository and install the dependencies:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   git clone https://github.com/MuhammadAnasP/quizolve.git
+   cd quizolve
+   composer install
+   npm ci
+   ```
+
+2. Create your local environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Review `.env`. The defaults run the site at <http://127.0.0.1:8001> with SQLite. The settings specific to Quizolve are described under [Configuration](#configuration).
+
+4. Set up the database. The default is SQLite; create its file with:
+
+   ```bash
+   touch database/database.sqlite
+   ```
+
+   To use MySQL or MariaDB instead, create an empty database, set `DB_CONNECTION=mysql` and fill in the other `DB_*` values.
+
+5. Generate the application key, create the tables and link the upload directory:
+
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   php artisan storage:link
+   ```
+
+6. Add at least one category. A new database has none, and every quiz needs one:
+
+   ```bash
+   php artisan tinker --execute="App\Models\Category::create(['title' => 'General knowledge', 'color_class' => 'bg-blue-600']);"
+   ```
+
+   `color_class` should be one of the background classes in the `safelist` in `tailwind.config.js`.
+
+### Running locally
+
+```bash
+composer run dev
+```
+
+This starts the Laravel server, queue listener, log viewer and Vite together. Open <http://127.0.0.1:8001>.
+
+The log viewer (Laravel Pail) needs the `pcntl` extension, which is not available on Windows. There, run these in two terminals instead:
+
+```bash
+php artisan serve
+```
+
+```bash
+npm run dev
+```
+
+Optionally, `php artisan db:seed` adds a test user (`test@example.com`, password `password`). Use it for local development only.
+
+### Creating an admin
+
+Register through the site and complete the profile setup, then promote the account:
+
+```bash
+php artisan tinker --execute="App\Models\User::where('email', 'you@example.com')->update(['admin' => 1]);"
+```
+
+Log out and back in. The dashboard is at `/dashboard`.
+
+## Configuration
+
+These are the settings specific to Quizolve. The rest are standard Laravel options.
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_URL` | Base URL of the site. Also used for uploaded file URLs and to trust the domain for login sessions. |
+| `APP_FRONTEND_URL` | Base URL for links in password reset emails. **Must end with `/`.** |
+| `VITE_API_URL` | API base URL used by the frontend, ending in `/api`. Read at build time, so rebuild after changing it. |
+| `SERVER_PORT` | Port used by `php artisan serve`. |
+| `SANCTUM_STATEFUL_DOMAINS` | Optional. Comma-separated domains allowed to use cookie sessions, if the defaults in `config/sanctum.php` don't cover yours. |
+| `RECAPTCHA_SECRET` | reCAPTCHA v3 secret key. The contact form rejects submissions without a valid one. |
+| `MAIL_*` | Mail settings. With `MAIL_MAILER=log`, emails are written to `storage/logs/laravel.log`. |
+
+The reCAPTCHA **site** key is hard-coded in `resources/views/index.blade.php` and `resources/js/views/Contact.vue`. Change both to use your own key.
+
+`.env` and `*.sql` files are ignored by Git. Never commit real credentials or database dumps.
+
+## Project structure
+
+```text
+app/
+  Actions/Fortify/      Registration and password logic
+  Helpers/Helpers.php   Points, level and grade rules
+  Http/Controllers/     API controllers; WebController serves the SPA, crawler pages and sitemap
+  Http/Middleware/      Admin check and security middleware
+  Models/               Eloquent models
+  Notifications/        Welcome and password reset emails
+database/migrations/    Database schema
+resources/
+  js/components/        Reusable Vue components
+  js/router/            Client-side routes
+  js/store/             Pinia stores (auth, flash messages)
+  js/views/             Pages, grouped by feature
+  views/                SPA shell, crawler pages, email and sitemap templates
+routes/
+  api.php               JSON API (prefixed with /api)
+  web.php               Crawler-aware pages, sitemap and SPA fallback
+```
+
+## API overview
+
+All endpoints are prefixed with `/api`. Authentication uses session cookies, so request `/sanctum/csrf-cookie` first if you call the API from outside the app's own pages. The full list is in `routes/api.php`, or run `php artisan route:list --path=api`.
+
+| Area | Example endpoints | Access |
+| --- | --- | --- |
+| Authentication | `POST /register`, `POST /login`, `POST /logout`, `POST /forgot-password` | Public, except logout |
+| Browse quizzes | `GET /quizzes/latest`, `/quizzes/featured`, `/quizzes/explore`, `/quizzes/search` | Public |
+| Play | `GET /quizzes/{id}/play`, `POST /quizzes/{id}/submit`, `GET /quizzes/{id}/stats` | Public |
+| Create and interact | `POST /quizzes/create`, `POST /quizzes/{id}/edit`, `/react`, `/rate`, `/comments` | Signed in |
+| Profile and history | `GET /my_profile`, `/settings`, `/contributions`, `/participations` | Signed in |
+| Blog | `GET /blogs`, `GET /blogs/{id}`; `POST /blogs/create` | Public to read, signed in to write |
+| Administration | `/dashboard/*` | Admin |
+
+`{id}` for quizzes, blog posts and users is generally the public `display_id`, not the database primary key.
+
+## Testing and code style
+
+```bash
+php artisan test
+```
+
+```bash
+./vendor/bin/pint
+```
+
+The test suite currently contains only Laravel's example tests.
+
+## Deployment
+
+With production values in `.env` (`APP_ENV=production`, `APP_DEBUG=false`), run:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci
+npm run build
+php artisan migrate --force
+php artisan storage:link
+php artisan config:cache
+```
+
+Point the web server at the `public/` directory.
+
+In production the app redirects HTTP to HTTPS and sends a Content Security Policy and HSTS header. If TLS ends at a proxy or load balancer, it must send `X-Forwarded-Proto: https`, or the redirect will loop.
+
+## Known issues
+
+- **Google sign-in is unfinished.** The `/api/auth/google/*` endpoints depend on Laravel Socialite, which is not installed.
+- **The "Items pick" quiz type is incomplete.** Parts of it exist in the code, but such quizzes cannot be created.

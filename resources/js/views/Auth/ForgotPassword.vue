@@ -5,7 +5,7 @@ import InputField from '../../components/InputField.vue';
 import ButtonPrimary from '../../components/ButtonPrimary.vue';
 import ButtonLoader from '../../components/ButtonLoader.vue';
 import FlashMessage from '../../components/FlashMessage.vue';
-import TypeWriter from '../../components/TypeWriter.vue';
+import TypeWriter from '../../components/Typewriter.vue';
 import Logo from '../../components/icons/Logo.vue';
 
 const email = ref('');
